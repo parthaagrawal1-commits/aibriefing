@@ -3,7 +3,7 @@
  "license": "CC BY 4.0",
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "rows": [
   {
    "vendor": "Harrison.ai",
@@ -328,6 +328,15 @@
    "context": "262K",
    "note": "Full release replacing the Oct 21 preview; hybrid of 18 linear-attention and 7 gated MLA layers; six reasoning-effort levels; NVFP4 build 16.3 GiB, GGUF and MLX variants. Self-reported GPQA Diamond 86.0, AIME 2026 96.7, MultiChallenge 64.9 (judge GPT-5.6 Luna). Technical report not yet published; API offered without a public price.",
    "source": "https://huggingface.co/KRAFTON/Raon-1-mini"
+  },
+  {
+   "vendor": "Ant Group (Robbyant)",
+   "model": "LingBot-Map 2.0 / LingBot-Navi",
+   "released": "2026-11-26",
+   "kind": "Open-weight robotics (streaming 3D reconstruction + spatial-memory navigation)",
+   "context": "n/a",
+   "note": "Weights, code, technical reports and a 511-scene real-world dataset on GitHub and Hugging Face. Company-reported: trajectory error 31.12 m → 4.72 m on a 5.2 km / 19,000-frame urban run (best loop-closure baseline 9.98 m); 27.51 FPS on one RTX 5090; first on CroCoDL, EuRoC and Oxford dense-reconstruction benchmarks. LingBot-Navi: 68.60% GOAT-Bench subset with simulator-run navigation, 56.09% fully end-to-end, 32.36% on Robbyant's 36-site real-world set. Licence not stated in the release.",
+   "source": "https://www.businesswire.com/news/home/20261126690702/en/Robbyant-Open-Sources-LingBot-Map-2.0-and-LingBot-Navi-Enabling-Long-Term-Spatial-Memory-and-Autonomous-Navigation-for-Robots"
   }
  ],
  "notes": "Dates are the vendor's announced general or API availability date where published. Rows marked \"listed\" are models currently on the vendor's pricing page whose exact launch date was not stated there; the nightly check replaces these with announcement dates as they are confirmed.",
