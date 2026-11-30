@@ -1,0 +1,36 @@
+{
+ "slug": "what-is-a-world-model",
+ "title": "What is a world model? Why investors just paid $110 million for one before it exists, and how to tell a world model from a video generator or a robot policy",
+ "summary": "A world model is an AI system that predicts how a scene will change when something acts in it, learned from video and interaction rather than written as physics. Embo's $110 million seed and Nvidia's Cosmos are bets that this is the missing layer for robots; this is what the term means, what it does not, and what to ask a vendor who uses it.",
+ "level": "beginner",
+ "audiences": [
+  "beginners",
+  "executives",
+  "ml",
+  "finance",
+  "developers"
+ ],
+ "tags": [
+  "robotics",
+  "research",
+  "models",
+  "funding"
+ ],
+ "published": "2026-11-30",
+ "updated": "2026-11-30",
+ "body": "A language model predicts the next word. A world model predicts the next state of the world: given what a camera sees now and an action, what will it see a moment later? That single capability, learned from data rather than programmed as physics, is what Embo raised $110 million on November 28 to build, what Nvidia's Cosmos and Huawei's CloudRobo models already attempt, and what the Dreamer line of research, whose authors are on Embo's team, demonstrated in games and simulated robots over the past six years.\n\nThe reason it matters for robots is practical. A robot that can imagine the consequences of an action can plan: try a hundred grasps in its head, pick the one that does not knock the cup over, and only then move. It can also learn without breaking things, by practising inside its own predictions. The alternative, which is how most deployed robot policies are trained today, is imitation: show the robot thousands of human demonstrations and have it copy them. Imitation works on the tasks it has seen and fails on the ones it has not, which is the problem Embo says it is solving.\n\n## Three things that get called a world model\n\n**A video generator.** Models like Veo or Sora produce plausible footage from a prompt. They have learned a great deal about how the world looks, and vendors increasingly describe them as world models. The distinction is control: a video model generates a sequence; a world model takes an action at each step and predicts the result of that action. Some video models are being adapted to accept actions, which is where the two categories blur.\n\n**A simulator.** A physics engine like MuJoCo, PhysX or Genesis computes what happens from equations: mass, friction, contact. It is exact where its equations are right and silent where they are not, which is why cloth, liquids and the deformable objects in a kitchen are hard to simulate. A learned world model is approximate everywhere but learns from real footage, so it can represent things nobody wrote equations for. The two are complementary, and most robot-learning pipelines, including Embo's as described, use both: pretrain on video, practise in simulation, fine-tune on the real fleet.\n\n**A policy.** A vision-language-action model, the kind UBTECH says runs on its Walker S3, maps what the robot sees and is told directly to motor commands. It does not need to predict the future to act; it has learned a reflex. A world model sits underneath or beside a policy, giving it a way to rehearse. Vendors who say their robot \"has a world model\" usually mean one of these three, and the question to ask is which.\n\n## Why the money is arriving now\n\nThree things changed. Internet video is abundant and the architectures that learn from it at scale now exist. The humanoid hardware companies have fleets, or plan to, which produces the interaction data a world model needs for the last mile. And the successful recipe in language, pretrain a large general model and then specialise it, has not yet been shown to work for physical skills, which makes the first lab to show it worth a great deal. A $110 million seed with no product is not a valuation of a company; it is the price of a seat at that experiment.\n\nThe counter-argument is that the real world is cheap to sample: a warehouse robot can collect a million real grasps a year, and a policy trained on them may beat a world model's rehearsals. No company has yet published a world-model-driven robot doing unscripted paid work.\n\n## What to ask a vendor\n\n- Which of the three things above do you mean, and does the model take actions as input?\n- What does it predict, pixels or an abstract state, and over how many seconds?\n- What is the measured gap between performance inside the model's predictions and on a real floor? A vendor with a published sim-to-real number is ahead of one without.\n- Where does the training video come from, and do you have the rights to it?\n- Can the model be licensed separately from the hardware, and who owns improvements learned from our site?",
+ "faqs": [
+  [
+   "Is a world model the same as a large language model for robots?",
+   "No. A language model predicts text; a vision-language-action model maps images and instructions to motor commands; a world model predicts what the world will look like after an action. Robot systems increasingly combine all three, with the world model used for planning and practice rather than for acting directly."
+  ],
+  [
+   "Do I need a world model to deploy robots today?",
+   "Not for structured tasks. Robots moving totes or tending machines run imitation-trained policies and do fine because the environment is controlled. World models matter when the task or environment varies, which is the territory humanoid vendors are selling into and have not yet conquered."
+  ],
+  [
+   "Why did Embo raise so much before shipping anything?",
+   "Because the bet is that a single pretrained model of physical interaction, like a GPT for the physical world, could be licensed to every robot maker, and the team has the best-known research record in that line of work. The size reflects the cost of video-scale training and a humanoid fleet, not revenue. No benchmark or product has been published."
+  ]
+ ]
+}

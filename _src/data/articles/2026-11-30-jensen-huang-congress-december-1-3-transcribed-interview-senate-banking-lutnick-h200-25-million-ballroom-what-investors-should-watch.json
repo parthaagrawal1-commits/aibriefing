@@ -1,0 +1,32 @@
+{
+ "slug": "jensen-huang-congress-december-1-3-transcribed-interview-senate-banking-lutnick-h200-25-million-ballroom-what-investors-should-watch",
+ "section": "markets",
+ "published": "2026-11-30",
+ "updated": "2026-11-30",
+ "title": "Jensen Huang's week on Capitol Hill: a closed-door interview with three House panels on December 1, general counsel on December 2, a public Senate Banking hearing with Lutnick to follow. What investors should watch after a $1 trillion reinstatement rally",
+ "dek": "The CEO whose return added nearly $1 trillion to Nvidia's value in a day now has to explain the return, the affair, the H200 approval and a $25 million ballroom gift to lawmakers who want export-control bills.",
+ "stat": "$25m",
+ "tags": [
+  "markets",
+  "Nvidia",
+  "policy",
+  "geopolitics"
+ ],
+ "developing": true,
+ "sources": [
+  {
+   "name": "Fortune: Jensen Huang faces Congress after Trump 'made the deal' to restore him",
+   "url": "https://fortune.com/2026/11/28/jensen-huang-congress-nvidia-china-chip-exports/"
+  },
+  {
+   "name": "CBS News: Nvidia's Jensen Huang still set to testify before Congress as lawmakers question his reinstatement",
+   "url": "https://www.cbsnews.com/news/jensen-huang-congress-reinstatement-nvidia/"
+  }
+ ],
+ "why": {
+  "finance": "The hearings are the first event that can reprice the November 23 move. Watch for three things: any new chip-tracking requirement, any commitment on H200 volumes to China, and whether Huang's answers on the board process invite a shareholder suit.",
+  "executives": "If your company depends on Nvidia supply, the export-control bills being discussed would add post-shipment tracking obligations to every buyer. Read them before they are marked up.",
+  "beginners": "Nvidia's CEO quit after an affair with a woman US officials suspected of spying for China, then got his job back 11 days later with help from the president. This week Congress asks him about it in person."
+ },
+ "body": "Jensen Huang's schedule this week, as reported by Fortune and CBS News: a closed-door transcribed interview on Monday, December 1 with the House Intelligence, Foreign Affairs and China select committees; an appearance by Nvidia general counsel Tim Teter before the same panels on December 2; and a public Senate Banking Committee hearing on export-control oversight two days after the House interview, at which Commerce Secretary Howard Lutnick has also agreed to testify. It is Huang's first appearance before Congress since Nvidia's board reinstated him on November 23, eleven days after he resigned.\n\n## The facts the hearings will test\n\nThe resignation followed reports of extramarital affairs, including one with Alice Huang, a former executive of Singapore-based Megaspeed, a company under investigation for allegedly diverting advanced US chips to China, which it denies. US officials suspected she had ties to Chinese intelligence; Reuters reported on November 25 that the FBI's recent assessment is that US intelligence does not show her to be an officer or asset, though some officials see her contacts with the Ministry of State Security as cooperation. China denies the allegations. Huang acknowledged an affair and apologised. A short seller, Culper Research, had flagged Nvidia's exposure to Megaspeed and Alice Huang roughly six months before the story broke.\n\nThe reinstatement is the second strand. Days before the vote, board chair Harvey Jones had said the company did not intend to bring Huang back; the board then voted unanimously to do so after what it called input from senior levels of the US government. President Trump said he \"made the deal\" and told CNBC \"I convinced them\". The Washington Post reported that Nvidia gave $25 million to Trump's White House ballroom project and asked to remain anonymous; Huang had acknowledged a donation in October 2025 without the amount. Senate Minority Leader Chuck Schumer has linked the gift to the administration's handling of the intelligence allegations.\n\nThe third strand is policy. In January Huang won Trump's approval to sell H200 chips to China subject to third-party review before export, over the objections of national security officials, according to the Financial Times. Lawmakers from both parties say they will press him on where Nvidia's chips end up and on bipartisan bills that would tighten sales to adversaries and require manufacturers to track sensitive chips after shipment. Senator Elizabeth Warren, the Banking Committee's ranking Democrat, has said the reinstatement makes passing those bills more urgent; Republicans John Cornyn and Kevin Cramer have questioned the board's claim that Huang's return carries no national-security risk, with Cramer citing a \"risk of extortion by a Chinese asset\". Hakeem Jeffries, in line to become Speaker in January, has promised a wide-ranging investigation of Nvidia and Lutnick.\n\n## What the market has already priced\n\nNvidia shares rose more than 30% on November 23, the stock's best day since May 2003, adding close to $1 trillion of market value. That move priced the removal of leadership uncertainty. It did not price a chip-tracking mandate, a reversal of the H200 approval, or litigation over a board that changed its mind in a week. Monday's session is transcribed and private, so the first public readout will come from members, not from Huang; the Senate hearing is the one with cameras.\n\n## What to watch\n\n- Any commitment Huang makes on H200 volumes, the third-party review regime, or accepting post-shipment tracking. A voluntary concession would take the sting out of the bills.\n- Lutnick's account of the January approval and of the Commerce Department's contact with the board before the reinstatement vote.\n- Whether Democrats on House Oversight, who take the gavel in January, announce document requests on the ballroom donation.\n- The stock's reaction to the Senate hearing rather than the House interview; the latter will leak selectively.\n\nThe counter-argument: Nvidia's business is demand-constrained, not Congress-constrained, and hearings rarely move fundamentals. That was also the argument in the week before the resignation, and the stock's 30% day shows how much of the price is leadership rather than fundamentals."
+}

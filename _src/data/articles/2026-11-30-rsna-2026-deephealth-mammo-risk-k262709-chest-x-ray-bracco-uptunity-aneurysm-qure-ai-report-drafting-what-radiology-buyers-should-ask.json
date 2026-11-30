@@ -1,0 +1,37 @@
+{
+ "slug": "rsna-2026-deephealth-mammo-risk-k262709-chest-x-ray-bracco-uptunity-aneurysm-qure-ai-report-drafting-what-radiology-buyers-should-ask",
+ "section": "health",
+ "published": "2026-11-30",
+ "updated": "2026-11-30",
+ "title": "RSNA 2026 opens with the first FDA-cleared five-year breast-cancer risk model from 3D mammography, a cleared chest X-ray foundation model, Bracco's first interpretive AI for brain aneurysms and Qure.ai's draft-report tool. What radiology buyers should ask this week",
+ "dek": "Chicago's radiology meeting is where AI imaging gets sold; this year the sellers are arriving with 510(k) numbers for risk prediction and foundation models, and with agentic reporting that is not cleared yet.",
+ "stat": "K262709",
+ "tags": [
+  "health",
+  "regulation",
+  "models",
+  "adoption",
+  "agents"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "GlobeNewswire: DeepHealth showcases One Intelligent Experience at RSNA 2026",
+   "url": "https://www.globenewswire.com/news-release/2026/11/29/3411571/0/en/deephealth-showcases-one-intelligent-experience-at-rsna-2026.html"
+  },
+  {
+   "name": "Qure.ai (via PR Newswire repost): Qure.ai unveils next-generation care coordination platform and new AI reporting capability at RSNA 2026",
+   "url": "https://bubblear.com/qure-ai-unveils-next-generation-care-coordination-platform-and-new-ai-reporting-capability-at-rsna-2026/41253/"
+  },
+  {
+   "name": "Fairs Online: Bracco brings FDA-cleared aneurysm AI and VUEWAY to RSNA 2026",
+   "url": "https://www.fairsonline.org/bracco-brings-fda-cleared-aneurysm-ai-and-vueway-rsna-2026"
+  }
+ ],
+ "why": {
+  "executives": "Three of the four headline products carry 510(k) numbers; the fourth, draft reporting, is investigational in the US. Ask every vendor on the floor which of their demos is cleared, for which findings, and which is a roadmap.",
+  "finance": "Risk prediction is a new reimbursement question, not a replacement one: a cleared five-year risk score has no established CPT path. Model it as a screening-programme cost until a payer says otherwise.",
+  "ml": "DeepHealth's chest product is described as a foundation model that can be extended to new findings, which means new findings will need new clearances. Check how the vendor versions the model and what the predicate is."
+ },
+ "body": "The Radiological Society of North America's annual meeting opened at McCormick Place in Chicago on November 29, and the first day's announcements show how the AI imaging market has shifted: from detection tools that flag a finding to risk prediction, foundation models and report drafting. Three of the four products below have FDA 510(k) numbers; all performance figures are company-reported.\n\n## What was announced\n\nDeepHealth, RadNet's AI subsidiary, lists two new clearances alongside its platform. Mammo Risk, cleared under K262709 on November 23, estimates five-year breast-cancer risk from 3D mammography, which the company calls the only FDA-cleared AI for that task. Its chest X-ray product, formerly ChestView and manufactured by Gleamer, is cleared under K252486 to detect, visualise and report common critical findings in acute care, and is described as built on a foundation model that can be expanded to new findings. DeepHealth also showed an AI breast ultrasound tool, citing an unpublished reader study that reduced interpretation time by 37% and improved sensitivity by 8%, and its Reporting Pro agentic drafting product. The company says it has more than 3,000 customer contracts and processes over 50 million studies a year.\n\nBracco, the contrast-agent company, brought its first interpretive AI product: UPTUNITY Aneurysm, developed with Avicenna.AI, cleared under two 510(k)s, K262062 for detection and K262147 for management, for brain aneurysms on CT angiography. No launch date or price was given.\n\nQure.ai unveiled a next-generation qTrack, an agentic care-coordination layer that lets hospitals define protocols and route follow-up tasks when a report is signed, an AI finding is flagged or an appointment is missed, drawing on its qXR, qCT and qER products and the EHR. It reports 12,500 patients enrolled across five health systems, about 1.1 million lung scans processed and 64,000 incidental nodules flagged in the past year, and a retrospective test at one system in which the new rules reduced the follow-up backlog by an estimated 80–85% within ten days. Its new full-text draft reporting for chest X-ray is explicitly investigational, not FDA-cleared and not for sale in the US.\n\n## Why risk prediction is the real news\n\nDetection AI has a settled regulatory and commercial pattern: a 510(k) per finding, a reader study, and a per-study fee that a radiology group absorbs or bills where a code exists. A five-year risk score is different. It does not help the radiologist read today's exam; it changes which women are invited to supplemental screening, how often, and with what modality. That is a screening-programme decision with no established reimbursement path, and the clinical evidence that matters, whether risk-stratified screening reduces interval cancers or mortality, comes from trials, not from a reader study. The clearance is a licence to sell, not proof that the programme built around it works.\n\nThe foundation-model framing deserves the same scrutiny. A model cleared for a set of findings and marketed as extensible will add findings through new submissions, and the versioning question, which weights are the cleared ones and what changes trigger a new review, is one the FDA's predetermined change control plans were designed for. Ask whether the product has one.\n\n## What to ask on the floor\n\n- For each demo: the K-number, the cleared indications, the predicate, and whether a predetermined change control plan is in place.\n- For risk products: the validation population by age, density and ethnicity, and whether the score has been tested prospectively in a screening programme.\n- For draft reporting: whether it is cleared, who is liable for the draft, and what the audit trail shows when a radiologist accepts it unchanged.\n- For agentic coordination: which actions the system takes without a human, and how the hospital can switch each one off.\n\n## What to watch\n\nDeepHealth's media event on November 30, the scientific sessions on risk-stratified screening later in the week, and whether any vendor announces a submission under the FDA's draft guidance for generative reporting tools."
+}

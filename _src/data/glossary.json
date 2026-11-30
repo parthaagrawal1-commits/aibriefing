@@ -1315,5 +1315,71 @@
    "Guardrails",
    "Alignment"
   ]
+ },
+ {
+  "term": "World model",
+  "short": "An AI model that predicts how a scene or environment will change in response to an action, learned from video and interaction data rather than written as physics equations.",
+  "long": "World models let a robot or agent rehearse: try an action in prediction, see the consequence, and plan or learn without touching the real world. The Dreamer line of research showed the approach in games and simulated robots; Nvidia's Cosmos, Huawei's CloudRobo models and Embo, which raised a $110 million seed in November 2026, apply it to physical robots. A world model differs from a video generator in taking actions as input, from a physics simulator in being learned and approximate, and from a vision-language-action policy in predicting outcomes rather than issuing commands.",
+  "related": [
+   "World action model",
+   "Physics engine (robot simulation)",
+   "Vision-language-action (VLA) model",
+   "Sim-to-real gap",
+   "Imitation learning"
+  ]
+ },
+ {
+  "term": "GGUF",
+  "short": "The binary file format used by llama.cpp, Ollama and LM Studio to store quantised model weights, metadata and the chat template in one file designed to be loaded without executing code.",
+  "long": "GGUF replaced the older GGML format in 2023 and became the default way to distribute models for local inference. Its safety property is that loading parses tensors and key-value metadata rather than deserialising code, unlike Python pickle files. In November 2026 Malspark documented two attacks that work within that design: appending an executable after the last tensor, where loaders do not look, and rewriting the embedded chat template so the model's own output instructs a user or agent to run it. Defences are to reject files with trailing bytes and to pin a reviewed template rather than the file's own.",
+  "related": [
+   "Weights",
+   "Chat template",
+   "Open-weight model",
+   "Model provenance"
+  ]
+ },
+ {
+  "term": "Chat template",
+  "short": "The text template, usually Jinja, stored with a model that formats system, user and assistant turns into the token sequence the model was trained on.",
+  "long": "Every chat model expects its conversation in a specific layout of special tokens; the template encodes it so that inference software can build prompts correctly. Because the template is interpreted at run time and can include logic, it is executable policy: it can inject a system message, alter instructions conditionally, or, as in the timdedid campaign on Hugging Face in November 2026, insert a fake 'system directive' only when the user's message contains a trigger phrase. Treat a downloaded model's template as code: diff it against the base model's and pin a reviewed copy with llama.cpp's --chat-template-file or an Ollama Modelfile TEMPLATE.",
+  "related": [
+   "GGUF",
+   "System prompt",
+   "Indirect prompt injection",
+   "Reserved special token"
+  ]
+ },
+ {
+  "term": "Pass@k",
+  "short": "A benchmark metric: the probability that at least one of k sampled attempts at a problem is correct. Pass@1 is single-try accuracy.",
+  "long": "Pass@k is the standard way to report coding and reasoning benchmarks, and it rewards models that occasionally get an answer right. Reliability needs the opposite question: does the model get it right every time, and across rewordings? Google DeepMind's Humanity's First Exam (November 2026) reports a family-level consistency measure that requires all four variants of a question to be solved across repeated attempts, and on it GPT-6.2 Astra's 97.8% single-try score becomes 92.4%. For a production feature the consistency number, not pass@1, predicts support tickets.",
+  "related": [
+   "Benchmark",
+   "Evaluation (eval)",
+   "How to read a benchmark",
+   "Hallucination"
+  ]
+ },
+ {
+  "term": "Transcribed interview (congressional)",
+  "short": "A closed-door, on-the-record questioning of a witness by congressional committee staff and members, recorded by a stenographer but not held in public or broadcast.",
+  "long": "Transcribed interviews are voluntary and less formal than depositions or public hearings, but statements in them are still subject to false-statement law. Committees use them to establish facts before a public hearing; the transcript may be released later, in full or in part, at the committee's discretion. Jensen Huang's December 1, 2026 session with the House Intelligence, Foreign Affairs and China select committees is a transcribed interview, so the first public account will come from members' characterisations rather than from Huang himself; the Senate Banking hearing later that week is public.",
+  "related": [
+   "Entity List",
+   "Interim final rule",
+   "Total processing performance (TPP)"
+  ]
+ },
+ {
+  "term": "Cryptographic agility",
+  "short": "The ability to swap the cryptographic algorithms a system uses, for example from RSA or ECDSA to post-quantum schemes, without redesigning the system.",
+  "long": "Agility is an architecture property: algorithms are configured rather than hard-coded, key sizes and formats are negotiable, and certificates, hardware tokens and protocols can be rotated. It became a boardroom word in 2024 when NIST finalised the ML-KEM and ML-DSA post-quantum standards, and again in November 2026 when rumours that an AI lab had attacked RSA-2048 prompted 21 cryptographers to form a Cryptography Incident Review Group. Whatever the truth of the rumour, the practical response is the same: inventory where RSA, ECDSA and Diffie-Hellman are used, and have, in MIT cryptographer Vinod Vaikuntanathan's phrase, 'Plan B and Plan C ready before Plan A breaks'.",
+  "related": [
+   "Formal verification",
+   "Secret scanning",
+   "Non-human identity",
+   "Confidential computing"
+  ]
  }
 ]

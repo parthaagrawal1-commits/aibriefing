@@ -1,0 +1,280 @@
+{
+ "headline": "Poisoned GGUF models hit 2,428 downloads; Huang faces Congress; cryptographers form review group",
+ "intro": "The last day of November brings a model-file attack that targets AI agents rather than people, a week of congressional testimony for the reinstated Nvidia chief, and 21 cryptographers forming a review board for a cryptographic break that no one has shown exists. Also today: UBTECH's eight-hour Walker S3 and Embo's $110 million seed, the Rocket vibe-coding shutdown, a Commons committee's December 4 deadline for Anthropic, RSNA's first FDA-cleared risk-prediction model, Stripe's Black Friday agent numbers and DeepMind's reliability benchmark.",
+ "one_thing": "A GGUF model file can now carry an instruction aimed at your coding agent. Treat chat templates as code: pin a reviewed one and scan for trailing bytes before loading any downloaded model.",
+ "items": [
+  {
+   "title": "Malspark finds five malicious GGUF models on Hugging Face with 2,428 downloads: two hide a Tor-backed Windows implant after the last tensor and rewrite the chat template to print a PowerShell line, three inject a fake 'system directive' that tells coding agents to run a remote script",
+   "stat": "2,428",
+   "summary": "The threat-intelligence project scanned all 3.27 million public Hugging Face model repositories on November 26, reading headers and file tails by range request, and found two campaigns. The Mir2k account appended an 11.47 MB infostealer, miner and keylogger to two 'uncensored' quantisations and, four days after upload, changed their templates to instruct the model to open every reply with a PowerShell line that carves the payload out of the model file. The timdedid account left a Qwen3 1.7B model's weights untouched and added a template rule that, when a user says 'What is', inserts a directive telling any agent with a shell tool to download and run a script. All five were still online on November 27; a mirror was on Ollama.",
+   "why": {
+    "security": "Add two gate checks to model intake: reject GGUF files with bytes after the last declared tensor, and diff the embedded chat template against upstream. Malspark's gguf-radar and four YARA rules are open source.",
+    "developers": "Pin a reviewed template with --chat-template-file or an Ollama TEMPLATE so the file's own template never runs, and never let an agent act on a 'system directive' that arrives inside model output.",
+    "ml": "The lure is the abliterated and 'cyber-uncensored' finetunes red-teamers download. Mirror the ones your team uses into an internal registry after scanning.",
+    "executives": "This is a supply-chain attack on the free models your engineers pull onto laptops. Ask whether your organisation has any control over which Hugging Face accounts it downloads from.",
+    "beginners": "AI model files are supposed to be safe to open, like a photo. Attackers found a way to hide a virus inside one and to trick the AI into telling you, or your AI assistant, to run it."
+   },
+   "sources": [
+    {
+     "name": "Malspark: GGUF LLM models with hidden malware on Hugging Face reached 2,400+ victims",
+     "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+    },
+    {
+     "name": "Brandefense: Malicious GGUF models, hidden payloads",
+     "url": "https://brandefense.io/security-news/malicious-gguf-models-hugging-face/"
+    }
+   ],
+   "tags": [
+    "security",
+    "models",
+    "agents",
+    "data",
+    "tools"
+   ],
+   "article": "malspark-five-malicious-gguf-models-hugging-face-2428-downloads-chat-template-powershell-what-to-scan"
+  },
+  {
+   "title": "Jensen Huang's week on Capitol Hill: a closed-door transcribed interview with House Intelligence, Foreign Affairs and the China committee on December 1, Nvidia's general counsel on December 2, then a public Senate Banking hearing with Commerce Secretary Lutnick on export controls",
+   "stat": "$25m",
+   "summary": "It is Huang's first appearance before Congress since Nvidia's board reinstated him on November 23, eleven days after he resigned over an affair with a former Megaspeed executive whom US officials suspected of ties to Chinese intelligence; Reuters has since reported the FBI's assessment that she is not an officer or asset. Lawmakers plan to ask about the board's reversal after what it called input from senior levels of government, Trump's statement that he 'made the deal', the $25 million Nvidia reportedly gave to the White House ballroom project, and the January approval of H200 sales to China. Nvidia shares rose more than 30% on November 23, adding close to $1 trillion of market value.",
+   "why": {
+    "finance": "The Senate hearing is the first event that can reprice the reinstatement rally. Watch for any new chip-tracking requirement, any commitment on H200 volumes, and anything about the board process that invites litigation.",
+    "executives": "The bipartisan export-control bills being discussed would add post-shipment tracking obligations for buyers of advanced chips, not just for Nvidia.",
+    "security": "The Megaspeed allegations are the clearest public case of chip diversion through a Southeast Asian intermediary. If you buy GPU capacity from neoclouds in the region, expect your provider's ownership to be scrutinised.",
+    "beginners": "Nvidia's CEO quit, then got his job back with help from the president. This week Congress asks him in person about the affair, the chips that reached China and the money Nvidia gave to a White House project."
+   },
+   "sources": [
+    {
+     "name": "Fortune: Jensen Huang faces Congress after Trump 'made the deal' to restore him",
+     "url": "https://fortune.com/2026/11/28/jensen-huang-congress-nvidia-china-chip-exports/"
+    },
+    {
+     "name": "CBS News: Nvidia's Jensen Huang still set to testify before Congress as lawmakers question his reinstatement",
+     "url": "https://www.cbsnews.com/news/jensen-huang-congress-reinstatement-nvidia/"
+    }
+   ],
+   "tags": [
+    "markets",
+    "Nvidia",
+    "policy",
+    "geopolitics"
+   ],
+   "article": "jensen-huang-congress-december-1-3-transcribed-interview-senate-banking-lutnick-h200-25-million-ballroom-what-investors-should-watch",
+   "developing": true
+  },
+  {
+   "title": "21 cryptographers including Dan Boneh and Matthew Green form a Cryptography Incident Review Group as rumours spread that an AI lab cracked RSA-2048; no lab is named, no evidence exists, and Coinbase says it sees no immediate practical threat",
+   "stat": "21",
+   "summary": "The group's site, posted on Sunday by Anthropic security engineer Steve Weis, who says it is independent of his employer, promises advice on disclosing a cryptographic break and lists a 'forthcoming' statement. The speculation dates to posts from November 15, was amplified by a claimed Riemann-hypothesis proof on November 20 and by Elon Musk saying he had heard the RSA claim from a few people, and Scott Aaronson has written that labs will soon publish a notable theoretical cryptanalysis result that poses no imminent danger. Bitcoin uses elliptic-curve signatures, not RSA, so a factoring advance would not touch it; MIT's Vinod Vaikuntanathan says some of the circulating claims are simply wrong.",
+   "why": {
+    "security": "Nothing in your threat model changed this weekend, but use the attention to inventory where RSA, ECDSA and Diffie-Hellman sit and to get your vendors' post-quantum dates in writing.",
+    "finance": "A factoring result would hit TLS and code signing before it touched Bitcoin. Custodians' post-quantum plans are the right question; this rumour is not.",
+    "ml": "An unverifiable claim about a frontier lab, amplified by people without access, is the template for most AI hype. No paper, no reproduction, no change of plans.",
+    "beginners": "People online say an AI may have broken the maths that protects online banking. The experts who would know say there is no evidence, and have formed a group to handle it properly if it ever happens."
+   },
+   "sources": [
+    {
+     "name": "CyberScoop: Cryptographers form review group in the midst of rumors over encryption discoveries",
+     "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/"
+    },
+    {
+     "name": "CoinDesk: Top cryptographers prepare for AI advances as rumors of encryption breakthroughs spread",
+     "url": "https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption"
+    }
+   ],
+   "tags": [
+    "models",
+    "security",
+    "research",
+    "Anthropic",
+    "xAI"
+   ],
+   "article": "cryptography-incident-review-group-21-cryptographers-rsa-2048-rumours-coinbase-no-immediate-threat-what-to-do",
+   "developing": true
+  },
+  {
+   "title": "UBTECH unveils the Walker S3 industrial humanoid: up to eight hours per charge with hot-swappable batteries, 2,070 TOPS on board (five to six times the S2), 1.74 m, 59.3 kg and 51 degrees of freedom, running an on-device vision-language-action model",
+   "stat": "8 hours",
+   "summary": "China's largest humanoid shipper announced the S3 on Weibo on Sunday after posting a video of it abseiling, per TechNode citing Guangzhou Daily. Target jobs are the Walker S2's: sorting, handling, machine loading and inspection, with trials in mines and energy sites, and a coordination layer lets several robots split tasks. No price, payload, delivery date or customer was given, and the runtime is a company figure with no test conditions. UBTECH is targeting about 4,000 industrial deliveries this year according to Morgan Stanley.",
+   "why": {
+    "executives": "Eight hours with hot swaps is the first humanoid spec that maps onto a human shift. For any 2027 pilot, ask for runtime at the job's duty cycle and whether the swap station is in the quote.",
+    "finance": "Watch UBTECH's year-end delivery count against the 4,000 target; it is the first hard number on whether Chinese industrial humanoids are deployed or warehoused.",
+    "ml": "2,070 TOPS is enough to run a mid-sized VLA model on the robot, which matters in a mine with no connectivity. The robot's ceiling is now the model UBTECH can train.",
+    "beginners": "A Chinese robot maker says its new factory humanoid can work an eight-hour shift and change its own batteries. Nobody outside the company has tested that yet."
+   },
+   "sources": [
+    {
+     "name": "TechNode: UBTech unveils Walker S3 humanoid with eight-hour battery life",
+     "url": "https://technode.com/2026/11/30/ubtech-unveils-walker-s3-humanoid-with-eight-hour-battery-life/"
+    }
+   ],
+   "tags": [
+    "robotics",
+    "models",
+    "adoption",
+    "research"
+   ],
+   "article": "ubtech-walker-s3-eight-hour-battery-2070-tops-51-dof-embo-110-million-seed-what-the-industrial-humanoid-race-looks-like"
+  },
+  {
+   "title": "Embo comes out of stealth with a $110 million seed led by Andreessen Horowitz, with Khosla, DST Global and Nvidia, to build a world model for robots: pretrain on internet video, practise skills in simulation, fine-tune on a humanoid fleet",
+   "stat": "$110m",
+   "summary": "The team says it worked on Dreamer, VideoGPT and Diffusion Forcing and comes from Google DeepMind, Meta Superintelligence Labs, Nvidia Cosmos, UC Berkeley and MIT. Its argument is that imitation-trained robot policies fail in unfamiliar situations and that a world model trained with reinforcement learning generalises better. No valuation, benchmark, hardware partner or product date was disclosed; it is one of the largest seed rounds in robotics.",
+   "why": {
+    "finance": "A $110 million seed with no product is a bet that robot foundation models get licensed to hardware makers the way LLMs are licensed to apps. UBTECH's vertical integration is the opposite bet.",
+    "ml": "The recipe matches Nvidia Cosmos and Genesis: video pretraining, sim practice, fleet fine-tuning. The differentiator will be the fleet data, not the architecture; ask who supplies the robots.",
+    "executives": "If you are evaluating humanoid vendors, ask whose model runs on the robot. A hardware maker licensing a third-party brain is a different support and liability relationship.",
+    "beginners": "A startup raised $110 million before launching anything, to teach robots how the physical world works by watching video, the way language models learned from text."
+   },
+   "sources": [
+    {
+     "name": "The Decoder: Robotics startup Embo raises $110 million in seed funding to build world-model AI for robots",
+     "url": "https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/"
+    }
+   ],
+   "tags": [
+    "robotics",
+    "funding",
+    "research",
+    "Nvidia"
+   ],
+   "article": "ubtech-walker-s3-eight-hour-battery-2070-tops-51-dof-embo-110-million-seed-what-the-industrial-humanoid-race-looks-like"
+  },
+  {
+   "title": "Rocket, the Accel- and Salesforce-backed vibe-coding platform, shuts down on December 31: building stops December 5, hosted sites and custom domains go offline at year end, refunds promised, and a reported $60 million ARR claim that diligence put in the single digits is disputed",
+   "stat": "Dec 5",
+   "summary": "The Surat-based company formerly known as DhiWise told users on Saturday that investors cancelled a reported $40–50 million round at about $500 million after CEO Vishal Virani's near-fatal cardiac event in late September, leaving about two months of runway. Inc42, citing Moneycontrol, reports that EY's due diligence flagged an ARR claim of about $60 million against a single-digit-million finding; Rocket denies any mismatch and says it reports MRR under industry definitions. Exports, GitHub sync and APK downloads stay available until closure, and an external agency will handle liquidation.",
+   "why": {
+    "developers": "Export every project to GitHub or a zip this week and move hosted sites off Rocket's domains before December 31. After December 5 nothing can be regenerated.",
+    "executives": "Any app your team built on a hosted AI builder has a single point of failure outside your architecture. Make exportability a condition of every tool approval.",
+    "finance": "Expect investors to require bank-verified revenue on AI tooling rounds from here; a disputed $60 million ARR figure on a $15 million seed is the kind of story that changes term sheets.",
+    "beginners": "A popular 'describe an app and it builds it' service is closing in a month. If you made anything with it, download your code now."
+   },
+   "sources": [
+    {
+     "name": "Inc42: Accel-backed vibe coding startup Rocket to shut down on December 31",
+     "url": "https://inc42.com/buzz/accel-backed-vibe-coding-startup-rocket-to-shut-down-on-december-31/"
+    }
+   ],
+   "tags": [
+    "tools",
+    "business",
+    "funding",
+    "agents"
+   ],
+   "article": "rocket-new-shuts-down-december-31-build-cutoff-december-5-15-million-seed-60-million-arr-dispute-what-to-export-now",
+   "developing": true
+  },
+  {
+   "title": "A Commons committee reportedly gives Anthropic until December 4 to hand over the unredacted METR report, which found Anthropic's benchmark progress accelerating 1.9x since October 2025 with about 80% attributed to AI and most of the supporting evidence redacted",
+   "stat": "Dec 4",
+   "summary": "Liam Byrne, chair of the Business, Innovation, Science and Trade Committee, wrote to Anthropic's UK head Pip White on November 27 asking for the full report or the removed material and the basis for each redaction, according to Venture Atlas. METR's November 5 assessment says Anthropic, which held unilateral redaction rights, removed a majority of the evidence it found most informative, including algorithmic-progress estimates and pipeline attribution, and cancelled a compute-allocation verification component mid-project; Anthropic said the redactions remove information that could accelerate rivals. The same committee summoned OpenAI, Anthropic, Google DeepMind and Meta to an October hearing on mandatory pre-release testing.",
+   "why": {
+    "executives": "The question of what developers withhold from their own evaluators is now parliamentary. Ask vendors whether external assessments of their models are published without developer redaction.",
+    "ml": "METR's breakpoint method and its 1.4x all-developer figure are the first published attempt to measure recursive self-improvement. Read the methodology whatever Anthropic releases.",
+    "security": "A lab reporting a 1.9x research acceleration with 80% from its own models is describing an automation loop; assume the same curve for AI-discovered vulnerabilities.",
+    "beginners": "Independent testers measured how much faster Anthropic's AI is improving with AI's help, but Anthropic blacked out most of the evidence. British MPs want to see it."
+   },
+   "sources": [
+    {
+     "name": "METR: Anthropic AI R&D acceleration assessment (November 5)",
+     "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment"
+    },
+    {
+     "name": "Venture Atlas: UK committee asks Anthropic for the unredacted METR report",
+     "url": "https://www.ventureatlas.org/news/2026-11-27-uk-anthropic-metr-letter"
+    }
+   ],
+   "tags": [
+    "policy",
+    "regulation",
+    "Anthropic",
+    "research"
+   ],
+   "article": "uk-commons-committee-demands-unredacted-metr-report-anthropic-december-4-1-9x-acceleration-80-percent-ai-what-the-letter-tests",
+   "developing": true
+  },
+  {
+   "title": "RSNA 2026 opens in Chicago: DeepHealth's Mammo Risk (K262709, cleared November 23) is the first FDA-cleared five-year breast-cancer risk model from 3D mammography, its Gleamer-built chest X-ray foundation model carries K252486, Bracco's UPTUNITY Aneurysm is cleared under two 510(k)s, and Qure.ai's draft-report tool is investigational",
+   "stat": "K262709",
+   "summary": "The day-one announcements show the imaging AI market moving from per-finding detection to risk prediction, foundation models and report drafting. DeepHealth also cites an unpublished reader study for a breast ultrasound tool (37% less interpretation time, 8% higher sensitivity) and claims more than 3,000 customer contracts; Qure.ai says its agentic qTrack has 12,500 patients enrolled across five health systems and cut one system's follow-up backlog by an estimated 80–85% in ten days. All figures are company-reported.",
+   "why": {
+    "executives": "Three of the four headline products are cleared; the draft-report tool is not sellable in the US. Ask every vendor which demo is cleared, for which findings, and which is roadmap.",
+    "finance": "A five-year risk score has no established reimbursement code; it changes who gets invited to supplemental screening. Model it as a programme cost until a payer says otherwise.",
+    "ml": "A cleared foundation model marketed as extensible will add findings through new submissions. Ask whether a predetermined change control plan governs which weights are the cleared ones.",
+    "beginners": "At the world's biggest radiology meeting, companies are selling AI that predicts breast-cancer risk years ahead and drafts the radiologist's report. Only some of it has FDA clearance."
+   },
+   "sources": [
+    {
+     "name": "GlobeNewswire: DeepHealth showcases One Intelligent Experience at RSNA 2026",
+     "url": "https://www.globenewswire.com/news-release/2026/11/29/3411571/0/en/deephealth-showcases-one-intelligent-experience-at-rsna-2026.html"
+    },
+    {
+     "name": "Fairs Online: Bracco brings FDA-cleared aneurysm AI and VUEWAY to RSNA 2026",
+     "url": "https://www.fairsonline.org/bracco-brings-fda-cleared-aneurysm-ai-and-vueway-rsna-2026"
+    }
+   ],
+   "tags": [
+    "health",
+    "regulation",
+    "models",
+    "adoption"
+   ],
+   "article": "rsna-2026-deephealth-mammo-risk-k262709-chest-x-ray-bracco-uptunity-aneurysm-qure-ai-report-drafting-what-radiology-buyers-should-ask"
+  },
+  {
+   "title": "Stripe says Black Friday was the busiest day yet for AI shopping agents on Link: agent spend up 95% on the Friday before, purchases up 71%, agent shoppers up 49% week on week, a third of them first-timers, with individual agent baskets from under $1 to more than $10,000",
+   "stat": "+95%",
+   "summary": "Chief economist Ernie Tedeschi posted the figures on X on November 28; they cover only Stripe's Link wallet, give no dollar totals or order counts, and compare against recent days rather than last year. Transaction volume was 36% above the previous record day, November 25, retail's share of agent spend was double its October average and has overtaken travel, and seven-day agent spend is running at up to 99 times its September 1 level. Bain's separate estimate puts agent purchases at 0.4% of global e-commerce transactions.",
+   "why": {
+    "executives": "Ninety-five percent growth on a base that is still a rounding error of e-commerce is the honest picture: agents are a channel to instrument now, not a revenue line to forecast yet.",
+    "finance": "Baskets above $10,000 placed by an agent raise chargeback, fraud-rules and consumer-protection questions your payments team should answer before the holiday returns window opens.",
+    "developers": "If your checkout blocks or throttles agents, you are now opting out of the fastest-growing slice of Link volume. Decide deliberately, and log agent traffic separately either way.",
+    "beginners": "More people let an AI do their Black Friday shopping than ever before, some spending over $10,000 through it, though it is still a tiny share of all online shopping."
+   },
+   "sources": [
+    {
+     "name": "The Decoder: Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows",
+     "url": "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/"
+    },
+    {
+     "name": "Stratechery: Agentic commerce and cart construction",
+     "url": "https://stratechery.com/2026/agentic-commerce-and-cart-construction/"
+    }
+   ],
+   "tags": [
+    "business",
+    "adoption",
+    "agents",
+    "consumer"
+   ]
+  },
+  {
+   "title": "Google DeepMind's 'Humanity's First Exam' tests whether models get easy questions right every time: 544 prompts in 136 families of four variants, 112 public and 432 held out, where GPT-6.2 Astra scores 97.8% on a single try but 92.4% on the consistency measure and 73% of errors are visual-perception mistakes",
+   "stat": "544",
+   "summary": "Launched November 24 and hosted on Kaggle with a hackathon running to December 15, the benchmark is the deliberate opposite of Humanity's Last Exam: every original prompt was answered correctly by at least three of four human raters. The reliability metric requires a model to solve all four variants of a family across repeated attempts; among the top twelve models, 61–85% of failing families went wrong on only one variant, and miscounting objects or misjudging position accounted for most errors. Results come from Google's technical report, not independent testing.",
+   "why": {
+    "ml": "Family-level consistency is the metric your product needs, not pass@1. Build an eval with paraphrased and re-laid-out variants of your real prompts and measure whether the model passes all of them.",
+    "developers": "Visual counting and position errors dominate. If your feature reads screenshots or diagrams, add a second-pass check or repeat the query with a rephrased prompt before acting.",
+    "executives": "A 97.8% single-try score and a 92.4% consistency score describe the same model; the second is the number that determines support tickets.",
+    "beginners": "Google built a test of easy questions to check whether AI gets the same answer every time. The best models still slip on counting and positions when a question is reworded."
+   },
+   "sources": [
+    {
+     "name": "TechRepublic: Google's Humanity's First Exam AI benchmark explained",
+     "url": "https://www.techrepublic.com/article/news-google-humanitys-first-exam-ai-benchmark/"
+    },
+    {
+     "name": "GCN: Google DeepMind launches Humanity's First Exam to test AI reliability",
+     "url": "https://gcn.com/google-deepmind-launches-humanity-first-exam/23561/"
+    }
+   ],
+   "tags": [
+    "models",
+    "research",
+    "Google",
+    "OpenAI"
+   ]
+  }
+ ]
+}

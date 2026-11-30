@@ -1,0 +1,37 @@
+{
+ "slug": "uk-commons-committee-demands-unredacted-metr-report-anthropic-december-4-1-9x-acceleration-80-percent-ai-what-the-letter-tests",
+ "section": "policy",
+ "published": "2026-11-30",
+ "updated": "2026-11-30",
+ "title": "A Commons committee gives Anthropic until December 4 to hand over the unredacted METR report: the assessment found Anthropic's benchmark progress accelerating 1.9x since October 2025, with roughly 80% attributed to AI, and most of the evidence blacked out. What the letter tests",
+ "dek": "The first test of whether a company that invites an external evaluator can also decide what the evaluator is allowed to publish, now posed by a parliament rather than a regulator.",
+ "stat": "1.9x",
+ "tags": [
+  "policy",
+  "regulation",
+  "Anthropic",
+  "research",
+  "models"
+ ],
+ "developing": true,
+ "sources": [
+  {
+   "name": "METR: Anthropic AI R&D acceleration assessment (November 5)",
+   "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment"
+  },
+  {
+   "name": "Venture Atlas: UK committee asks Anthropic for the unredacted METR report",
+   "url": "https://www.ventureatlas.org/news/2026-11-27-uk-anthropic-metr-letter"
+  },
+  {
+   "name": "LBC (September 22): Meta, Google, OpenAI and Anthropic to face MPs amid AI safety concerns",
+   "url": "https://www.lbc.co.uk/tech/meta-google-openai-and-anthropic-to-face-mps-amid-ai-safety-concerns/"
+  }
+ ],
+ "why": {
+  "executives": "If you procure frontier models, the question of what their developers withhold from their own evaluators is now a parliamentary one. Ask vendors whether external assessments of their models are published without developer redaction.",
+  "ml": "METR's method, a breakpoint in benchmark-capability growth on October 7, 2025 and a 1.4x figure across all frontier developers, is the first published attempt to measure recursive self-improvement. Read the methodology regardless of what Anthropic releases.",
+  "security": "A lab whose research pace is accelerating 1.9x and attributing 80% to its own models is describing an automation loop. Your own threat model for AI-discovered vulnerabilities should assume the same curve."
+ },
+ "body": "Liam Byrne, chair of the House of Commons Business, Innovation, Science and Trade Committee, has reportedly written to Pip White, Anthropic's head of UK and Ireland, asking for the full, unredacted version of METR's November 5 assessment of AI research acceleration at Anthropic, or the material that was removed, together with the basis for each redaction. The letter is dated November 27 and asks for a reply by Friday, December 4, according to Venture Atlas's account of it. The parliament publication itself could not be read from this desk, so the request is reported rather than verified; the committee's record on the subject is not in doubt. In September it summoned OpenAI, Anthropic, Google DeepMind and Meta to an October 13 hearing on whether the UK's voluntary safety-testing model is, in its phrase, \"not fit for the future\", and asked each company whether pre-release testing should be mandatory and whether a regulator should be able to withhold a model.\n\n## What METR found and what it could not say\n\nMETR's engagement ran from August 12 to October 29, with about 2.5 full-time staff over eleven weeks and high internal access. Its headline finding is that the growth rate of Anthropic models' capabilities on its AECI benchmark index accelerated by about 1.9x after a breakpoint on October 7, 2025, with a 95% confidence interval of 1.5x to 2.8x and robustness checks ranging from 1.1x to 2.9x; across all frontier developers the comparable figure is about 1.4x. METR's stated guess is that a majority, perhaps around 80%, of the current acceleration is due to AI, which it calls a subjective estimate with substantial uncertainty. It is confident the acceleration was not driven by growth in training compute, found no convincing bottleneck over the next twelve months, and sees a significant risk of faster acceleration. Anthropic's own internal measure of uplift reached about 12x, a figure METR gives little weight.\n\nWhat readers cannot see is the evidence. Anthropic held unilateral redaction rights over non-public information, and METR says the company redacted \"a majority of the evidence we found most informative\": key intermediate measures, estimates of algorithmic progress, measurements of R&D inputs, bottleneck and forecast details, and stage-by-stage attribution within the training pipeline. A planned component verifying how compute is split between capabilities and safety was cancelled by Anthropic mid-project, which said it wanted to keep the engagement focused on risk assessment for now. Anthropic's stated reason for the redactions is that they remove confidential information that could accelerate other developers. METR says it does not judge whether they were justified, and that Anthropic's feedback on a parallel risk-report review was at times \"overly forceful\" without materially distorting the result.\n\n## Why a select committee letter matters\n\nThe committee cannot compel a US company to produce a document. What it can do is put the refusal on the record, publish correspondence, and feed the result into a report that the government must answer. The UK's AI Security Institute tests models under voluntary agreements, and its director told the committee in September that Anthropic's Mythos 5.1 was released with no organisations outside the US having access. A redacted evaluation of a model released on those terms is the committee's case study for mandatory testing. The letter also lands in the same month Japan outlined inspections and incident reporting for frontier providers.\n\nThe counter-argument deserves stating. Algorithmic progress estimates are the most commercially sensitive numbers a lab has, and a regime in which inviting an evaluator means publishing them would simply end external evaluations. The compromise most regulators are converging on is disclosure to a government body under confidentiality, not to the public. Byrne's letter asks for the former.\n\n## What to watch\n\n- Anthropic's reply by December 4, and whether it offers the material to the committee in private rather than for publication.\n- Whether the committee's eventual report recommends statutory powers for AISI to obtain evaluation evidence.\n- METR's next assessment, and whether any other lab agrees to one on terms that limit redaction."
+}

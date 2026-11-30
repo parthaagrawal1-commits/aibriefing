@@ -155,6 +155,8 @@ def load_explainers():
     return ex
 GLOSSARY = json.load(open(os.path.join(DATA, "glossary.json"), encoding="utf-8"))
 TRACKERS = {os.path.basename(p)[:-5]: json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(DATA, "trackers", "*.json"))}
+CAL_PATH = os.path.join(DATA, "calendar.json")
+CALENDAR = json.load(open(CAL_PATH, encoding="utf-8")) if os.path.exists(CAL_PATH) else {"title": "Dates to watch", "intro": "", "events": []}
 
 # ---------- assets ----------
 CSS = r"""
@@ -284,7 +286,7 @@ def menu_html():
     secs = "".join(f'<a href="/{k}/">{esc(n)}</a>' for k, n, _, _ in SECTIONS)
     lenses = "".join(f'<a href="/for/{k}/">{esc(n)} <span class="meta">— {esc(who)}</span></a>' for k, n, who, _ in AUDIENCES)
     return (f'<div id="menu"><div class="top"><a class="logo" href="/">AI<b>Briefing</b></a><button class="ibtn close" aria-label="Close menu">✕</button></div>'
-            f'<a href="/brief/">Today\'s brief</a><a href="/search/">Search</a><a href="/newsletter/">Newsletter</a><h4>Sections</h4>{secs}<h4>Read as</h4>{lenses}<h4>Reference</h4><a href="/trackers/">Trackers</a><a href="/topics/">Topics</a><a href="/companies/">Companies</a><a href="/learn/">Learn</a><a href="/glossary/">Glossary</a><a href="/about/">About</a></div>')
+            f'<a href="/brief/">Today\'s brief</a><a href="/search/">Search</a><a href="/newsletter/">Newsletter</a><h4>Sections</h4>{secs}<h4>Read as</h4>{lenses}<h4>Reference</h4><a href="/trackers/">Trackers</a><a href="/calendar/">Dates to watch</a><a href="/topics/">Topics</a><a href="/companies/">Companies</a><a href="/learn/">Learn</a><a href="/glossary/">Glossary</a><a href="/about/">About</a></div>')
 def sticky_bar():
     return f'<div id="stick"><div class="wrap"><strong>Like this? Get tomorrow\'s brief by email, free.</strong>{nl_form("nlf")}<button class="x" aria-label="Dismiss">×</button></div></div>'
 def ticker_html(briefs):
@@ -589,8 +591,46 @@ def tracker_models(t):
     if t.get("faqs"): ld.append(faq_ld(t["faqs"]))
     return layout(title=f'{t["title"]} ({datetime.date.fromisoformat(t["updated"]).strftime("%B %Y")}) | AI Briefing', desc=t["intro"][:155], path=path, body=body, section="trackers", jsonld=ld, modified=t["updated"])
 
+def upcoming_events(today=None, limit=None, days=None):
+    """Merge editorial dated events (data/calendar.json) with scheduled price changes from the pricing tracker, future-dated, soonest first."""
+    today = today or TODAY
+    ev = [dict(e) for e in CALENDAR.get("events", []) if e.get("date", "") >= today]
+    pt = TRACKERS.get("api-pricing") or {}
+    for c in pt.get("changes") or []:
+        if c.get("kind") == "scheduled" and c.get("date", "") >= today:
+            ev.append({"date": c["date"], "title": f'{c["vendor"]} {c["model"]}: {c.get("from", "")} → {c.get("to", "")}'.strip(), "beat": "tools", "url": "/trackers/api-pricing/#calendar", "source": "Vendor pricing page"})
+    if days: ev = [e for e in ev if e["date"] <= (datetime.date.fromisoformat(today) + datetime.timedelta(days=days)).isoformat()]
+    ev.sort(key=lambda e: (e["date"], e["title"]))
+    return ev[:limit] if limit else ev
+def _when(iso, today=None):
+    d = (datetime.date.fromisoformat(iso) - datetime.date.fromisoformat(today or TODAY)).days
+    return "today" if d == 0 else ("tomorrow" if d == 1 else f"in {d} days")
+def dates_band(limit=6):
+    """Home 'Dates to watch' module: the next few dated events, each linking to the story or vendor page."""
+    ev = upcoming_events(limit=limit)
+    if len(ev) < 2: return ""
+    html_ = "".join(f'<a href="{esc(e["url"])}"><span class="k">{esc(short_date(e["date"]))} · {esc(_when(e["date"]))}</span>{esc(e["title"])}</a>' for e in ev)
+    return f'<div class="band" id="dates"><div class="hd"><h2>Dates to watch</h2><a href="/calendar/">Full calendar →</a></div><div class="hl">{html_}</div></div>'
+def calendar_page():
+    ev = upcoming_events()
+    months, cur = [], None
+    for e in ev:
+        m = datetime.date.fromisoformat(e["date"]).strftime("%B %Y")
+        if m != cur: months.append((m, [])); cur = m
+        months[-1][1].append(e)
+    def row(e):
+        beat = e.get("beat", ""); chip = f'<a class="chip" href="/{beat}/">{esc(SEC[beat][1])}</a>' if beat in SEC else ""
+        return (f'<tr><td><strong>{esc(short_date(e["date"]))}</strong><br><span class="meta">{esc(_when(e["date"]))}</span></td>'
+                f'<td><a href="{esc(e["url"])}">{esc(e["title"])}</a><br><span class="meta">{chip} {esc(e.get("source", ""))}</span></td></tr>')
+    tables = "".join(f'<h2>{esc(m)}</h2><div class="tscroll"><table><thead><tr><th>Date</th><th>What</th></tr></thead><tbody>{"".join(row(e) for e in es)}</tbody></table></div>' for m, es in months)
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": CALENDAR.get("title", "Dates to watch"), "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": e["title"], "url": e["url"] if e["url"].startswith("http") else ROOT + e["url"]} for i, e in enumerate(ev)]}
+    body = (f'<div class="hero"><div class="kicker">Reference</div><h1>{esc(CALENDAR.get("title", "Dates to watch"))}</h1><p class="lede">{esc(CALENDAR.get("intro", ""))}</p></div>'
+            f'{tables or "<p class=meta>No upcoming dated events.</p>"}<p class="meta">Scheduled price changes come from the <a href="/trackers/api-pricing/#calendar">pricing tracker</a>; editorial dates are added when we report them and are removed once they pass.</p>{newsletter_box()}')
+    return layout(title="AI dates to watch: hearings, deadlines, price changes | AI Briefing", desc="Upcoming dated AI events with a published date: congressional hearings, regulatory deadlines, product shutdowns, launch windows and scheduled API price changes, each linked to the story.", path="/calendar/", body=body, section="trackers", jsonld=[breadcrumbs([("Trackers", "/trackers/"), ("Dates to watch", "/calendar/")]), ld])
+
 def trackers_index():
     tiles = "".join(f'<a class="card tile" href="/trackers/{k}/"><h3>{esc(t["title"])}</h3><p>{esc(t["intro"])}</p><p class="meta" style="margin-top:8px">Updated {esc(t["updated"])}</p></a>' for k, t in sorted(TRACKERS.items()))
+    tiles += f'<a class="card tile" href="/calendar/"><h3>{esc(CALENDAR.get("title", "Dates to watch"))}</h3><p>{esc(CALENDAR.get("intro", ""))}</p><p class="meta" style="margin-top:8px">{len(upcoming_events())} upcoming dates</p></a>'
     body = f'<div class="hero"><div class="kicker">Reference</div><h1>Trackers: the numbers that keep changing</h1><p class="lede">Living tables and charts, checked against vendor pages every night. Bookmark these instead of re-googling.</p></div><div class="grid g2">{tiles}</div>{newsletter_box()}'
     return layout(title="AI trackers: API pricing, model releases | AI Briefing", desc="Living reference tables for AI: API prices per million tokens and model releases, re-checked against vendor pages nightly.", path="/trackers/", body=body, section="trackers", jsonld=breadcrumbs([("Trackers", "/trackers/")]))
 
@@ -942,7 +982,7 @@ def home(briefs, explainers, articles):
     older_band = f'<div class="band"><div class="hd"><h2>Earlier this week</h2><a href="/week/{week_key(b["date"])}/">This week&#39;s roundup →</a> · <a href="/brief/">Archive →</a></div><div class="grid g3">{older}</div></div>' if older else ""
     body = (f'<div class="kicker" style="margin:4px 0 2px">{fmt_date(b["date"])} · Today\'s brief · {read_time(b["words"])} min<span class="badge"></span></div>'
             f'<div class="front"><a class="hero-s" href="/brief/{b["date"]}/#{lead["id"]}"><img src="{lead["img"]}" alt="" width="1200" height="675" fetchpriority="high"><h1>{md_inline(lead["title"])}</h1><p>{md_inline(lead["summary"])}</p></a>'
-            f'<div class="side">{side}<div class="hl">{hl}</div><a class="btn" href="/brief/{b["date"]}/" style="justify-self:start">Read the full brief →</a></div></div>{one}{by_the_numbers(b)}{lens_lists}{developing_band(briefs, articles)}'
+            f'<div class="side">{side}<div class="hl">{hl}</div><a class="btn" href="/brief/{b["date"]}/" style="justify-self:start">Read the full brief →</a></div></div>{one}{by_the_numbers(b)}{lens_lists}{developing_band(briefs, articles)}{dates_band()}'
             f'<div class="band"><div class="hd"><h2>Sections</h2><a href="/search/">Search the site →</a></div><div class="secband">{secband}</div></div>'
             f'<div class="band"><div class="hd"><h2>Written for your job</h2><a href="/for/">All lenses →</a></div><div class="grid g3">{tiles}</div></div>'
             f'<div class="band"><div class="hd"><h2>Trackers</h2><a href="/trackers/">All trackers →</a> · <a href="/companies/">By company →</a></div>{tr}</div>{older_band}'
@@ -1134,6 +1174,7 @@ def main():
     pages["/for/"] = for_index()
     for k in AUD: pages[f"/for/{k}/"] = hub_page(k, briefs, explainers)
     pages["/trackers/"] = trackers_index()
+    pages["/calendar/"] = calendar_page()
     if "api-pricing" in TRACKERS: pages["/trackers/api-pricing/"] = tracker_pricing(TRACKERS["api-pricing"])
     if "models" in TRACKERS: pages["/trackers/models/"] = tracker_models(TRACKERS["models"])
     for k, t in TRACKERS.items(): write(f"trackers/{k}.json", json.dumps({"source": ROOT + f"/trackers/{k}/", "license": "CC BY 4.0", **t}, ensure_ascii=False, indent=1))
