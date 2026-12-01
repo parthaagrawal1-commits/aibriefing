@@ -505,12 +505,48 @@ def week_pages(briefs, articles):
               "hasPart": [{"@type": "NewsArticle", "headline": b.get("headline", ""), "url": f"{ROOT}/brief/{b['date']}/", "datePublished": b["date"]} for b in days], "isPartOf": {"@type": "WebSite", "url": ROOT + "/", "name": BRAND}}
         pages[path] = layout(title=f"The week in AI, {span} — weekly roundup | AI Briefing", desc=f"Weekly AI news roundup for {span}: {nitems} stories from {len(days)} daily briefs plus {len(w['articles'])} dedicated articles, every source linked.", path=path, body=body, section="brief", jsonld=[ld, breadcrumbs([("Brief", "/brief/"), ("Weeks", "/week/"), (wk, path)])], og_image=f"{ROOT}/img/briefs/{last}.png", published=first, modified=last)
         index_rows += f'<a class="card tile" href="{path}"><div class="kicker">{esc(wk)}</div><h3>{esc(span)}</h3><p class="meta">{len(days)} briefs · {nitems} stories · {len(w["articles"])} articles</p><p>{esc(days[-1].get("headline", ""))}</p></a>'
-    pages["/week/"] = layout(title="Weekly AI news roundups | AI Briefing", desc="One page per week: every daily brief, story and dedicated article, grouped by day and section.", path="/week/", body=f'<div class="hero"><div class="kicker">Archive</div><h1>The week in AI</h1><p class="lede">Missed a few days? Each roundup collects the week&#39;s briefs, stories and dedicated articles on one page.</p></div><div class="grid g2">{index_rows}</div>{newsletter_box()}', section="brief", jsonld=breadcrumbs([("Brief", "/brief/"), ("Weeks", "/week/")]))
+    pages["/week/"] = layout(title="Weekly AI news roundups | AI Briefing", desc="One page per week: every daily brief, story and dedicated article, grouped by day and section.", path="/week/", body=f'<div class="hero"><div class="kicker">Archive</div><h1>The week in AI</h1><p class="lede">Missed a few days? Each roundup collects the week&#39;s briefs, stories and dedicated articles on one page; the <a href="/brief/">brief archive</a> also has one page per month.</p></div><div class="grid g2">{index_rows}</div>{newsletter_box()}', section="brief", jsonld=breadcrumbs([("Brief", "/brief/"), ("Weeks", "/week/")]))
+    return pages
+
+def month_key(date): return date[:7]
+def month_pages(briefs, articles):
+    """Monthly archive at /brief/YYYY-MM/: every brief headline, dedicated articles by section, model releases and the month's dates."""
+    months = {}
+    for b in briefs: months.setdefault(month_key(b["date"]), {"briefs": [], "articles": []})["briefs"].append(b)
+    for a in articles:
+        k = month_key(a["published"])
+        if k in months: months[k]["articles"].append(a)
+    pages = {}
+    for mk in sorted(months, reverse=True):
+        m = months[mk]; days = sorted(m["briefs"], key=lambda b: b["date"]); first, last = days[0]["date"], days[-1]["date"]
+        label = datetime.date.fromisoformat(first).strftime("%B %Y"); path = f"/brief/{mk}/"
+        nitems = sum(len(b["items"]) for b in days)
+        heads = "".join(f'<li><a href="/brief/{b["date"]}/"><strong>{short_date(b["date"])}:</strong> {esc(b.get("headline", ""))}</a></li>' for b in reversed(days))
+        counts = " · ".join(f'<a href="/{k}/">{esc(name)} {len([a for a in m["articles"] if a["section"] == k])}</a>' for k, name, _, _ in SECTIONS if any(a["section"] == k for a in m["articles"]))
+        secs = ""
+        for k, name, blurb, _ in SECTIONS:
+            arts = sorted([a for a in m["articles"] if a["section"] == k], key=lambda a: a["published"], reverse=True)
+            if arts:
+                lis = "".join(f'<li><a href="{a["url"]}">{esc(a["title"])}</a> <span class="meta">{short_date(a["published"])}</span></li>' for a in arts)
+                secs += f'<h3 style="margin:14px 0 6px"><a href="/{k}/">{esc(name)}</a> <span class="meta">({len(arts)})</span></h3><ul style="margin:0 0 0 18px">{lis}</ul>'
+        artband = f'<div class="band"><div class="hd"><h2>Dedicated coverage in {esc(label)}</h2><span class="meta">{len(m["articles"])} articles · {counts}</span></div>{secs}</div>' if m["articles"] else ""
+        rel = [r for r in TRACKERS.get("models", {}).get("rows", []) if str(r.get("released", "")).startswith(mk)]
+        relband = (f'<div class="band"><div class="hd"><h2>Model releases in {esc(label)}</h2><a href="/trackers/models/">Release tracker →</a></div><div class="tl">' + "".join(f'<div class="ev"><div class="d">{esc(r["released"])} · {esc(r["vendor"])}</div><strong>{esc(r["model"])}</strong> <span class="pill">{esc(r["kind"])}</span></div>' for r in rel) + '</div></div>') if rel else ""
+        weeks = sorted({week_key(b["date"]) for b in days}, reverse=True)
+        wk = " · ".join(f'<a href="/week/{w}/">{esc(w)}</a>' for w in weeks)
+        body = (f'<div class="hero"><div class="kicker">Monthly archive</div><h1>AI news in {esc(label)}</h1>'
+                f'<p class="lede">{len(days)} daily briefs, {nitems} stories and {len(m["articles"])} dedicated articles, every source linked. Weekly roundups: {wk}.</p><ul style="margin:10px 0 0 18px">{heads}</ul></div>'
+                f'{artband}{relband}{newsletter_box()}')
+        ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"AI news in {label}", "url": ROOT + path, "description": f"Every AI story we covered in {label}: {nitems} stories from {len(days)} daily briefs and {len(m['articles'])} dedicated articles.",
+              "hasPart": [{"@type": "NewsArticle", "headline": b.get("headline", ""), "url": f"{ROOT}/brief/{b['date']}/", "datePublished": b["date"]} for b in days], "isPartOf": {"@type": "WebSite", "url": ROOT + "/", "name": BRAND}}
+        pages[path] = layout(title=f"AI news in {label} — monthly archive | AI Briefing", desc=f"Monthly AI news archive for {label}: {nitems} stories from {len(days)} daily briefs plus {len(m['articles'])} dedicated articles by section, with model releases.", path=path, body=body, section="brief", jsonld=[ld, breadcrumbs([("Brief", "/brief/"), (label, path)])], og_image=f"{ROOT}/img/briefs/{last}.png", published=first, modified=last)
     return pages
 
 def brief_index(briefs):
     rows = "".join(f'<a class="story tile" href="/brief/{b["date"]}/"><img src="/img/briefs/{b["date"]}.png" alt="" width="1200" height="630" loading="lazy"><div class="b"><h3>{esc(b.get("headline") or short_date(b["date"]))}</h3><p>{esc(strip_md(b.get("intro", ""))[:140])}…</p><div class="m">{fmt_date(b["date"])} · {len(b["items"])} stories</div></div></a>' for b in briefs)
-    body = f'<div class="hero"><div class="kicker">Archive</div><h1>Every daily brief</h1><p class="lede">One page per day, or <a href="/week/">one page per week</a>. Each story is summarised in our own words with a why-it-matters line for your role, and links to the original reporting.</p></div><div class="grid g3">{rows}</div>{newsletter_box()}'
+    months = sorted({month_key(b["date"]) for b in briefs}, reverse=True)
+    mlinks = " · ".join(f'<a href="/brief/{mk}/">{datetime.date.fromisoformat(mk + "-01").strftime("%B %Y")}</a>' for mk in months)
+    body = f'<div class="hero"><div class="kicker">Archive</div><h1>Every daily brief</h1><p class="lede">One page per day, <a href="/week/">one page per week</a>, or one page per month: {mlinks}. Each story is summarised in our own words with a why-it-matters line for your role, and links to the original reporting.</p></div><div class="grid g3">{rows}</div>{newsletter_box()}'
     return layout(title="Daily AI brief archive — AI Briefing", desc="Every daily AI news brief, one page per day, with role-specific why-it-matters lines and links to original sources.", path="/brief/", body=body, section="brief", jsonld=breadcrumbs([("Brief", "/brief/")]))
 
 def hub_page(key, briefs, explainers):
@@ -1171,6 +1207,7 @@ def main():
         pages[f"/brief/{b['date']}/"] = brief_page(b, prev_b=briefs[i + 1] if i + 1 < len(briefs) else None, next_b=briefs[i - 1] if i > 0 else None)
         write(f"brief/{b['date']}/email/index.html", brief_email_page(b))
     pages.update(week_pages(briefs, articles))
+    pages.update(month_pages(briefs, articles))
     pages["/for/"] = for_index()
     for k in AUD: pages[f"/for/{k}/"] = hub_page(k, briefs, explainers)
     pages["/trackers/"] = trackers_index()

@@ -3,8 +3,17 @@
  "license": "CC BY 4.0",
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-11-29",
+ "updated": "2026-12-01",
  "rows": [
+  {
+   "vendor": "Nvidia",
+   "model": "Nemotron 4 (Super, Ultra, Lightning) / Nemotron 3.5 Decision / GR00T 2",
+   "released": "2026-12-01 (announced; Super early 2027, Decision mid-Dec, GR00T 2 code Dec)",
+   "kind": "Open-weight agent family (preview) + 8B router + 2B world-action robot model",
+   "context": "(not stated)",
+   "note": "Announced at GTC Washington on Dec 1, 2026; no sizes or licence published for Nemotron 4. GR00T 2 (2B, Cosmos-based) company-reported: 40% zero-shot, 71% one-demo, 95% five-demo on 50 held-out tasks (five-demo tasks pre-selected as learnable); pretrained on 402,730 h human video, 10,184 h gripper demos, 23,500 h teleoperation. Secondary sources only tonight; replace with the Nvidia newsroom page when readable.",
+   "source": "https://www.unite.ai/nvidia-previews-nemotron-4-and-gr00t-2-in-open-model-expansion/"
+  },
   {
    "vendor": "Harrison.ai",
    "model": "Harrison.Rad 2 (research preview)",

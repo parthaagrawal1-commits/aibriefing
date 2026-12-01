@@ -1,0 +1,186 @@
+{
+  "headline": "Anthropic's lattice papers dent post-quantum confidence; Amodei delays training six weeks",
+  "intro": "December opens with the answer to a week of RSA rumours: four Anthropic papers describe a quantum attack on structured lattices that is 'galactic' in scale, touches no deployed system and still lowers the lab's long-term confidence in two NIST standards. The same evening Dario Amodei pushed Anthropic's next pretraining run from November to January and OpenAI published its own case for capability limits. Also today: Nvidia makes GPU-location tracking mandatory for non-US clouds and creates a chief compliance officer, China licenses legged-robot exports from December 29, Nvidia previews Nemotron 4 and GR00T 2, Nuvacore lines up $200 million before it has a chip, AWS takes on Office, Qure.ai adds two FDA clearances, Reuters finds incident responders turning away victims, and Cursor becomes Grok Build.",
+  "one_thing": "Nothing you run is broken by Anthropic's lattice result, and the panel that reviewed it says the migration to post-quantum cryptography should speed up, not pause. The right move this week is an inventory: where you use RSA and ECDSA, where you already use ML-KEM and ML-DSA, and how quickly either could be swapped.",
+  "items": [
+    {
+      "title": "Anthropic publishes four lattice-cryptography papers: a quantum algorithm that beats known methods on structured lattices only at key sizes far beyond ML-KEM and ML-DSA, which the 21-member Cryptography Incident Review Group calls 'galactic' in scale and no threat to today's systems",
+      "stat": "4 papers",
+      "summary": "Late on November 30 Anthropic released the work behind a week of rumours. One paper describes a quantum algorithm for certain structured-lattice problems that outperforms known approaches, but only for parameters much larger than the NIST standards use; three others strengthen the theory behind unstructured-lattice schemes. Anthropic says the results have no practical consequence for current security and still calls ML-KEM and ML-DSA two of the strongest public-key algorithms available, while lowering its long-term confidence in structured lattices. None of the papers concerns RSA. The review group, which assessed the work before publication, expects the attack to improve and says delaying the post-quantum transition would be the wrong response.",
+      "why": {
+        "security": "Keep the PQC migration on schedule and add a line to your roadmap: hybrid key exchange (classical plus ML-KEM) so a future lattice result does not leave you with a single point of failure.",
+        "executives": "The RSA-2048 rumour was wrong. The real finding is theoretical and reviewed by independent cryptographers; the board question is whether your encryption inventory exists, not whether to panic.",
+        "developers": "Nothing in your TLS, SSH or signing stacks changes today. If you have not yet enabled hybrid X25519+ML-KEM where your libraries support it, this is the week to test it.",
+        "finance": "Coinbase and the review group both say no immediate threat; crypto-asset exposure to this result is zero in the near term. Watch for vendors selling 'quantum-safe' urgency on the back of it.",
+        "ml": "This is the second time in five months a frontier model has produced reviewable cryptanalysis (HAWK and reduced-round AES in July). Expect labs to publish capability evidence this way rather than through benchmarks.",
+        "beginners": "An AI found a clever way to attack a kind of lock that is supposed to resist quantum computers, but only on a machine the size of a galaxy. Your bank and your phone are not affected."
+      },
+      "sources": [
+        {"name": "MIT Technology Review: Anthropic's bombshell cryptography breakthrough is kind of fine, actually", "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/"},
+        {"name": "The Next Web: Anthropic says Claude found theoretical attack on post-quantum encryption", "url": "https://thenextweb.com/news/anthropic-claude-theoretical-attack-post-quantum-encryption"},
+        {"name": "Anthropic Frontier Red Team: Discovering cryptographic weaknesses (July 2026, HAWK and AES)", "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"}
+      ],
+      "tags": ["security", "research", "Anthropic", "models"],
+      "article": "anthropic-four-lattice-papers-ml-kem-ml-dsa-galactic-quantum-attack-cirg-what-to-do"
+    },
+    {
+      "title": "Dario Amodei delays Anthropic's next pretraining run by at least six weeks, from November to January, pauses general release of new frontier models until misuse classifiers improve, moves 100+ staff to safety work and proposes a 14-day ban on using each new frontier model for capability research; OpenAI publishes its own call for capability limits the same day",
+      "stat": "6 weeks",
+      "summary": "In 'We Must Pace the Frontier, Part 2', Amodei says the delay is not a response to any incident but to a higher bar for alignment and security before the next generation trains, and that it will be extended if the January bar is not met. The post reports more than 18,000 internal security issues found and fixed, dozens of engineers already moved from pretraining and RL to safeguards with over 100 more following, and a five-point legislative proposal including a 60- to 90-day waiting period before new models can be used to improve their successors. OpenAI's statement, signed by Sam Altman and Greg Brockman, argues safeguards must be demonstrated before each capability threshold and offers a perplexity-based measure as its closest proxy for model IQ; Amodei calls that 'one step towards a capabilities yardstick'.",
+      "why": {
+        "executives": "Two labs now say they will slow their own frontier runs on safety grounds and want Congress to make it binding. Your model roadmap for 2027 should assume frontier releases arrive later and with more access gating, not less.",
+        "finance": "A six-week delay to pretraining is a six-week delay to the revenue step-up that a new flagship brings. The test is whether rivals follow or use the gap.",
+        "ml": "The 14-day no-RSI rule is the first concrete, time-boxed limit a lab has put on using a model to improve the next one. Expect it to become a benchmark for the others.",
+        "security": "'Over 18,000 security issues' fixed in internal systems is the number to quote when your own hardening budget comes up. Frontier labs are now the most attacked software companies on earth.",
+        "developers": "No API changes announced; the general-release pause applies to new frontier models, not current ones. Plan on existing Fable 5.2 and GPT-6.2 tiers through Q1.",
+        "beginners": "The two biggest AI labs each said, on the same night, that they would rather build more slowly than lose control of what they build, and asked for a law that makes everyone do the same."
+      },
+      "sources": [
+        {"name": "Dario Amodei: We Must Pace the Frontier, Part 2", "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"},
+        {"name": "Superpower Daily: OpenAI proposes limits on superintelligence tied to demonstrated safeguards", "url": "https://superpowerdaily.com/posts/openai-proposes-limits-on-superintelligence-tied-to-demonstrated-safeguards"}
+      ],
+      "tags": ["policy", "regulation", "Anthropic", "OpenAI", "models", "research"],
+      "article": "amodei-delays-pretraining-six-weeks-14-day-idle-openai-perplexity-yardstick-what-the-two-proposals-mean"
+    },
+    {
+      "title": "Nvidia makes Fleet Intelligence mandatory for non-US neoclouds so customers can verify chip identity and location for BIS audits, says the tool already covers more than 100,000 data-centre GPUs, creates a Chief Compliance Officer reporting to the CEO and board, and backs legislation to put the remote-access rule into statute",
+      "stat": "100,000+",
+      "summary": "A day before Jensen Huang's closed-door interview with three House committees, Nvidia announced an expanded national-security and export-controls programme. Non-US neocloud providers will be required to run Fleet Intelligence, introduced in 2025, which lets customers prove where their GPUs are; Nvidia will keep doing post-shipment verification at customer sites and says it is implementing the Commerce Department's new remote-access rules worldwide. A new Chief Compliance Officer, for whom external candidates are being evaluated, the Chief Security Officer and a new VP of global intelligence and national security will all report to Huang, with the last running risk evaluations of products, services and customers.",
+      "why": {
+        "executives": "If you rent Nvidia capacity outside the United States, your provider will have to attest where every GPU sits. Ask them now whether they are enrolled and what the attestation means for your workloads.",
+        "security": "Fleet Intelligence is an agent on the host that reports hardware identity and location. Treat it like any other vendor telemetry: understand what it sends, to whom, and whether it is in your threat model.",
+        "finance": "Nvidia is converting an export-control liability into a compliance product and a board-level function three days before a Senate Banking hearing. Watch for the cost line and for which neoclouds lose supply.",
+        "developers": "Expect non-US GPU clouds to add location attestation to their terms; a region that cannot attest may lose access to newer parts first.",
+        "beginners": "Nvidia will now check, by software, where its chips physically are, so they cannot quietly end up in countries that are not allowed to have them."
+      },
+      "sources": [
+        {"name": "Nvidia: NVIDIA Announces Expanded National Security and Export Controls Compliance Programs", "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Expanded-National-Security-and-Export-Controls-Compliance-Programs/default.aspx"}
+      ],
+      "tags": ["policy", "geopolitics", "Nvidia", "infrastructure"],
+      "article": "nvidia-mandatory-fleet-intelligence-non-us-neoclouds-100000-gpus-chief-compliance-officer-what-cloud-buyers-must-check"
+    },
+    {
+      "title": "Reuters survey of 16 incident-response, technology and insurance firms finds October breach counts up 30% to 100% year on year, Sygnia tripling, GuidePoint fielding five times the calls and some responders turning victims away",
+      "stat": "16 firms",
+      "summary": "Reuters asked 16 firms about the month it calls 'Black October' and most reported sharp rises: Kroll 72%, LevelBlue 60%, Rapid7 41%, Booz Allen 27%, Cisco more than double its 2026 average, SentinelOne the most incidents in its history and Wiz a threefold rise in breach-investigation requests. Sygnia's chief executive said the firm rejected as many victims in one day as it had in the first half of the year. The counterpoint from Rapid7 and others is that lower-level intrusions are rising while severe incidents are flat; Sophos and Huntress reported flat counts with billable hours up.",
+      "why": {
+        "security": "Retainers matter again: if you do not have an incident-response firm on contract with guaranteed response times, you may not get one at 2 a.m. in December.",
+        "executives": "Cyber-insurance pricing and panel availability will follow these numbers. Ask your broker which responders are still taking new clients.",
+        "finance": "A supply squeeze in incident response is pricing power for Kroll, Rapid7, SentinelOne and Palo Alto; it is also a leading indicator for breach-disclosure volume in Q4 filings.",
+        "beginners": "So many companies were hacked in October, with help from AI tools, that the specialists who clean up afterwards are turning customers away."
+      },
+      "sources": [
+        {"name": "Reuters via Rappler: Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge", "url": "https://www.rappler.com/technology/features/overwhelmed-cyber-firms-turn-away-hack-victims-ai-attacks-surge/"}
+      ],
+      "tags": ["security", "adoption", "data"]
+    },
+    {
+      "title": "China's Announcement No. 63 adds legged robots, high-torque joint modules and robot software to the dual-use export list with licences required from December 29: thresholds include 80 kg, 20 km/h, 60 cm jumps and joints above 200 N·m and 100 N·m/kg, while robot operating systems, simulation and model-training software are controlled for all legged robots including humanoids",
+      "stat": "Dec 29",
+      "summary": "The Ministry of Commerce and the General Administration of Customs issued the rule on November 30 with four new entries on the dual-use list. Hardware control 2B905.a catches footed and wheel-legged robots that meet any one trigger (weight, temperature range, radio or satellite links, 15 km range, jump or climb height, speed); 2B905.b catches integrated joints above 200 N·m output and 100 N·m/kg density designed for them. Software entry 2D905 covers robot operating systems, simulation, cloud-edge platforms and data-collection and training systems for all legged robots, and 2E905 covers ten technology categories from dexterous hands to swarm coordination. Bipedal humanoids that cannot be reconfigured into a controlled form are largely outside the hardware rule but their software and know-how still need licences.",
+      "why": {
+        "executives": "If your robotics programme depends on Chinese quadrupeds, actuators or simulation stacks, every shipment and every software transfer after December 29 needs a MOFCOM licence. Build the lead time into Q1.",
+        "finance": "This is the mirror image of the July US import ban on Chinese humanoids. Unitree, UBTECH and the actuator suppliers now have a licensing choke point on their best export lines.",
+        "ml": "Training data pipelines and sim platforms count as controlled technology. A joint research project with a Chinese lab on legged locomotion now has an export-control dimension.",
+        "developers": "Check whether the robot OS or simulator in your stack is Chinese-origin; updates and support could become licensable transfers.",
+        "beginners": "China will now require a government permit before its most capable walking robots, their motors and the software that runs them can be sold abroad."
+      },
+      "sources": [
+        {"name": "CASRAI: China legged robot export controls, MOFCOM Announcement No. 63 (2026)", "url": "https://casrai.org/news/china-mofcom-announcement-63-legged-robots-export-controls-2026"},
+        {"name": "N Globe: China to license exports of advanced legged robots from December 29", "url": "https://nglobenews.com/en/article/china-legged-robot-export-controls-2026-11-30"}
+      ],
+      "tags": ["robotics", "geopolitics", "policy", "regulation"],
+      "article": "china-announcement-63-legged-robot-export-licences-december-29-200-nm-joints-software-what-importers-must-do"
+    },
+    {
+      "title": "Nvidia previews Nemotron 4, an open multimodal family for long-running coding and knowledge-work agents whose first model, Super, is due in early 2027 with up to 5x the throughput of its predecessor, alongside an 8B Nemotron 3.5 Decision model for mid-December and GR00T 2, a 2B world-action robot model that hits 71% on unseen tasks from a single demonstration",
+      "stat": "71%",
+      "summary": "Announced at GTC Washington on December 1, a week after Jensen Huang's reinstatement, Nemotron 4 arrives as a roadmap rather than weights: Super first, then Ultra and Lightning, with no parameter counts or licence terms published yet. GR00T 2 is more concrete: a Cosmos-based model that predicts video and robot actions jointly, pretrained on 402,730 hours of egocentric human video, 10,184 hours of gripper demonstrations and 23,500 hours of teleoperation, scoring 40% zero-shot, 71% with one demonstration and 95% with five on 50 held-out tasks, with code promised for December. Also announced: Model Risk Bench, a 5B CodonFM biology model and an Alpamayo 2 Edge robotics variant.",
+      "why": {
+        "ml": "The GR00T 2 numbers come with a caveat worth reading: the 95% five-demo figure was measured on tasks pre-selected as learnable at 80% or better. Quote 40% and 71%, not 95%.",
+        "developers": "Nemotron 3.5 Decision is the one you can plan for: an 8B router that picks among defined options or escalates to a bigger model, shipping mid-December.",
+        "executives": "Nvidia is positioning open weights as the enterprise default for agents on its hardware. If you were waiting for an American open model at the frontier, the wait is now 'early 2027'.",
+        "finance": "A preview without weights, sizes or licence is a signal to the Street, not a product. Watch whether Super ships before Meta's and OpenAI's next open releases.",
+        "beginners": "Nvidia, which sells the chips, is now also giving away AI models that run on them, including one that lets a robot learn a new task from being shown once."
+      },
+      "sources": [
+        {"name": "Unite.AI: NVIDIA previews Nemotron 4 and GR00T 2 in open-model expansion", "url": "https://www.unite.ai/nvidia-previews-nemotron-4-and-gr00t-2-in-open-model-expansion/"},
+        {"name": "Longbridge (Zhitong): NVIDIA announces new generation of Nemotron 4 open-source AI model series", "url": "https://longbridge.com/en/news/307331687"}
+      ],
+      "tags": ["models", "robotics", "Nvidia", "research", "agents"],
+      "article": "nvidia-nemotron-4-super-early-2027-5x-throughput-gr00t-2-402730-hours-71-percent-one-demo-what-the-numbers-say"
+    },
+    {
+      "title": "Nuvacore, the eight-month-old CPU startup founded by Nuvia's Gerard Williams and John Bruno, is finalising a $200 million-plus Series A led by Coatue with Arm as a strategic investor at a valuation above $2.2 billion, with no chip, no announced ISA and a first product 'within a few years'",
+      "stat": "$2.2B",
+      "summary": "The company says the round, which follows a Sequoia-led seed earlier this year, values it above $2.2 billion on closing and brings Coatue co-founder Thomas Laffont to the board. Nuvacore is designing a general-purpose core, called WarpCore, for AI data centres and agentic workloads, and employs about 140 people across San Jose, Austin, Toronto and Bangalore. Williams told The Register the instruction set is 'just one element' and that 90 to 95% of the core is shared between x86 and Arm designs; the final chip could be either. Funds go to hiring, development and in-house compute for chip work.",
+      "why": {
+        "finance": "$2.2 billion for a team and a thesis is a Nuvia-shaped bet: Qualcomm paid $1.4 billion for that company in 2021 with no shipped product. The exit math needs an acquirer or a hyperscaler anchor customer.",
+        "executives": "Agents are shifting data-centre demand from GPU-only to CPU-heavy orchestration, tool calls and sandboxes. That is the market Nuvacore, Arm and the hyperscalers' own cores are all chasing.",
+        "ml": "Inference serving is increasingly CPU-bound at the request layer. A core tuned for that, rather than for client PCs, is a real gap in the market.",
+        "developers": "Nothing to run yet; the practical impact is that Arm-native server builds are becoming a safer default for the next hardware cycle.",
+        "beginners": "Investors just valued a chip company at more than $2 billion before it has made a chip, because the people running it have done it before."
+      },
+      "sources": [
+        {"name": "Nuvacore: NUVACORE to raise over $200 million to redefine CPU performance for the AI era", "url": "https://nuvacore.ai/news/nuvacore-to-raise-over-200-million-to-redefine-cpu-performance-for-the-ai-era"},
+        {"name": "TechCrunch: Next-gen CPU startup Nuvacore hits $2.2B valuation", "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/"},
+        {"name": "The Register: For their next big CPU, Nuvacore's founders are putting the ISA on back burner", "url": "https://www.theregister.com/systems/2026/11/30/nuvacore-200m-funding-round-putting-isa-on-the-back-burner/5313515"}
+      ],
+      "tags": ["funding", "infrastructure", "markets"],
+      "article": "nuvacore-200-million-series-a-2-2-billion-coatue-arm-eight-months-no-chip-what-investors-are-paying-for"
+    },
+    {
+      "title": "AWS unveils Quick Docs, Sheets and Slides at re:Invent, an office suite built for agents to work inside with their own cursor and per-file change history, with Docs in preview this month and Sheets (pivot tables, 500+ functions) and Slides in January 2027",
+      "stat": "500+",
+      "summary": "Announced on the opening day of re:Invent in Las Vegas, the three applications extend Amazon's Quick agent platform from chat into documents, spreadsheets and decks, with agents that write comments and edits visibly and whose changes are tracked per file. The same update adds agent catalogues for seven industries, a partnership to put Quick on some HP AI PCs next year and a Kiro integration; named customers include 3M, Allianz, BMW Group, GoDaddy, Hyundai Motor, Mondelez and New York Life. No pricing was given and AWS did not name Microsoft or Google, saying only that the tools were built for agent collaboration rather than bolted onto existing office software.",
+      "why": {
+        "executives": "This is the first credible third option in office software in twenty years, aimed at companies that already run on AWS. The question for your CIO is whether agent-native documents are worth a second suite alongside M365 or Workspace.",
+        "finance": "Microsoft's Copilot seat pricing is the target. Watch whether AWS prices Quick Docs per user, per agent or bundled with Bedrock consumption.",
+        "developers": "Agents with a cursor and a change history inside a spreadsheet is the integration surface to study; expect an API before general availability.",
+        "security": "A document suite where agents edit files means new audit requirements: who prompted, which agent acted, what changed. Ask for the change-history export format before any pilot.",
+        "beginners": "Amazon is launching its own Word, Excel and PowerPoint, designed so that AI assistants can work in the file next to you."
+      },
+      "sources": [
+        {"name": "Seoul Economic Daily: AWS expands Quick with AI tools for docs, spreadsheets and slides", "url": "https://en.sedaily.com/business/2026/12/01/aws-expands-quick-with-ai-tools-for-docs-spreadsheets-and"},
+        {"name": "AWS: Your complete guide to AWS Quick at re:Invent 2026", "url": "https://aws.amazon.com/blogs/machine-learning/your-complete-guide-to-aws-quick-at-aws-reinvent-2026/"}
+      ],
+      "tags": ["business", "adoption", "Amazon", "Microsoft", "agents"],
+      "article": "aws-quick-docs-sheets-slides-500-functions-december-preview-january-2027-what-it-office-buyers-should-ask",
+      "developing": true
+    },
+    {
+      "title": "Qure.ai adds two FDA 510(k) clearances at RSNA, qCT Lung (K261517, ten nodule findings in one decision) and qCT-CAC (K262558, cleared November 20) which scores coronary calcium on routine chest CTs taken for other reasons, taking the company past 40 cleared findings across 20+ US health systems and 250+ sites",
+      "stat": "40+",
+      "summary": "Qure.ai announced the clearances on November 30 in Chicago. qCT Lung covers detection and diagnosis of 4 to 30 mm pulmonary nodules, characterising texture, spiculation and calcification and quantifying volume and diameter; the FDA record lists it under product code QDQ with an authorised predetermined change control plan. qCT-CAC produces an overall calcium score, a four-group risk band and per-artery calcium on both dedicated cardiac scans and chest CTs acquired for non-cardiac indications. The release points to Medicare hospital outpatient payment pathways (CPT 0721T/0722T for nodule analysis, HCPCS G0680 for calcium) subject to coverage rules, and gives no sensitivity or specificity figures.",
+      "why": {
+        "executives": "Opportunistic screening, finding heart disease on a lung scan, is where imaging AI pays for itself; it also creates follow-up obligations your hospital must be ready to staff.",
+        "finance": "The reimbursement codes are the story: a cleared algorithm with a payment pathway is a different asset from a cleared algorithm. Qure.ai is building a US billing footprint, not just a clearance count.",
+        "ml": "No performance numbers in the release. Ask for the 510(k) summary's standalone and reader-study results before comparing with Gleamer, Aidoc or the DeepHealth models cleared last week.",
+        "beginners": "A chest scan taken to check your lungs can now also be read by software for calcium in your heart arteries, an early warning sign of heart disease."
+      },
+      "sources": [
+        {"name": "Qure.ai via BioSpace: Qure.ai adds two FDA clearances, making its platform the industry's most comprehensive AI for chest care", "url": "https://www.biospace.com/press-releases/qure-ai-adds-two-fda-clearances-making-its-platform-the-industrys-most-comprehensive-ai-for-chest-care"},
+        {"name": "FDA 510(k) database: K261517 qCT Lung", "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261517"}
+      ],
+      "tags": ["health", "regulation", "adoption"],
+      "article": "qure-ai-qct-cac-k262558-qct-lung-two-510k-clearances-40-findings-250-sites-g0680-what-radiology-and-cardiology-should-ask"
+    },
+    {
+      "title": "Cursor is now Grok Build: SpaceX folds the $60 billion coding-tool acquisition into its Grok brand, renames the desktop app, makes the Grok Build terminal app the companion CLI, and from December 7 switches @cursor mentions in Slack, GitHub, Linear and Jira to @build",
+      "stat": "Dec 7",
+      "summary": "Four months after the acquisition closed, the Cursor name goes away. According to the company's November 30 post as reported by i10x, the desktop app keeps its logo but becomes Grok Build, the existing terminal app runs Cursor's agent harness underneath, automations that call `agent` keep working as written, and third-party models continue to work on the Premium, Super and Ultra plans where they are billed separately. The rewritten Agents Window is in open beta and claimed to be '3x more responsive', with no test method published. Grok Build now sits alongside Grok, Grok Bot, the Grok API and Grok Origin in the product line.",
+      "why": {
+        "developers": "Before December 7, update any Slack workflows, GitHub Actions, Linear or Jira automations that mention @cursor; the company has not said whether the old handle keeps working. Separately, OpenAI retires gpt-5, gpt-5-mini, gpt-5-nano, o3 and o3-pro on December 11.",
+        "executives": "Your engineers' coding tool is now an xAI product inside SpaceX. Re-check data-handling terms, model routing and where enterprise support now lives.",
+        "security": "A rename is a phishing window: expect 'migrate your Cursor account to Grok Build' lures. Tell developers the app updates in place and asks for nothing new.",
+        "finance": "Brand consolidation four months post-close is the integration playbook. The number to watch is whether Cursor's paid seats survive the Grok rename.",
+        "beginners": "The most popular AI coding app changed its name because Elon Musk's companies bought it and want everything called Grok."
+      },
+      "sources": [
+        {"name": "i10x: Cursor is now Grok Build, what changes for teams before December 7", "url": "https://i10x.ai/news/cursor-is-now-grok-build-what-changes-for-teams-december-7"},
+        {"name": "OpenAI: Deprecations (December 11 shutdowns)", "url": "https://developers.openai.com/api/docs/deprecations"}
+      ],
+      "tags": ["tools", "agents", "xAI", "OpenAI", "M&A"]
+    }
+  ]
+}

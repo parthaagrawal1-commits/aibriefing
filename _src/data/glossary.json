@@ -1381,5 +1381,54 @@
    "Non-human identity",
    "Confidential computing"
   ]
+ },
+ {
+  "term": "ML-KEM / ML-DSA",
+  "short": "The two NIST post-quantum standards most of the internet is migrating to: ML-KEM (formerly Kyber) for key exchange and ML-DSA (formerly Dilithium) for digital signatures, both built on module lattices.",
+  "long": "NIST finalised ML-KEM, ML-DSA and the hash-based SLH-DSA in August 2024 after an eight-year competition. ML-KEM replaces RSA and X25519 at the start of a TLS connection; ML-DSA replaces RSA and ECDSA for certificates and code signing. Both rely on the hardness of problems in structured (module) lattices, which is why Anthropic's November 30, 2026 papers on a quantum algorithm for structured lattices concerned both at once, even though the attack works only at key sizes far beyond the standards and on a quantum computer that cannot be built. Browsers and TLS libraries typically deploy ML-KEM in hybrid mode alongside X25519.",
+  "related": [
+   "Cryptographic agility",
+   "Structured lattice",
+   "Formal verification"
+  ]
+ },
+ {
+  "term": "Structured lattice",
+  "short": "A lattice defined by polynomials with algebraic symmetry rather than a random matrix; it makes post-quantum keys small and fast but gives attackers more mathematical structure to exploit.",
+  "long": "Lattice-based cryptography hides secrets in grids of points in hundreds of dimensions. An unstructured lattice (as in FrodoKEM) is set by a large random matrix and has few handles for an attacker; a structured or module lattice (as in ML-KEM and ML-DSA) uses polynomial rings, shrinking keys by one to two orders of magnitude. The trade-off became news on November 30, 2026, when Anthropic published a quantum algorithm that beats known methods on certain structured-lattice problems at very large parameters and said the result lowered its long-term confidence in structured lattices. The fallback, if structure ever became a practical weakness, is to move to unstructured schemes or larger parameters.",
+  "related": [
+   "ML-KEM / ML-DSA",
+   "Cryptographic agility"
+  ]
+ },
+ {
+  "term": "Fleet Intelligence (Nvidia)",
+  "short": "Nvidia software, introduced in 2025, that lets a customer verify the identity and physical location of its Nvidia data-centre GPUs for export-control audits.",
+  "long": "Nvidia made Fleet Intelligence mandatory for non-US neocloud providers on November 30, 2026, saying it already covered more than 100,000 data-centre GPUs in the field. The tool reports hardware identity and location so that customers can satisfy Bureau of Industry and Security audits and so that Nvidia can enforce the US remote-access rule, which curbs Chinese entities' use of US-origin chips through foreign clouds. For buyers of GPU capacity it is both an assurance (the provider can prove where the chips are) and a piece of vendor telemetry to understand before signing.",
+  "related": [
+   "Neocloud",
+   "Entity List",
+   "Remote access rule"
+  ]
+ },
+ {
+  "term": "Dual-use export control list (China)",
+  "short": "China's consolidated list of goods, software and technology with both civilian and military uses that require a Ministry of Commerce licence before export.",
+  "long": "The list is administered by MOFCOM with the General Administration of Customs and has grown since 2023 to cover gallium, germanium, graphite, rare-earth processing technology and, from December 29, 2026, legged robots, high-torque robot joints and all legged-robot software and technology under Announcement No. 63 of 2026. A listing is a licensing requirement, not a ban: exporters apply and MOFCOM decides, and in past cases most licences were eventually granted after delays. The list is distinct from the Technology Export Catalogue, which restricts transfers of specific technologies such as recommendation algorithms.",
+  "related": [
+   "Technology export catalogue (China)",
+   "Entity List",
+   "Degrees of freedom (robotics)"
+  ]
+ },
+ {
+  "term": "Coronary artery calcium (CAC) score",
+  "short": "A measure of calcified plaque in the heart's arteries derived from CT images, used to estimate cardiovascular risk; AI tools now compute it opportunistically on chest scans taken for other reasons.",
+  "long": "Calcium scoring was traditionally done on a dedicated, ECG-gated cardiac CT and reported as an Agatston score with risk bands (0, 1–99, 100–399, 400+). Software such as Qure.ai's qCT-CAC, cleared by the FDA on November 20, 2026 (K262558), scores calcium on routine non-gated chest CTs, which is technically harder because the heart moves between thicker slices. The clinical appeal is that every lung-cancer screening or chest CT already shows the coronary arteries; the governance question is who follows up the patients the software flags. Medicare's HCPCS code G0680 is the payment pathway the vendor cites, subject to coverage.",
+  "related": [
+   "Category III CPT code",
+   "Visual grounding (medical imaging)",
+   "Pivotal trial"
+  ]
  }
 ]
