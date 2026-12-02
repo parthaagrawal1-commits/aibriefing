@@ -1,118 +1,118 @@
 {
- "title": "Dates to watch",
- "intro": "Hearings, deadlines, deprecations and launches with a published date, drawn from our reporting and the price calendar. Each entry links to the story or the vendor page it came from.",
- "events": [
-  {
-   "date": "2026-12-01",
-   "title": "Jensen Huang's closed-door transcribed interview with House Intelligence, Foreign Affairs and China select committees",
-   "beat": "markets",
-   "url": "/markets/jensen-huang-congress-december-1-3-transcribed-interview-senate-banking-lutnick-h200-25-million-ballroom-what-investors-should-watch/",
-   "source": "Fortune, CBS News"
-  },
-  {
-   "date": "2026-12-01",
-   "title": "College Board CSS Profile priority financial-aid deadlines at many colleges while the system is offline after the ARTEX breach",
-   "beat": "security",
-   "url": "/security/college-board-artex-breach-css-profile-offline-december-1-aid-deadlines-what-every-signup-flow-owner-should-do/",
-   "source": "College Board"
-  },
-  {
-   "date": "2026-12-02",
-   "title": "Nvidia general counsel Tim Teter appears before the same House panels",
-   "beat": "policy",
-   "url": "/markets/jensen-huang-congress-december-1-3-transcribed-interview-senate-banking-lutnick-h200-25-million-ballroom-what-investors-should-watch/",
-   "source": "Fortune"
-  },
-  {
-   "date": "2026-12-03",
-   "title": "Senate Banking Committee public hearing on export-control oversight with Huang and Commerce Secretary Lutnick (date inferred from 'two days later')",
-   "beat": "policy",
-   "url": "/markets/jensen-huang-congress-december-1-3-transcribed-interview-senate-banking-lutnick-h200-25-million-ballroom-what-investors-should-watch/",
-   "source": "CBS News, Fortune"
-  },
-  {
-   "date": "2026-12-04",
-   "title": "Commons committee deadline for Anthropic to supply the unredacted METR acceleration report",
-   "beat": "policy",
-   "url": "/policy/uk-commons-committee-demands-unredacted-metr-report-anthropic-december-4-1-9x-acceleration-80-percent-ai-what-the-letter-tests/",
-   "source": "Venture Atlas (reporting the committee letter)"
-  },
-  {
-   "date": "2026-12-05",
-   "title": "Last day to build on Rocket; credit-consuming features switch off December 6",
-   "beat": "tools",
-   "url": "/tools/rocket-new-shuts-down-december-31-build-cutoff-december-5-15-million-seed-60-million-arr-dispute-what-to-export-now/",
-   "source": "Inc42"
-  },
-  {
-   "date": "2026-12-07",
-   "title": "Grok Build (formerly Cursor): @cursor mentions in Slack, GitHub, Linear and Jira switch to @build",
-   "beat": "tools",
-   "url": "/brief/2026-12-01/",
-   "source": "grok.com via i10x"
-  },
-  {
-   "date": "2026-12-11",
-   "title": "OpenAI retires gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro API snapshots (replacements: gpt-6.1-sol, gpt-6.1-terra, gpt-6-luna)",
-   "beat": "tools",
-   "url": "https://developers.openai.com/api/docs/deprecations",
-   "source": "OpenAI deprecations page"
-  },
-  {
-   "date": "2026-12-15",
-   "title": "Kaggle hackathon for Google DeepMind's Humanity's First Exam closes",
-   "beat": "models",
-   "url": "/brief/2026-11-30/",
-   "source": "TechRepublic, GCN"
-  },
-  {
-   "date": "2026-12-15",
-   "title": "OpenAI restricts self-serve fine-tuning job creation (moved up from January 6, 2027)",
-   "beat": "tools",
-   "url": "https://developers.openai.com/api/docs/deprecations",
-   "source": "OpenAI deprecations page"
-  },
-  {
-   "date": "2026-12-29",
-   "title": "China's Announcement No. 63 takes effect: export licences required for controlled legged robots, 200 N·m joint modules and all legged-robot software and technology",
-   "beat": "robotics",
-   "url": "/robotics/china-announcement-63-legged-robot-export-licences-december-29-200-nm-joints-software-what-importers-must-do/",
-   "source": "MOFCOM / GAC via CASRAI"
-  },
-  {
-   "date": "2026-12-31",
-   "title": "Rocket platform shuts down: accounts, projects and hosted sites go offline",
-   "beat": "tools",
-   "url": "/tools/rocket-new-shuts-down-december-31-build-cutoff-december-5-15-million-seed-60-million-arr-dispute-what-to-export-now/",
-   "source": "Inc42"
-  },
-  {
-   "date": "2027-01-01",
-   "title": "Anthropic's delayed pretraining of its next frontier model is due to start (pushed from November; may be extended)",
-   "beat": "policy",
-   "url": "/policy/amodei-delays-pretraining-six-weeks-14-day-idle-openai-perplexity-yardstick-what-the-two-proposals-mean/",
-   "source": "Dario Amodei, Pace the Frontier Part 2"
-  },
-  {
-   "date": "2027-01-04",
-   "title": "Canada's AI Compute Access Fund call for health and life-sciences proposals closes (80% cost share for sovereign providers)",
-   "beat": "policy",
-   "url": "https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund",
-   "source": "BetaKit, ISED"
-  },
-  {
-   "date": "2027-01-14",
-   "title": "OpenAI retires gpt-4o (2024-08-06, 2024-11-20), gpt-4o-mini, gpt-4.1 and gpt-4.1-mini API snapshots",
-   "beat": "tools",
-   "url": "https://developers.openai.com/api/docs/deprecations",
-   "source": "OpenAI deprecations page"
-  },
-  {
-   "date": "2027-02-01",
-   "title": "Google Workspace REST deadline for MCP migration",
-   "beat": "tools",
-   "url": "/tools/google-workspace-mcp-ga-february-1-rest-deadline-skills-over-mcp-beta-what-to-migrate/",
-   "source": "Google"
-  }
- ]
+  "title": "Dates to watch",
+  "intro": "Hearings, deadlines, deprecations and launches with a published date, drawn from our reporting and the price calendar. Each entry links to the story or the vendor page it came from.",
+  "events": [
+    {
+      "date": "2026-12-01",
+      "title": "Jensen Huang's closed-door transcribed interview with House Intelligence, Foreign Affairs and China select committees",
+      "beat": "markets",
+      "url": "/markets/jensen-huang-congress-december-1-3-transcribed-interview-senate-banking-lutnick-h200-25-million-ballroom-what-investors-should-watch/",
+      "source": "Fortune, CBS News"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "College Board CSS Profile priority financial-aid deadlines at many colleges while the system is offline after the ARTEX breach",
+      "beat": "security",
+      "url": "/security/college-board-artex-breach-css-profile-offline-december-1-aid-deadlines-what-every-signup-flow-owner-should-do/",
+      "source": "College Board"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Nvidia general counsel Tim Teter appears before the same House panels",
+      "beat": "policy",
+      "url": "/markets/jensen-huang-congress-december-1-3-transcribed-interview-senate-banking-lutnick-h200-25-million-ballroom-what-investors-should-watch/",
+      "source": "Fortune"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Senate Banking Committee public hearing on export-control oversight with Huang and Commerce Secretary Lutnick (date inferred from 'two days later')",
+      "beat": "policy",
+      "url": "/markets/jensen-huang-congress-december-1-3-transcribed-interview-senate-banking-lutnick-h200-25-million-ballroom-what-investors-should-watch/",
+      "source": "CBS News, Fortune"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Commons committee deadline for Anthropic to supply the unredacted METR acceleration report",
+      "beat": "policy",
+      "url": "/policy/uk-commons-committee-demands-unredacted-metr-report-anthropic-december-4-1-9x-acceleration-80-percent-ai-what-the-letter-tests/",
+      "source": "Venture Atlas (reporting the committee letter)"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Last day to build on Rocket; credit-consuming features switch off December 6",
+      "beat": "tools",
+      "url": "/tools/rocket-new-shuts-down-december-31-build-cutoff-december-5-15-million-seed-60-million-arr-dispute-what-to-export-now/",
+      "source": "Inc42"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Grok Build (formerly Cursor): @cursor mentions in Slack, GitHub, Linear and Jira switch to @build",
+      "beat": "tools",
+      "url": "/brief/2026-12-01/",
+      "source": "grok.com via i10x"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "OpenAI retires gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro API snapshots (replacements: gpt-6.1-sol, gpt-6.1-terra, gpt-6-luna)",
+      "beat": "tools",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "source": "OpenAI deprecations page"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "Kaggle hackathon for Google DeepMind's Humanity's First Exam closes",
+      "beat": "models",
+      "url": "/brief/2026-11-30/",
+      "source": "TechRepublic, GCN"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "OpenAI restricts self-serve fine-tuning job creation (moved up from January 6, 2027)",
+      "beat": "tools",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "source": "OpenAI deprecations page"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "China's Announcement No. 63 takes effect: export licences required for controlled legged robots, 200 N·m joint modules and all legged-robot software and technology",
+      "beat": "robotics",
+      "url": "/robotics/china-announcement-63-legged-robot-export-licences-december-29-200-nm-joints-software-what-importers-must-do/",
+      "source": "MOFCOM / GAC via CASRAI"
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Rocket platform shuts down: accounts, projects and hosted sites go offline",
+      "beat": "tools",
+      "url": "/tools/rocket-new-shuts-down-december-31-build-cutoff-december-5-15-million-seed-60-million-arr-dispute-what-to-export-now/",
+      "source": "Inc42"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Anthropic's delayed pretraining of its next frontier model is due to start (pushed from November; may be extended)",
+      "beat": "policy",
+      "url": "/policy/amodei-delays-pretraining-six-weeks-14-day-idle-openai-perplexity-yardstick-what-the-two-proposals-mean/",
+      "source": "Dario Amodei, Pace the Frontier Part 2"
+    },
+    {
+      "date": "2027-01-04",
+      "title": "Canada's AI Compute Access Fund call for health and life-sciences proposals closes (80% cost share for sovereign providers)",
+      "beat": "policy",
+      "url": "https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund",
+      "source": "BetaKit, ISED"
+    },
+    {
+      "date": "2027-01-14",
+      "title": "OpenAI retires gpt-4o (2024-08-06, 2024-11-20), gpt-4o-mini, gpt-4.1 and gpt-4.1-mini API snapshots",
+      "beat": "tools",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "source": "OpenAI deprecations page"
+    },
+    {
+      "date": "2027-02-01",
+      "title": "Google Workspace REST deadline for MCP migration",
+      "beat": "tools",
+      "url": "/tools/google-workspace-mcp-ga-february-1-rest-deadline-skills-over-mcp-beta-what-to-migrate/",
+      "source": "Google"
+    }
+  ]
 }

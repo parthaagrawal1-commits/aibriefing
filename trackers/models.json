@@ -3,7 +3,7 @@
  "license": "CC BY 4.0",
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "rows": [
   {
    "vendor": "Nvidia",
@@ -38,7 +38,7 @@
    "released": "2026-11-23",
    "kind": "Loop Transformer (~750B)",
    "context": "1M",
-   "note": "Z.ai's first looped model: a 28-layer middle block runs twice per token, converted from the GLM-5 base by continued training; image input added. Coding Plan, ZCode and Z.ai Chat only; API and weights promised after safety evaluation, no benchmarks published.",
+   "note": "Z.ai's first looped model: a 28-layer middle block runs twice per token, converted from the GLM-5 base by continued training; image input added. Coding Plan, ZCode and Z.ai Chat only; API now listed on Z.ai's pricing page at $1.40 / $4.40 / $0.26 (Dec 2, 2026); weights not yet published, no benchmarks published.",
    "source": "https://z.ai/blog/glm-5.4"
   },
   {
@@ -346,6 +346,15 @@
    "context": "n/a",
    "note": "Weights, code, technical reports and a 511-scene real-world dataset on GitHub and Hugging Face. Company-reported: trajectory error 31.12 m → 4.72 m on a 5.2 km / 19,000-frame urban run (best loop-closure baseline 9.98 m); 27.51 FPS on one RTX 5090; first on CroCoDL, EuRoC and Oxford dense-reconstruction benchmarks. LingBot-Navi: 68.60% GOAT-Bench subset with simulator-run navigation, 56.09% fully end-to-end, 32.36% on Robbyant's 36-site real-world set. Licence not stated in the release.",
    "source": "https://www.businesswire.com/news/home/20261126690702/en/Robbyant-Open-Sources-LingBot-Map-2.0-and-LingBot-Navi-Enabling-Long-Term-Spatial-Memory-and-Autonomous-Navigation-for-Robots"
+  },
+  {
+   "vendor": "Amazon",
+   "model": "Ergo",
+   "released": "2026-12-01",
+   "kind": "Open-weight MoE (1.1T total / ~55B active), licence pending publication",
+   "context": "n/a",
+   "note": "Amazon's first internally trained open-weight model, built for long-horizon agent tasks; weights run via vLLM/SGLang, tuned for Trainium3, on Bedrock at 400+ output tokens/s (2,200 in turbo mode, AWS figures). Amazon-reported: 74.2% DeepSWE, 70.0 AutomationBench-AA, just behind Kimi K3.1 Pro; closed frontier models remain ahead on Amazon's real-world tests. Reported licence: free commercial use, separate agreement for model-as-a-service operators above $20M revenue in 12 months. Secondary source; replace with Amazon's page when readable.",
+   "source": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
   }
  ],
  "notes": "Dates are the vendor's announced general or API availability date where published. Rows marked \"listed\" are models currently on the vendor's pricing page whose exact launch date was not stated there; the nightly check replaces these with announcement dates as they are confirmed.",
