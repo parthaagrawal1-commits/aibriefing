@@ -563,11 +563,16 @@ def hub_page(key, briefs, explainers):
     ex = [e for e in explainers if key in e.get("audiences", [])][:6]
     exh = "".join(f'<a class="story tile" href="/learn/{e["slug"]}/"><img src="{e["img"]}" alt="" width="1200" height="675" loading="lazy"><div class="b"><h3>{esc(e["title"])}</h3><p>{esc(e["summary"][:120])}…</p></div></a>' for e in ex)
     others = " ".join(f'<a class="pill" href="/for/{a[0]}/">{esc(a[1])}</a>' for a in AUDIENCES if a[0] != key)
+    arts = [a for a in ARTICLES if key in (a.get("why") or {})][:6]
+    arth = "".join(f'<div class="story tile" style="display:block"><a href="{a["url"]}" style="text-decoration:none"><img src="{a["img"]}" alt="" width="1200" height="675" loading="lazy"><div class="b"><div class="kicker">{esc(SEC[a["section"]][1])} · {short_date(a["published"])}</div><h3>{esc(a["title"][:140])}{"…" if len(a["title"]) > 140 else ""}</h3></div></a><p class="aud-why" style="margin:0 1rem 1rem;font-size:.95em"><strong>For {esc(who.lower())}:</strong> {esc(a["why"][key])}</p></div>' for a in arts)
+    artband = f'<div class="band"><div class="hd"><h2>Full stories, with the line for {esc(who.lower())}</h2><a href="/brief/">All briefs →</a></div><div class="grid g3">{arth}</div></div>' if arts else ""
     body = (f'<div class="lead"><div><div class="kicker">AI briefing for</div><h1>{esc(name)}</h1><p class="lede">{esc(blurb)} Updated every morning.</p><div>{others}</div></div><img src="/img/for/{key}.webp" alt="" width="1200" height="675"></div>'
             f'<div class="band"><div class="hd"><h2>This week, for {esc(who.lower())}</h2><a href="/brief/">All briefs →</a></div><section>{items or "<p>First edition publishes tomorrow morning.</p>"}</section></div>'
+            f'{artband}'
             f'<div class="band"><div class="hd"><h2>Start here</h2><a href="/learn/">All explainers →</a></div><div class="grid g3">{exh}</div></div>{newsletter_box()}')
     path = f"/for/{key}/"
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"AI news for {name}", "url": ROOT + path, "description": blurb, "isPartOf": {"@type": "WebSite", "url": ROOT + "/", "name": BRAND}}
+    if arts: ld["hasPart"] = [{"@type": "NewsArticle", "headline": a["title"], "url": ROOT + a["url"], "datePublished": a["published"]} for a in arts]
     return layout(title=f"AI news for {name} — daily, in plain language | AI Briefing", desc=f"Daily AI news for {who.lower()}: {blurb} Updated every morning with sources.", path=path, body=body, section="for", jsonld=[ld, breadcrumbs([("For you", "/for/"), (name, path)])], og_image=f"{ROOT}/img/for/{key}.webp")
 
 def for_index():

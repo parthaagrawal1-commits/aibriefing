@@ -3,8 +3,17 @@
  "license": "CC BY 4.0",
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "rows": [
+  {
+   "vendor": "Ai2",
+   "model": "MolmoWeb 2 (4B / 9B / 27B, open weights)",
+   "released": "2026-12-02",
+   "kind": "Visual web agents (screenshot-driven browsing)",
+   "context": "(not stated)",
+   "note": "Qwen3.5 base, two SFT stages on MolmoWebMix 2 (~34,000 trajectories) then RL on live websites; weights, data, code and intermediate checkpoints released, repository Apache 2.0. Company-reported 27B: Online-Mind2Web 75.3% (Claude Opus 4.6 65.8%), Odysseys perfect completion 46.0% (Opus 4.6 44.5%), WebVoyager 94.2%. Serves via vLLM with OpenAI-compatible tool calling.",
+   "source": "https://www.unite.ai/ai2-releases-molmoweb-2-with-open-training-recipe-for-web-agents/"
+  },
   {
    "vendor": "Nvidia",
    "model": "Nemotron 4 (Super, Ultra, Lightning) / Nemotron 3.5 Decision / GR00T 2",
