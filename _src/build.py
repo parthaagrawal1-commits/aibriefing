@@ -682,7 +682,26 @@ def trackers_index():
     body = f'<div class="hero"><div class="kicker">Reference</div><h1>Trackers: the numbers that keep changing</h1><p class="lede">Living tables and charts, checked against vendor pages every night. Bookmark these instead of re-googling.</p></div><div class="grid g2">{tiles}</div>{newsletter_box()}'
     return layout(title="AI trackers: API pricing, model releases | AI Briefing", desc="Living reference tables for AI: API prices per million tokens and model releases, re-checked against vendor pages nightly.", path="/trackers/", body=body, section="trackers", jsonld=breadcrumbs([("Trackers", "/trackers/")]))
 
-def topic_pages(briefs):
+def topic_feed(t, items, articles):
+    """RSS feed for one topic thread: dedicated articles and brief items carrying the tag, newest first (20 entries)."""
+    entries = [(a["published"], "a", a) for a in articles if t in a.get("tags", [])] + [(d, "i", it) for d, it in items]
+    entries.sort(key=lambda e: (e[0], e[1]), reverse=True)
+    xml = ""
+    for d, kind, x in entries[:20]:
+        pub = datetime.datetime.fromisoformat(d + "T12:00:00+00:00").strftime("%a, %d %b %Y %H:%M:%S +0000")
+        if kind == "a":
+            link = ROOT + x["url"]; title = x["title"]; desc = x["dek"]
+            content = f'<p><em>{esc(x["dek"])}</em></p>{md_block(x["body"])}<p><a href="{link}">Read on aibriefing.io</a></p>'
+        else:
+            link = f'{ROOT}/brief/{d}/#{x["id"]}'; title = strip_md(x["title"]); desc = strip_md(x["summary"])
+            srcl = " · ".join(f'<a href="{esc(s["url"])}">{esc(s["name"])}</a>' for s in x["sources"] if s.get("url"))
+            content = f'<p>{md_inline(x["summary"])}</p><p><small>Source: {srcl}</small></p><p><a href="{link}">Read in the brief for {short_date(d)}</a></p>'
+        xml += f'<item><title>{esc(title)}</title><link>{link}</link><guid isPermaLink="true">{link}</guid><pubDate>{pub}</pubDate><description>{esc(desc)}</description><content:encoded><![CDATA[{content}]]></content:encoded></item>'
+    path = f"/topics/{slugify(t)}/"
+    return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{BRAND} · {esc(t)}</title><link>{ROOT}{path}</link><description>Every story {BRAND} publishes on {esc(t)}, as a feed</description><language>en</language><atom:link href="{ROOT}{path}feed.xml" rel="self" type="application/rss+xml"/>{xml}</channel></rss>'
+
+def topic_pages(briefs, articles=None):
+    articles = articles or []
     by = defaultdict(list)
     for b in briefs:
         for it in b["items"]:
@@ -694,7 +713,8 @@ def topic_pages(briefs):
         path = f"/topics/{slugify(t)}/"
         tl = "".join(f'<div class="ev"><div class="d">{short_date(d)}</div><a href="/brief/{d}/#{it["id"]}"><strong>{md_inline(it["title"])}</strong></a><div class="meta">{md_inline(it["summary"][:220])}…</div></div>' for d, it in v)
         cards = "".join(story_tile(it, d) for d, it in v[:6])
-        body = f'<div class="hero"><div class="kicker">Topic</div><h1>{esc(t)}: the story so far</h1><p class="lede">{len(v)} stor{"y" if len(v) == 1 else "ies"}, newest first, each linking to the original reporting.</p></div><div class="grid g3">{cards}</div><h2>Timeline</h2><div class="tl">{tl}</div>{newsletter_box()}'
+        write(f"topics/{slugify(t)}/feed.xml", topic_feed(t, v, articles))
+        body = f'<div class="hero"><div class="kicker">Topic</div><h1>{esc(t)}: the story so far</h1><p class="lede">{len(v)} stor{"y" if len(v) == 1 else "ies"}, newest first, each linking to the original reporting. <a href="{path}feed.xml" rel="alternate" type="application/rss+xml">Follow this thread by RSS →</a></p></div><div class="grid g3">{cards}</div><h2>Timeline</h2><div class="tl">{tl}</div>{newsletter_box()}'
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{t}: AI news timeline", "url": ROOT + path}
         out[path] = layout(title=f"{t} — AI news timeline and story thread | AI Briefing", desc=f"Everything we have covered on {t}, as a timeline with sources. Updated daily.", path=path, body=body, section="topics", jsonld=[ld, breadcrumbs([("Topics", "/topics/"), (t, path)])])
     return out
@@ -1210,7 +1230,7 @@ def main():
         if name in ("_src", ".git", "README.md", ".gitignore", "img"): continue
         p = os.path.join(OUT, name); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     nimg = generate_images(briefs, explainers)
-    topics = topic_pages(briefs)
+    topics = topic_pages(briefs, articles)
     pages = {"/": home(briefs, explainers, articles), "/brief/": brief_index(briefs)}
     for k, name, blurb, _ in SECTIONS:
         pages[f"/{k}/"] = section_page(k, articles, briefs, explainers); write(f"{k}/feed.xml", section_feed(k, articles))

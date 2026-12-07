@@ -1537,5 +1537,63 @@
    "Attestation (confidential computing)",
    "Neocloud"
   ]
+ },
+ {
+  "term": "Pretraining loss",
+  "short": "The average next-token prediction error a model makes on held-out text during pretraining; lower is better, and it falls predictably with compute.",
+  "long": "Loss is the quantity a lab watches during pretraining to decide when a run is finished and whether a larger run is worthwhile. It is closely related to perplexity and is the basis of the scaling laws published in 2020. In November 2026 OpenAI's Jakub Pachocki proposed that frontier labs agree on a shared loss threshold as a pacing trigger; on December 4 Anthropic published its own loss curve to argue that loss is not comparable across labs (different data, tokenisers and code) and that it tracks capability poorly even within one lab, citing GPT-4o and o1 sharing a loss of about 0.904 while differing by 15 points on its capability index.",
+  "related": [
+   "Perplexity",
+   "Compute",
+   "Post-training",
+   "Benchmark"
+  ]
+ },
+ {
+  "term": "Capability index (ECI / AECI)",
+  "short": "A single score that summarises a model's performance across a fixed suite of evaluations, used by Epoch AI (ECI) and in Anthropic's internal variant (AECI).",
+  "long": "A capability index turns dozens of benchmark results into one number so models can be compared over time. Anthropic's December 2026 essay on pacing the frontier proposed an ECI-style score alongside loss, monitor-evasion evaluations and a measure of AI-accelerated AI research as the basis for any agreement to pause training. Its weakness is the one OpenAI raised: the suite is chosen, and a lab's recipe can be good at the chosen tests.",
+  "related": [
+   "Pretraining loss",
+   "Benchmark",
+   "Evaluation (eval)",
+   "Monitorability"
+  ]
+ },
+ {
+  "term": "Material weakness (internal control)",
+  "short": "An auditor's or company's conclusion that a deficiency in financial controls could allow a material misstatement to go undetected; must be disclosed in SEC filings.",
+  "long": "A material weakness does not mean the numbers are wrong; it means the system for catching errors is not reliable. Nvidia disclosed one on December 4, 2026, in a late-filing notice, concluding that senior management 'failed to set an appropriate tone at the top' and that hotline reports about a former executive were not escalated, and withdrawing reliance on its earlier controls conclusion and on PwC's opinion. Remediation typically takes several quarters and is reported in each subsequent 10-Q.",
+  "related": [
+   "Controlled company",
+   "Purchase commitments"
+  ]
+ },
+ {
+  "term": "Copyright management information (CMI)",
+  "short": "Titles, author names, copyright notices and similar identifying data attached to a work; removing it can be a separate claim under Section 1202 of the DMCA.",
+  "long": "Section 1202 claims became a main route for publishers suing AI companies when they cannot show their text appears verbatim in model outputs: the allegation is that bylines and titles were stripped during training-data preparation. In December 2026 the Second Circuit revived Raw Story and AlterNet's CMI claim against OpenAI, holding the publishers plausibly alleged standing and that text extraction involved reproduction, and sending the case back for an amended complaint; nothing on infringement or fair use was decided.",
+  "related": [
+   "Training",
+   "Model provenance"
+  ]
+ },
+ {
+  "term": "Annualised revenue run rate (ARR)",
+  "short": "A recent period's revenue, usually a month, multiplied to a full year; the headline growth figure for private AI companies and the most flattering one.",
+  "long": "Run rate annualises the best recent month, so it rises fastest when usage is spiky and says nothing about churn, margins or cash. Cognition ($1.4 billion), Baseten (tripled, no dollar figure) and OpenAI (about $50 billion, reportedly flat since September) all reported run rates in the first week of December 2026; none is audited. Compare run rate with net dollar retention and with disclosed losses before treating it as revenue.",
+  "related": [
+   "Adjusted operating loss",
+   "Oversubscribed (IPO book)"
+  ]
+ },
+ {
+  "term": "Net dollar retention (NDR)",
+  "short": "Revenue from last year's customers this year, including expansion and minus churn, as a percentage; above 100% means existing customers spend more over time.",
+  "long": "NDR of 120% is strong for enterprise software; Baseten reported more than 400% in December 2026, which indicates customers whose inference bills are growing several-fold rather than a broad base. Very high NDR on a small customer base can reverse quickly if a few large accounts move workloads, so read it alongside customer counts and concentration.",
+  "related": [
+   "Annualised revenue run rate (ARR)",
+   "Inference"
+  ]
  }
 ]

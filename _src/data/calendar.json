@@ -66,11 +66,32 @@
    "source": "Hetzner docs"
   },
   {
+   "date": "2026-12-09",
+   "title": "Nvidia's deadline to file its delayed 10-Q (five-day extension)",
+   "beat": "policy",
+   "url": "/policy/nvidia-late-10-q-material-weakness-tone-at-the-top-huang-probe-blanche-no-crime-december-9-what-investors-should-read/",
+   "source": "Nvidia late-filing notice via TechCrunch"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Tidal bans fully AI-generated music from its catalogue",
+   "beat": "business",
+   "url": "/brief/2026-12-07/",
+   "source": "Axios"
+  },
+  {
    "date": "2026-12-11",
    "title": "OpenAI retires gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro API snapshots (replacements: gpt-6.1-sol, gpt-6.1-terra, gpt-6-luna)",
    "beat": "tools",
    "url": "https://developers.openai.com/api/docs/deprecations",
    "source": "OpenAI deprecations page"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Anything disables its AI app-builder editor (hosting ends Jan 4, data deleted after Mar 4)",
+   "beat": "tools",
+   "url": "/tools/anything-shuts-down-vibe-coding-app-builder-december-11-editor-march-4-deletion-second-closure-nine-days-what-to-export/",
+   "source": "Anything user email via TechCrunch"
   },
   {
    "date": "2026-12-15",
@@ -122,6 +143,13 @@
    "source": "BetaKit, ISED"
   },
   {
+   "date": "2027-01-04",
+   "title": "Anything and Skydive hosting ends; published apps go offline",
+   "beat": "tools",
+   "url": "/tools/anything-shuts-down-vibe-coding-app-builder-december-11-editor-march-4-deletion-second-closure-nine-days-what-to-export/",
+   "source": "Anything user email via TechCrunch"
+  },
+  {
    "date": "2027-01-14",
    "title": "OpenAI retires gpt-4o (2024-08-06, 2024-11-20), gpt-4o-mini, gpt-4.1 and gpt-4.1-mini API snapshots",
    "beat": "tools",
@@ -136,11 +164,32 @@
    "source": "Google"
   },
   {
+   "date": "2027-03-04",
+   "title": "Anything deletes exported-or-not code, databases and assets",
+   "beat": "tools",
+   "url": "/tools/anything-shuts-down-vibe-coding-app-builder-december-11-editor-march-4-deletion-second-closure-nine-days-what-to-export/",
+   "source": "Anything user email via TechCrunch"
+  },
+  {
+   "date": "2027-03-31",
+   "title": "ECRI recruitment closes for the FDA Clinical AI Advisory Group (12-month hospital data collection)",
+   "beat": "health",
+   "url": "/health/fda-hires-ecri-real-world-ai-device-surveillance-1600-devices-12-months-hospital-data-march-2027-what-hospital-leaders-should-do/",
+   "source": "ECRI via MD+DI"
+  },
+  {
    "date": "2027-06-30",
    "title": "NICE to confirm CaRi-Heart data-collection agreements for the obstructive-CAD cohort (annual audits thereafter)",
    "beat": "health",
    "url": "/health/nice-recommends-cari-heart-nhs-700-pounds-per-analysis-4309-per-qaly-three-year-evidence-window-obstructive-cad-what-cardiology-leaders-should-ask/",
    "source": "NICE HTG788 via CASRAI"
+  },
+  {
+   "date": "2027-06-30",
+   "title": "OpenAI and Anthropic target for completing their own post-quantum migration (H1 2027)",
+   "beat": "security",
+   "url": "/security/openai-anthropic-joint-statement-cryptography-weaknesses-h1-2027-migration-nsa-december-2-what-to-do/",
+   "source": "Joint statement, Dec 5"
   },
   {
    "date": "2027-12-02",

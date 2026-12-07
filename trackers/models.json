@@ -3,8 +3,17 @@
  "license": "CC BY 4.0",
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-03",
+ "updated": "2026-12-07",
  "rows": [
+  {
+   "vendor": "Google",
+   "model": "CellGemma (E4B, open weights)",
+   "released": "2026-12-01",
+   "kind": "Biology foundation model (cell-response prediction)",
+   "context": "(not stated)",
+   "note": "Built on Gemma 4 E4B; trained on 564M+ cell states across small molecules, cytokines, CRISPR perturbations and patient tumour treatments; ~20,000 gene tokens; Apache 2.0 weights on Hugging Face; Google says it beats the population average on all 32 benchmark evaluations and runs on a single workstation GPU.",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+  },
   {
    "vendor": "Ai2",
    "model": "MolmoWeb 2 (4B / 9B / 27B, open weights)",
