@@ -80,6 +80,20 @@
    "source": "Axios"
   },
   {
+   "date": "2026-12-09",
+   "title": "Nvidia 10-Q extension deadline (late-filing notice, Dec 4)",
+   "beat": "markets",
+   "url": "/markets/tesla-spacex-merger-talks-terminated-valuation-tesla-10-percent-nvidia-5-7-percent-anthropic-8-percent-nasdaq-1-5-percent-what-investors-should-watch/",
+   "source": "Nvidia NT 10-Q"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Federal Reserve rate decision (markets price a hike)",
+   "beat": "markets",
+   "url": "/markets/tesla-spacex-merger-talks-terminated-valuation-tesla-10-percent-nvidia-5-7-percent-anthropic-8-percent-nasdaq-1-5-percent-what-investors-should-watch/",
+   "source": "AP, Reuters"
+  },
+  {
    "date": "2026-12-11",
    "title": "OpenAI retires gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro API snapshots (replacements: gpt-6.1-sol, gpt-6.1-terra, gpt-6-luna)",
    "beat": "tools",
@@ -92,6 +106,20 @@
    "beat": "tools",
    "url": "/tools/anything-shuts-down-vibe-coding-app-builder-december-11-editor-march-4-deletion-second-closure-nine-days-what-to-export/",
    "source": "Anything user email via TechCrunch"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "SABCS poster spotlight: Caris HEDGE-M3T blinded validation in 2,881 RxPONDER patients",
+   "beat": "health",
+   "url": "/health/caris-hedge-m3t-sabcs-2026-h-and-e-slide-model-c-index-0-69-vs-0-58-21-gene-score-2881-rxponder-hr-2-8-what-oncology-and-lab-leaders-should-ask/",
+   "source": "Caris release, Dec 4"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "ARC Prize event at NeurIPS, Atlanta; ARC-AGI-4 targeted for Q1 2027",
+   "beat": "models",
+   "url": "/brief/2026-12-08/",
+   "source": "ARC Prize, Dec 4"
   },
   {
    "date": "2026-12-15",
@@ -157,6 +185,13 @@
    "source": "OpenAI deprecations page"
   },
   {
+   "date": "2027-01-25",
+   "title": "Google / Kaggle five-day AI Evaluation Intensive (Jan 25–29, free)",
+   "beat": "tools",
+   "url": "/brief/2026-12-08/",
+   "source": "Google blog"
+  },
+  {
    "date": "2027-02-01",
    "title": "Google Workspace REST deadline for MCP migration",
    "beat": "tools",
@@ -176,6 +211,13 @@
    "beat": "health",
    "url": "/health/fda-hires-ecri-real-world-ai-device-surveillance-1600-devices-12-months-hospital-data-march-2027-what-hospital-leaders-should-do/",
    "source": "ECRI via MD+DI"
+  },
+  {
+   "date": "2027-03-31",
+   "title": "Apple reportedly begins accepting AI-agent integrations for App Store review (spring 2027)",
+   "beat": "business",
+   "url": "/business/apple-reportedly-weighs-ai-agent-app-store-spring-2027-meta-muse-eu-launch-dma-what-the-two-distribution-models-mean/",
+   "source": "Bloomberg (Gurman), Dec 6"
   },
   {
    "date": "2027-06-30",

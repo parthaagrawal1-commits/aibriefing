@@ -232,6 +232,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 60px;color:var(--mute);fo
 .next{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.next a{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}.next a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}.next a b{color:var(--acc)}
 .dev{display:inline-block;background:#c62828;color:#fff;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-right:8px;vertical-align:middle}
 .trust{border-top:1px solid var(--line);margin-top:22px;padding-top:12px;font-size:13px;color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:18px 0 6px}.pn a{display:block;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}.pn a:hover{border-color:var(--ink)}.pn .k{display:block;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}.pn .t{font-size:14px;line-height:1.35}.pn .next{text-align:right}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
 #lensWrap{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;align-items:flex-end;justify-content:center}#lensWrap.on{display:flex}@media(min-width:700px){#lensWrap{align-items:center}}
 #lensBox{background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;padding:22px 20px 26px;max-width:620px;width:100%}@media(min-width:700px){#lensBox{border-radius:18px}}#lensBox h2{margin:0 0 4px}#lensBox p{color:var(--ink2);margin:0 0 14px}#lensBox .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}#lensBox button{padding:14px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;text-align:left}#lensBox button small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}#lensBox button:hover{border-color:var(--acc)}#lensBox .skip{background:none;border:0;color:var(--mute);text-align:center;margin-top:10px;width:100%;font-weight:400}
 #lensBtn{display:none}#lensBtn.on{display:inline-block}
@@ -916,6 +917,19 @@ def key_terms(body_html, limit=5):
     ld = [{"@type": "DefinedTerm", "name": t["term"], "description": t["short"], "url": ROOT + f"/glossary/{slugify(t['term'])}/", "inDefinedTermSet": ROOT + "/glossary/"} for t in terms]
     return f'<div class="srcbox kterms" style="max-width:760px"><h4>Key terms in this story</h4><ul>{items}</ul><a href="/glossary/">All {len(GLOSSARY)} terms →</a></div>', ld
 
+def article_nav(a, articles):
+    """Previous/next navigation inside the article's section (older story on the left, newer on the right), so a
+    reader who arrives from search can page through a beat's coverage chronologically without returning to the hub."""
+    sec = [x for x in articles if x["section"] == a["section"]]  # newest first
+    try: i = next(j for j, x in enumerate(sec) if x["slug"] == a["slug"])
+    except StopIteration: return ""
+    older = sec[i + 1] if i + 1 < len(sec) else None; newer = sec[i - 1] if i > 0 else None
+    if not older and not newer: return ""
+    def card(x, k, cls):
+        if not x: return '<span></span>'
+        return f'<a class="{cls}" href="{x["url"]}" rel="{"prev" if cls == "prev" else "next"}"><span class="k">{k} · {short_date(x["published"])}</span><span class="t">{esc(x["title"][:110])}{"…" if len(x["title"]) > 110 else ""}</span></a>'
+    return f'<nav class="pn" aria-label="More {esc(SEC[a["section"]][1].lower())} coverage">{card(older, "← Earlier in " + SEC[a["section"]][1], "prev")}{card(newer, "Later in " + SEC[a["section"]][1] + " →", "next")}</nav>'
+
 def article_page(a, articles, explainers):
     sec = SEC[a["section"]]; path = a["url"]
     why = a.get("why", {})
@@ -936,7 +950,7 @@ def article_page(a, articles, explainers):
             + (f'<div class="card" style="max-width:900px;margin:0 0 18px"><div class="kicker">Why it matters</div><div class="why">{whys}</div></div>' if whys else "")
             + f'<div class="article" data-speak>{body_html}</div>'
             f'<div class="srcbox" style="max-width:760px"><h4>Sources</h4>{srcs}</div>{sofar}{kth}<div>{tags}</div>{nx}'
-            f'<div class="trust">Written in our own words from the linked sources · updated {esc(a["updated"])} · corrections: corrections@aibriefing.io</div>'
+            f'<div class="trust">Written in our own words from the linked sources · updated {esc(a["updated"])} · corrections: corrections@aibriefing.io</div>{article_nav(a, articles)}'
             + (f'<div class="band"><div class="hd"><h2>More in {esc(sec[1])}</h2><a href="/{a["section"]}/">All →</a></div><div class="grid g3">{rel}</div></div>' if rel else "") + newsletter_box())
     ld = [enrich_ld({"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"], "description": a["dek"], "datePublished": a["published"] + "T11:00:00Z", "dateModified": a["updated"] + "T11:00:00Z", "articleSection": sec[1], "author": {"@type": "Organization", "name": BRAND, "url": ROOT + "/about/"}, "publisher": {"@type": "Organization", "name": BRAND, "logo": {"@type": "ImageObject", "url": ROOT + "/og.png"}}, "mainEntityOfPage": ROOT + path, "image": [ROOT + a["img"]], "wordCount": a["words"], "citation": [s["url"] for s in a["sources"] if s.get("url")], "keywords": ", ".join(a["tags"]), **({"mentions": ktld} if ktld else {})}, tags=a["tags"], audiences=list(why.keys())), breadcrumbs([(sec[1], f"/{a['section']}/"), (a["title"], path)])]
     return layout(title=f'{a["title"]} | AI Briefing', desc=a["dek"][:155], path=path, body=body, section=a["section"], jsonld=ld, og_type="article", og_image=ROOT + a["img"], published=a["published"], modified=a["updated"], preload=a["img"])

@@ -1595,5 +1595,59 @@
    "Annualised revenue run rate (ARR)",
    "Inference"
   ]
+ },
+ {
+  "term": "Autoformalisation",
+  "short": "Using an AI model to translate human-written mathematics into a formal language such as Lean so a computer can check every proof step.",
+  "long": "The checker certifies that the formal proof is valid; it does not certify that the formal statement matches the paper, which is where most errors live. In December 2026 OpenAI's Poincaré manuscripts shipped with a Lean artefact that had not been run, and DeepMind published 27,939 machine-written formalisations with 4% flagged as refuted, possibly through translation error.",
+  "related": [
+   "Formal verification",
+   "Lean (proof assistant)"
+  ]
+ },
+ {
+  "term": "Concordance index (C-index)",
+  "short": "A measure of how well a prognostic model orders patients by risk: the share of patient pairs in which the one predicted to be higher risk had the event first; 0.5 is chance, 1.0 is perfect.",
+  "long": "A C-index says nothing about calibration, whether a predicted 14% risk means 14%. Caris's HEDGE-M3T reported 0.69 against 0.58 for the 21-gene recurrence score on the same TAILORx holdout at SABCS 2026; the comparison is the news, the absolute level is modest.",
+  "related": [
+   "Area under the curve (AUC)",
+   "Hazard ratio"
+  ]
+ },
+ {
+  "term": "Precision and recall (vulnerability discovery)",
+  "short": "Recall is the share of real bugs a scanner finds; precision is the share of its reports that are real bugs. Vendors quote the first and rarely the second.",
+  "long": "Microsoft's Hyenas paper reports 60.7% recall and 22.9% precision on 294 vulnerabilities published after its model's training cutoff, meaning humans read roughly four reports per real finding. Ask every AI security vendor for both numbers on post-cutoff bugs.",
+  "related": [
+   "Agentic offensive framework (AOF)",
+   "Proof of concept (PoC)"
+  ]
+ },
+ {
+  "term": "Text steering (time-series forecasting)",
+  "short": "Giving a forecasting model a plain-language note about a series, such as 'promotion starts Friday', which is converted into structured statements and fed in alongside the numbers.",
+  "long": "In Amazon's Chronos-3 the note is translated by an LLM, embedded by a small encoder and inserted as one token ahead of the numeric tokens; Amazon reports about 30% lower error with text on its own benchmark. The reference translator runs through Claude on Bedrock, so fully local use means supplying your own language model.",
+  "related": [
+   "Foundation model",
+   "Covariate"
+  ]
+ },
+ {
+  "term": "SBIR Direct-to-Phase II",
+  "short": "A US small-business research contract that skips the feasibility phase and funds an 18–24-month prototype, typically in the low single-digit millions.",
+  "long": "It is a pilot, not a programme of record; a follow-on Phase III with a named programme office is what converts it into production revenue. Asylon's December 2026 award to put Agility's Digit on aircraft inspections at Robins Air Force Base is an example.",
+  "related": [
+   "Humanoid robot",
+   "Programme of record"
+  ]
+ },
+ {
+  "term": "Exotic four-sphere",
+  "short": "A four-dimensional space that is topologically a sphere but carries a smooth structure different from the standard one; whether any exists is the smooth 4D Poincaré conjecture.",
+  "long": "Exotic spheres are known in dimension seven (Milnor, 1956) and many others, and the topological four-dimensional case was settled by Freedman in 1982. In December 2026 OpenAI posted manuscripts claiming infinitely many exotic four-spheres exist, using Khovanov homology and nonabelian monopoles; the claim is unverified and is not a Millennium Prize problem.",
+  "related": [
+   "Autoformalisation",
+   "Lean (proof assistant)"
+  ]
  }
 ]

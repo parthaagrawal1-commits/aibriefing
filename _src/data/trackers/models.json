@@ -1,8 +1,26 @@
 {
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "rows": [
+  {
+   "vendor": "Amazon",
+   "model": "Chronos-3 (tiny / mini / small / base / large)",
+   "released": "2026-12-05",
+   "kind": "Open-weight time-series forecasting family (25M–1.5B), Apache 2.0",
+   "context": "32,768 steps",
+   "note": "Zero-shot univariate, multivariate and covariate forecasting; 103 quantile levels; 'text steering' via an LLM-translated note embedded by Qwen3-Embedding-0.6B (reference translator uses Claude on Bedrock). Amazon-reported: fev-bench probabilistic skill 53.5% (large) vs 47.3% for Chronos-2; GIFT-Eval train portions were in pretraining. Training cutoff Jan 15, 2025; fine-tuning 'coming soon'.",
+   "source": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+  },
+  {
+   "vendor": "OpenEuroLLM",
+   "model": "Prelude 9B (base)",
+   "released": "2026-12-02",
+   "kind": "Open-weight dense base model, Apache 2.0 (weights, data recipes, code, logs, evals)",
+   "context": "262K",
+   "note": "Text-only, 35 target languages, up to 10T tokens on Leonardo (1,024 GPUs); Qwen3-style architecture (36 layers, 4,096 hidden, 32 heads / 8 KV groups, 262k vocabulary). Not instruction-tuned, aligned or safety-filtered; knowledge cutoff end-2025; instruct variant marked WIP. Funded by the Digital Europe Programme.",
+   "source": "https://huggingface.co/openeurollm/prelude"
+  },
   {
    "vendor": "Google",
    "model": "CellGemma (E4B, open weights)",
