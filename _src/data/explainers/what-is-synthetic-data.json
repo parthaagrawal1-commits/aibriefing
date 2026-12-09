@@ -1,0 +1,36 @@
+{
+ "slug": "what-is-synthetic-data",
+ "title": "What is synthetic data? Why robot labs pay $1.4 billion for the real thing, and when the generated kind is good enough",
+ "summary": "Synthetic data is training data produced by a program, a simulator or another model rather than collected from the world. It is the cheapest input in AI and the one most often oversold. Mecka's $1.4 billion valuation this week for selling recorded human motion, not generated motion, is a useful reminder of where the limits are. Here is what synthetic data is, the four kinds that matter, where each works, and the questions to ask a vendor who says their model was trained on it.",
+ "level": "beginner",
+ "audiences": [
+  "beginners",
+  "ml",
+  "executives",
+  "developers",
+  "finance"
+ ],
+ "tags": [
+  "data",
+  "research",
+  "robotics",
+  "models"
+ ],
+ "published": "2026-12-09",
+ "updated": "2026-12-09",
+ "body": "Every AI model is a compression of its training data, so the question \"where did the data come from?\" is the most important one you can ask about a model. Increasingly, the answer is \"we made it\". Synthetic data is any training data that was generated rather than observed: by a rules-based program, a physics simulator, a statistical model, or, most often now, another AI model.\n\n## The four kinds\n\n**Simulated.** A physics engine renders a warehouse, a road or an operating table and records what a sensor would see. This is how most robot and autonomous-vehicle policies are trained and tested, because a simulator can run thousands of copies at a thousand times real speed. The catch is the sim-to-real gap (see our explainer): the simulator is never quite the world, so a policy that scores 69% in simulation can score 32% on a real floor.\n\n**Model-generated text and code.** A strong model writes questions, answers, proofs, programs and conversations that a weaker or newer model is trained on. This is now the dominant form; most post-training data at the frontier labs is produced this way, and distillation (a small model learning from a large one's outputs) is a special case. It works because the generating model can be run with verifiers, tools and long reasoning that the student cannot afford at inference time.\n\n**Augmented.** Real examples are transformed to make more of them: images flipped and recoloured, audio sped up, sentences paraphrased. Cheap, old and still useful; the risk is that the transformations teach the model about the augmentation rather than the task.\n\n**Statistical replicas.** A generator learns the distribution of a real dataset (patient records, transactions) and emits new rows with the same shape and no real individuals. This is the kind sold for privacy, and the kind where the claim \"no real person is in it\" needs checking, because generators memorise.\n\n## Where it works and where it does not\n\nSynthetic data is strongest where correctness can be verified mechanically. Mathematics with a proof checker, code with tests, games with a score and simulators with a known ground truth all let you generate without limit and keep only what checks out. That is why the biggest recent capability jumps, in reasoning and coding, were built on it.\n\nIt is weakest where the thing you need is the texture of the world: the way a wet glass slips, what a sick patient looks like at 3am, how a real customer phrases a complaint. There, generated data reproduces the generator's assumptions, and training on it in a loop produces what researchers call model collapse: each generation flattens the distribution a little more, rare cases disappear, and the model grows confident about a world that does not exist.\n\nRobotics sits exactly on this line, which is why the money is interesting. Mecka raised $126 million at $1.4 billion this week for recorded human motion captured with calibrated sensors, not for simulation. The labs can simulate, and do; what they cannot generate is the variety of real hands doing real tasks in real kitchens. The price investors put on that data says the simulator is not enough yet.\n\n## What a buyer should ask\n\n1. **What fraction of the training data was synthetic, and for which capabilities?** \"Trained on synthetic data\" means nothing without this split.\n2. **What was the verifier?** If the answer is \"another model judged it\", ask how that judge was checked.\n3. **Was the generator trained on anything you could not license?** Synthetic data launders provenance; the output may be clean while the generator was not.\n4. **For privacy replicas: what was the memorisation test?** Ask for the membership-inference or nearest-neighbour results, not the brochure.\n5. **For robots: what is the real-world success rate, and how many hours of real data did it take?** The simulator number is not the number.\n\n## Why it matters\n\nSynthetic data is the reason model quality has kept improving as the supply of fresh human text runs out, and the reason the labs' biggest costs are shifting from data acquisition to compute spent generating and checking. It is also the reason a model can look excellent on benchmarks that resemble its generated training set and fail on the first real case. Knowing which kind of data a model was fed, and what verified it, is now part of due diligence.",
+ "faqs": [
+  [
+   "Is synthetic data the same as distillation?",
+   "Distillation is one use of it: a smaller model is trained on a larger model's outputs. Synthetic data also covers simulation, augmentation and privacy replicas, and model-generated data used to train a model of the same size or larger."
+  ],
+  [
+   "Does training on AI-generated data always cause model collapse?",
+   "No. Collapse happens when generated data replaces real data across generations with no filter. With a verifier (tests, proofs, a simulator's ground truth) and a stream of real data mixed in, generated data improves models; that is how reasoning models are built."
+  ],
+  [
+   "If synthetic data is so cheap, why did Mecka raise $126 million to collect real data?",
+   "Because the thing robots lack is variety the simulator does not contain: real hands, objects and rooms. Simulation is used to scale up and to test, and real demonstrations anchor it. The price investors paid is a measure of how far simulation still is from substituting for the world."
+  ]
+ ]
+}

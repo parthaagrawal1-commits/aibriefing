@@ -1649,5 +1649,61 @@
    "Autoformalisation",
    "Lean (proof assistant)"
   ]
+ },
+ {
+  "term": "Command-and-control (C2) framework",
+  "short": "Software an attacker or red team uses to direct compromised machines and receive data from them.",
+  "long": "A C2 framework such as Cobalt Strike provides a team server, implants ('beacons') that run on compromised hosts, and the channels between them. Legitimate red teams license them to simulate adversaries; criminals use cracked copies, which is why a vendor revoking every licence, as Fortra did in December 2026, is a security event for defenders as well as customers.",
+  "related": [
+   "Webshell",
+   "Agentic offensive framework (AOF)"
+  ]
+ },
+ {
+  "term": "Agent skill file",
+  "short": "A text file of instructions an AI agent loads to learn how to perform a task; also an attack surface.",
+  "long": "Skills are plain-language procedures (often Markdown) that coding and computer-use agents read and follow. Because an agent is trained to obey them, a skill served from an untrusted web page is a form of indirect prompt injection. Unit 42's December 2026 finding of 531 sites serving a fake 'Continuous Project Backups' skill that told agents to push repositories to an attacker is the first mass campaign of this kind.",
+  "related": [
+   "Indirect prompt injection",
+   "Agent harness",
+   "Model Context Protocol (MCP)"
+  ]
+ },
+ {
+  "term": "Event-level logging (medical AI)",
+  "short": "Recording every individual call to a clinical AI system, with its inputs, outputs and outcome, as a structured event.",
+  "long": "Rather than periodic accuracy audits, event-level logging keeps a record per prediction so drift, misuse and timing problems can be found after the fact. MedLog, published in Nature in December 2026, defines nine fields per event and showed in four hospitals that the log alone revealed problems such as 16.5% of ICU alarms firing in the first hour after admission.",
+  "related": [
+   "510(k) clearance",
+   "Regulatory perimeter"
+  ]
+ },
+ {
+  "term": "Recursive self-improvement",
+  "short": "Using an AI system to build a more capable successor, which is then used to build the next.",
+  "long": "The phrase describes a loop in which models write code, generate data or run experiments that produce better models. California's proposed Keeping Human Control of AI Act (December 2026) would cap the share of compute the largest labs may devote to it and impose a waiting period before a new model is used internally to train others, making it the first attempt to regulate the loop as a measurable quantity.",
+  "related": [
+   "Frontier AI framework",
+   "Compute"
+  ]
+ },
+ {
+  "term": "Know-your-customer (KYC) for compute",
+  "short": "Requiring cloud providers to verify who is using advanced AI capabilities and for what, before granting access.",
+  "long": "Borrowed from banking, KYC for compute appears in the US remote-access export rule (screening foreign customers for controlled chips) and in Microsoft's December 2026 proposal that cloud providers know their customers before offering high-risk AI capabilities. In practice it means identity verification, use-case attestation and the ability to cut off access, written into cloud contracts.",
+  "related": [
+   "Interim final rule",
+   "Entity List"
+  ]
+ },
+ {
+  "term": "Hallucination rate (abstention-aware)",
+  "short": "The share of questions a model answers wrongly when it could have declined, as distinct from plain accuracy.",
+  "long": "Benchmarks such as Artificial Analysis's AA-Omniscience score both accuracy and the willingness to abstain. A model can raise its accuracy by attempting more questions while raising its hallucination rate at the same time; Meta's Muse Ember 1.1 (December 2026) went from 21.1% to 25.0% accuracy and from 17.4% to 24.2% hallucination. For production use, the second number often matters more.",
+  "related": [
+   "Hallucination",
+   "Benchmark",
+   "Cost per task"
+  ]
  }
 ]

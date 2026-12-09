@@ -3,7 +3,7 @@
  "license": "CC BY 4.0",
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "rows": [
   {
    "vendor": "Amazon",
@@ -391,6 +391,24 @@
    "context": "n/a",
    "note": "Amazon's first internally trained open-weight model, built for long-horizon agent tasks; weights run via vLLM/SGLang, tuned for Trainium3, on Bedrock at 400+ output tokens/s (2,200 in turbo mode, AWS figures). Amazon-reported: 74.2% DeepSWE, 70.0 AutomationBench-AA, just behind Kimi K3.1 Pro; closed frontier models remain ahead on Amazon's real-world tests. Reported licence: free commercial use, separate agreement for model-as-a-service operators above $20M revenue in 12 months. Secondary source; replace with Amazon's page when readable.",
    "source": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+  },
+  {
+   "vendor": "Meta",
+   "model": "Muse Ember 1.1",
+   "released": "2026-12-08",
+   "kind": "Proprietary small multimodal (text + image in), API",
+   "context": "1M",
+   "note": "Update to Meta's smallest model. $0.07 / $0.35 / $0.002 per 1M tokens, 30% below 1.0, long-context premium removed, free on the Meta Model API through Dec 15. Artificial Analysis Intelligence Index 41 (from 36) at $0.08 per task; Terminal-Bench 4.1 54.0 (from 41.9), OSWorld 2.1 binary 39.1% (from 33.8%); AA-Omniscience hallucination rate 24.2% (from 17.4%). Preview on Google Cloud as meta/muse-ember-1.1.",
+   "source": "https://dev.meta.ai/models/muse-ember"
+  },
+  {
+   "vendor": "Google",
+   "model": "Nano Banana 3",
+   "released": "2026-12-08",
+   "kind": "Proprietary image generation / editing (Gemini family)",
+   "context": "n/a",
+   "note": "Layer separation (background / objects / text), object isolation by tap or prompt, hex recolour, font restyle, transparent backgrounds, SVG export with editable text, native 1K/2K with upscale to 8K, SynthID + C2PA on every image. Gemini app, Search, Notebook, paid Gemini API, AI Studio, Antigravity; Adobe, Figma Weave, Comfy and Unreal integrations rolling out. API model ID and price not in the launch post.",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
   }
  ],
  "notes": "Dates are the vendor's announced general or API availability date where published. Rows marked \"listed\" are models currently on the vendor's pricing page whose exact launch date was not stated there; the nightly check replaces these with announcement dates as they are confirmed.",

@@ -1,0 +1,33 @@
+{
+ "slug": "mecka-126-million-series-c-1-4-billion-valuation-lightspeed-two-months-after-series-b-300-million-run-rate-robot-training-data-what-the-price-of-human-motion-says",
+ "section": "robotics",
+ "title": "Mecka raises $126 million at $1.4 billion two months after its Series B, on a claimed $300 million run rate from selling human-motion data to robot labs",
+ "dek": "The fastest-growing company in robotics does not build robots; it pays people to fold laundry and pour drinks in instrumented rooms, and the price investors just put on that says where the humanoid bottleneck really is.",
+ "stat": "$1.4bn",
+ "tags": [
+  "robotics",
+  "funding",
+  "data",
+  "markets"
+ ],
+ "sources": [
+  {
+   "name": "The AI Insider: Mecka raises $126M in Series C funding at $1.4B valuation",
+   "url": "https://theaiinsider.tech/2026/12/09/mecka-raises-126m-in-series-c-funding-at-1-4b-valuation-to-expand-robotics-data-business/"
+  },
+  {
+   "name": "Unite.AI: Mecka raises $60M Series B to scale robot data and deployment (October 7)",
+   "url": "https://www.unite.ai/mecka-raises-60m-series-b-to-scale-robot-data-and-deployment/"
+  }
+ ],
+ "why": {
+  "finance": "Series B in October, Series C at $1.4 billion in December, run rate said to triple from $100 million in June to $300 million by year-end: the data layer is being marked like the model layer was in 2024, and on annualised, not reported, revenue.",
+  "executives": "If you are planning a humanoid pilot, the scarce input is not the robot; it is task-specific demonstration data for your site. Mecka's integration arm now sells exactly that, which is why the round is also a services play.",
+  "ml": "EgoVerse, Mecka's open dataset, is 1,362 hours and 80,000 episodes across 1,965 tasks; the paid product is the same pipeline at scale with multisensor rigs. Ask what the sensor sync and 3D reconstruction add over a head-mounted camera before you pay.",
+  "beginners": "Robots learn by watching people do things many times; a company that films people doing household and factory tasks with special sensors is now worth $1.4 billion because every robot maker needs that footage."
+ },
+ "body": "Mecka, a San Francisco company founded in 2025 that collects human movement and interaction data to train robots, has raised a $126 million Series C led by Lightspeed Venture Partners at a $1.4 billion valuation, co-founder and chief executive Josh Gao said on December 8. CapitalG, SBVA, Intel Capital and SV Angel joined; Sequoia, Neo, Timeless, Cade, Kindred and Framework returned. The round comes two months after a $60 million Series B led by Sequoia on October 7, which itself brought in Nvidia, Qualcomm Ventures, Samsung and Microsoft's M12.\n\n## What Mecka sells\n\nThe company does not build robots. It designs multisensor capture hardware, runs data-collection teams in homes and commercial settings, and processes the recordings with its own motion-tracking, 3D-reconstruction and sensor-synchronisation models into training data for tasks such as grasping, folding and pouring. Its customers, it says, include several frontier robotics labs and multiple \"Mag 7\" companies. Its open EgoVerse dataset, published with Georgia Tech, Stanford, UC San Diego, ETH Zurich, MIT and Meta, runs to 1,362 hours of demonstrations, 80,000 episodes, 1,965 tasks and 2,087 demonstrators, and is the public sample of the paid product.\n\nThe company says it passed a $100 million annualised run rate in June and projects $300 million by year-end. Both are annualised figures, not reported revenue; a run rate that triples in six months on a contract business can also reverse if two labs change strategy.\n\n## Why the data layer is being priced like this\n\nEvery humanoid programme we have covered this year, from Tesla's Optimus timeline to Figure, Agility and the Chinese entrants, has the same constraint: the policies improve with demonstration data, and simulators only go so far (see our sim-to-real explainer). Labs have three options: teleoperate their own robots, which is slow and ties up hardware; generate synthetic data, which has a gap to reality; or buy human-motion data, which is cheap per hour and transfers imperfectly. Mecka's bet is that the third option, done with calibrated sensors rather than a GoPro, is good enough to be the default. The investors who just doubled its price in two months, several of them the robot makers' own backers, appear to agree.\n\nThe new money also funds an integration business for companies with no robotics team: hardware, on-site capture, model training, system integration and ongoing operations. That is a different margin profile from selling data, and it puts Mecka in competition with the labs it supplies.\n\n## The counter-argument\n\nHuman-motion data is not robot data. A person's hand has 27 degrees of freedom and a different reach, mass and compliance from any gripper, so the retargeting step is where quality is won or lost, and the public EgoVerse paper is the only evidence outside Mecka's customers. The run-rate claims are unaudited. And the two-month gap between rounds says as much about investor competition for a scarce asset as about the company; Lyte, a perception-data company, raised at $1.6 billion in September on a similar pattern.\n\n## What to watch\n\nWhether Mecka publishes a retargeting benchmark showing policy success on a real robot per hour of human data; which humanoid makers sign multi-year supply contracts rather than pilots; and whether the frontier labs, which now have their own capture fleets, keep buying. For buyers, the question to ask any data vendor is the one from our sim-to-real explainer: what is the success rate on the real floor, and how many hours of your data did it take.",
+ "published": "2026-12-09",
+ "updated": "2026-12-09",
+ "developing": false
+}

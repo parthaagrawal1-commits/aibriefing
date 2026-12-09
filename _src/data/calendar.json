@@ -239,6 +239,27 @@
    "beat": "policy",
    "url": "/policy/eu-nudification-ban-in-force-december-2-article-5-ai-act-digital-omnibus-423-57-vote-what-providers-platforms-and-deployers-must-do/",
    "source": "European Parliament"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Fortra's target for every Cobalt Strike customer to hold a 4.13.1 licence key ('end of this week')",
+   "beat": "security",
+   "url": "/security/fortra-revokes-every-cobalt-strike-licence-4-13-1-ai-driven-event-download-server-offline-since-november-30-what-red-teams-and-defenders-should-do/",
+   "source": "Fortra via The Hacker News, Dec 8"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Free access to Meta's Muse Ember 1.1 on the Meta Model API ends; $0.07 / $0.35 rate applies from Dec 16",
+   "beat": "models",
+   "url": "/models/meta-muse-ember-1-1-30-percent-price-cut-7-cents-input-41-intelligence-index-hallucination-24-percent-free-until-december-15-what-to-test/",
+   "source": "9to5Mac / Meta, Dec 8"
+  },
+  {
+   "date": "2027-06-30",
+   "title": "Microsoft's requested deadline for Congress to pass binding AI safety legislation (first half of 2027)",
+   "beat": "policy",
+   "url": "/policy/brad-smith-humanity-has-lost-control-five-step-plan-binding-law-h1-2027-california-keeping-human-control-of-ai-act-compute-cap-what-it-would-change/",
+   "source": "Brad Smith, Dec 8"
   }
  ]
 }

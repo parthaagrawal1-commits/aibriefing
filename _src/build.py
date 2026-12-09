@@ -559,6 +559,7 @@ def brief_index(briefs):
 
 def hub_page(key, briefs, explainers):
     k, name, who, blurb = AUD[key]
+    path = f"/for/{key}/"
     recent = [(b["date"], it) for b in briefs[:10] for it in b["items"] if key in it.get("why", {})][:18]
     items = "".join(item_html(it, d, aud_filter=key, with_date=True) for d, it in recent)
     ex = [e for e in explainers if key in e.get("audiences", [])][:6]
@@ -567,7 +568,7 @@ def hub_page(key, briefs, explainers):
     arts = [a for a in ARTICLES if key in (a.get("why") or {})][:6]
     arth = "".join(f'<div class="story tile" style="display:block"><a href="{a["url"]}" style="text-decoration:none"><img src="{a["img"]}" alt="" width="1200" height="675" loading="lazy"><div class="b"><div class="kicker">{esc(SEC[a["section"]][1])} · {short_date(a["published"])}</div><h3>{esc(a["title"][:140])}{"…" if len(a["title"]) > 140 else ""}</h3></div></a><p class="aud-why" style="margin:0 1rem 1rem;font-size:.95em"><strong>For {esc(who.lower())}:</strong> {esc(a["why"][key])}</p></div>' for a in arts)
     artband = f'<div class="band"><div class="hd"><h2>Full stories, with the line for {esc(who.lower())}</h2><a href="/brief/">All briefs →</a></div><div class="grid g3">{arth}</div></div>' if arts else ""
-    body = (f'<div class="lead"><div><div class="kicker">AI briefing for</div><h1>{esc(name)}</h1><p class="lede">{esc(blurb)} Updated every morning.</p><div>{others}</div></div><img src="/img/for/{key}.webp" alt="" width="1200" height="675"></div>'
+    body = (f'<div class="lead"><div><div class="kicker">AI briefing for</div><h1>{esc(name)}</h1><p class="lede">{esc(blurb)} Updated every morning. <a href="{path}feed.xml" rel="alternate" type="application/rss+xml">Follow this lens by RSS →</a></p><div>{others}</div></div><img src="/img/for/{key}.webp" alt="" width="1200" height="675"></div>'
             f'<div class="band"><div class="hd"><h2>This week, for {esc(who.lower())}</h2><a href="/brief/">All briefs →</a></div><section>{items or "<p>First edition publishes tomorrow morning.</p>"}</section></div>'
             f'{artband}'
             f'<div class="band"><div class="hd"><h2>Start here</h2><a href="/learn/">All explainers →</a></div><div class="grid g3">{exh}</div></div>{newsletter_box()}')
@@ -575,6 +576,27 @@ def hub_page(key, briefs, explainers):
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"AI news for {name}", "url": ROOT + path, "description": blurb, "isPartOf": {"@type": "WebSite", "url": ROOT + "/", "name": BRAND}}
     if arts: ld["hasPart"] = [{"@type": "NewsArticle", "headline": a["title"], "url": ROOT + a["url"], "datePublished": a["published"]} for a in arts]
     return layout(title=f"AI news for {name} — daily, in plain language | AI Briefing", desc=f"Daily AI news for {who.lower()}: {blurb} Updated every morning with sources.", path=path, body=body, section="for", jsonld=[ld, breadcrumbs([("For you", "/for/"), (name, path)])], og_image=f"{ROOT}/img/for/{key}.webp")
+
+def audience_feed(key, briefs, articles):
+    """RSS feed for one audience lens: dedicated articles and brief items whose why-it-matters block addresses that audience, newest first (20 entries), each led by that audience's line."""
+    k, name, who, blurb = AUD[key]
+    entries = [(a["published"], "a", a) for a in articles if key in (a.get("why") or {})]
+    entries += [(b["date"], "i", it) for b in briefs for it in b["items"] if key in it.get("why", {})]
+    entries.sort(key=lambda e: (e[0], e[1]), reverse=True)
+    xml = ""
+    for d, kind, x in entries[:20]:
+        pub = datetime.datetime.fromisoformat(d + "T12:00:00+00:00").strftime("%a, %d %b %Y %H:%M:%S +0000")
+        why = x["why"][key]
+        if kind == "a":
+            link = ROOT + x["url"]; title = x["title"]; desc = why
+            content = f'<p><strong>For {esc(who.lower())}:</strong> {esc(why)}</p><p><em>{esc(x["dek"])}</em></p>{md_block(x["body"])}<p><a href="{link}">Read on aibriefing.io</a></p>'
+        else:
+            link = f'{ROOT}/brief/{d}/#{x["id"]}'; title = strip_md(x["title"]); desc = why
+            srcl = " · ".join(f'<a href="{esc(s["url"])}">{esc(s["name"])}</a>' for s in x["sources"] if s.get("url"))
+            content = f'<p><strong>For {esc(who.lower())}:</strong> {esc(why)}</p><p>{md_inline(x["summary"])}</p><p><small>Source: {srcl}</small></p><p><a href="{link}">Read in the brief for {short_date(d)}</a></p>'
+        xml += f'<item><title>{esc(title)}</title><link>{link}</link><guid isPermaLink="true">{link}</guid><pubDate>{pub}</pubDate><description>{esc(desc)}</description><content:encoded><![CDATA[{content}]]></content:encoded></item>'
+    path = f"/for/{key}/"
+    return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{BRAND} · for {esc(who.lower())}</title><link>{ROOT}{path}</link><description>{esc(blurb)} Every story with the line written for {esc(who.lower())}.</description><language>en</language><atom:link href="{ROOT}{path}feed.xml" rel="self" type="application/rss+xml"/>{xml}</channel></rss>'
 
 def for_index():
     tiles = "".join(f'<a class="story tile" href="/for/{k}/"><img src="/img/for/{k}.webp" alt="" width="1200" height="675" loading="lazy"><div class="b"><div class="kicker">{esc(who)}</div><h3>{esc(name)}</h3><p>{esc(blurb)}</p></div></a>' for k, name, who, blurb in AUDIENCES)
@@ -1255,7 +1277,7 @@ def main():
     pages.update(week_pages(briefs, articles))
     pages.update(month_pages(briefs, articles))
     pages["/for/"] = for_index()
-    for k in AUD: pages[f"/for/{k}/"] = hub_page(k, briefs, explainers)
+    for k in AUD: pages[f"/for/{k}/"] = hub_page(k, briefs, explainers); write(f"for/{k}/feed.xml", audience_feed(k, briefs, articles))
     pages["/trackers/"] = trackers_index()
     pages["/calendar/"] = calendar_page()
     if "api-pricing" in TRACKERS: pages["/trackers/api-pricing/"] = tracker_pricing(TRACKERS["api-pricing"])

@@ -1,0 +1,38 @@
+{
+ "slug": "meta-muse-ember-1-1-30-percent-price-cut-7-cents-input-41-intelligence-index-hallucination-24-percent-free-until-december-15-what-to-test",
+ "section": "models",
+ "title": "Meta's Muse Ember 1.1 cuts prices 30% to $0.07 / $0.35, scores 41 on the Intelligence Index at $0.08 a task, and hallucinates more: 24.2% against 17.4% for 1.0",
+ "dek": "The cheapest model to clear 30 on Artificial Analysis's index just got cheaper and smarter at once, but the same evaluation shows it now answers more questions it should decline.",
+ "stat": "$0.07",
+ "tags": [
+  "models",
+  "pricing",
+  "agents",
+  "Meta"
+ ],
+ "sources": [
+  {
+   "name": "Artificial Analysis: Meta's Muse Ember 1.1 scores 41 on the Intelligence Index",
+   "url": "https://artificialanalysis.ai/articles/muse-ember-1-1"
+  },
+  {
+   "name": "Meta for Developers: Muse Ember model page and pricing",
+   "url": "https://dev.meta.ai/models/muse-ember"
+  },
+  {
+   "name": "SiliconANGLE: Meta launches Muse Ember 1.1 with major efficiency improvements",
+   "url": "https://siliconangle.com/2026/12/08/meta-launches-muse-ember-1-1-with-major-efficiency-improvements/"
+  }
+ ],
+ "why": {
+  "developers": "At $0.07 in and $0.35 out with a 1M context and no long-prompt surcharge, Ember 1.1 undercuts GPT-6 Luna on input and matches it on output; it is free on Meta's API until December 15, so run your eval set this week.",
+  "ml": "Index up 5, output tokens per task up 14%, hallucination up 7 points: the model got smarter by trying harder and guessing more. If your use case penalises wrong answers, 1.0's abstention rate may have been worth more than 1.1's score.",
+  "finance": "Meta is now pricing a 41-index model below every US rival's small tier. Expect OpenAI and Google to answer on Luna and Flash-Lite before the end of the quarter.",
+  "executives": "Agent and computer-use benchmarks moved most (OSWorld 39% from 34%, Terminal-Bench 54% from 42%); this is Meta chasing the agent workload, not the chat workload.",
+  "beginners": "A cheaper, better small model is good news; the catch is a higher rate of confident wrong answers, which is the thing a cheap model is most often used without checking."
+ },
+ "body": "Meta released Muse Ember 1.1 on December 8, an update to the smallest model in its Muse family, with a 30% cut in token prices, a 1-million-token context at a flat rate, and free access on the Meta Model API until December 15. Artificial Analysis, the independent benchmarking firm, scored it 41 on its Intelligence Index at maximum reasoning effort, up from 36 for Ember 1.0, at about $0.08 per index task against $0.14 before.\n\n## The numbers\n\nPricing on Meta's developer page is $0.07 per million input tokens, $0.35 output and $0.002 for cached input. Ember 1.0 was $0.10 / $0.50 / $0.004 for prompts up to 200,000 tokens, with a premium above that; the premium is gone. For comparison, OpenAI's GPT-6 Luna is $0.10 / $0.50 and Google's Gemini 3.1 Flash-Lite $0.25 / $1.50, so Ember 1.1 is now the cheapest model from a major lab on both input and output.\n\nOn Meta's own benchmark table, the gains are concentrated in agent work: Terminal-Bench 4.1 rises from 41.9 to 54.0, OSWorld 2.1 binary success from 33.8% to 39.1%, AutomationBench from 37.8 to 42.2, Agents' Last Exam from 61.6 to 66.4. Artificial Analysis's Coding Agent Index puts it at 46, from 40, ahead of Claude Haiku 5.5 (30) and GPT-6 Luna (26) on that test, though Haiku still leads FrontierCode (34.9 against 29.7). On AA-3D it climbed from 18th to 10th of 34 models.\n\n## The catch\n\nArtificial Analysis's AA-Omniscience test measures both accuracy and the willingness to decline. Ember 1.1's accuracy rose from 21.1% to 25.0%, still the lowest among models of similar intelligence, and its hallucination rate rose from 17.4% to 24.2%. The firm attributes this to the model attempting more questions. Output tokens per task also rose from 84,000 to 96,000, so some of the gain comes from thinking longer; the cost per task fell anyway because the price cut outran the extra tokens.\n\nThat trade is worth naming. A model that answers more and abstains less looks better on most leaderboards and worse in production, where a confident wrong answer costs more than a refusal. Meta's own announcement does not mention the hallucination figure.\n\n## Where it runs\n\nEmber 1.1 is live on Meta's first-party API and in Muse Code, Meta's coding agent, whose subscription tiers run from $5 to $200 a month. Google Cloud lists it in preview as `meta/muse-ember-1.1` on the global endpoint, with text and image input only and six reasoning-effort settings priced identically. There is no Bedrock or Azure listing yet.\n\n## The counter-argument\n\nMeta's benchmark table compares Ember 1.1 against Haiku 5.5 and GPT-6 Luna at maximum effort, which favours a model whose price makes maximum effort affordable; at equal cost per task the gap narrows. The one-week free period will also inflate early usage numbers, and the price could rise once Meta has the adoption it wants, as it did with the November long-context premium that it has now removed.\n\n## What to test\n\n1. Run your own task set at Ember 1.1's `medium` and `max` effort and compare cost per correct answer, not cost per token; the output-token increase is real.\n2. Measure the abstention rate on questions outside your domain. If 1.0 declined and 1.1 guesses, add a verifier or a confidence threshold before you switch.\n3. Re-check the long-context path: the 200K premium is gone, so retrieval-heavy agents that were chunking to stay under the line can stop.\n4. Price-watch December 16, when the free period ends and the $0.07 / $0.35 rate applies. Our API pricing tracker now carries the new row.",
+ "published": "2026-12-09",
+ "updated": "2026-12-09",
+ "developing": false
+}

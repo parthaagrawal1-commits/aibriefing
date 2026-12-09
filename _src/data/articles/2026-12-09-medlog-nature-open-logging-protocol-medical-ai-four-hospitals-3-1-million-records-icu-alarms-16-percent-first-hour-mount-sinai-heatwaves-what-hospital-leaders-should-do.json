@@ -1,0 +1,38 @@
+{
+ "slug": "medlog-nature-open-logging-protocol-medical-ai-four-hospitals-3-1-million-records-icu-alarms-16-percent-first-hour-mount-sinai-heatwaves-what-hospital-leaders-should-do",
+ "section": "health",
+ "title": "MedLog, an open event-level logging protocol for medical AI, is published in Nature with 3.1 million records from four hospitals, and finds 16.5% of ICU alarms fire in the first hour and a no-show model that fails in heatwaves",
+ "dek": "A week after the FDA hired ECRI to watch AI devices in real hospitals, a Harvard-led consortium has shipped the plumbing that would let them do it: a standard record for every AI call, tested in Bern, Ho Chi Minh City, San Diego and New York.",
+ "stat": "3.1m",
+ "tags": [
+  "health",
+  "data",
+  "regulation",
+  "research"
+ ],
+ "sources": [
+  {
+   "name": "Nature: A global log for medical AI (December 8)",
+   "url": "https://www.nature.com/articles/s41586-026-11510-7"
+  },
+  {
+   "name": "arXiv 2510.04033: A global log for medical AI (preprint)",
+   "url": "https://arxiv.org/abs/2510.04033"
+  },
+  {
+   "name": "i10x: MedLog open protocol to monitor medical AI in hospitals (secondary summary of the paper)",
+   "url": "https://i10x.ai/news/medlog-medical-ai-monitoring-protocol-nature-hospital-findings"
+  }
+ ],
+ "why": {
+  "executives": "The FDA's ECRI surveillance programme will need hospitals to hand over performance data in some format; MedLog is the first open candidate with a Nature paper and four live pilots behind it. Ask your vendors whether they can emit it.",
+  "security": "An event-level log of every AI call, with inputs and outputs, is also a sensitive-data store; the paper covers risk-based sampling and retention precisely because a full log is a breach target.",
+  "ml": "Four findings came from the logs alone: alarm timing, a 95% risk decay as labs go stale, 95.4% run-to-run agreement for an LLM on sepsis reporting, and weather-sensitive accuracy. None required a new model, only a record of the old one.",
+  "developers": "Nine fields (header, model, user, target, inputs, artefacts, outputs, outcomes, feedback) and a write-behind cache for low-bandwidth sites; it is designed to be bolted on to an existing inference endpoint.",
+  "finance": "Mount Sinai logged 2.9 million records for one scheduling model in 244 days. Budget for storage and review time as a line item of every clinical AI contract, not as an afterthought."
+ },
+ "body": "A consortium of more than 50 authors led from Harvard Medical School, with senior authors including Marinka Zitnik and Isaac Kohane, has published MedLog in Nature on December 8: an open protocol that records every call to a medical AI system as a structured event, and the results of running it at four health systems on three continents. The preprint has been on arXiv since October 2025; the journal version lands five days after the FDA awarded ECRI a contract to build real-world surveillance for AI devices, a programme that will need exactly this kind of record.\n\n## What MedLog is\n\nEach event has nine fields: a header, the model, the user, the target (the patient or case), the inputs, the artefacts produced along the way, the outputs, the outcomes and any feedback. The design covers risk-based sampling so that a hospital does not have to store every call for a low-risk tool, retention policies, and a write-behind cache so that sites with poor connectivity can log locally and sync later. It is model-agnostic: the four pilots ranged from a classical early-warning score to a large language model.\n\n## The four pilots\n\n- University Hospital of Bern, Switzerland: an ICU early-warning model, 114 days, 212 patients, 223,840 records. The logs showed 16.5% of alarms fell in the first hour after admission, when clinicians already have eyes on the patient; predicted risk decayed by 95% (0.18 to 0.01) as the time since the last lab result stretched from under two hours to over 22; and lactate testing within four hours of an alarm rose from 60% to 74% (hazard ratio 1.84).\n- Hospital for Tropical Diseases, Ho Chi Minh City: tetanus severity from wearables, 289 days, 15 patients, 3,406 records. Alerts were more often ignored for the sickest patients (Ablett grade 4), a pattern invisible without the log.\n- UC San Diego Health: an LLM drafting SEP-1 sepsis-bundle reports, 89 days, 60 patients, 3,766 records. Repeated runs agreed 95.4% on average and 83.6% of patient-prompt pairs were fully concordant, which is the number a quality team needs before trusting an LLM in a reporting workflow.\n- Mount Sinai Health System, New York: a missed-appointment predictor, 244 days, 791,319 patients, 2,914,264 records. Accuracy fell during heatwaves and snowstorms, a drift no validation study would have caught.\n\nAcross the four: 791,606 patients and 3,145,276 records.\n\n## Why it matters now\n\nThe FDA has cleared more than 1,600 AI devices, and until last week it had no systematic way to see how any of them performed after sale. ECRI's contract, with hospitals contributing 12 months of data and a public dashboard planned, assumes a data format exists. The EU AI Act's Article 26 requires deployers of high-risk systems to keep automatically generated logs for at least six months. MedLog is the first open specification with peer review and multi-site evidence that answers both.\n\n## The counter-argument\n\nLogging every AI call creates a new store of protected health information whose value to an attacker is obvious, and the sampling and retention tools in the paper are only as good as the governance around them. The pilots are small (15 patients in Vietnam) and short. And a log does not fix anything: Bern's first-hour alarms are still firing; the finding is that someone can now see them.\n\n## What to do\n\n1. Ask every clinical AI vendor whether their product can emit MedLog events, and put the answer in the contract.\n2. Nominate who reads the log: the Bern and Mount Sinai findings came from analysts looking, not from alerts.\n3. Decide retention and sampling before go-live, with your privacy officer in the room.\n4. If you are in ECRI's Clinical AI Advisory Group recruitment (open through March 2027), propose MedLog as the exchange format.",
+ "published": "2026-12-09",
+ "updated": "2026-12-09",
+ "developing": false
+}

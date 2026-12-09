@@ -1,0 +1,33 @@
+{
+ "slug": "google-nano-banana-3-layers-transparency-svg-export-editable-text-gemini-api-adobe-figma-unreal-what-design-and-developer-teams-should-know",
+ "section": "tools",
+ "title": "Google's Nano Banana 3 splits generated images into editable layers, exports SVG with live text and ships in the Gemini API, Antigravity, Adobe, Figma Weave and Unreal on day one",
+ "dek": "The third Nano Banana turns image generation from a picture into a document you can keep editing, which is what moves it from marketing demos into production design pipelines.",
+ "stat": "SVG",
+ "tags": [
+  "tools",
+  "models",
+  "consumer",
+  "Google"
+ ],
+ "sources": [
+  {
+   "name": "Google: Nano Banana 3 brings precise creative control to your images",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+  },
+  {
+   "name": "TechCrunch: Google's Nano Banana 3 adds layers to take on pro image editing",
+   "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/"
+  }
+ ],
+ "why": {
+  "developers": "SVG output with editable text and transparent-background PNGs are API features from today on the paid Gemini tier; the model ID and per-image price were not in the launch post, so check AI Studio before you budget.",
+  "executives": "Layered, editable output is the feature enterprise design teams said was missing from every generator; with Adobe, Figma and Unreal integrations at launch, the question for your creative tooling budget is now how, not whether.",
+  "security": "Every output carries SynthID and C2PA credentials; if your brand-protection team relies on detecting AI imagery, the honest generators are getting easier to spot and the dishonest ones are not.",
+  "beginners": "Until now an AI image was a flat picture; Nano Banana 3 lets you pull out the background, the objects and the text as separate pieces, recolour one by hex code and change a font by naming it."
+ },
+ "body": "Google released Nano Banana 3 on December 8, the third generation of its Gemini image model, and the headline is not image quality but structure. The model can split a flat image into separate layers for background, objects and text, filling in the areas that were hidden; isolate any object by tapping, drawing on it or describing it; recolour by hex code; restyle text by naming a font; produce transparent backgrounds; and export SVG with \"live editable text\" from the API or Google Flow. Output is native 1K and 2K with upscaling to 4K and 8K.\n\n## What changed\n\nEarlier generators, including Nano Banana 2 in February, produced a single raster that you edited by prompting again and hoping the rest stayed put. Nano Banana 3 keeps the parts separate, so an edit to a headline or a product colour is non-destructive, in the way a Figma or Photoshop file is. TechCrunch reports that the redesigned Gemini app editor also lets users save custom styles and reference them by name, and generate several versions side by side. Multi-turn and subject consistency, text rendering and localisation, multi-reference brand control, and grounding against web search are all listed.\n\n## Where it runs\n\nGoogle says it is rolling out globally from today: in the Gemini app, Search and Gemini Notebook for everyone (18 and over); in Google Pics, Docs, Slides and Drive for AI Pro, Ultra and education subscribers; in Flow for creatives; and for builders in Antigravity, Google AI Studio and the paid tier of the Gemini API. Integrations with Adobe, Figma Weave, Comfy and Unreal Engine are rolling out, and enterprises get it through the API, select Workspace plans and Google Ads. Every image carries Google's SynthID watermark and C2PA Content Credentials; TechCrunch puts the family's output to date at more than 50 billion images.\n\nTwo things are missing from the launch post: an API model identifier and a price. Google Cloud's documentation navigation lists a Nano Banana 3 model page, and the model surfaced on Cloud quota and SKU pages before the announcement, so both should appear within days.\n\n## Why it matters\n\nLayered output is the feature that lets a generated image enter a real workflow. A marketing team can regenerate a campaign in six languages without re-rolling the artwork; a developer can produce an SVG icon set with text that remains text; a game studio can drop a generated asset into Unreal with a transparent background. It is also the first time Google has shipped a frontier image model into Adobe and Figma on launch day, which says the strategy is distribution through other people's tools, not only its own.\n\n## The counter-argument\n\nLayer separation that \"fills in hidden areas\" is inventing content that was never there, which is fine for a poster and a liability for anything evidentiary. SVG export with editable text raises the question of whose fonts are being approximated. And a model this capable at re-styling text and isolating objects is also a better tool for altering documents and logos; SynthID helps only when the output stays inside Google's pipeline.\n\n## What to do\n\n1. Developers: check AI Studio for the model ID and per-image rate before building; the Gemini API's image pricing has historically been per output image at 1K and 2K tiers.\n2. Design teams: test the SVG path on your brand assets and check what the exporter does with your licensed fonts.\n3. Brand and legal: update your AI-imagery policy to say whether layered edits of real photographs are permitted, because the tool now makes them trivial.\n4. Watch for the Cloud model page, the Vertex price, and whether the API exposes layers as structured output or only as a flattened PNG with the layers inside the app.",
+ "published": "2026-12-09",
+ "updated": "2026-12-09",
+ "developing": false
+}
