@@ -1,7 +1,7 @@
 {
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "rows": [
   {
    "vendor": "Amazon",
@@ -407,6 +407,24 @@
    "context": "n/a",
    "note": "Layer separation (background / objects / text), object isolation by tap or prompt, hex recolour, font restyle, transparent backgrounds, SVG export with editable text, native 1K/2K with upscale to 8K, SynthID + C2PA on every image. Gemini app, Search, Notebook, paid Gemini API, AI Studio, Antigravity; Adobe, Figma Weave, Comfy and Unreal integrations rolling out. API model ID and price not in the launch post.",
    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+  },
+  {
+   "vendor": "MiniMax",
+   "model": "MiniMax-M4",
+   "released": "2026-12-03",
+   "kind": "Proprietary (open weights promised) MoE, text + image in, API",
+   "context": "1M",
+   "note": "2.74T total / 66B active parameters; MSA2 sparse attention, MFlashKV SSD cache offload; RL at ~20% of pretraining compute across 28 domains. $0.80 / $3.10 / $0.05 per 1M tokens. Artificial Analysis Intelligence Index 47 (Max) at $1.74 per task, 149k output tokens per task, TTFT ~85 s; Terminal-Bench 4.1 56.1%, FrontierCode-AA 2.0 32.9%. MiniMax claims 1,589 tok/s per Huawei Ascend 950DT chip. Cyber edition restricted to approved groups.",
+   "source": "https://code.minimax.io/tools/minimax-m4"
+  },
+  {
+   "vendor": "Nanbeige",
+   "model": "Nanbeige4.3-3B",
+   "released": "2026-12-09",
+   "kind": "Open weights, dense looped transformer, text only",
+   "context": "n/a (not stated)",
+   "note": "4.17B total (3B non-embedding) parameters. Artificial Analysis Intelligence Index 15, the highest open-weights score under 20B total parameters (MiniCPM5-15B-A2.5B 11, K2 Horizon 3.7B 8); 121k output tokens per task; first on the Progress Index among Tiny models. Licence not stated in the AA write-up; release date is the AA evaluation date.",
+   "source": "https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters"
   }
  ],
  "notes": "Dates are the vendor's announced general or API availability date where published. Rows marked \"listed\" are models currently on the vendor's pricing page whose exact launch date was not stated there; the nightly check replaces these with announcement dates as they are confirmed.",

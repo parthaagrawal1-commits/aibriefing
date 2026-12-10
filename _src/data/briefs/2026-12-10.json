@@ -1,0 +1,384 @@
+{
+ "headline": "Nvidia's 10-Q lists the probes, Nscale pauses Anthropic's campus, AI attacks hit 17 states",
+ "intro": "Nvidia filed its delayed quarterly report on the last possible day and used it to disclose SEC, Justice, Commerce and state investigations, a grand jury subpoena served in December 2025, 'material' fines over one Taiwan customer, eight new lawsuits and a $1 salary for Jensen Huang, who sits before the House Intelligence Committee today. Hours earlier Nscale paused work on the $45 billion West Virginia campus it is building for Anthropic until financing closes in the first quarter, and Nvidia's own filing warns that its neocloud partners are struggling to raise capital and secure power. Broadcom raised its fiscal 2027 AI revenue guidance to $125 billion and said its residual-value guarantees will reach $50 billion. The Fed raised rates a quarter point to 4–4.25% and pencilled in two more hikes for 2027. Also today: 'AI attacks' on at least 17 states' unemployment systems take seven portals offline; F5's AI Guardrails SSRF is exploited; Hawley files the first Republican data-centre moratorium bill; DeepSeek reportedly plans a $250 billion Shanghai IPO; Rivian ships door-to-door driving next week and puts Claude in the dashboard; Google puts agents with their own e-mail into every Workspace Business plan; MiniMax's 2.74-trillion-parameter M4 scores 47 on the Intelligence Index; the FDA's AI device list reaches 1,709; Valkai is worth $1.5 billion; Exa raises $500 million; and Magic lays off a third of its staff to become an alignment lab.",
+ "one_thing": "Read the three financing disclosures together. Nscale cannot close the loan for Anthropic's campus until Q1; Nvidia now writes in its risk factors that neoclouds have had 'delays or changes in planned capital raising' and that it has agreed to buy capacity they cannot resell; Broadcom's CFO says guarantees backing two customers' compute go from $1.5 billion to about $50 billion by the end of next year. The AI build-out is a chain of contingent promises from chip vendors to the data centres that buy their chips. Nothing has been called yet. The question for 2027 is what happens to the next link when the first one stalls.",
+ "items": [
+  {
+   "title": "Nvidia files its delayed 10-Q: the SEC, Justice, Commerce and 'multiple state authorities' are investigating Megaspeed, a grand jury subpoena was served in December 2025, fines over 'one customer' in Taiwan are 'reasonably possible and could be material', eight lawsuits have been filed since November 9, and Huang's salary goes to $1 through fiscal 2028 after he forfeited $189 million in awards",
+   "stat": "$189M",
+   "summary": "The financial statements are unchanged from November 17 (revenue $115.8 billion, net income $65.3 billion), but the filing adds eleven risk factors where there were three, says management's internal-control conclusion 'should no longer be relied upon', and discloses a review of employees' security-clearance reporting obligations. A separate 8-K gives four executives $15 million retention grants and CFO Colette Kress $20 million more for eleven days as interim chief executive. Shares closed up 2.3% before the filing; Huang appears before the House Intelligence Committee in closed session today, his third hearing in two weeks.",
+   "why": {
+    "finance": "An unquantified but 'material' export penalty, a non-reliance statement on controls and a subpoena that predates the board's inquiry by eleven months: model a penalty range and a governance discount, not a clean quarter.",
+    "executives": "The neocloud risk factor makes Nvidia a buyer of last resort for its partners' capacity; your GPU supplier's balance sheet is now part of your cloud provider's credit story.",
+    "security": "The clearance-compliance review is the first time a chip vendor's 10-Q has named classified-contract reporting as a risk; if you hold a clearance and run vendor relationships, expect your FSO to ask about it.",
+    "ml": "China and Hong Kong revenue was $11.05 billion in the quarter against $2.97 billion a year earlier; where next year's chips go is a policy variable, not a demand one.",
+    "beginners": "A 10-Q is the quarterly report every listed company must file; this one was late, and the news is the list of investigations and lawsuits, not the profit."
+   },
+   "sources": [
+    {
+     "name": "SEC: Nvidia Form 10-Q, quarter ended October 25, 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
+    },
+    {
+     "name": "Fortune: 'Lack of candor' cost Jensen Huang $189 million",
+     "url": "https://fortune.com/2026/12/09/nvidia-10-q-filing-jensen-huang-investigation/"
+    },
+    {
+     "name": "TechCrunch: Nvidia just issued a slew of new warnings about problems with its business",
+     "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/"
+    }
+   ],
+   "tags": [
+    "markets",
+    "Nvidia",
+    "regulation",
+    "geopolitics",
+    "policy"
+   ],
+   "article": "nvidia-10-q-sec-doj-commerce-probes-grand-jury-subpoena-material-fines-taiwan-customer-eight-lawsuits-huang-1-dollar-salary-189-million-forfeited-what-investors-should-read",
+   "developing": true
+  },
+  {
+   "title": "Nscale pauses construction of the Monarch Compute Campus in West Virginia, the site of its $45 billion, six-year contract with Anthropic, until project financing closes in Q1 2027; the same day it drops its $1.65 billion Anyscale acquisition, and Nvidia's 10-Q warns that neocloud partners have had 'delays or changes in planned capital raising'",
+   "stat": "$45B",
+   "summary": "Nscale's statement says work will 'temporarily pause as we address project financing' in stages rather than a sitewide stop, and 'resume and accelerate' once the financing, expected in the first quarter, closes; Bloomberg reports the campus needs at least $30 billion more, that Anthropic can exit if compute is late, and that Nscale has discussed Nvidia guarantees for a bridge loan. Nasdaq 100 futures fell about 1.1% early Wednesday, with CoreWeave and Nebius down 2.6% and IREN 2.7% premarket.",
+   "why": {
+    "executives": "If a 2027 capacity commitment underpins your AI roadmap, ask who is financing the building, not just who supplies the chips.",
+    "finance": "Nvidia's maximum gross guarantee exposure is $118 billion; Broadcom's residual-value guarantees go to $50 billion. The credit support behind the build-out is moving onto chip vendors' footnotes.",
+    "ml": "Capacity dates slip before prices do; get the financing close date in writing next to the delivery date for any reserved cluster.",
+    "developers": "Expect regional capacity to arrive late and spot prices on the big clouds to stay volatile while the neocloud pipeline reprices.",
+    "beginners": "Giant data centres are built with borrowed money; this one's lender has not signed yet, so the builder stopped work until it does."
+   },
+   "sources": [
+    {
+     "name": "StockAnalysis, citing Bloomberg and Nscale: Nscale pauses work on Anthropic data center in West Virginia",
+     "url": "https://stockanalysis.com/news/nscale-pauses-anthropic-data-center-west-virginia/"
+    },
+    {
+     "name": "CoinDesk: Nscale pauses construction on $45 billion Anthropic data center",
+     "url": "https://www.coindesk.com/markets/2026/12/09/uk-s-nscale-pauses-construction-on-usd45-billion-anthropic-data-center-sending-risk-markets-lower"
+    }
+   ],
+   "tags": [
+    "business",
+    "infrastructure",
+    "Anthropic",
+    "Nvidia",
+    "funding",
+    "markets"
+   ],
+   "article": "nscale-pauses-45-billion-anthropic-monarch-campus-west-virginia-financing-q1-2027-nvidia-neocloud-warning-broadcom-50-billion-residual-value-guarantees-what-the-ai-financing-chain-says",
+   "developing": true
+  },
+  {
+   "title": "Broadcom's Q4: revenue up 97% to $35.4 billion, AI semiconductor revenue up 245% to $22.3 billion, Q1 guidance of $38.7 billion with $26 billion from AI, fiscal 2027 AI revenue guidance raised to $125 billion from $115 billion, and residual-value guarantees for two customers' compute expected to reach about $50 billion from $1.5 billion",
+   "stat": "$125B",
+   "summary": "Hock Tan said four custom XPUs for four frontier-model customers ship at volume in fiscal 2027, with at least five next-generation parts for four customers in 2028, and declined to re-confirm the $230 billion fiscal 2028 figure analysts carry. Tomahawk 6, a 100-terabit switch, is shipping in volume and Tomahawk 7 at 200 terabits comes late next year. The dividend rises 11% to $0.72 and a $20 billion buyback runs through 2027; shares rose about 0.9% premarket.",
+   "why": {
+    "finance": "Guidance up $10 billion and guarantees up $48.5 billion in the same call: the growth and the contingent exposure are the same customers.",
+    "executives": "Four frontier labs on custom silicon in 2027 means the Nvidia-only assumption in your vendor risk register is out of date.",
+    "ml": "Scale-up Ethernet at five to ten XPUs per switch arrives in the second half of 2027; cluster designs for 2028 training runs will have a non-NVLink option.",
+    "beginners": "Broadcom designs the custom AI chips that Google, Meta and others use instead of Nvidia's; its AI business more than tripled in a year."
+   },
+   "sources": [
+    {
+     "name": "Broadcom Q4 and fiscal 2026 results (SEC 8-K exhibit)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm"
+    },
+    {
+     "name": "Broadcom Q4 2026 earnings call transcript (Benzinga)",
+     "url": "https://www.benzinga.com/content/64020567/broadcom-q4-2026-earnings-call-transcript"
+    }
+   ],
+   "tags": [
+    "markets",
+    "infrastructure",
+    "business",
+    "Nvidia"
+   ]
+  },
+  {
+   "title": "The Fed raises rates a quarter point to 4–4.25% on a 12–0 vote, its second hike of 2026, says 'inflation remains elevated' and 'capital investment is robust', and projects at least two more hikes in 2027; the Nasdaq closed up 0.2% on Wednesday but futures fell 1.1% overnight as the Nvidia and Nscale disclosures landed",
+   "stat": "4–4.25%",
+   "summary": "The statement is the Fed's first hike under Chair Kevin Warsh to mention productivity growth as 'strong', a nod to the AI investment cycle it is now leaning against; the dot plot excludes Warsh's own projection and shows cuts only in 2028–29. Morgan Stanley, Barclays and UBS moved to at least two 2027 hikes. Semiconductors rallied Wednesday (SOX up 3.6%, Micron up 11% on Broadcom's read-through) while software fell, with Adobe down 5% after its 2027 forecast missed.",
+   "why": {
+    "finance": "Higher for longer against a build-out financed on floating-rate project debt: the Nscale pause is what a 25-basis-point hike looks like at the project level.",
+    "executives": "The Fed is naming AI capex as a reason rates stay high; expect that framing in every board discussion of infrastructure spend.",
+    "beginners": "The central bank raised borrowing costs again, partly because companies are investing so heavily; that makes the giant AI data centres more expensive to finance."
+   },
+   "sources": [
+    {
+     "name": "Federal Reserve: FOMC statement, December 9, 2026",
+     "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf"
+    },
+    {
+     "name": "Reuters via StreetInsider: Wall St futures drop as Nvidia warning, hawkish Fed sap sentiment",
+     "url": "https://www.streetinsider.com/Reuters/Wall+St+futures+drop+as+Nvidia+warning,+hawkish+Fed+sap+sentiment/27458876.html"
+    }
+   ],
+   "tags": [
+    "markets",
+    "infrastructure",
+    "policy"
+   ]
+  },
+  {
+   "title": "'AI attacks' hit at least 17 states' unemployment-insurance systems over six days and at least seven states take their claims portals offline, an official tells AP; the signals are spikes in claims filed for deceased people and bulk changes to claimants' e-mail and bank details, and the Labor Department has opened a criminal investigation",
+   "stat": "17 states",
+   "summary": "AP found portals down on Wednesday evening in Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin, not all confirmed as attack-related; Maryland called it a 'cybersecurity incident', Wisconsin took its site down 'to protect claimants' information'. No vendor, attacker or dollar loss has been named and 'AI attack' is not defined in the reporting; the FBI warned last weekend that hackers are using AI against government agencies.",
+   "why": {
+    "security": "Alert tonight on claims against deceased identities and on bursts of payee-detail changes, in any payout system; add step-up verification to bank changes.",
+    "executives": "Seven states chose downtime over fraud; write down your own threshold, who can pull the plug and how customers are served while it is down.",
+    "finance": "Pandemic-era UI fraud ran to tens of billions; this wave targets the same rails with faster tooling, and the December loss figures will not look like November's.",
+    "developers": "Rate-limit by identity rather than IP and log timing distributions; scripted agents cluster in ways humans do not.",
+    "beginners": "Attackers apparently using AI tools flooded state unemployment websites with fake claims and tried to redirect real payments; several states shut their sites to stop it."
+   },
+   "sources": [
+    {
+     "name": "AP via KSL: AI attacks hit at least 17 states' unemployment systems",
+     "url": "https://www.ksl.com/article/51650977/ai-attacks-hit-at-least-17-states-unemployment-systems-7-take-portals-offline-ap-source-says"
+    },
+    {
+     "name": "CBS News / AP: Suspected AI cyberattacks hit multiple state unemployment websites",
+     "url": "https://cbsnews.com/news/outages-hit-multiple-state-unemployment-websites"
+    }
+   ],
+   "tags": [
+    "security",
+    "agents",
+    "policy",
+    "data"
+   ],
+   "article": "ai-attacks-17-states-unemployment-systems-seven-portals-offline-dead-claimants-bank-changes-f5-ai-guardrails-ssrf-exploited-what-to-do",
+   "developing": true
+  },
+  {
+   "title": "F5 patches 15 flaws out of band, two exploited in the wild and added to CISA's KEV catalogue: CVE-2026-145717, an unauthenticated remote-code-execution bug in BIG-IP APM's traffic microkernel (CVSS 9.3, found by Mandiant on hacked devices), and CVE-2026-144435, an SSRF in F5 AI Guardrails and AI Red Team (CVSS 8.5) that needs admin access and a non-default private-URL setting",
+   "stat": "CVSS 9.3",
+   "summary": "The AI Guardrails and Red Team products came with F5's CalypsoAI acquisition and are sold to inspect AI traffic; the SSRF lets an authenticated admin reach internal services through a workflow setting that is off by default. F5 published indicators of compromise for the APM flaw under notification K000164431; Mandiant has not described the attackers. The remaining fixes cover AS3 credential logging, an AFM default-policy bypass and eleven NGINX bugs.",
+   "why": {
+    "security": "Patch APM first, then Guardrails; check whether the private-URL workflow setting was ever on and review admin logins since November.",
+    "developers": "An AI-traffic gateway is a reverse proxy with admin APIs; put it behind the same change control and network segmentation as any other appliance.",
+    "executives": "Second exploited flaw in an AI security product this quarter; 'AI firewall' on a vendor slide does not shrink your attack surface, it adds a device to it."
+   },
+   "sources": [
+    {
+     "name": "SecurityWeek: F5 patches exploited BIG-IP APM, AI security vulnerabilities",
+     "url": "https://www.securityweek.com/f5-patches-exploited-big-ip-apm-ai-security-vulnerabilities/"
+    }
+   ],
+   "tags": [
+    "security",
+    "infrastructure",
+    "agents"
+   ]
+  },
+  {
+   "title": "Senator Josh Hawley files the Moratorium on AI Data Centers Act, the first moratorium bill from a Republican: a one-year halt on new AI data centres and upgrades unless the project pays its full-life utility costs under a state PUC, pays 150% of market value for any eminent-domain taking, holds local hearings, discloses every subsidy and uses no NDAs",
+   "stat": "1 year",
+   "summary": "Hawley says 'American families bear the burden of high utility bills' and wants the pause to last until Congress passes a ratepayer bill of rights; the release lists no capacity threshold, no cosponsors and no committee date. It follows Senator Slotkin's broader pause plan by a week and lands as polling shows about one in nine Americans support a data centre near them and one of 47 November ballot measures went the industry's way.",
+   "why": {
+    "executives": "Treat the five conditions as the next permit checklist whether or not the bill moves; sites that already meet them are the ones that will clear.",
+    "finance": "A federal pause would hit every project without a full-life utility agreement; the ratepayer clause shifts grid-upgrade costs from the public to the project.",
+    "beginners": "A senator wants to pause new AI data centres for a year unless builders agree to pay their own power bills, compensate landowners well and drop secrecy agreements.",
+    "developers": "For anyone siting GPUs: a bipartisan moratorium caucus now exists, with different reasons: Slotkin wants state guardrails, Hawley wants rate guarantees."
+   },
+   "sources": [
+    {
+     "name": "Senator Hawley: Hawley Introduces AI Data Center Moratorium Bill",
+     "url": "https://www.hawley.senate.gov/hawley-introduces-ai-data-center-moratorium-bill-to-protect-american-families/"
+    },
+    {
+     "name": "TechCrunch: Senator Hawley introduces a data center moratorium bill, the first from a Republican",
+     "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/"
+    }
+   ],
+   "tags": [
+    "policy",
+    "regulation",
+    "infrastructure"
+   ],
+   "article": "hawley-moratorium-on-ai-data-centers-act-one-year-pause-five-conditions-150-percent-eminent-domain-no-ndas-first-republican-what-it-would-change"
+  },
+  {
+   "title": "DeepSeek reportedly plans a Shanghai STAR Market IPO at around a $250 billion valuation, with a filing by February 6 and a debut around mid-2027, nearly triple the roughly $90 billion (600 billion yuan) valuation of its October round and almost five times the $52 billion of its first outside round in June",
+   "stat": "$250B",
+   "summary": "Reuters cites two people with knowledge of the matter and says the timetable and valuation are not final; DeepSeek did not respond to a request for comment. A $250 billion listing would be the largest technology IPO in China and would come as MiniMax, Moonshot and Zhipu also move towards or complete listings, and as the US frontier labs prepare their own.",
+   "why": {
+    "finance": "Three valuation marks in six months ($52 billion, $90 billion, $250 billion) with no published revenue: the STAR Market is pricing strategic status, and the S-1 equivalent will be the first look at the economics.",
+    "executives": "A listed DeepSeek with public accounts changes the 'cheap Chinese model' story into a disclosed cost base; procurement teams will finally see what the pricing covers.",
+    "beginners": "DeepSeek, the Chinese lab whose cheap models shook the market in 2025, wants to sell shares to the public at a valuation higher than most US AI companies except OpenAI and Anthropic."
+   },
+   "sources": [
+    {
+     "name": "Reuters (via WKZO): DeepSeek weighs $250 billion IPO valuation, filing by early February, people say",
+     "url": "https://wkzo.com/2026/12/10/exclusive-deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say/"
+    },
+    {
+     "name": "StockAnalysis: DeepSeek seeks to nearly triple valuation to $250B in 2027 Shanghai IPO",
+     "url": "https://stockanalysis.com/news/deepseek-weighs-250b-ipo-valuation/"
+    }
+   ],
+   "tags": [
+    "IPO",
+    "markets",
+    "DeepSeek",
+    "geopolitics",
+    "funding"
+   ],
+   "developing": true
+  },
+  {
+   "title": "Rivian's Autonomy Day: Point to Point door-to-door supervised driving reaches early-access Autonomy+ subscribers next week with 'no geofence' and all subscribers by mid-2027 at $50 a month or $2,500 for life; the D2 driverless rideshare vehicle launches exclusively on Uber in 2028; Claude is coming to the Rivian Assistant with OpenAI's GPT-Live voice models; shares fall 7.2%",
+   "stat": "2028",
+   "summary": "Rivian's Large Driving Model is trained on nine times the sequences and four times the parameters of a year ago with 17 times the simulation volume, owners have driven more than 70 million miles hands-free, and LiDAR 'is not required for Point to Point'. Anthropic's Mike Krieger demonstrated Claude summarising Slack, checking a calendar and placing an Instacart order from the car using apps connected to the owner's Claude account, with permission and no launch date. RAP1, Rivian's chip, runs simulation on a STAR server card in under half a server GPU's time, by Rivian's figures.",
+   "why": {
+    "executives": "The dashboard is becoming an agent surface with the user's own account permissions; if your product has a car integration, another company's agent will soon be driving your API.",
+    "security": "An in-car agent with Slack, calendar and shopping access is a new path from a vehicle compromise to a corporate account; ask how scopes are granted and revoked before fleet cars get it.",
+    "ml": "Camera-first with LiDAR as an upgrade is now the default outside Waymo; the interesting number is 17x simulation, not the parameter count.",
+    "finance": "The market priced the 2028 robotaxi date, not next week's feature: down 7.2% on the day, 44% year to date.",
+    "beginners": "Rivian's cars will soon drive themselves from address to address while you watch the road, and the voice assistant will be powered by Claude."
+   },
+   "sources": [
+    {
+     "name": "Rivian: Autonomy & AI Day 2026",
+     "url": "https://rivian.com/stories/rivian-autonomy-and-ai-day-2026"
+    },
+    {
+     "name": "Unusual Whales: Rivian stock falls 7.2% as Autonomy and AI Day details driverless plans",
+     "url": "https://unusualwhales.com/news/rivian-stock-falls-autonomy-ai-day-driverless-uber-2026-12-09"
+    }
+   ],
+   "tags": [
+    "robotics",
+    "agents",
+    "adoption",
+    "Anthropic",
+    "OpenAI"
+   ],
+   "article": "rivian-autonomy-day-point-to-point-next-week-d2-driverless-uber-2028-claude-in-rivian-assistant-rap1-shares-fall-7-percent-what-it-means"
+  },
+  {
+   "title": "Google starts a phased global rollout of the Gemini agent to every Workspace Business plan and introduces 'minis': personal agents that see only what you grant, and team agents with their own name@agents.yourcompany.com address, a Workspace account and 'zero default access', rolling out over ten days; admins can opt in Claude Opus 5.5 and Sonnet 5.5 today and OpenAI models next week",
+   "stat": "10 days",
+   "summary": "Launch integrations include Jira, Microsoft 365, Salesforce, ServiceNow, Slack, SharePoint and Teams, 20-plus validated partner plugins and 300-plus MCP connectors, plus plain-language Databricks and Snowflake queries in preview; a dedicated admin console governs behaviour, data access and network egress, and every task runs in an ephemeral micro-VM. No price was published; Team Standard has a 30-day, five-seat trial. The same day Meta's Muse reached Messenger and Anthropic launched an Explore page for finding colleagues' Claude artifacts, in beta outside the EU and UK.",
+   "why": {
+    "executives": "A team mini is a new employee-shaped identity in your directory with an inbox and a seat in chats; decide who may create one and what it may touch before the rollout reaches your tenant.",
+    "security": "Google's defaults (zero access, visible badge, human owner, registry, approval checkpoints, audit) are the right ones; keep team-mini creation off until the policy exists and wire the registry into identity governance.",
+    "developers": "Internal MCP servers and plugins are about to get traffic from agents nobody provisioned; inventory them this week.",
+    "finance": "Usage-metered agents will not look like seat licences; get the meter before the trial converts.",
+    "ml": "One admin console routing to Gemini 4, Claude and OpenAI: model choice is becoming a procurement setting.",
+    "beginners": "Google's work apps now include AI helpers that can do tasks, including small 'minis' with their own e-mail address that act like junior colleagues."
+   },
+   "sources": [
+    {
+     "name": "Google Cloud (Thomas Kurian): Scaling the Gemini agent for every business",
+     "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+    },
+    {
+     "name": "Sundar Pichai: Bringing the Gemini agent to businesses everywhere",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+    },
+    {
+     "name": "TechCrunch: Claude's new Explore page",
+     "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/"
+    }
+   ],
+   "tags": [
+    "tools",
+    "agents",
+    "adoption",
+    "Google",
+    "Anthropic",
+    "Meta"
+   ],
+   "article": "google-gemini-agent-minis-workspace-business-plans-own-email-claude-opus-5-5-opt-in-meta-muse-messenger-claude-explore-what-it-teams-should-set-up"
+  },
+  {
+   "title": "MiniMax M4, a 2.74-trillion-parameter mixture-of-experts with 66 billion active parameters and a 1M context, scores 47 on Artificial Analysis's Intelligence Index at $1.74 per task: $0.80 / $3.10 / $0.05 per million tokens, but 149,000 output tokens per task with thinking locked at 'max' effort, served at a claimed 1,589 tokens a second per Huawei Ascend 950DT chip, with open weights still 'a few weeks' away",
+   "stat": "2.74T",
+   "summary": "Released December 3 by API only, M4 leads MiniMax's own open-weight comparison set on 27 of 30 tests but trails the US frontier on coding (SWE-Marathon 44.0 against 73.3 for Claude Fable 5.2) while nearly matching Opus 5.5 on OSWorld; time to first answer token averaged 85 seconds. List prices rose from M3's $0.60 / $2.40, and the cached-input rate is a 94% discount. The 950DT serving figure, which MiniMax says matches GB300-class hardware, is the company's own and untested.",
+   "why": {
+    "ml": "Measure cost per completed task, not per token: at 2.5 times the median output volume the verbosity is the bill, and nobody has published results at lower effort levels.",
+    "developers": "Anthropic-compatible endpoint at api.minimax.io/anthropic, 1M context, $0.05 cached input; a batch and agent model, not a chat model.",
+    "finance": "Chinese labs are starting to price for margin and benchmark their serving against Nvidia rather than each other.",
+    "executives": "If the Huawei throughput claim holds, the export-control premium on frontier serving inside China shrinks.",
+    "beginners": "A Chinese company released a very large model that is cheap per word but writes a lot of words, and it runs on Chinese chips."
+   },
+   "sources": [
+    {
+     "name": "MiniMax: MiniMax M4 model page",
+     "url": "https://code.minimax.io/tools/minimax-m4"
+    },
+    {
+     "name": "Artificial Analysis: MiniMax-M4 (Max)",
+     "url": "https://artificialanalysis.ai/models/minimax-m4"
+    }
+   ],
+   "tags": [
+    "models",
+    "pricing",
+    "agents",
+    "geopolitics"
+   ],
+   "article": "minimax-m4-2-74-trillion-parameters-66b-active-0-80-3-10-intelligence-index-47-1-74-per-task-huawei-950dt-weights-pending-what-to-test"
+  },
+  {
+   "title": "The FDA's AI-enabled device list reaches 1,709 entries after 95 authorisations in Q3 2026 (89 in Q2), radiology's share falls to 68% from 74%, GE HealthCare leads with 140 ahead of Siemens (106) and Philips (65), and the agency now uses 'super intelligence' in place of 'artificial intelligence' under Executive Order 14434; Valkai reaches a $1.5 billion valuation selling agents that prepare pharma trial and regulatory documents",
+   "stat": "1,709",
+   "summary": "The Imaging Wire's analysis of the quarterly update shows a steady 90–100 authorisations a quarter with the four scanner makers holding 362 clearances between them, and stand-alone AI firms such as Aidoc (35) and DeepHealth (34) as the likely targets. Valkai, nearly two years old and run by 29-year-old Vignesh Rajendran, raised an Index-led Series B of undisclosed size with Sequoia and a16z, has raised more than $250 million in total and names AbbVie and Bausch + Lomb as customers.",
+   "why": {
+    "executives": "Ninety-five clearances a quarter is a buying problem: use the list to check whether a vendor's claim is a cleared indication or a feature.",
+    "ml": "A 510(k) is a finding of substantial equivalence, not a performance guarantee; subgroup and drift reporting is still inconsistent across the list.",
+    "finance": "The vendor table is consolidation in progress; stand-alone imaging-AI companies are the targets, not the acquirers, and the money in pharma is going to paperwork agents, not discovery.",
+    "security": "Every authorised device is a network endpoint inside the PACS; match the list against your asset inventory.",
+    "beginners": "The FDA's public list of AI medical devices now has 1,709 entries, most for reading scans; the agency has started calling them 'super intelligence' devices."
+   },
+   "sources": [
+    {
+     "name": "The Imaging Wire: FDA's Super AI Update for Q3 2026",
+     "url": "https://theimagingwire.com/2026/12/09/the-fda-updated-its-list-of-regulatory-authorizations/"
+    },
+    {
+     "name": "TechCrunch: AI drug discovery startup Valkai hits $1.5B valuation",
+     "url": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/"
+    }
+   ],
+   "tags": [
+    "health",
+    "regulation",
+    "data",
+    "funding",
+    "adoption"
+   ],
+   "article": "fda-ai-device-list-1709-devices-95-in-q3-2026-radiology-68-percent-ge-140-super-intelligence-rename-valkai-1-5-billion-what-hospital-and-pharma-leaders-should-know"
+  },
+  {
+   "title": "Exa, the search engine built for AI agents, raises a $500 million Series D at a $7 billion valuation led by Menlo Ventures with TCV, Tiger Global, Evantic and Sapphire, more than tripling its $2.2 billion mark from seven months ago, with 7,000-plus customers including AWS, Cognition, Firefox, Vercel and Mercor; Magic lays off about a third of its staff, turns down a $10 billion valuation and becomes Longrun, an alignment lab",
+   "stat": "$7B",
+   "summary": "Exa co-founder Will Bryk says 'we're the first search engine for the AIs to use' and the company has built its own index and models; no revenue figure was disclosed. Magic chief executive Eric Steinberger said 'it'd be hypocritical to ask frontier companies to pause and then capitalize on that by racing to catch up with them'; Business Insider first reported the cuts, and the renamed company plans to rent out its GPU cluster and license its IP non-exclusively to fund alignment work, with the author of AI 2027 joining its board.",
+   "why": {
+    "finance": "Two signals in one day about where agent-era value sits: the retrieval layer agents call (Exa, 3.2x in seven months) and the fading option value of a sub-scale frontier lab (Magic, which could not justify $10 billion to itself).",
+    "developers": "Search-as-an-API for agents is now a $7 billion category with its own index; if you are building retrieval into an agent, the build-or-buy line just moved.",
+    "ml": "A lab with $515 million raised and a GPU cluster converting to alignment research will be hiring; it is also a reminder that 'pace the frontier' is becoming a business decision, not only a policy ask.",
+    "beginners": "One startup that helps AI agents search the web is now worth $7 billion; another gave up trying to build frontier models and will study how to keep AI safe instead."
+   },
+   "sources": [
+    {
+     "name": "Fortune: Exclusive: Exa, the search engine built for AI agents, secures $500 million Series D",
+     "url": "https://fortune.com/2026/12/09/exclusive-exa-search-engine-built-for-ai-agents-raises-500-million-series-d/"
+    },
+    {
+     "name": "Startup Fortune: Magic turns down a $10 billion valuation and lays off a third of its staff to work on AI safety",
+     "url": "https://startupfortune.com/magic-turns-down-a-10-billion-valuation-and-lays-off-a-third-of-its-staff-to-work-on-ai-safety/"
+    }
+   ],
+   "tags": [
+    "funding",
+    "agents",
+    "business",
+    "research"
+   ]
+  }
+ ]
+}

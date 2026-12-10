@@ -1,0 +1,33 @@
+{
+ "slug": "hawley-moratorium-on-ai-data-centers-act-one-year-pause-five-conditions-150-percent-eminent-domain-no-ndas-first-republican-what-it-would-change",
+ "section": "policy",
+ "published": "2026-12-10",
+ "updated": "2026-12-10",
+ "title": "Hawley's Moratorium on AI Data Centers Act: a one-year pause on new builds and upgrades unless five conditions are met, 150% of market value for eminent domain, no NDAs, and the first Republican name on a moratorium",
+ "dek": "The bill is unlikely to pass as written, but it moves the data-centre fight from state ballots to the Senate floor with a conservative sponsor, and its five conditions are a preview of what permits will cost.",
+ "stat": "1 year",
+ "tags": [
+  "policy",
+  "regulation",
+  "infrastructure",
+  "data"
+ ],
+ "sources": [
+  {
+   "name": "Senator Josh Hawley: Hawley Introduces AI Data Center Moratorium Bill to Protect American Families",
+   "url": "https://www.hawley.senate.gov/hawley-introduces-ai-data-center-moratorium-bill-to-protect-american-families/"
+  },
+  {
+   "name": "TechCrunch: Senator Hawley introduces a data center moratorium bill, the first from a Republican",
+   "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/"
+  }
+ ],
+ "why": {
+  "executives": "Read the five conditions as the next permit checklist, whether or not the bill passes: full-life utility cost recovery, 150% eminent-domain compensation, local hearings, incentive disclosure and no NDAs. Sites that already meet them will be the ones that clear.",
+  "finance": "A federal pause would hit every project without a signed utility agreement that covers its full life. Price the delay risk on 2027 capacity, and note that the ratepayer clause shifts grid-upgrade costs from the public to the project.",
+  "security": "The NDA prohibition would end the confidential pre-approval process most hyperscalers use for site selection. Expect location, power and water data for planned facilities to become public earlier.",
+  "beginners": "A moratorium is a temporary ban. This one would stop new AI data centres for a year unless the builder agrees to pay its own utility costs, compensate landowners generously, hold public hearings, disclose subsidies and drop secrecy agreements.",
+  "developers": "If you are siting a GPU cluster, note the two Senate framings: Slotkin (D) wants a pause until states set guardrails, Hawley (R) until Congress passes a ratepayer bill of rights. A bipartisan moratorium caucus now exists."
+ },
+ "body": "Senator Josh Hawley of Missouri introduced the Moratorium on AI Data Centers Act on Wednesday, December 9. His office says he is the first Senate Republican to call for a moratorium. The bill would halt construction of new AI data centres, and upgrades to existing ones, for one year unless a facility meets five requirements. 'American families bear the burden of high utility bills,' Hawley said, adding that a federal moratorium should stand 'until Congress passes a bill of rights' guaranteeing no rate increases.\n\n## The five conditions\n\n- Ratepayer protection: a state public utility commission must ensure the data centre pays its electricity, water and other utility costs for the life of the service agreement, rather than spreading them across residential customers.\n- Landowner compensation: any eminent-domain taking for a data centre, or for a transmission line that powers one, must pay 150% of fair market value.\n- Community input: hearings led by the municipality, county or state with jurisdiction.\n- Public disclosure: every financial incentive, including tax abatements and subsidies, must be published.\n- No NDAs: developers may not ask residents or stakeholders to sign non-disclosure agreements that prevent them examining a project before approval.\n\nThe press release gives no capacity threshold, so as written the moratorium applies to any 'AI data center', and it says nothing about what happens when the year ends. No cosponsors are listed. The bill text is posted as a PDF on Hawley's site.\n\n## The context\n\nThis is the second moratorium proposal in the Senate in a week. Senator Elissa Slotkin's plan, covered here on December 8, pairs a pause on data-centre build-out with a pause on frontier training and chip sales to China, and conditions the data-centre pause on states setting guardrails. Hawley's version is narrower, cost-focused and silent on model development. TechCrunch notes a University of Massachusetts Amherst poll finding about one in nine Americans support construction of these facilities near them, and that Republicans oppose local builds by nearly three to one despite favouring data centres in the abstract. Of 47 data-centre ballot measures in November, one went the industry's way.\n\nThe industry's own position is moving. Anthropic's Dario Amodei wrote on December 8 that he expects serious congressional efforts 'starting next month', and Microsoft's Brad Smith asked for binding safety law by mid-2027 the same day. Neither asked for a construction pause.\n\n## The counter-argument\n\nA one-year federal halt would freeze projects already permitted under state law, including those that have signed exactly the kind of full-cost utility agreements the bill demands, because a public utility commission certification is a process that does not yet exist in most states. The 150% compensation rule applies to transmission lines that also serve ordinary load. And the bill addresses retail power prices but not the grid capacity shortfall that drives them, which a pause does not fix. Supporters answer that a year is the price of writing rules before the next 10 gigawatts are sited.\n\n## What to watch\n\n- Whether any Democrat cosponsors: a Slotkin–Hawley vehicle would be the first bipartisan moratorium bill.\n- State PUC dockets in Virginia, Texas, Ohio and Georgia, where 'large load' tariffs already approximate condition one.\n- Hyperscaler site-selection practice: if NDAs disappear from new deals voluntarily, the bill has done its work without passing.\n- The Senate calendar: the bill has no committee date, and the session ends this month."
+}

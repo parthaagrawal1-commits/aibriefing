@@ -681,7 +681,7 @@ def dates_band(limit=6):
     ev = upcoming_events(limit=limit)
     if len(ev) < 2: return ""
     html_ = "".join(f'<a href="{esc(e["url"])}"><span class="k">{esc(short_date(e["date"]))} · {esc(_when(e["date"]))}</span>{esc(e["title"])}</a>' for e in ev)
-    return f'<div class="band" id="dates"><div class="hd"><h2>Dates to watch</h2><a href="/calendar/">Full calendar →</a></div><div class="hl">{html_}</div></div>'
+    return f'<div class="band" id="dates"><div class="hd"><h2>Dates to watch</h2><a href="/calendar/">Full calendar →</a> <a href="/calendar/dates.ics" rel="alternate" type="text/calendar" title="Subscribe in your calendar app">.ics</a></div><div class="hl">{html_}</div></div>'
 def calendar_page():
     ev = upcoming_events()
     months, cur = [], None
@@ -696,8 +696,30 @@ def calendar_page():
     tables = "".join(f'<h2>{esc(m)}</h2><div class="tscroll"><table><thead><tr><th>Date</th><th>What</th></tr></thead><tbody>{"".join(row(e) for e in es)}</tbody></table></div>' for m, es in months)
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": CALENDAR.get("title", "Dates to watch"), "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": e["title"], "url": e["url"] if e["url"].startswith("http") else ROOT + e["url"]} for i, e in enumerate(ev)]}
     body = (f'<div class="hero"><div class="kicker">Reference</div><h1>{esc(CALENDAR.get("title", "Dates to watch"))}</h1><p class="lede">{esc(CALENDAR.get("intro", ""))}</p></div>'
-            f'{tables or "<p class=meta>No upcoming dated events.</p>"}<p class="meta">Scheduled price changes come from the <a href="/trackers/api-pricing/#calendar">pricing tracker</a>; editorial dates are added when we report them and are removed once they pass.</p>{newsletter_box()}')
+            f'{tables or "<p class=meta>No upcoming dated events.</p>"}<p class="meta">Scheduled price changes come from the <a href="/trackers/api-pricing/#calendar">pricing tracker</a>; editorial dates are added when we report them and are removed once they pass. <a href="/calendar/dates.ics" rel="alternate" type="text/calendar">Subscribe to this calendar (.ics)</a> in Google Calendar, Outlook or Apple Calendar; it refreshes with every edition.</p>{newsletter_box()}')
     return layout(title="AI dates to watch: hearings, deadlines, price changes | AI Briefing", desc="Upcoming dated AI events with a published date: congressional hearings, regulatory deadlines, product shutdowns, launch windows and scheduled API price changes, each linked to the story.", path="/calendar/", body=body, section="trackers", jsonld=[breadcrumbs([("Trackers", "/trackers/"), ("Dates to watch", "/calendar/")]), ld])
+
+def calendar_ics():
+    """iCalendar feed of upcoming dated events (/calendar/dates.ics): one all-day VEVENT per event, so readers can subscribe in Google Calendar, Outlook or Apple Calendar."""
+    def ical_esc(t): return str(t).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    def fold(line):
+        out, b = [], line.encode("utf-8")
+        while len(b) > 73:
+            cut = 73
+            while cut > 0 and (b[cut] & 0xC0) == 0x80: cut -= 1
+            out.append(b[:cut].decode("utf-8")); b = b" " + b[cut:]
+        out.append(b.decode("utf-8")); return "\r\n".join(out)
+    stamp = TODAY.replace("-", "") + "T000000Z"
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AI Briefing//Dates to watch//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:AI Briefing: dates to watch", "X-WR-CALDESC:Upcoming dated AI events: hearings\\, deadlines\\, shutdowns\\, launch windows and scheduled API price changes\\, each linked to the story.", "X-PUBLISHED-TTL:PT12H", "REFRESH-INTERVAL;VALUE=DURATION:PT12H"]
+    for e in upcoming_events():
+        d = datetime.date.fromisoformat(e["date"]); url = e["url"] if e["url"].startswith("http") else ROOT + e["url"]
+        uid = re.sub(r"[^a-z0-9]+", "-", (e["date"] + "-" + e["title"]).lower()).strip("-")[:120] + "@aibriefing.io"
+        beat = e.get("beat", ""); cat = SEC[beat][1] if beat in SEC else "AI"
+        desc = f'{e["title"]}\n\nSource: {e.get("source", "")}\n{url}'
+        for l in ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d.strftime('%Y%m%d')}", f"DTEND;VALUE=DATE:{(d + datetime.timedelta(days=1)).strftime('%Y%m%d')}", f"SUMMARY:{ical_esc(e['title'])}", f"DESCRIPTION:{ical_esc(desc)}", f"URL:{url}", f"CATEGORIES:{ical_esc(cat)}", "TRANSP:TRANSPARENT", "END:VEVENT"]:
+            lines.append(fold(l))
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(fold(l) for l in lines) + "\r\n"
 
 def trackers_index():
     tiles = "".join(f'<a class="card tile" href="/trackers/{k}/"><h3>{esc(t["title"])}</h3><p>{esc(t["intro"])}</p><p class="meta" style="margin-top:8px">Updated {esc(t["updated"])}</p></a>' for k, t in sorted(TRACKERS.items()))
@@ -1185,6 +1207,7 @@ ErrorDocument 404 /404.html
 AddDefaultCharset UTF-8
 AddType image/webp .webp
 AddType application/manifest+json .webmanifest
+AddType text/calendar .ics
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
@@ -1279,7 +1302,7 @@ def main():
     pages["/for/"] = for_index()
     for k in AUD: pages[f"/for/{k}/"] = hub_page(k, briefs, explainers); write(f"for/{k}/feed.xml", audience_feed(k, briefs, articles))
     pages["/trackers/"] = trackers_index()
-    pages["/calendar/"] = calendar_page()
+    pages["/calendar/"] = calendar_page(); write("calendar/dates.ics", calendar_ics())
     if "api-pricing" in TRACKERS: pages["/trackers/api-pricing/"] = tracker_pricing(TRACKERS["api-pricing"])
     if "models" in TRACKERS: pages["/trackers/models/"] = tracker_models(TRACKERS["models"])
     for k, t in TRACKERS.items(): write(f"trackers/{k}.json", json.dumps({"source": ROOT + f"/trackers/{k}/", "license": "CC BY 4.0", **t}, ensure_ascii=False, indent=1))

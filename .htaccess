@@ -10,6 +10,7 @@ ErrorDocument 404 /404.html
 AddDefaultCharset UTF-8
 AddType image/webp .webp
 AddType application/manifest+json .webmanifest
+AddType text/calendar .ics
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"

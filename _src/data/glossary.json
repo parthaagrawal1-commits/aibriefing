@@ -1705,5 +1705,54 @@
    "Benchmark",
    "Cost per task"
   ]
+ },
+ {
+  "term": "Residual value guarantee",
+  "short": "A promise, usually by an equipment vendor, that leased hardware will be worth at least a floor value at the end of the lease; the guarantor pays the shortfall.",
+  "long": "Lenders financing AI data centres worry that GPUs and custom accelerators lose value quickly. A residual value guarantee from the chip vendor gives the lender a floor, which lets the operator borrow more cheaply. The guarantor discloses the maximum exposure as a contingent liability; Broadcom said on December 9, 2026 that its exposure under two such agreements would rise from $1.5 billion to about $50 billion by the end of fiscal 2027, with the expected payment 'de minimis'.",
+  "related": [
+   "Special purpose entity (AI financing)",
+   "Purchase commitments",
+   "Neocloud"
+  ]
+ },
+ {
+  "term": "Take-or-pay contract",
+  "short": "A supply agreement in which the buyer pays for a fixed quantity whether or not it uses it; the standard form of a multi-year compute contract between a model lab and a cloud.",
+  "long": "Take-or-pay terms let the operator borrow against the contract because the revenue is committed. They typically carry an exit right if the supplier delivers late, which is why a construction pause at the operator can put the contract itself at risk. Anthropic's six-year, $45 billion agreement with Nscale is reported to include such an exit.",
+  "related": [
+   "Residual value guarantee",
+   "Neocloud",
+   "Purchase commitments"
+  ]
+ },
+ {
+  "term": "Non-reliance statement (Item 4.02)",
+  "short": "A company's formal notice that previously issued financial statements or a prior conclusion about internal controls should no longer be relied upon.",
+  "long": "Nvidia's December 9, 2026 10-Q said management's earlier conclusion that its internal controls were effective 'should no longer be relied upon', after disclosing material weaknesses tied to tone at the top. A non-reliance statement about controls is distinct from a restatement of the numbers; Nvidia's reported revenue and profit were unchanged.",
+  "related": [
+   "Material weakness (internal control)",
+   "Controlled company"
+  ]
+ },
+ {
+  "term": "Team agent identity",
+  "short": "A directory account issued to an AI agent rather than a person, with its own e-mail address, storage and audit trail, so that access can be granted, reviewed and revoked like an employee's.",
+  "long": "Google's team 'minis' (December 9, 2026) receive an address of the form name@agents.company.com, a Workspace account and zero default access to private mail, chats or files; OpenAI's Dots have their own e-mail via Dotmail. Treating agents as identities moves them inside existing identity governance: least-privilege scopes, a named human owner, approval checkpoints and a registry. It also creates a new identity class that DLP and e-mail policy must cover.",
+  "related": [
+   "Non-human identity",
+   "Agent harness",
+   "Model Context Protocol (MCP)"
+  ]
+ },
+ {
+  "term": "Point-to-point driving",
+  "short": "A supervised driver-assistance mode in which the car navigates from one address to another, including turns, junctions and parking, while the driver remains responsible and attentive.",
+  "long": "Distinct from hands-free highway assistance (lane-keeping on mapped roads) and from driverless operation (no human responsible). Tesla's supervised Full Self-Driving and, from December 2026, Rivian's Point to Point for Autonomy+ subscribers are retail examples; Rivian says its version has no geofence and does not require LiDAR. Regulators treat it as Level 2 driver assistance.",
+  "related": [
+   "Vision-language-action (VLA) model",
+   "Teleoperation",
+   "Sim-to-real gap"
+  ]
  }
 ]

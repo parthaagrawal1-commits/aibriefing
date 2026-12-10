@@ -1,0 +1,41 @@
+{
+ "slug": "google-gemini-agent-minis-workspace-business-plans-own-email-claude-opus-5-5-opt-in-meta-muse-messenger-claude-explore-what-it-teams-should-set-up",
+ "section": "tools",
+ "published": "2026-12-10",
+ "updated": "2026-12-10",
+ "title": "Google puts the Gemini agent and 'minis' into every Workspace Business plan: team agents with their own @agents address and zero default access, Claude Opus 5.5 as an admin opt-in, OpenAI models next week; Meta's Muse reaches Messenger and Claude gets an Explore page",
+ "dek": "Three companies shipped agent distribution on one day. Google's is the one that lands in corporate admin consoles, so it is the one IT teams need a policy for before the ten-day rollout finishes.",
+ "stat": "10 days",
+ "tags": [
+  "tools",
+  "agents",
+  "adoption",
+  "Google",
+  "Anthropic",
+  "Meta",
+  "OpenAI"
+ ],
+ "sources": [
+  {
+   "name": "Google Cloud blog (Thomas Kurian): Scaling the Gemini agent for every business",
+   "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+  },
+  {
+   "name": "Sundar Pichai: Bringing the Gemini agent to businesses everywhere",
+   "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+  },
+  {
+   "name": "TechCrunch: Claude's new Explore page will let you find artifacts created by your colleagues",
+   "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/"
+  }
+ ],
+ "why": {
+  "executives": "A team mini is a new employee-shaped identity in your directory with an inbox, a Drive and a seat in chats. Decide who may create one, who owns it, and what it may touch before the rollout reaches your tenant.",
+  "security": "Google's defaults are the right ones: zero default access, a visible badge, a named human owner, a registry, approval checkpoints and audit. Confirm team-mini creation is off for your org until the policy is written, and connect the registry to your identity governance.",
+  "developers": "Minis plug into Jira, GitHub, Salesforce, ServiceNow, Slack, Teams and SharePoint, with 300-plus MCP connectors and 20 validated partner plugins at launch. If you maintain an internal MCP server, it is about to get traffic from agents you did not provision.",
+  "finance": "No price was published. Team Standard carries a 30-day trial for five seats; Team Premium offers five times the usage. Usage-metered agents are a new line item that will not look like seat licences; ask for the meter before the trial ends.",
+  "ml": "Admins can route the agent to Gemini 4 Neon, Argon or Hydrogen, or opt in Claude Opus 5.5 and Sonnet 5.5, with OpenAI models in preview next week. One console, three closed frontier vendors: model choice is becoming a procurement setting rather than an engineering decision.",
+  "beginners": "Google's work apps now include an AI helper that can do tasks, and small 'minis' that act like junior colleagues with their own email address. Meta's assistant arrived in Messenger, and Claude added a page for finding things colleagues made."
+ },
+ "body": "Google began a phased global rollout of its Gemini agent for business on December 9 and introduced 'minis', smaller agents that work alongside people in Workspace. Meta brought its Muse assistant to Messenger the same day, and Anthropic launched an Explore page where colleagues can find and adapt each other's Claude artifacts. Each is a distribution move; Google's is the one that changes an organisation's identity directory.\n\n## What Google shipped\n\nThe Gemini agent, introduced in October, is now built into Workspace Business plans with 'no separate deployment or add-on required', first for new self-service customers on Business Starter, Standard and Plus, and then for existing Business and Enterprise accounts 'over the coming weeks'. Inside Gmail's AI Inbox it drafts replies, pulls data into Sheets and coordinates schedules with permission; in Chat it answers @mentions; in Docs a team mini proposes edits as comments. Launch integrations include Jira, Microsoft 365, Salesforce, ServiceNow, Slack, SharePoint and Teams, 20-plus partner plugins and 300-plus MCP connectors, plus Databricks and Snowflake queries in preview; scheduled jobs keep running after the laptop closes.\n\nMinis come in two kinds. A personal mini extends your own agent, uses only the data you grant and talks only to you. A team mini gets 'its own verified corporate identity with zero default access to private emails, chats, or files', an address of the form name@agents.yourcompany.com and a Workspace account, and sees only what is shared with it. Both carry a visible agent badge, a human owner, a live registry, least-privilege access, approval checkpoints before sensitive actions and full auditing. Thomas Kurian says minis roll out 'over the next 10 days'. Logitech's chief AI officer Eric Porres describes giving 'each agent its own inbox and a seat in team chats'.\n\n## Models and controls\n\nThe agent is optimised for Gemini 4 Neon with routing to Argon and Hydrogen, and administrators 'can opt in to Anthropic Claude Opus 5.5 and Claude Sonnet 5.5 on Google Cloud today'; OpenAI models arrive in preview next week. Sundar Pichai's framing: once live, Google Cloud will be 'the only hyperscaler to offer the three leading closed source frontier models' in one platform. A dedicated admin console governs 'agent behavior, data access, compliance, and network egress', and admins can block any agent, owner, connector, skill or plugin and monitor spend in real time. Identity integrates with Cloud Identity, Entra ID and Okta; each task runs in an ephemeral micro-VM; customer data is not used for training, Google says. No per-seat or per-token price was published; Team Standard has a 30-day, five-seat trial and Team Premium 'five times more usage'. Residency controls for regulated industries come in early 2027.\n\n## Meta and Anthropic\n\nMuse, past 10 million users in October with shopping as the top activity, is now in Messenger after WhatsApp and Instagram DMs; Meta is building to serve 'more than a billion people'. Anthropic's Explore page at claude.ai/explore lets users tick 'Show on Explore' when publishing an artifact so colleagues can find and customise it, lets admins feature artifacts, and is in beta on web and desktop everywhere except the EU and UK.\n\n## The counter-argument\n\nGoogle's and 9to5Google's accounts disagree on whether personal or team minis arrive first, the price is unpublished, and the 'zero default access' promise depends on admins keeping creation off until they have a policy. OpenAI's Dots already give ChatGPT users agents with their own email; Google is matching, not leading. And a mini that proposes Docs edits is a long way from the 'universal agent for work' in the launch copy.\n\n## What to set up\n\n- Check the Workspace admin console this week for team-mini creation and set it to off until an owner, scope and review cadence are defined.\n- Treat @agents.yourcompany.com as a new identity class in your IAM and DLP rules; decide whether agents may e-mail external domains.\n- Pick the model policy deliberately: Gemini-only, or Claude and OpenAI opt-ins with their own data terms.\n- Inventory internal MCP servers and plugins before agents start calling them.\n- Set a usage alert before the trial converts; there is no price list to budget against yet."
+}
