@@ -1,0 +1,38 @@
+{
+ "slug": "humanoid-shipments-16000-q3-38000-year-agibot-28-8-percent-unitree-26-1-amd-buys-robotec-ai-burro-30-million-830-robots-what-the-physical-ai-week-says",
+ "section": "robotics",
+ "published": "2026-12-11",
+ "updated": "2026-12-11",
+ "title": "Humanoid shipments pass 16,000 in Q3 and 38,000 for the year: AgiBot 28.8%, Unitree 26.1%, UBTech 19.8%; AMD buys Robotec.ai for simulation and Burro raises $30 million with 830 outdoor robots deployed",
+ "dek": "The volume is Chinese and service-led, the chip vendors are buying the simulation layer, and the one company publishing payback numbers makes farm robots, not humanoids.",
+ "stat": "16,000",
+ "tags": [
+  "robotics",
+  "M&A",
+  "funding",
+  "adoption",
+  "geopolitics"
+ ],
+ "sources": [
+  {
+   "name": "Counterpoint Research: Global humanoid robot shipments top 16,000 units in Q3 2026 as service deployments scale",
+   "url": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service"
+  },
+  {
+   "name": "AMD: AMD acquires Robotec.ai to advance physical AI and robotics simulation",
+   "url": "https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/"
+  },
+  {
+   "name": "AgFunderNews: Burro raises $30m to scale Swiss army knife of ag robotics",
+   "url": "https://agfundernews.com/burro-raises-30m-to-scale-swiss-army-knife-of-ag-robotics-a-great-robot-blends-into-the-background"
+  }
+ ],
+ "why": {
+  "executives": "If your 2027 humanoid pilot is with a US vendor, its pricing is being set by Chinese competitors shipping four to five thousand units a quarter into shops, venues and guide roles. Ask the vendor for its own quarterly shipments, and for the application it has actually deployed at scale.",
+  "ml": "AMD buying a simulation company, after Nvidia's GR00T and Isaac push, says the chip vendors think the sim-to-real pipeline is the moat. Expect ROCm-native digital-twin and hardware-in-the-loop tooling, and plan for a second platform option in robot training.",
+  "finance": "Counterpoint's August forecast of 50,000 units for 2026 needs about 12,000 in Q4; the quarterly run rate says it will be close. Burro's disclosed economics (40% of customers at payback inside a year, 70% dealer sales, 36–48 month financing) are the kind of numbers humanoid vendors have not yet published, and are why outdoor autonomy raises at sane valuations.",
+  "security": "China's export licensing for legged robots takes effect December 29 and the Pentagon lists Unitree as a military company; a humanoid fleet from the top two vendors by share now carries procurement and telemetry questions a forklift does not.",
+  "beginners": "More than 16,000 human-shaped robots shipped in three months, mostly from Chinese companies and mostly to shops, theme parks and venues rather than factories. AMD bought a company that tests robots in simulation, and a Philadelphia farm-robot maker raised $30 million."
+ },
+ "body": "Counterpoint Research's Q3 tally, published December 3 and picked up this week, puts global humanoid shipments above 16,000 units for the quarter and past 38,000 for the first nine months of 2026. AgiBot leads with 28.8%, Unitree follows at 26.1%, UBTech is third at 19.8%, Booster Robotics fourth at 5.3% and Galbot fifth at 5.0%. The top five hold 85%, almost exactly their 86% in the first half. The change inside the table is UBTech, which climbed from fourth on its U1 service units and Walker S factory robots, and has raised 2026 shipment guidance to 5,000.\n\n## Where the robots go\n\nCounterpoint's one-line explanation is that 'service and guidance deployments supplied most of the incremental volume'. AgiBot's G-series is going into a theme-park deployment projected to reach about 1,000 units by year-end, into 100 retail stores and into the Guangzhou Metro; Galbot is building a retail format and a pharmacy collaboration with Meituan; Unitree's volume is the G1. The factory story, Walker S units in automotive and electronics plants, is real but smaller. Two caveats from Humanoids Daily apply: Counterpoint does not define 'humanoid' or 'shipment', and AgiBot's total includes wheeled models. On a 16,000 floor the implied units are roughly 4,600 for AgiBot, 4,200 for Unitree and 3,200 for UBTech, which are the magnitudes US vendors are measured against.\n\n## The simulation layer changes hands\n\nAMD announced on December 7 that it has acquired Robotec.ai, a Warsaw company whose stack connects open-source and commercial simulation tools across digital twins, physics-based simulation and hardware-in-the-loop testing. Terms, headcount and customers were not disclosed. The buyer is AMD's Adaptive and Embedded Computing Group, and the company says it remains committed to an open robotics and simulation ecosystem. The strategic logic is plain: Nvidia's robotics position rests on Isaac Sim and GR00T as much as on GPUs, and a chip vendor without a simulation story has no path into the training pipeline. Japan's physical-AI strategy, reported the same day with a target of 10 million robots deployed by 2040, is the demand signal both vendors are chasing.\n\n## The company with numbers\n\nBurro, the Philadelphia maker of outdoor autonomous carrier robots, closed a $30 million Series C co-led by Capri Ventures and Catalyst Investors, with Capagro, Voyager Capital and AT&T Ventures, taking total funding to $63 million. It has more than 830 robots in 17 countries and over a million autonomous hours, about two-thirds in agriculture for customers including Driscoll's and Costa Group; around 250 are in Australia. The money funds a plant in Aston, Pennsylvania opening in January, a dealer network and a European entry over 12–18 months. The disclosed economics are the useful part: about 40% of customers reach payback within a year and most within two, 70% of sales go through dealers, a 36–48-month financing programme is planned and a recurring software fee applies.\n\n## The counter-argument\n\nShipments are not deployments that earn money. A theme park buying a thousand robots to greet visitors is a marketing budget, and the application mix Counterpoint reported in H1 (a third entertainment, a quarter research and data collection) has not obviously changed. AgiBot's Hong Kong listing and Unitree's August STAR Market debut give both companies reasons to ship ahead of demand. And no humanoid vendor has published a payback period; Burro has.\n\n## What to watch\n\n- Q4 shipments against the 50,000 full-year forecast, due in late January.\n- Whether AMD ships a ROCm-native simulation release or keeps Robotec.ai's tooling vendor-neutral.\n- China's legged-robot export licences from December 29 and any first refusals.\n- UBTech's delivery against 5,000 and the Walker S3's first factory customers.\n- A humanoid vendor publishing a payback period; the first to do so sets the benchmark for the rest."
+}

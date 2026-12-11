@@ -10,62 +10,10 @@ X-WR-CALDESC:Upcoming dated AI events: hearings\, deadlines\, shutdowns\,
 X-PUBLISHED-TTL:PT12H
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 BEGIN:VEVENT
-UID:2026-12-10-federal-reserve-rate-decision-markets-price-a-hike@aibrief
- 
- ing.io
-DTSTAMP:20261210T000000Z
-DTSTART;VALUE=DATE:20261210
-DTEND;VALUE=DATE:20261211
-SUMMARY:Federal Reserve rate decision (markets price a hike)
-DESCRIPTION:Federal Reserve rate decision (markets price a hike)\n\nSourc
- 
- e: AP\, Reuters\nhttps://aibriefing.io/markets/tesla-spacex-merger-ta
- lks
- -terminated-valuation-tesla-10-percent-nvidia-5-7-percent-anthropi
- c-8-pe
- rcent-nasdaq-1-5-percent-what-investors-should-watch/
-URL:https://aibriefing.io/markets/tesla-spacex-merger-talks-terminated-va
- 
- luation-tesla-10-percent-nvidia-5-7-percent-anthropic-8-percent-nasda
- q-1
- -5-percent-what-investors-should-watch/
-CATEGORIES:Finance & markets
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-10-jensen-huang-appears-before-the-house-intelligence-committ
- 
- ee-closed-session-his-third-hearing-in-two-weeks@aibriefing.io
-DTSTAMP:20261210T000000Z
-DTSTART;VALUE=DATE:20261210
-DTEND;VALUE=DATE:20261211
-SUMMARY:Jensen Huang appears before the House Intelligence Committee (clo
- 
- sed session)\, his third hearing in two weeks
-DESCRIPTION:Jensen Huang appears before the House Intelligence Committee 
- 
- (closed session)\, his third hearing in two weeks\n\nSource: Fortune 
- / S
- tockAnalysis\, Dec 9\nhttps://aibriefing.io/markets/nvidia-10-q-se
- c-doj-
- commerce-probes-grand-jury-subpoena-material-fines-taiwan-custo
- mer-eight
- -lawsuits-huang-1-dollar-salary-189-million-forfeited-what-i
- nvestors-sho
- uld-read/
-URL:https://aibriefing.io/markets/nvidia-10-q-sec-doj-commerce-probes-gra
- 
- nd-jury-subpoena-material-fines-taiwan-customer-eight-lawsuits-huang-
- 1-d
- ollar-salary-189-million-forfeited-what-investors-should-read/
-CATEGORIES:Finance & markets
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-11-anything-disables-its-ai-app-builder-editor-hosting-ends-j
  
  an-4-data-deleted-after-mar-4@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Anything disables its AI app-builder editor (hosting ends Jan 4\,
@@ -92,7 +40,7 @@ BEGIN:VEVENT
 UID:2026-12-11-openai-retires-gpt-5-gpt-5-mini-gpt-5-nano-gpt-5-pro-o3-an
  
  d-o3-pro-api-snapshots-replacements-gpt-6-1-sol-gpt@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:OpenAI retires gpt-5\, gpt-5-mini\, gpt-5-nano\, gpt-5-pro\, o3 a
@@ -115,7 +63,7 @@ BEGIN:VEVENT
 UID:2026-12-11-sabcs-poster-spotlight-caris-hedge-m3t-blinded-validation-
  
  in-2-881-rxponder-patients@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:SABCS poster spotlight: Caris HEDGE-M3T blinded validation in 2\,
@@ -142,7 +90,7 @@ BEGIN:VEVENT
 UID:2026-12-12-arc-prize-event-at-neurips-atlanta-arc-agi-4-targeted-for-
  
  q1-2027@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:ARC Prize event at NeurIPS\, Atlanta\; ARC-AGI-4 targeted for Q1 
@@ -158,10 +106,33 @@ CATEGORIES:Models & research
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-12-cisa-kev-deadline-for-federal-agencies-to-patch-cve-2026-1
+ 
+ 45717-f5-big-ip-apm-rce-cve-2026-52910-linux-kernel@aibriefing.io
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:CISA KEV deadline for federal agencies to patch CVE-2026-145717 (
+ 
+ F5 BIG-IP APM RCE)\; CVE-2026-52910 (Linux kernel) due the same day u
+ nde
+ r BOD 26-04
+DESCRIPTION:CISA KEV deadline for federal agencies to patch CVE-2026-1457
+ 
+ 17 (F5 BIG-IP APM RCE)\; CVE-2026-52910 (Linux kernel) due the same d
+ ay 
+ under BOD 26-04\n\nSource: CISA via THN and SecurityWeek\, Dec 10\
+ nhttps
+ ://aibriefing.io/brief/2026-12-11/
+URL:https://aibriefing.io/brief/2026-12-11/
+CATEGORIES:Security
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-12-fortra-s-target-for-every-cobalt-strike-customer-to-hold-a
  
  -4-13-1-licence-key-end-of-this-week@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Fortra's target for every Cobalt Strike customer to hold a 4.13.1
@@ -188,7 +159,7 @@ BEGIN:VEVENT
 UID:2026-12-15-free-access-to-meta-s-muse-ember-1-1-on-the-meta-model-api
  
  -ends-0-07-0-35-rate-applies-from-dec-16@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Free access to Meta's Muse Ember 1.1 on the Meta Model API ends\;
@@ -215,7 +186,7 @@ BEGIN:VEVENT
 UID:2026-12-15-kaggle-hackathon-for-google-deepmind-s-humanity-s-first-ex
  
  am-closes@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Kaggle hackathon for Google DeepMind's Humanity's First Exam clos
@@ -234,7 +205,7 @@ BEGIN:VEVENT
 UID:2026-12-15-openai-restricts-self-serve-fine-tuning-job-creation-moved
  
  -up-from-january-6-2027@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:OpenAI restricts self-serve fine-tuning job creation (moved up fr
@@ -253,7 +224,7 @@ BEGIN:VEVENT
 UID:2026-12-17-commerce-secretary-lutnick-s-senate-interview-on-ai-chip-e
  
  xport-controls@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Commerce Secretary Lutnick's Senate interview on AI chip export c
@@ -272,7 +243,7 @@ BEGIN:VEVENT
 UID:2026-12-19-google-s-ten-day-rollout-window-for-personal-and-team-mini
  
  s-in-workspace-ends@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Google's ten-day rollout window for personal and team minis in Wo
@@ -296,10 +267,29 @@ CATEGORIES:Developer tools
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-23-cisa-kev-deadline-for-cve-2026-144435-f5-ai-guardrails-ai-
+ 
+ red-team-ssrf@aibriefing.io
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:CISA KEV deadline for CVE-2026-144435 (F5 AI Guardrails / AI Red 
+ 
+ Team SSRF)
+DESCRIPTION:CISA KEV deadline for CVE-2026-144435 (F5 AI Guardrails / AI 
+ 
+ Red Team SSRF)\n\nSource: CISA via THN\, Dec 10\nhttps://aibriefing.i
+ o/b
+ rief/2026-12-11/
+URL:https://aibriefing.io/brief/2026-12-11/
+CATEGORIES:Security
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-29-china-s-announcement-no-63-takes-effect-export-licences-re
  
  quired-for-controlled-legged-robots-200-n-m-joint-m@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:China's Announcement No. 63 takes effect: export licences require
@@ -328,7 +318,7 @@ BEGIN:VEVENT
 UID:2026-12-31-introductory-pricing-for-gemini-3-6-3-7-3-8-flash-ends-1-5
  
  0-7-50-from-jan-1-2027@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Introductory pricing for Gemini 3.6 / 3.7 / 3.8 Flash ends\; $1.5
@@ -347,7 +337,7 @@ BEGIN:VEVENT
 UID:2026-12-31-rocket-platform-shuts-down-accounts-projects-and-hosted-si
  
  tes-go-offline@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Rocket platform shuts down: accounts\, projects and hosted sites 
@@ -372,7 +362,7 @@ BEGIN:VEVENT
 UID:2027-01-01-anthropic-s-delayed-pretraining-of-its-next-frontier-model
  
  -is-due-to-start-pushed-from-november-may-be-extend@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Anthropic's delayed pretraining of its next frontier model is due
@@ -397,7 +387,7 @@ BEGIN:VEVENT
 UID:2027-01-01-google-gemini-3-6-3-7-3-8-flash-0-75-3-75-0-075-introducto
  
  ry-1-50-7-50-0-15@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Google Gemini 3.6 / 3.7 / 3.8 Flash: $0.75 / $3.75 / $0.075 (intr
@@ -416,7 +406,7 @@ BEGIN:VEVENT
 UID:2027-01-01-google-gemini-3-8-3-7-3-6-flash-0-75-3-75-0-075-1-50-7-50-
  
  0-15@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Google Gemini 3.8 / 3.7 / 3.6 Flash: $0.75 / $3.75 / $0.075 → $
@@ -435,7 +425,7 @@ BEGIN:VEVENT
 UID:2027-01-01-google-gemini-robotics-er-2-preview-1-5-0-10-2-10-0-20@aib
  
  riefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Google Gemini Robotics ER 2 (preview): $1 / $5 / $0.10 → $2 / $
@@ -454,7 +444,7 @@ BEGIN:VEVENT
 UID:2027-01-01-openai-gpt-6-rosalind-gpt-6-astra-for-law-gpt-6-2-astra-fo
  
  r-law-promo-10-50-8-40-to-be-announced@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:OpenAI GPT-6 Rosalind\, GPT-6 Astra for Law\, GPT-6.2 Astra for L
@@ -474,7 +464,7 @@ BEGIN:VEVENT
 UID:2027-01-04-anything-and-skydive-hosting-ends-published-apps-go-offlin
  
  e@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Anything and Skydive hosting ends\; published apps go offline
@@ -497,7 +487,7 @@ BEGIN:VEVENT
 UID:2027-01-04-canada-s-ai-compute-access-fund-call-for-health-and-life-s
  
  ciences-proposals-closes-80-cost-share-for-sovereig@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Canada's AI Compute Access Fund call for health and life-sciences
@@ -520,7 +510,7 @@ BEGIN:VEVENT
 UID:2027-01-12-google-gemini-4-neon-cache-write-n-a-3-75-per-1m-tokens@ai
  
  briefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Google Gemini 4 Neon (cache write): n/a → $3.75 per 1M tokens
@@ -534,10 +524,29 @@ CATEGORIES:Developer tools
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-12-google-vertex-ai-cache-write-charges-take-effect-for-gemin
+ 
+ i-4-neon-neon-cyber-and-hydrogen@aibriefing.io
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Google Vertex AI cache-write charges take effect for Gemini 4 Neo
+ 
+ n\, Neon Cyber and Hydrogen
+DESCRIPTION:Google Vertex AI cache-write charges take effect for Gemini 4
+ 
+  Neon\, Neon Cyber and Hydrogen\n\nSource: Vertex AI pricing page\, r
+ e-r
+ ead Dec 11\nhttps://aibriefing.io/trackers/api-pricing/
+URL:https://aibriefing.io/trackers/api-pricing/
+CATEGORIES:Developer tools
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-14-openai-retires-gpt-4o-2024-08-06-2024-11-20-gpt-4o-mini-gp
  
  t-4-1-and-gpt-4-1-mini-api-snapshots@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:OpenAI retires gpt-4o (2024-08-06\, 2024-11-20)\, gpt-4o-mini\, g
@@ -556,7 +565,7 @@ BEGIN:VEVENT
 UID:2027-01-25-google-kaggle-five-day-ai-evaluation-intensive-jan-25-29-f
  
  ree@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:Google / Kaggle five-day AI Evaluation Intensive (Jan 25–29\, f
@@ -571,10 +580,37 @@ CATEGORIES:Developer tools
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-31-senator-warner-s-target-for-jensen-huang-to-return-for-pub
+ 
+ lic-testimony-on-chip-diversion-january@aibriefing.io
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Senator Warner's target for Jensen Huang to return for public tes
+ 
+ timony on chip diversion (January)
+DESCRIPTION:Senator Warner's target for Jensen Huang to return for public
+ 
+  testimony on chip diversion (January)\n\nSource: TechCrunch\, Dec 10
+ \nh
+ ttps://aibriefing.io/policy/nvidia-end-to-end-compliance-model-kee
+ ps-own
+ ership-of-systems-end-user-disclosure-physical-inspection-stock
+ -125-57-h
+ uang-bump-gone-what-it-changes/
+URL:https://aibriefing.io/policy/nvidia-end-to-end-compliance-model-keeps
+ 
+ -ownership-of-systems-end-user-disclosure-physical-inspection-stock-1
+ 25-
+ 57-huang-bump-gone-what-it-changes/
+CATEGORIES:Policy & regulation
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-01-google-workspace-rest-deadline-for-mcp-migration@aibriefin
  
  g.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Google Workspace REST deadline for MCP migration
@@ -590,10 +626,37 @@ CATEGORIES:Developer tools
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-03-fsmb-public-comment-deadline-on-draft-recommendations-for-
+ 
+ regulating-autonomous-clinical-ai-as-the-practice-o@aibriefing.io
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:FSMB public-comment deadline on draft recommendations for regulat
+ 
+ ing autonomous clinical AI as the practice of medicine
+DESCRIPTION:FSMB public-comment deadline on draft recommendations for reg
+ 
+ ulating autonomous clinical AI as the practice of medicine\n\nSource:
+  FS
+ MB\, Dec 8\nhttps://aibriefing.io/health/fsmb-draft-autonomous-cli
+ nical-
+ ai-practice-of-medicine-national-registry-comments-february-3-2
+ 027-labco
+ rp-chatgpt-health-what-hospital-leaders-should-do/
+URL:https://aibriefing.io/health/fsmb-draft-autonomous-clinical-ai-practi
+ 
+ ce-of-medicine-national-registry-comments-february-3-2027-labcorp-cha
+ tgp
+ t-health-what-hospital-leaders-should-do/
+CATEGORIES:Health & medicine
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-06-deepseek-s-reported-target-date-to-file-for-a-shanghai-sta
  
  r-market-ipo-at-about-250-billion@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:DeepSeek's reported target date to file for a Shanghai STAR Marke
@@ -612,7 +675,7 @@ BEGIN:VEVENT
 UID:2027-03-01-openai-gpt-6-2-astra-and-sol-ultrafast-tier-3x-standard-6x
  
  -standard@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:OpenAI GPT-6.2 Astra and Sol (Ultrafast tier): 3x standard → 6x
@@ -631,7 +694,7 @@ BEGIN:VEVENT
 UID:2027-03-04-anything-deletes-exported-or-not-code-databases-and-assets
  
  @aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:Anything deletes exported-or-not code\, databases and assets
@@ -654,7 +717,7 @@ BEGIN:VEVENT
 UID:2027-03-31-apple-reportedly-begins-accepting-ai-agent-integrations-fo
  
  r-app-store-review-spring-2027@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Apple reportedly begins accepting AI-agent integrations for App S
@@ -681,7 +744,7 @@ BEGIN:VEVENT
 UID:2027-03-31-ecri-recruitment-closes-for-the-fda-clinical-ai-advisory-g
  
  roup-12-month-hospital-data-collection@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:ECRI recruitment closes for the FDA Clinical AI Advisory Group (1
@@ -708,7 +771,7 @@ BEGIN:VEVENT
 UID:2027-03-31-nscale-s-expected-close-of-project-financing-for-the-monar
  
  ch-compute-campus-anthropic-after-which-constructio@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Nscale's expected close of project financing for the Monarch Comp
@@ -736,10 +799,56 @@ CATEGORIES:Enterprise & business
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-31-openai-s-first-community-safety-report-promised-for-early-
+ 
+ 2027-covering-the-new-violence-interventions@aibriefing.io
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:OpenAI's first Community Safety Report\, promised for early 2027\
+ 
+ , covering the new violence interventions
+DESCRIPTION:OpenAI's first Community Safety Report\, promised for early 2
+ 
+ 027\, covering the new violence interventions\n\nSource: OpenAI\, Dec
+  9\
+ nhttps://aibriefing.io/brief/2026-12-11/
+URL:https://aibriefing.io/brief/2026-12-11/
+CATEGORIES:Policy & regulation
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-30-fsmb-house-of-delegates-considers-final-ai-in-practice-rec
+ 
+ ommendations-april-2027@aibriefing.io
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:FSMB House of Delegates considers final AI-in-practice recommenda
+ 
+ tions (April 2027)
+DESCRIPTION:FSMB House of Delegates considers final AI-in-practice recomm
+ 
+ endations (April 2027)\n\nSource: FSMB\, Dec 8\nhttps://aibriefing.io
+ /he
+ alth/fsmb-draft-autonomous-clinical-ai-practice-of-medicine-nation
+ al-reg
+ istry-comments-february-3-2027-labcorp-chatgpt-health-what-hosp
+ ital-lead
+ ers-should-do/
+URL:https://aibriefing.io/health/fsmb-draft-autonomous-clinical-ai-practi
+ 
+ ce-of-medicine-national-registry-comments-february-3-2027-labcorp-cha
+ tgp
+ t-health-what-hospital-leaders-should-do/
+CATEGORIES:Health & medicine
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-06-30-microsoft-s-requested-deadline-for-congress-to-pass-bindin
  
  g-ai-safety-legislation-first-half-of-2027@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:Microsoft's requested deadline for Congress to pass binding AI sa
@@ -766,7 +875,7 @@ BEGIN:VEVENT
 UID:2027-06-30-nice-to-confirm-cari-heart-data-collection-agreements-for-
  
  the-obstructive-cad-cohort-annual-audits-thereafter@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:NICE to confirm CaRi-Heart data-collection agreements for the obs
@@ -793,7 +902,7 @@ BEGIN:VEVENT
 UID:2027-06-30-openai-and-anthropic-target-for-completing-their-own-post-
  
  quantum-migration-h1-2027@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:OpenAI and Anthropic target for completing their own post-quantum
@@ -816,7 +925,7 @@ BEGIN:VEVENT
 UID:2027-12-02-eu-ai-act-high-risk-stand-alone-system-obligations-apply-d
  
  elayed-by-the-digital-omnibus-on-ai@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20271202
 DTEND;VALUE=DATE:20271203
 SUMMARY:EU AI Act high-risk stand-alone system obligations apply (delayed
@@ -843,7 +952,7 @@ BEGIN:VEVENT
 UID:2028-06-30-rivian-d2-driverless-rideshare-vehicle-planned-to-launch-e
  
  xclusively-on-uber-2028@aibriefing.io
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20280630
 DTEND;VALUE=DATE:20280701
 SUMMARY:Rivian D2 driverless rideshare vehicle planned to launch exclusiv

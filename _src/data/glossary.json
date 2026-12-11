@@ -1754,5 +1754,66 @@
    "Teleoperation",
    "Sim-to-real gap"
   ]
+ },
+ {
+  "term": "Machine key (ASP.NET machineKey)",
+  "short": "The secret values an ASP.NET application uses to sign and encrypt ViewState and other client-side state; anyone who holds them can forge requests the server will trust.",
+  "long": "Stored in web.config or generated per server, machineKey values validate that ViewState and forms-authentication tickets came from the application. If an attacker reads them, as the NemesIIS campaigns did in December 2026, they can craft ViewState that executes code on a server that has since been patched, because a software update does not change the keys. Remediation is to regenerate the keys on every exposed host and invalidate sessions.",
+  "related": [
+   "Webshell",
+   "Known Exploited Vulnerabilities (KEV) catalogue",
+   "Patch-to-exploit window"
+  ]
+ },
+ {
+  "term": "Patch-to-exploit window",
+  "short": "The time between a vendor shipping a fix and attackers exploiting the flaw at scale; the period in which unpatched systems are most exposed.",
+  "long": "Historically measured in weeks, it is shrinking as AI-assisted discovery publishes technical detail on patch day and agentic offensive frameworks automate exploitation. NemesIIS went from Microsoft's December 8, 2026 update to roughly 3,000 compromised servers in about 48 hours. Teams use it to decide which fixes bypass normal change windows; CISA's KEV deadlines are one external measure of it.",
+  "related": [
+   "Known Exploited Vulnerabilities (KEV) catalogue",
+   "Agentic offensive framework (AOF)",
+   "Patch-diff exploitation"
+  ]
+ },
+ {
+  "term": "Deeplink handler",
+  "short": "A URL scheme such as cursor:// or vscode:// registered by a desktop app so that links on web pages or in messages can open it and pass it instructions.",
+  "long": "Deeplinks are convenient for installing extensions or MCP servers with one click, which also makes them a phishing-to-execution path: the app trusts the parameters in the link. Cursor's CursorJack (Proofpoint, March 2026) and DeepJack (Adversa AI, July 2026; CVE-2026-149027) both abuse the mcp/install handler, the latter by hiding the real command behind tab padding and nesting an encoded link inside another. Defences are showing the full command, validating nested URLs and letting administrators disable the handler.",
+  "related": [
+   "Model Context Protocol (MCP)",
+   "Prompt injection",
+   "Agent skill file"
+  ]
+ },
+ {
+  "term": "Human on the loop",
+  "short": "An oversight model in which a person is accountable for an automated system's performance and can intervene, but does not approve each individual decision.",
+  "long": "Contrasted with 'human in the loop', where every output waits for a person. The FSMB's December 2026 draft uses 'on the loop' for autonomous clinical AI: a clinician supervises the tool's qualification, monitors its results and reports adverse events, while the tool acts on routine cases. The term comes from military autonomy debates and carries the same question in medicine: whether the overseer can realistically catch an error in time.",
+  "related": [
+   "Agent",
+   "Event-level logging (medical AI)",
+   "510(k) clearance"
+  ]
+ },
+ {
+  "term": "Binding Operational Directive (BOD)",
+  "short": "A compulsory instruction from CISA to US federal civilian agencies; BOD 26-04 sets short patch deadlines for flaws added to the KEV catalogue.",
+  "long": "Directives bind agencies, not private companies, but their deadlines are widely copied as service levels. BOD 26-04 requires actively exploited flaws to be patched within days of KEV listing (three days for CVE-2026-52910 and CVE-2026-145717 in December 2026) and adds forensic triage obligations. Vendors selling to government are expected to support those timelines.",
+  "related": [
+   "Known Exploited Vulnerabilities (KEV) catalogue",
+   "Patch-to-exploit window",
+   "Interim final rule"
+  ]
+ },
+ {
+  "term": "Retained-ownership compute",
+  "short": "A supply model in which a chip vendor delivers complete systems to a cloud provider but keeps title to the hardware, so it can set terms on who uses it and take it back.",
+  "long": "Proposed by Nvidia in December 2026 as an 'end-to-end compliance' model after the Megaspeed diversion case: full systems rather than parts, vendor ownership throughout use, mandatory end-user disclosure and licensing, and physical inspection. It turns a sale into something closer to a lease, with consequences for the vendor's revenue recognition and for operators who finance data centres by borrowing against GPUs they would no longer own.",
+  "related": [
+   "Fleet Intelligence (Nvidia)",
+   "Neocloud",
+   "Residual value guarantee",
+   "Know-your-customer (KYC) for compute"
+  ]
  }
 ]

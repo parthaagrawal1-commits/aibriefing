@@ -1,0 +1,33 @@
+{
+ "slug": "conduct-100-million-iconiq-1-35-billion-valuation-4-5x-in-six-months-sap-oracle-salesforce-code-maps-coding-10-to-20-percent-what-the-bet-says",
+ "section": "business",
+ "published": "2026-12-11",
+ "updated": "2026-12-11",
+ "title": "Conduct raises $100 million at $1.35 billion, 4.5x its valuation in six months, for software that maps SAP, Oracle and Salesforce estates before anyone writes code; its CEO says coding is 10–20% of the work",
+ "dek": "Three Palantir alumni have persuaded Iconiq, Index and Creandum that the money in enterprise AI is in understanding the old systems, not generating the new code, and Rio Tinto, DHL and Daimler Truck are paying for it.",
+ "stat": "$1.35B",
+ "tags": [
+  "business",
+  "funding",
+  "adoption",
+  "agents",
+  "markets"
+ ],
+ "sources": [
+  {
+   "name": "TechCrunch (via Yahoo Finance): Palantir alums hit $1.35B valuation betting on what AI coding tools miss",
+   "url": "https://finance.yahoo.com/technology/ai/articles/palantir-alums-hit-1-35b-130000478.html"
+  },
+  {
+   "name": "Tech.eu: Former Palantir employees raise $60m for AI enterprise startup Conduct (June 17, 2026)",
+   "url": "https://tech.eu/2026/06/17/former-palantir-employees-raise-60m-for-ai-enterprise-startup-conduct/"
+  }
+ ],
+ "why": {
+  "executives": "If you have an SAP S/4HANA deadline or any ERP consolidation after an acquisition, this category now has a billion-dollar vendor with SAP's endorsement and BCG as a channel. Ask it to map one real change request before you sign anything.",
+  "finance": "A 4.5x step-up in under six months with no disclosed revenue, after Cognition and Baseten repriced last week: the private market is paying for position in the enterprise coding stack. The customers named are real, the contract sizes are 'often millions', and the next round will need an ARR figure.",
+  "developers": "The thesis is that in a 20-year-old enterprise estate the hard part is knowing which of 400 systems a pricing change touches, not writing the diff. Dependency mapping across SAP, Oracle and Salesforce is the product; code generation is bundled.",
+  "beginners": "Big companies run on old software that nobody fully understands. Conduct's tool reads that software and explains what would break if you changed it, which turns out to be worth more to those companies than a tool that writes new code."
+ },
+ "body": "Conduct announced a $100 million round on Thursday led by Iconiq, with existing investors Index Ventures and Creandum participating, at a post-money valuation of $1.35 billion. The company's $60 million Series A, co-led by Iconiq and Index, closed in June at $300 million post-money, so the valuation has risen four and a half times in under six months. Jan Philipp Haas founded the company in London in 2024 with two Palantir colleagues, Philipp Höfer and Henry Thompson; it now has about 90 staff, expects to pass 100 by the end of the year, and runs dual headquarters in London and New York.\n\n## What the product does\n\nConduct connects to the systems a large company already runs, principally SAP, Oracle and Salesforce, and reads their code, configuration and documentation to build a map of how the business actually operates. The use case is the change request that nobody can scope: a new pricing rule, a new production line, a merger that needs two ERP estates reconciled. The software identifies which systems and which configurations the change touches, generates the code and tests where code is needed, and hands the plan to the IT team. Haas's framing to TechCrunch is the thesis in one line: 'Coding is only a small fraction. Call it 10 to 20% of the work.'\n\nThe entry point is ERP modernisation, which is why SAP has named Conduct a strategic AI partner for cloud upgrades and why BCG and NTT DATA Business Solutions are consulting partners. Named customers include Rio Tinto, DHL, Daimler Truck and Continental. Haas declined to give revenue or a precise customer count, saying there are 'several dozen' paying enterprises with annual contracts often worth millions.\n\n## Why investors are paying up\n\nThree things line up. The SAP ECC end-of-maintenance deadline forces a generation of migrations onto a timetable that the consulting industry cannot staff. Code-generation tools have become cheap and interchangeable, which pushes value to whoever holds the context those tools need. And the Palantir forward-deployed playbook, in which engineers embed with the customer and the software is shaped by what they find, produces exactly the kind of multi-million annual contracts Haas describes. The round also fits the week: Cognition at $78 billion and Baseten at $30 billion last Monday were marks for the generation and serving layers; Conduct is a mark for the layer underneath.\n\n## The counter-argument\n\nA 4.5x step-up without published revenue is a valuation on narrative. Every ERP vendor is building the same map of its own estate, SAP included, and a strategic partnership is not exclusivity. Consulting firms that currently sell the scoping work by the hour are channel partners today and competitors the moment the tool is good enough to replace them. And the Palantir model's weakness is known: forward-deployed engineering scales with headcount, which is why Conduct is hiring, and why 'several dozen' customers at 90 staff is a ratio to watch rather than a proof of leverage.\n\n## What to watch\n\n- An ARR disclosure, or a customer count, at the next round; the company has now raised $169 million on none.\n- Whether SAP's own Joule and Business AI roadmap absorbs the scoping function, which would turn a partner into a feature.\n- The share of new logos that come through BCG and NTT DATA versus direct sales, which says whether the product sells itself.\n- Expansion beyond SAP-heavy European industrials into US Oracle and Salesforce estates, which the New York headquarters is for.\n- Whether coding-agent vendors move up into dependency mapping; Cognition's and Cursor's enterprise roadmaps are the closest threat."
+}

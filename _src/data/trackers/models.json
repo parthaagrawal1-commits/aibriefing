@@ -1,8 +1,17 @@
 {
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "rows": [
+  {
+   "vendor": "Google",
+   "model": "Gemini 4 Neon Cyber (Vertex AI)",
+   "released": "2026-12 (listed)",
+   "kind": "Cyber-permissive variant of Gemini 4 Neon for vetted security use",
+   "context": "1M",
+   "note": "Listed on the Vertex AI pricing page at Neon's rates ($3 / $15 / $0.15); exact availability date not stated there.",
+   "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+  },
   {
    "vendor": "Amazon",
    "model": "Chronos-3 (tiny / mini / small / base / large)",

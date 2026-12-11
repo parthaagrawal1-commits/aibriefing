@@ -1,0 +1,38 @@
+{
+ "slug": "fsmb-draft-autonomous-clinical-ai-practice-of-medicine-national-registry-comments-february-3-2027-labcorp-chatgpt-health-what-hospital-leaders-should-do",
+ "section": "health",
+ "published": "2026-12-11",
+ "updated": "2026-12-11",
+ "title": "State medical boards propose treating autonomous clinical AI as the practice of medicine: task-by-task qualification, a national registry, adverse-event reporting, comments due February 3, 2027; and Labcorp connects results to ChatGPT Health",
+ "dek": "The FSMB's draft is the first licensing-style framework for AI that acts without a clinician signing each decision; it sets the standard of care at that of a licensed physician and leaves general-purpose chatbots, which now hold your lab results, outside it.",
+ "stat": "Feb 3",
+ "tags": [
+  "health",
+  "regulation",
+  "policy",
+  "OpenAI",
+  "agents"
+ ],
+ "sources": [
+  {
+   "name": "FSMB: Workgroup on the regulation of AI in the practice of medicine releases draft preliminary recommendations for public comment",
+   "url": "https://www.fsmb.org/advocacy/news-releases/fsmb-workgroup-on-the-regulation-of-artificial-intelligence-in-the-practice-of-medicine-releases-draft-preliminary-recommendations-for-public-comment/"
+  },
+  {
+   "name": "Fierce Healthcare: Medical boards group calls for tighter oversight, accountability for autonomous clinical AI",
+   "url": "https://fiercehealthcare.com/ai-and-machine-learning/state-medical-boards-call-physician-level-standards-autonomous-clinical-ai"
+  },
+  {
+   "name": "HIT Consultant: Labcorp integrates with ChatGPT for consumer lab results and testing services",
+   "url": "https://hitconsultant.net/2026/12/09/labcorp-integrates-with-chatgpt-consumer-lab-results-testing-services/"
+  }
+ ],
+ "why": {
+  "executives": "A task-level national registry would become the procurement list for anything that acts autonomously in your clinical workflow. Map every pilot that makes or executes a clinical decision without a signature against the eleven principles, and file a comment before February 3 if the draft would stop one.",
+  "security": "Supervised use, continuous surveillance and near-miss reporting all presume event-level logs of every AI decision with inputs, outputs and the human response. If you cannot produce that today for your ambient scribe or triage tool, start with the logging, not the policy.",
+  "finance": "Board-regulated AI is a practitioner-liability model, not a device model: the deployer carries standard-of-care exposure alongside the manufacturer. Budget for malpractice-style cover and for the surveillance function the draft expects you to run.",
+  "ml": "'Qualified for a task' is narrower than 'cleared as a device'. A model cleared for one indication that is used for a neighbouring one would be practising outside its registry entry, which is the same logic the FDA's Q3 list is moving towards.",
+  "beginners": "The group that coordinates US doctors' licensing boards wants AI that makes medical decisions on its own to prove, task by task, that it is as safe as a doctor, to be listed on a public register, and to report its mistakes. The public can comment until February."
+ },
+ "body": "The Federation of State Medical Boards released draft recommendations on December 8 from its workgroup on the regulation of artificial intelligence in the practice of medicine. The framing is the news: AI that performs a clinical function on its own should be held to the standard of care expected of a licensed clinician, and the state boards that license clinicians should have a role in deciding whether it may. Comments are open until February 3, 2027, and the final recommendations go to the FSMB House of Delegates in April. The draft is not policy yet, and it builds on the federation's 2024 position that AI is a tool supporting physician judgment; this document is about what happens when it stops being a tool.\n\n## The proposed framework\n\nThe structure is layered. Federal review applies where it already does, through the FDA. On top of that, a tool must demonstrate that it can safely perform a specific clinical task before being permitted to do it: FDA review where applicable, a period of supervised use, and independent evaluation. Tools that qualify are listed on a shared national registry for that task. Once deployed, they are subject to ongoing surveillance, with adverse events and near misses reported.\n\nFierce Healthcare counts eleven principles, including evidence of safety before deployment, continuous monitoring, patient disclosure and informed consent, adverse-event reporting and the registry. The oversight model is described as 'human on the loop rather than in the loop': a clinician accountable for the system's performance, not one approving each output. General-purpose chatbots are explicitly outside the framework, which the draft calls a 'major regulatory gray area'.\n\n## Why now\n\nAutonomy is arriving through two doors at once. The FDA's AI-enabled device list passed 1,709 entries this week, with radiology dominant and triage and monitoring tools acting on patients before a clinician looks. And the consumer door is wide open: Labcorp announced on December 9 that MyLabcorp users can connect results to Health in ChatGPT, track biomarkers across years, prepare questions for a physician and buy OnDemand tests and book draws at more than 2,200 service centres from inside the chat. Users can revoke access, OpenAI says connected records are not used for training, and Labcorp says it does not see the conversations. None of that is the practice of medicine under the draft, and all of it shapes what patients bring to the clinician who is. Utah's sandbox, where Doctronic, August AI and Nolla Health operate under state-granted exemptions, is the live experiment the boards are reacting to.\n\n## The counter-argument\n\nVendors will say a task-by-task registry administered through state boards recreates fifty-state licensing for software, slows tools the FDA has already reviewed, and treats a model update as a new practitioner. Health systems will note that 'continuous monitoring' and near-miss reporting are unfunded work. And the scope line is awkward: the chatbot that reads a patient's lab results is outside the framework while a narrow triage model inside an EHR is in it, which is the reverse of where most patients meet AI. The workgroup's answer is that it regulates practice, not products, and a chatbot that starts making diagnoses would cross the line on its own.\n\n## What to do\n\n- Inventory every deployed or piloted tool that makes or executes a clinical decision without a signature, and map each to the eleven principles.\n- Stand up event-level logging for those tools now; the MedLog protocol published in Nature this week is a ready format.\n- Decide whether your organisation comments, and on what: the registry mechanics, the supervised-use period and the chatbot exclusion are the three places the draft is most likely to move.\n- Brief clinicians on what ChatGPT Health now holds: multi-year Labcorp results and self-ordered tests will arrive in appointments from January.\n- Put April 2027 on the calendar; a House of Delegates vote turns a draft into model policy that state boards begin to adopt."
+}

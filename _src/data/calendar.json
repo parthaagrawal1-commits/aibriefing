@@ -94,6 +94,13 @@
    "source": "AP, Reuters"
   },
   {
+   "date": "2026-12-10",
+   "title": "Jensen Huang appears before the House Intelligence Committee (closed session), his third hearing in two weeks",
+   "beat": "markets",
+   "url": "/markets/nvidia-10-q-sec-doj-commerce-probes-grand-jury-subpoena-material-fines-taiwan-customer-eight-lawsuits-huang-1-dollar-salary-189-million-forfeited-what-investors-should-read/",
+   "source": "Fortune / StockAnalysis, Dec 9"
+  },
+  {
    "date": "2026-12-11",
    "title": "OpenAI retires gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro API snapshots (replacements: gpt-6.1-sol, gpt-6.1-terra, gpt-6-luna)",
    "beat": "tools",
@@ -122,6 +129,20 @@
    "source": "ARC Prize, Dec 4"
   },
   {
+   "date": "2026-12-12",
+   "title": "Fortra's target for every Cobalt Strike customer to hold a 4.13.1 licence key ('end of this week')",
+   "beat": "security",
+   "url": "/security/fortra-revokes-every-cobalt-strike-licence-4-13-1-ai-driven-event-download-server-offline-since-november-30-what-red-teams-and-defenders-should-do/",
+   "source": "Fortra via The Hacker News, Dec 8"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "CISA KEV deadline for federal agencies to patch CVE-2026-145717 (F5 BIG-IP APM RCE); CVE-2026-52910 (Linux kernel) due the same day under BOD 26-04",
+   "beat": "security",
+   "url": "/brief/2026-12-11/",
+   "source": "CISA via THN and SecurityWeek, Dec 10"
+  },
+  {
    "date": "2026-12-15",
    "title": "Kaggle hackathon for Google DeepMind's Humanity's First Exam closes",
    "beat": "models",
@@ -136,11 +157,32 @@
    "source": "OpenAI deprecations page"
   },
   {
+   "date": "2026-12-15",
+   "title": "Free access to Meta's Muse Ember 1.1 on the Meta Model API ends; $0.07 / $0.35 rate applies from Dec 16",
+   "beat": "models",
+   "url": "/models/meta-muse-ember-1-1-30-percent-price-cut-7-cents-input-41-intelligence-index-hallucination-24-percent-free-until-december-15-what-to-test/",
+   "source": "9to5Mac / Meta, Dec 8"
+  },
+  {
    "date": "2026-12-17",
    "title": "Commerce Secretary Lutnick's Senate interview on AI chip export controls",
    "beat": "policy",
    "url": "/brief/2026-12-03/",
    "source": "Bloomberg markets wrap"
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Google's ten-day rollout window for personal and team minis in Workspace ends",
+   "beat": "tools",
+   "url": "/tools/google-gemini-agent-minis-workspace-business-plans-own-email-claude-opus-5-5-opt-in-meta-muse-messenger-claude-explore-what-it-teams-should-set-up/",
+   "source": "Google Cloud blog, Dec 9"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "CISA KEV deadline for CVE-2026-144435 (F5 AI Guardrails / AI Red Team SSRF)",
+   "beat": "security",
+   "url": "/brief/2026-12-11/",
+   "source": "CISA via THN, Dec 10"
   },
   {
    "date": "2026-12-29",
@@ -155,6 +197,13 @@
    "beat": "tools",
    "url": "/tools/rocket-new-shuts-down-december-31-build-cutoff-december-5-15-million-seed-60-million-arr-dispute-what-to-export-now/",
    "source": "Inc42"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Introductory pricing for Gemini 3.6 / 3.7 / 3.8 Flash ends; $1.50 / $7.50 from Jan 1, 2027",
+   "beat": "models",
+   "url": "/trackers/api-pricing/",
+   "source": "Vertex AI pricing page, re-read Dec 10"
   },
   {
    "date": "2027-01-01",
@@ -178,6 +227,13 @@
    "source": "Anything user email via TechCrunch"
   },
   {
+   "date": "2027-01-12",
+   "title": "Google Vertex AI cache-write charges take effect for Gemini 4 Neon, Neon Cyber and Hydrogen",
+   "beat": "tools",
+   "url": "/trackers/api-pricing/",
+   "source": "Vertex AI pricing page, re-read Dec 11"
+  },
+  {
    "date": "2027-01-14",
    "title": "OpenAI retires gpt-4o (2024-08-06, 2024-11-20), gpt-4o-mini, gpt-4.1 and gpt-4.1-mini API snapshots",
    "beat": "tools",
@@ -192,11 +248,32 @@
    "source": "Google blog"
   },
   {
+   "date": "2027-01-31",
+   "title": "Senator Warner's target for Jensen Huang to return for public testimony on chip diversion (January)",
+   "beat": "policy",
+   "url": "/policy/nvidia-end-to-end-compliance-model-keeps-ownership-of-systems-end-user-disclosure-physical-inspection-stock-125-57-huang-bump-gone-what-it-changes/",
+   "source": "TechCrunch, Dec 10"
+  },
+  {
    "date": "2027-02-01",
    "title": "Google Workspace REST deadline for MCP migration",
    "beat": "tools",
    "url": "/tools/google-workspace-mcp-ga-february-1-rest-deadline-skills-over-mcp-beta-what-to-migrate/",
    "source": "Google"
+  },
+  {
+   "date": "2027-02-03",
+   "title": "FSMB public-comment deadline on draft recommendations for regulating autonomous clinical AI as the practice of medicine",
+   "beat": "health",
+   "url": "/health/fsmb-draft-autonomous-clinical-ai-practice-of-medicine-national-registry-comments-february-3-2027-labcorp-chatgpt-health-what-hospital-leaders-should-do/",
+   "source": "FSMB, Dec 8"
+  },
+  {
+   "date": "2027-02-06",
+   "title": "DeepSeek's reported target date to file for a Shanghai STAR Market IPO at about $250 billion",
+   "beat": "markets",
+   "url": "/brief/2026-12-10/",
+   "source": "Reuters, Dec 10"
   },
   {
    "date": "2027-03-04",
@@ -220,6 +297,27 @@
    "source": "Bloomberg (Gurman), Dec 6"
   },
   {
+   "date": "2027-03-31",
+   "title": "Nscale's expected close of project financing for the Monarch Compute Campus (Anthropic), after which construction resumes",
+   "beat": "business",
+   "url": "/business/nscale-pauses-45-billion-anthropic-monarch-campus-west-virginia-financing-q1-2027-nvidia-neocloud-warning-broadcom-50-billion-residual-value-guarantees-what-the-ai-financing-chain-says/",
+   "source": "Nscale statement, Dec 9"
+  },
+  {
+   "date": "2027-03-31",
+   "title": "OpenAI's first Community Safety Report, promised for early 2027, covering the new violence interventions",
+   "beat": "policy",
+   "url": "/brief/2026-12-11/",
+   "source": "OpenAI, Dec 9"
+  },
+  {
+   "date": "2027-04-30",
+   "title": "FSMB House of Delegates considers final AI-in-practice recommendations (April 2027)",
+   "beat": "health",
+   "url": "/health/fsmb-draft-autonomous-clinical-ai-practice-of-medicine-national-registry-comments-february-3-2027-labcorp-chatgpt-health-what-hospital-leaders-should-do/",
+   "source": "FSMB, Dec 8"
+  },
+  {
    "date": "2027-06-30",
    "title": "NICE to confirm CaRi-Heart data-collection agreements for the obstructive-CAD cohort (annual audits thereafter)",
    "beat": "health",
@@ -234,27 +332,6 @@
    "source": "Joint statement, Dec 5"
   },
   {
-   "date": "2027-12-02",
-   "title": "EU AI Act high-risk stand-alone system obligations apply (delayed by the Digital Omnibus on AI)",
-   "beat": "policy",
-   "url": "/policy/eu-nudification-ban-in-force-december-2-article-5-ai-act-digital-omnibus-423-57-vote-what-providers-platforms-and-deployers-must-do/",
-   "source": "European Parliament"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "Fortra's target for every Cobalt Strike customer to hold a 4.13.1 licence key ('end of this week')",
-   "beat": "security",
-   "url": "/security/fortra-revokes-every-cobalt-strike-licence-4-13-1-ai-driven-event-download-server-offline-since-november-30-what-red-teams-and-defenders-should-do/",
-   "source": "Fortra via The Hacker News, Dec 8"
-  },
-  {
-   "date": "2026-12-15",
-   "title": "Free access to Meta's Muse Ember 1.1 on the Meta Model API ends; $0.07 / $0.35 rate applies from Dec 16",
-   "beat": "models",
-   "url": "/models/meta-muse-ember-1-1-30-percent-price-cut-7-cents-input-41-intelligence-index-hallucination-24-percent-free-until-december-15-what-to-test/",
-   "source": "9to5Mac / Meta, Dec 8"
-  },
-  {
    "date": "2027-06-30",
    "title": "Microsoft's requested deadline for Congress to pass binding AI safety legislation (first half of 2027)",
    "beat": "policy",
@@ -262,39 +339,11 @@
    "source": "Brad Smith, Dec 8"
   },
   {
-   "date": "2026-12-10",
-   "title": "Jensen Huang appears before the House Intelligence Committee (closed session), his third hearing in two weeks",
-   "beat": "markets",
-   "url": "/markets/nvidia-10-q-sec-doj-commerce-probes-grand-jury-subpoena-material-fines-taiwan-customer-eight-lawsuits-huang-1-dollar-salary-189-million-forfeited-what-investors-should-read/",
-   "source": "Fortune / StockAnalysis, Dec 9"
-  },
-  {
-   "date": "2026-12-19",
-   "title": "Google's ten-day rollout window for personal and team minis in Workspace ends",
-   "beat": "tools",
-   "url": "/tools/google-gemini-agent-minis-workspace-business-plans-own-email-claude-opus-5-5-opt-in-meta-muse-messenger-claude-explore-what-it-teams-should-set-up/",
-   "source": "Google Cloud blog, Dec 9"
-  },
-  {
-   "date": "2026-12-31",
-   "title": "Introductory pricing for Gemini 3.6 / 3.7 / 3.8 Flash ends; $1.50 / $7.50 from Jan 1, 2027",
-   "beat": "models",
-   "url": "/trackers/api-pricing/",
-   "source": "Vertex AI pricing page, re-read Dec 10"
-  },
-  {
-   "date": "2027-02-06",
-   "title": "DeepSeek's reported target date to file for a Shanghai STAR Market IPO at about $250 billion",
-   "beat": "markets",
-   "url": "/brief/2026-12-10/",
-   "source": "Reuters, Dec 10"
-  },
-  {
-   "date": "2027-03-31",
-   "title": "Nscale's expected close of project financing for the Monarch Compute Campus (Anthropic), after which construction resumes",
-   "beat": "business",
-   "url": "/business/nscale-pauses-45-billion-anthropic-monarch-campus-west-virginia-financing-q1-2027-nvidia-neocloud-warning-broadcom-50-billion-residual-value-guarantees-what-the-ai-financing-chain-says/",
-   "source": "Nscale statement, Dec 9"
+   "date": "2027-12-02",
+   "title": "EU AI Act high-risk stand-alone system obligations apply (delayed by the Digital Omnibus on AI)",
+   "beat": "policy",
+   "url": "/policy/eu-nudification-ban-in-force-december-2-article-5-ai-act-digital-omnibus-423-57-vote-what-providers-platforms-and-deployers-must-do/",
+   "source": "European Parliament"
   },
   {
    "date": "2028-06-30",

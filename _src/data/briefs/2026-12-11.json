@@ -1,0 +1,310 @@
+{
+ "headline": "NemesIIS hits 3,000 servers, Nvidia keeps its chips, Conduct worth $1.35B",
+ "intro": "The first critical vulnerability found with an AI model is now the first under AI-driven mass exploitation: Huntress counted 3,004 compromised IIS servers in 2,724 organisations by Thursday afternoon, two days after Microsoft's patch, and Sophos says the ARTEX offensive framework is running the attack chains. In Washington, Jensen Huang told the House Intelligence Committee that Nvidia will stop selling chips to cloud providers and instead keep ownership of complete systems, require every end user to be disclosed and inspect the hardware itself; the stock fell 5.5% to $125.57, erasing the entire rally since his return. Also today: Conduct, founded by Palantir alumni, raises $100 million at $1.35 billion for software that maps enterprise code before anyone writes any; OpenAI publishes per-query energy and water figures (0.33 Wh median) and a 24-hour account pause for persistent violence concerns; state medical boards propose treating autonomous clinical AI as the practice of medicine; Counterpoint puts Q3 humanoid shipments above 16,000 as AMD buys Robotec.ai and Burro raises $30 million; Cursor's DeepJack deeplink flaw gets a CVE five months on with no fix; a Linux kernel bug used in LLM-assisted attacks joins CISA's KEV list; a Google engineer of 14 years resigns over weapons work and the pace of development; and Labcorp connects its results to ChatGPT Health.",
+ "one_thing": "If you run anything on IIS with the .NET Framework, patch and then regenerate the ASP.NET machine keys tonight; the December 8 update does not rotate them, and attackers who stole keys before you patched can keep executing code afterwards. Beyond that one job, read the NemesIIS timeline as the template for 2027: a researcher with an AI model finds a logic flaw in a month, the vendor patches in six days, an agentic offensive framework is exploiting it at scale within 48 hours. The gap between patch and exploit is now shorter than most change windows.",
+ "items": [
+  {
+   "title": "NemesIIS (CVE-2026-142748) goes to mass exploitation: Huntress counts 3,004 compromised IIS servers in 2,724 organisations by 14:34 UTC Thursday, up from 532 the previous afternoon; Sophos says the ARTEX agentic offensive framework is orchestrating the attack chains and attackers are stealing ASP.NET machine keys that the patch does not rotate",
+   "stat": "3,004 servers",
+   "summary": "The flaw, found by Searchlight Cyber's Adam Kues with OpenAI's Daybreak models and Codex and patched by Microsoft on December 8, gives unauthenticated code execution on a default IIS install with one HTTP request; GreyNoise saw the first attempts at 23:24 UTC the same night. Huntress reports keyed webshells, in-memory shells, XMRig miners and a NukeRAT campaign, with one cluster hitting 29 RD Web Access hosts to pull machineKey values. Kevin Beaumont puts the exposed population at 3.5–3.7 million IIS servers; .NET 5+ and ASP.NET Core are not affected.",
+   "why": {
+    "security": "Patch the .NET Framework (not just the OS), reboot, regenerate machineKey on every internet-facing IIS host and invalidate sessions; hunt for w3wp.exe spawning cmd.exe or powershell.exe and for new .aspx/.ashx/.asmx files since December 8.",
+    "executives": "Two days from patch to 3,000 victims: if your change window is a week, your exposure window is now the whole week. Ask who owns emergency patching for internet-facing Windows web servers tonight.",
+    "developers": "Anything self-hosted on classic ASP.NET (Exchange, SharePoint, RD Web, internal portals) is in scope; if you can move it behind a WAF today, Akamai, Cloudflare and Azure WAF have published rules.",
+    "ml": "The discovery took a month of model-assisted review and the exploitation is run by an agentic framework; both sides of this incident were AI-assisted, and the defender side still needed a human to reboot the box.",
+    "finance": "Mass exploitation of a nine-day-old flaw across thousands of organisations is a cyber-insurance event; expect questions about patch latency on the next renewal.",
+    "beginners": "A serious hole in Microsoft's web-server software, discovered with AI help, is now being used by attackers at scale; the fix exists but needs a restart and a key change to be complete."
+   },
+   "sources": [
+    {
+     "name": "Huntress: Exploitation of NemesIIS (CVE-2026-142748) targets IIS servers running ASP.NET (updated Dec 10)",
+     "url": "https://huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    },
+    {
+     "name": "Sophos CTU: NemesIIS exploitation targets ASP.NET machine keys (updated Dec 10)",
+     "url": "https://sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys"
+    },
+    {
+     "name": "OpenAI: Scaling a coordinated response to critical vulnerabilities (Dec 8)",
+     "url": "https://openai.com/index/vulnerability-response-with-ai/"
+    },
+    {
+     "name": "BleepingComputer: NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
+     "url": "https://bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks"
+    }
+   ],
+   "tags": [
+    "security",
+    "Microsoft",
+    "OpenAI",
+    "agents",
+    "infrastructure"
+   ],
+   "article": "nemesiis-mass-exploitation-3004-servers-2724-organisations-artex-offensive-framework-first-ai-found-critical-flaw-machinekey-what-to-do",
+   "developing": true
+  },
+  {
+   "title": "Jensen Huang tells the House Intelligence Committee that Nvidia will move to an 'end-to-end compliance business model': it will sell complete systems rather than parts to cloud providers, keep ownership of those systems throughout their use, require every end user to be disclosed and licensed where Commerce requires, and physically inspect the hardware; Nvidia shares close down 5.5% at $125.57, four cents above where they stood before he returned as CEO",
+   "stat": "-5.5%",
+   "summary": "In his opening statement for the closed-door briefing, his third appearance before Congress this month, Huang said the model would give Nvidia 'visibility into where every system is and who is using it' and that 'a cloud provider cannot resell systems it does not own'; he said the measures would have let Nvidia stop the suspected diversion through Megaspeed, and called his relationship with Alice Huang 'a serious personal mistake'. Senator Mark Warner wants him back for public testimony in January. TechCrunch notes the rally that added nearly $1 trillion after his November 23 return has now almost entirely unwound after Wednesday's 10-Q.",
+   "why": {
+    "executives": "If Nvidia owns the box, your neocloud contract becomes a sublease of Nvidia's property with Nvidia's inspection rights; check whether your existing capacity agreements allow a third-party owner on site.",
+    "finance": "Retained ownership moves GPUs from Nvidia's revenue line to its balance sheet as leased assets or something like them; the accounting and the working-capital impact are the questions for the next call, and the market priced the uncertainty at 5.5%.",
+    "security": "Mandatory end-user disclosure to a chip vendor is a new data flow in your supply chain; decide what your provider may tell Nvidia about you before the clause arrives.",
+    "ml": "Physical inspection and Fleet Intelligence on every non-US deployment means training clusters abroad will carry telemetry you do not control; plan for it in data-residency reviews.",
+    "beginners": "Nvidia says it will stop handing over its AI chips outright to cloud companies abroad and instead keep owning them, so it can see where they are and who uses them; investors reacted by selling."
+   },
+   "sources": [
+    {
+     "name": "TechCrunch: Here is Jensen Huang's plan to stop Nvidia chip diversion",
+     "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/"
+    },
+    {
+     "name": "TechCrunch: Nvidia's stock gives back its Huang bump entirely",
+     "url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/"
+    },
+    {
+     "name": "Nvidia: Expanded national security and export controls compliance programs (Nov 30)",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs"
+    }
+   ],
+   "tags": [
+    "policy",
+    "Nvidia",
+    "geopolitics",
+    "markets",
+    "regulation",
+    "infrastructure"
+   ],
+   "article": "nvidia-end-to-end-compliance-model-keeps-ownership-of-systems-end-user-disclosure-physical-inspection-stock-125-57-huang-bump-gone-what-it-changes",
+   "developing": true
+  },
+  {
+   "title": "Conduct, founded in London in 2024 by three former Palantir engineers, raises $100 million led by Iconiq at a $1.35 billion post-money valuation, 4.5 times the $300 million of its $60 million Series A less than six months ago; customers include Rio Tinto, DHL, Daimler Truck and Continental, and SAP has named it a strategic AI partner for cloud upgrades",
+   "stat": "$1.35B",
+   "summary": "The product connects to SAP, Oracle and Salesforce systems, reads code, configuration and documentation, and maps how the business actually runs so IT teams can see which systems a change touches before anyone writes code; CEO Jan Philipp Haas says coding is 'only a small fraction, call it 10 to 20% of the work'. He declined to give revenue, saying there are 'several dozen' paying enterprises with annual contracts often worth millions; the company has about 90 staff and dual headquarters in London and New York.",
+   "why": {
+    "executives": "The bet is that the ERP backlog, not greenfield code, is where enterprise AI budgets go in 2027; if you have an S/4HANA migration pending, this category will be in your RFP whether you invite it or not.",
+    "finance": "A 4.5x step-up in six months without disclosed revenue, on top of Cognition's and Baseten's marks last week: the private market is paying for position in the coding-adjacent stack, and the next round will need numbers.",
+    "developers": "Code generation is becoming the commodity layer; the defensible work is the dependency map of a 20-year-old SAP estate, which is why a company that does not sell an IDE is worth more than most that do.",
+    "beginners": "A startup that helps big companies work out which of their old systems need changing before they let AI write code has raised $100 million and is now valued at over a billion dollars."
+   },
+   "sources": [
+    {
+     "name": "TechCrunch (via Yahoo Finance): Palantir alums hit $1.35B valuation betting on what AI coding tools miss",
+     "url": "https://finance.yahoo.com/technology/ai/articles/palantir-alums-hit-1-35b-130000478.html"
+    },
+    {
+     "name": "Tech.eu: Former Palantir employees raise $60m for AI enterprise startup Conduct (June 2026)",
+     "url": "https://tech.eu/2026/06/17/former-palantir-employees-raise-60m-for-ai-enterprise-startup-conduct/"
+    }
+   ],
+   "tags": [
+    "business",
+    "funding",
+    "adoption",
+    "agents",
+    "markets"
+   ],
+   "article": "conduct-100-million-iconiq-1-35-billion-valuation-4-5x-in-six-months-sap-oracle-salesforce-code-maps-coding-10-to-20-percent-what-the-bet-says"
+  },
+  {
+   "title": "OpenAI publishes the first per-query inference footprint built from live data-centre records: a median ChatGPT or Codex query used 0.33 Wh of electricity, 0.002 mL of data-centre water and 0.15 g of CO2e in July 2026, but the average was 2.9 Wh and 0.97 mL because a small share of agentic and multimodal requests dominate; energy per query fell 27% and direct water 49% between March and July",
+   "stat": "0.33 Wh",
+   "summary": "The study covers 'just over a quarter' of OpenAI's inference capacity, counts a query as one request plus every step, search and image it triggers, and reports the water used to generate the electricity (median 0.91 mL, US sites only) as well as cooling water; it excludes training (about 2.43 Wh per query amortised for one recent flagship), API traffic, construction and chip manufacturing. OpenAI says most of the efficiency gain came from software, and that counting renewable purchases would cut reported emissions at Google-hosted sites by 89%.",
+   "why": {
+    "ml": "The median is meaningless for agent workloads: the 90th percentile is 2.7 Wh and the mean is above it, so your cost and energy per task scales with tool calls, not with tokens.",
+    "executives": "You now have a vendor-published number to put in sustainability reporting, with the caveats stated in the same document; use the average, not the median, for anything agentic.",
+    "finance": "A 27% fall in energy per query in four months is the efficiency curve that underwrites every 'inference is a commodity' pricing assumption; it is also why GPU utilisation, not GPU count, is the number to watch in data-centre financing.",
+    "developers": "Reasoning effort, tool loops and image generation are the energy multipliers; if you are asked to report per-request footprint, instrument steps per request, not tokens.",
+    "beginners": "A typical ChatGPT question uses about as much electricity as a TV for 15 seconds and a sesame-seed-sized drop of water, by OpenAI's own count; the complicated requests use many times more."
+   },
+   "sources": [
+    {
+     "name": "OpenAI: How much water and electricity does AI use? (Dec 9)",
+     "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+    }
+   ],
+   "tags": [
+    "models",
+    "infrastructure",
+    "research",
+    "OpenAI",
+    "data"
+   ],
+   "article": "openai-inference-study-0-33-wh-median-query-2-9-wh-average-0-002-ml-water-27-percent-less-energy-march-to-july-what-the-numbers-leave-out"
+  },
+  {
+   "title": "The Federation of State Medical Boards publishes draft recommendations that autonomous clinical AI should meet the standard of care expected of a licensed clinician: tools must prove they can safely perform a specific clinical task (FDA review where applicable, supervised use, independent evaluation) before being listed on a shared national registry for that task, with adverse-event and near-miss reporting; comments close February 3, 2027 and the House of Delegates votes in April",
+   "stat": "Feb 3, 2027",
+   "summary": "The eleven principles cover evidence of safety before deployment, continuous monitoring, patient disclosure and informed consent, and a 'human on the loop rather than in the loop' model of oversight; the draft explicitly leaves general-purpose chatbots outside the framework, calling them a 'major regulatory gray area'. It lands the same week Labcorp connected MyLabcorp results and OnDemand test ordering to Health in ChatGPT, with users able to revoke access and OpenAI saying connected records are not used for training.",
+   "why": {
+    "executives": "A task-by-task national registry would become the procurement list for autonomous AI; if you are piloting anything that acts without a clinician signing each decision, map it to the eleven principles before February 3.",
+    "security": "Registry listing, surveillance and near-miss reporting imply event-level logging of every AI decision; the MedLog protocol published in Nature this week is the obvious implementation.",
+    "finance": "State-board licensing of AI as a practitioner is a different liability model from device clearance: the deployer, not only the manufacturer, carries the standard-of-care exposure.",
+    "beginners": "The body that coordinates US doctors' licensing boards wants AI that makes clinical decisions on its own to be held to the same standard as a doctor, and is asking for public comment."
+   },
+   "sources": [
+    {
+     "name": "FSMB: Workgroup releases draft preliminary recommendations for public comment (Dec 8)",
+     "url": "https://www.fsmb.org/advocacy/news-releases/fsmb-workgroup-on-the-regulation-of-artificial-intelligence-in-the-practice-of-medicine-releases-draft-preliminary-recommendations-for-public-comment/"
+    },
+    {
+     "name": "Fierce Healthcare: Medical boards group calls for tighter oversight, accountability for autonomous clinical AI",
+     "url": "https://fiercehealthcare.com/ai-and-machine-learning/state-medical-boards-call-physician-level-standards-autonomous-clinical-ai"
+    },
+    {
+     "name": "HIT Consultant: Labcorp integrates with ChatGPT for consumer lab results and testing services",
+     "url": "https://hitconsultant.net/2026/12/09/labcorp-integrates-with-chatgpt-consumer-lab-results-testing-services/"
+    }
+   ],
+   "tags": [
+    "health",
+    "regulation",
+    "policy",
+    "OpenAI",
+    "agents"
+   ],
+   "article": "fsmb-draft-autonomous-clinical-ai-practice-of-medicine-national-registry-comments-february-3-2027-labcorp-chatgpt-health-what-hospital-leaders-should-do"
+  },
+  {
+   "title": "Counterpoint: global humanoid shipments topped 16,000 units in Q3 2026 and 38,000 for the year to date, with AgiBot at 28.8%, Unitree 26.1%, UBTech 19.8%, Booster 5.3% and Galbot 5.0%, as service and guidance deployments supplied most of the growth; the same week AMD acquires Warsaw-based simulation firm Robotec.ai for an undisclosed sum and Burro raises a $30 million Series C with 830 outdoor robots in 17 countries",
+   "stat": "16,000",
+   "summary": "The top five hold 85% of the market, essentially unchanged from H1, but UBTech's rise from fourth to third on its U1 service robots and Walker S factory units, with 2026 guidance raised to 5,000, is the shift; reaching Counterpoint's August forecast of 50,000 for the year needs about 12,000 in Q4. AMD says Robotec.ai's stack spans digital twins, physics simulation and hardware-in-the-loop testing and will stay open; Burro's round, co-led by Capri Ventures and Catalyst, funds a plant in Aston, Pennsylvania opening in January and a European push.",
+   "why": {
+    "executives": "The humanoid volume story is Chinese and service-led, not US and factory-led; if your 2027 pilot is with a US vendor, its unit economics are being set by competitors shipping thousands a quarter.",
+    "ml": "AMD buying a simulation company is the signal that the sim-to-real pipeline, not the policy model, is where chip vendors think the moat is; expect ROCm-native robot sim tooling next year.",
+    "finance": "Burro's numbers (40% of customers at payback within a year, 70% of sales via dealers, 36–48-month financing) are the kind of outdoor-autonomy unit economics the humanoid vendors have not published.",
+    "beginners": "More than 16,000 humanoid robots shipped in three months, most of them Chinese and most going to shops, venues and guides rather than factories; chip maker AMD bought a company that simulates robots before they are built."
+   },
+   "sources": [
+    {
+     "name": "Counterpoint Research: Global humanoid robot shipments top 16,000 units in Q3 2026 as service deployments scale",
+     "url": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service"
+    },
+    {
+     "name": "AMD: AMD acquires Robotec.ai to advance physical AI and robotics simulation (Dec 7)",
+     "url": "https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/"
+    },
+    {
+     "name": "AgFunderNews: Burro raises $30m to scale Swiss army knife of ag robotics",
+     "url": "https://agfundernews.com/burro-raises-30m-to-scale-swiss-army-knife-of-ag-robotics-a-great-robot-blends-into-the-background"
+    }
+   ],
+   "tags": [
+    "robotics",
+    "M&A",
+    "funding",
+    "adoption",
+    "geopolitics"
+   ],
+   "article": "humanoid-shipments-16000-q3-38000-year-agibot-28-8-percent-unitree-26-1-amd-buys-robotec-ai-burro-30-million-830-robots-what-the-physical-ai-week-says"
+  },
+  {
+   "title": "OpenAI adds three escalating interventions for 'persistent and concerning interest in violence' in ChatGPT: in-chat warnings, ended conversations, and a 24-hour account pause, with parents of linked teen accounts notified; it says 60% of accounts later escalated to safety-expert review would have been warned, cut off or paused earlier, and accounts with the protections sent 43% fewer messages indicating risk to others",
+   "stat": "24 hours",
+   "summary": "The system was built with Moonshot, a counter-extremism organisation, and follows a court filing about the February attack in Tumbler Ridge, British Columbia; OpenAI says 'discussing violence is not, by itself, a reason to end a chat' and that 'no single technology can reliably predict who will harm someone'. The figures are OpenAI's own, from a look-back and the rollout so far, with no rollout dates given; a first Community Safety Report is promised for early 2027. Separately, a 14-year Google engineer, Jeff Klinger, resigned publicly on Thursday saying the company broke its promise not to build AI for autonomous weapons and that 'when AI is used to improve AI, things move faster than we can handle'.",
+   "why": {
+    "executives": "Account pauses and parent notifications are the consumer template that enterprise deployments will be measured against; if your assistant can be used by the public, write down what it does at each escalation level.",
+    "security": "A 24-hour pause with the triggering conversation withheld is a new evidence-retention behaviour; if you investigate incidents involving ChatGPT accounts, note that the user cannot retrieve the transcript.",
+    "beginners": "ChatGPT will now warn, then end the chat, then lock the account for a day if someone keeps showing an interest in hurting others; OpenAI says this is catching people earlier than before.",
+    "ml": "60% recall against a human-reviewed set and a 43% behaviour change are the only published numbers; the precision (how many innocent accounts get paused) is not."
+   },
+   "sources": [
+    {
+     "name": "OpenAI: OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm (Dec 9)",
+     "url": "https://openai.com/index/violence-interventions-in-chatgpt/"
+    },
+    {
+     "name": "TechCrunch: Google engineer resigns over 'reckless pace of AI development'",
+     "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/"
+    }
+   ],
+   "tags": [
+    "consumer",
+    "policy",
+    "OpenAI",
+    "Google"
+   ]
+  },
+  {
+   "title": "Cursor's DeepJack deeplink flaw gets a CVE five months after disclosure: CVE-2026-149027 (CVSS 8.7, Cursor through 3.9.8) covers an mcp/install link whose command arguments are padded with tab characters so the malicious part scrolls out of the confirmation dialog, nested double-URL-encoded inside a pr-review link with a spoofed server name; Adversa AI says Cursor closed its reports as duplicates and the current build still runs the hidden command after one click",
+   "stat": "CVSS 8.7",
+   "summary": "VulnCheck published the advisory on December 9 crediting Rony Utevsky; Adversa's July write-up frames DeepJack as a bypass of the fix for CVE-2025-54133, which was meant to show full arguments in the install dialog, and builds on Proofpoint's CursorJack phishing chain from March, which Cursor closed as out of scope. Separately, CircleCI has deprecated its standalone MCP server after Pluto Security's July command-injection and DNS-rebinding findings, telling users to move to the CLI's OAuth-based server.",
+   "why": {
+    "developers": "Treat any cursor:// link in a PR, issue or chat as untrusted; disable the mcp/install handler by policy if your IDE management allows it, and never approve an install dialog you did not initiate.",
+    "security": "A one-click RCE with no fix in the default build of a widely deployed IDE is an endpoint-protection problem now, not a vendor-patch problem; add the deeplink handler to your allow-listing and watch for Cursor spawning curl or cmd.",
+    "executives": "Two research teams, two closed tickets, one CVE and no patch: ask your developer-tools vendor for its deeplink and MCP-install threat model in writing.",
+    "beginners": "A special kind of link can make the Cursor coding app run a hidden command after one approval click; a security firm says the maker has known since July and has not fixed it."
+   },
+   "sources": [
+    {
+     "name": "VulnCheck advisory: Cursor through 3.9.8 MCP install dialog command concealment via deeplink (Dec 9)",
+     "url": "https://www.vulncheck.com/advisories/cursor-through-3.9.8-mcp-install-dialog-command-concealment-via-deeplink"
+    },
+    {
+     "name": "Adversa AI: DeepJack Cursor deeplink vulnerability, 1-click MCP server RCE",
+     "url": "https://adversa.ai/blog/cursor-security-deepjack-deeplink-vulnerability-mcp-rce/"
+    },
+    {
+     "name": "CircleCI: Security notice and deprecation, standalone circleci-mcp-server",
+     "url": "https://discuss.circleci.com/t/security-notice-and-deprecation-standalone-circleci-mcp-server/54805"
+    }
+   ],
+   "tags": [
+    "tools",
+    "security",
+    "agents"
+   ],
+   "article": "cursor-deepjack-cve-2026-149027-cvss-8-7-mcp-install-deeplink-hidden-commands-through-3-9-8-no-fix-five-months-what-developer-teams-should-do"
+  },
+  {
+   "title": "CISA adds Linux kernel race condition CVE-2026-52910 (CVSS 7.8, BPF reuseport use-after-free, local root) to the KEV catalogue after CrowdStrike tied exploitation attempts against Ubuntu 24.04 to an LLM-assisted campaign against Apereo CAS deployments in October; federal agencies have three days under BOD 26-04, and the same KEV batch includes WhatsApp, Cisco Secure Email Gateway, .NET Framework and the two F5 flaws",
+   "stat": "3 days",
+   "summary": "The bug, reported by Eulgyu Kim with a working reproducer and publicly disclosed in June, lets a local attacker escalate to root or crash the host; CrowdStrike says the October attempts 'likely failed' and CISA did not describe the exploitation it is acting on. It is the second kernel flaw this quarter to reach KEV on the strength of AI-assisted attack activity, and the three-day deadline reflects the new directive's shorter clock for actively exploited bugs.",
+   "why": {
+    "security": "Patch the stable kernel on anything internet-facing that runs Java SSO or CAS; this bug needs a foothold first, so it is the second stage of a web compromise, not the first.",
+    "developers": "If you ship container images on Ubuntu 24.04, rebuild against the patched kernel package this week; reuseport sockets are common in Go and Java servers.",
+    "executives": "BOD 26-04's three-day clock is now the de facto SLA for critical patching in anything that sells to the US government; align your own to it.",
+    "beginners": "A Linux bug that lets an intruder take full control of a server was used in attacks that a security firm says were steered by AI; US agencies have three days to fix it."
+   },
+   "sources": [
+    {
+     "name": "SecurityWeek: Linux kernel flaw targeted in LLM-assisted attacks added to CISA KEV",
+     "url": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/"
+    },
+    {
+     "name": "The Hacker News: F5 warns of two actively exploited flaws (KEV batch detail)",
+     "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html"
+    }
+   ],
+   "tags": [
+    "security",
+    "infrastructure",
+    "policy"
+   ]
+  },
+  {
+   "title": "December Patch Tuesday context: Microsoft's bulletin ran to 1,329 CVEs, taking its 2026 total to 6,880 against 1,243 in 2025 by one tally, with 172 of this month's credits going to AI-named finders (12.9%); two bugs were exploited at release, including an unpatched stored XSS in Outlook on the web (CVE-2026-145693), and NemesIIS was rated only 'exploitation more likely' when it shipped",
+   "stat": "1,329 CVEs",
+   "summary": "The counts are i10x's from Microsoft's CVRF data and differ from ZDI's 'just north of 6,600' for the year; Microsoft said in May that releases would keep 'trending larger for some time'. Exploited-at-release counts are flat (23 in 2026 against 24 in 2025), which is the argument that AI-driven discovery is inflating patch volume more than it is inflating zero-days, at least until this week.",
+   "why": {
+    "security": "Volume is the problem: 1,329 CVEs a month is beyond manual triage, so use the exploited and 'more likely' flags plus KEV as the only queue that matters, and treat 'more likely' as 'this week'.",
+    "ml": "A 12.9% AI credit share in one vendor's bulletin is the clearest published measure yet of how much vulnerability discovery has shifted to models.",
+    "executives": "Patch counts are now a budget line; the question for your CISO is how many of the 1,329 touch an internet-facing asset, not how many there are.",
+    "beginners": "Microsoft fixed 1,329 security bugs in one month, five times last year's pace, partly because AI tools are finding so many; most are not being attacked, but the one that is matters a lot."
+   },
+   "sources": [
+    {
+     "name": "i10x: Analysis, Patch Tuesday December 2026 hits 1,329 CVEs, but zero-days stay flat",
+     "url": "https://i10x.ai/news/analysis-patch-tuesday-december-2026-ai-cve-flood-zero-days"
+    }
+   ],
+   "tags": [
+    "security",
+    "Microsoft",
+    "research"
+   ]
+  }
+ ]
+}
