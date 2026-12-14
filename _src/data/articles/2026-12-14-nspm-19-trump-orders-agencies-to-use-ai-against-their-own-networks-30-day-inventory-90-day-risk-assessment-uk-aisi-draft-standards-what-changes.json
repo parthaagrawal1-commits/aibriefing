@@ -1,0 +1,38 @@
+{
+ "slug": "nspm-19-trump-orders-agencies-to-use-ai-against-their-own-networks-30-day-inventory-90-day-risk-assessment-uk-aisi-draft-standards-what-changes",
+ "section": "policy",
+ "title": "NSPM-19: the White House gives agencies 30 days to inventory internet-facing systems and 90 to AI-assess them, dangles penalty relief for prompt disclosure and grant conditions for states; the UK publishes draft frontier-AI standards for the G20; what changes",
+ "dek": "The memo imposes nothing on AI companies and everything on the agencies that buy from them, which makes its deadlines the first concrete timetable for 'use AI to defend yourself' in US government; the UK's drafts are the attempt to make lab self-reports checkable.",
+ "stat": "30 days",
+ "tags": [
+  "policy",
+  "security",
+  "regulation",
+  "geopolitics"
+ ],
+ "sources": [
+  {
+   "name": "White House: National Security Presidential Memorandum NSPM-19",
+   "url": "https://whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19"
+  },
+  {
+   "name": "Cybersecurity Dive: Trump memo on AI, networks, grants and incident response",
+   "url": "https://www.cybersecuritydive.com/news/trump-cybersecurity-memorandum-ai-networks-grants-incident-response/877160/"
+  },
+  {
+   "name": "GOV.UK: UK drives global conversation on AI safety as AISI sets out best practice",
+   "url": "https://gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice"
+  }
+ ],
+ "why": {
+  "security": "Expect inventory and scan requests from federal customers in January and AI-assisted assessment of anything you expose to them by March; the 15-day 'Action Officer' designation means each agency will have a named person asking.",
+  "executives": "The disclosure-for-leniency model in Section 5 is the shape of the next round of state and sector rules; test whether your organisation could meet a short, defined remediation window today.",
+  "finance": "A 90-day plan with cost estimates for replacing unpatchable federal systems is the first sizing of a modernisation budget that flows to vendors, subject to appropriations.",
+  "ml": "'SI' is the administration's label for frontier models, and the 60-day collaboration report will name how agencies are expected to use lab models for defence; the UK drafts are the external check on what labs claim.",
+  "beginners": "The President has ordered every civilian agency to list what it has on the internet, use AI to find weaknesses, and fix or disconnect them on a deadline; Britain has published draft rules for how AI labs should behave."
+ },
+ "body": "President Trump signed National Security Presidential Memorandum 19 on Friday, December 11, titled 'Strengthening American Cybersecurity in the Era of Super Intelligence'. It follows June's executive order 14409 and NSPM-12, and it reads as a timetable rather than a strategy: a list of things agencies must produce, each with a number of days attached.\n\n## The deadlines\n\nFor every federal civilian agency, counting from December 11: a dynamically maintained inventory of internet-facing IT and operational-technology systems within 30 days; identification of high-impact systems, as defined by FIPS 200, within 60 days; a risk assessment of every inventoried system within 90 days, with remediation where operationally feasible, documented compensating controls where not, and removal of internet exposure that is not operationally necessary; full vulnerability analysis of the remaining systems within 180 days; and a roadmap within 12 months to retire or replace end-of-life systems, subject to appropriations. Each agency names an 'Action Officer' within 15 days. Summaries go to the National Cyber Director and NSC staff.\n\nFor the centre: within 60 days the National Cyber Director and the OSTP director report on voluntary technical collaboration with 'leading American SI and cybersecurity companies'; DHS, through CISA with the Energy Department, launches an outreach campaign promoting secure 'SI' test environments for critical-infrastructure operators; and the Homeland Security Advisor reviews federal preparedness and critical-infrastructure funding, with the explicit option of conditioning funding on 'minimum, risk-based cybersecurity practices'. Within 90 days comes a plan, with cost estimates and legislative principles, to replace or wrap in Zero Trust the systems that cannot be patched. Within 30 days the National Security Advisor opens an interagency review of incident reporting, information exchange and the PPD-41 incident playbooks.\n\n## The incentives\n\nSection 5 is the part that reaches beyond government. The Attorney General and agency heads are told to review policies immediately and apply enforcement discretion to good-faith voluntary reporting, and within 60 days to set 'short, defined' remediation periods with conditional relief from civil penalties for entities that promptly disclose and fix deficiencies. Fraud, wilful misconduct and threats to national security are excluded. Axios reports the administration is also exploring whether states must meet basic standards, such as changing default passwords, to receive certain federal grants, and that the Justice Department is addressing antitrust concerns about threat-information sharing.\n\nWhat the memo does not do is bind AI companies. The word that appears is 'voluntary', and the 60-day collaboration report is the place the relationship will be defined. Cybersecurity Dive notes that much of the agenda was already under way through CISA directives, and that the National Cyber Director nominee, Kirsten Davies, is still awaiting Senate confirmation; the officials driving the memo are OSTP director Michael Kratsios and DNI Jay Clayton, who leads the White House AI task force.\n\n## The UK's drafts\n\nOn December 10 the UK AI Security Institute published first versions of three voluntary best-practice documents for frontier AI development, written after engagement with Anthropic, Google DeepMind, Meta and OpenAI. They rest on three principles: knowing when AI goes wrong and being able to step in; transparency about the speed of development; and checking and documenting risks. They create no legal obligations and have no consultation deadline; the institute wants feedback 'in the coming months'. The timing is the G20 summit in Miami this week, and the UK's presidency next year, for which Prime Minister Andy Burnham has promised a 'Manchester Compact' built on four guardrails: controllability, disclosure and incident reporting, independent expert checks, and keeping AI away from bad actors. Anthropic's risk-rating change the same day is the kind of self-report these drafts are meant to make verifiable.\n\n## What to watch\n\n- January 10: the 30-day inventories and the NSC incident-reporting review are due.\n- February 9: the 60-day collaboration report, the CISA test-environment campaign and the Section 5 remediation-period rules.\n- March 11: the 90-day risk assessments and the legacy-replacement plan with costs.\n- Senate action on the National Cyber Director nomination.\n- The G20 communiqué: whether Australia's push on AI-assisted hacking and the UK's drafts produce any shared language, given Al Jazeera's note that the US has rejected 'globalist regulation'.",
+ "published": "2026-12-14",
+ "updated": "2026-12-14",
+ "developing": false
+}

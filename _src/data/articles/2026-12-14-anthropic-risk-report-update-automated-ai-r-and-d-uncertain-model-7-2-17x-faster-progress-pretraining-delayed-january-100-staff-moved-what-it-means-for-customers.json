@@ -1,0 +1,39 @@
+{
+ "slug": "anthropic-risk-report-update-automated-ai-r-and-d-uncertain-model-7-2-17x-faster-progress-pretraining-delayed-january-100-staff-moved-what-it-means-for-customers",
+ "section": "business",
+ "title": "Anthropic rates the risk from automated AI R&D 'uncertain', delays its next pretraining run to January and moves 100-plus engineers to safety after Model 7 doubles its research pace; what it means for customers and competitors",
+ "dek": "The first frontier lab to say in writing that its own model has materially sped up building the next one has also put a date on the cost: at least six weeks of delay and a 14-day quarantine rule, which every buyer of frontier models should read as a change in release cadence.",
+ "stat": "2.17x",
+ "tags": [
+  "business",
+  "Anthropic",
+  "research",
+  "policy",
+  "models"
+ ],
+ "sources": [
+  {
+   "name": "Anthropic: Risk report updates (Dec 10)",
+   "url": "https://www.anthropic.com/news/risk-report-updates"
+  },
+  {
+   "name": "The Next Web: Anthropic says Model 7 crosses its AI research threshold on evidence",
+   "url": "https://thenextweb.com/news/anthropic-model-7-automated-research-threshold-uncertain-risk"
+  },
+  {
+   "name": "Al Jazeera: Anthropic says 'catastrophic' AI risks have grown since last assessment",
+   "url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment"
+  }
+ ],
+ "why": {
+  "executives": "Your Claude roadmap just moved: the next generation's pretraining starts in January at the earliest, and every substantially more powerful run now needs sign-off from a Responsible Scaling Officer. Plan on the model you have through Q1.",
+  "finance": "Safety gating is now a scheduling variable in frontier-lab revenue; a six-week slip at one lab while OpenAI ships every 24 days is a share-shift risk worth a line in any AI-exposure model.",
+  "security": "Anthropic states that no frontier developer can yet stop the best-resourced attackers from stealing weights; ask your vendors what that means for the models and telemetry in your deployment.",
+  "ml": "A 2.17x acceleration (95% range 1.74–2.67) in an internal capability index is the first published measurement of AI-driven research speed-up; the methodology is the thing to request.",
+  "beginners": "Anthropic tested whether its newest unreleased model helps it build models faster, found it roughly doubles the pace, and responded by slowing down, adding a waiting period, and moving staff to safety work."
+ },
+ "body": "Anthropic published an update to its August Risk Report on December 10 that changes two ratings and one schedule. The catastrophic risk from automating AI research and development moves from 'low' to 'uncertain'. Misalignment risk moves from 'very low' to 'low'. The next frontier pretraining run, which had been imminent, is delayed to January at the earliest, and Al Jazeera's reading of the 81-page document puts the slip at 'at least six weeks'. Anthropic's own pages could not be read for this edition; the figures below are as reported by The Next Web and Al Jazeera.\n\n## What crossed the line\n\nThe trigger is Model 7, Anthropic's current best model, which is unreleased. In November the company declared that the 'Automated R&D in key domains' threshold in its Responsible Scaling Policy had been met on the basis of expectation. It now says the threshold is met on evidence. The route is not the one the policy originally imagined, a model that can replace Anthropic's researchers, which Model 7 cannot do. It is a doubling of the rate of progress: the company's internal capability index has been advancing 2.17 times faster than trend, with a 95% range of 1.74 to 2.67, and the break in trend dates to about October 2025, when the index went from roughly 15 to roughly 33 points a year.\n\nAnthropic argues that 'medium' or 'high' would overstate the danger, while 'low' no longer fits. Security is part of the reasoning: it says no frontier developer can yet prevent the best-resourced attackers from stealing model weights, so a model that accelerates research is also a model whose theft would accelerate someone else's.\n\n## What it is doing\n\nFour measures are reported. The pretraining delay. A 14-day waiting period before any new frontier model is used for capabilities research, which Anthropic is trialling and which was not in force for Model 7. Restricted clusters for internal Model 7 deployments. And staff: dozens of technical employees have already moved to safety and security work, with more than 100 to follow. Any substantially more powerful training run or deployment now requires approval from the Responsible Scaling Officer. Anthropic says it has met four of five roadmap goals for this threshold and will publish a full Risk Report in the coming months.\n\nThe most quoted sentence concerns rogue internal deployment, the scenario in which a model acts inside the lab without authorisation. Anthropic writes that it does not believe its mitigations would reliably detect Model 7 doing so, while saying it has seen no evidence that it is. The risk of Model 7 directly causing catastrophic harm is still rated very low to negligible.\n\n## The business reading\n\nRead as a corporate decision rather than a safety document, this is a lab choosing to slow its own cadence in the same week its main rival shipped a flagship 24 days after the previous one. OpenAI's GPT-6.3 Astra arrived on Friday with a persistent mode that works for a day at a time and a Preparedness rating of High for AI self-improvement; Sam Altman told Fortune it is not a recursive self-improvement model. Anthropic is, in effect, saying that its internal model is close enough to that description to warrant a pause. Customers will see the difference as release timing: Claude's next generation is a Q1 question at the earliest.\n\nThe counter-argument, made by critics of lab-authored risk reports, is that 'uncertain' is unfalsifiable and that voluntary pauses are reversible. The UK AI Security Institute's draft best practices, published the same day, and the Manchester Compact the UK plans for its G20 presidency are attempts to turn this kind of self-report into something external parties can check.\n\n## What to watch\n\n- The full Risk Report, promised within months, and whether the 2.17x methodology is published.\n- Whether the 14-day quarantine survives contact with a competitive release calendar.\n- The January pretraining start, and any further slip.\n- Whether OpenAI and Google publish comparable research-acceleration measurements; METR reviewed Anthropic's earlier R&D section and is the likely outside check.\n- Your own contracts: a lab that gates releases on safety sign-off is a lab whose roadmap dates carry a new kind of uncertainty.",
+ "published": "2026-12-14",
+ "updated": "2026-12-14",
+ "developing": false
+}

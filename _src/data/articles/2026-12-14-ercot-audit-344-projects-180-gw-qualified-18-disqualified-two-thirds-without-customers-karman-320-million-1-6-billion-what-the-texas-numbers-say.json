@@ -1,0 +1,40 @@
+{
+ "slug": "ercot-audit-344-projects-180-gw-qualified-18-disqualified-two-thirds-without-customers-karman-320-million-1-6-billion-what-the-texas-numbers-say",
+ "section": "markets",
+ "title": "ERCOT qualifies 344 Texas projects and 180 GW of large load, disqualifies 18, and researchers say two-thirds have no customer; Karman raises $320 million at $1.6 billion to cool the ones that get built without water",
+ "dek": "The audit Governor Abbott ordered in August has produced the most detailed public inventory of speculative AI power demand anywhere, and the number that matters for investors is not 180 GW but the share with a signed customer.",
+ "stat": "180 GW",
+ "tags": [
+  "markets",
+  "infrastructure",
+  "funding",
+  "data",
+  "Google",
+  "Microsoft"
+ ],
+ "sources": [
+  {
+   "name": "ERCOT: Cover letter for PUC filing of Batch Zero eligibility verification and audit report",
+   "url": "https://www.ercot.com/files/docs/2026/12/10/Cover-Letter-for-PUC-Filing-of-Batch-Zero-Eligibility-Verification-and-Audit-Report.pdf"
+  },
+  {
+   "name": "KUT / Houston Public Media: Texas power use could triple by 2032 due to data centers, ERCOT audit finds",
+   "url": "https://www.kut.org/energy-environment/2026-12-11/texas-power-use-could-triple-by-2032-due-to-data-centers-ercot-audit-finds"
+  },
+  {
+   "name": "TechCrunch: SpaceX-inspired heat pump startup raises $320M to cool data centers",
+   "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
+  }
+ ],
+ "why": {
+  "finance": "Of 180 GW qualified, 107 GW sits in the 'studied load' category and roughly two-thirds of audited data centres have no identified customer; underwrite Texas power, land and equipment exposure on signed load, not queue position.",
+  "executives": "If your 2028 capacity plan depends on a Texas site, find it on the qualified list and note the pathway; the December 17 PUC meeting sets the study schedule that decides when it can connect.",
+  "ml": "The binding constraint on 2028 training capacity in the largest US market is the interconnection study, not GPU supply; a qualified project is not an energised one.",
+  "security": "ERCOT now holds a named inventory of 362 projects with locations, sizes and sponsors; treat it as sensitive, because adversaries and short-sellers will.",
+  "beginners": "Texas checked 362 proposed giant power users, mostly AI data centres, found enough demand to more than double its record, and learned most have no paying customer yet; a startup raised $320 million to cool such sites without water."
+ },
+ "body": "The Electric Reliability Council of Texas filed the results of its 'Batch Zero' audit with the Public Utility Commission on December 10. Governor Abbott ordered it on August 3 after large-load interconnection requests, overwhelmingly data centres, climbed to a level no planner believed. The request for information ran from September 9 to December 2. The cover letter's table, as of December 10, qualifies 344 projects totalling 180,072 MW and disqualifies 18 totalling 11,237 MW, out of 362. Notifications go to every entity by 5pm today; disqualification takes effect on written notice with no dispute process; ERCOT presents to the PUC's open meeting on December 17 with a proposed study schedule.\n\n## Where the 180 GW sits\n\nThe qualification pathways tell the story. Seven pathways under section 9.2.1.1 account for 208 projects and about 73 GW, the largest being the (e) category with 57 projects and 31 GW, of which 12 projects and 7.6 GW were disqualified. The 'studied load' category under 9.2.1.2 holds 136 projects and 107,296 MW on its own, with six disqualified. In other words, more than half the qualified capacity is in the bucket that has been studied least. Houston Public Media's analysis of the audit responses puts data-centre demand alone at 184.3 GW by 2032, more than double Texas's record peak, which with other load would triple the state's consumption.\n\nThe responses add texture the cover letter does not. Of 465 projects asked, 433 completed the audit. Only 14 plan to supply all their own power. Combined water use is 4.4 billion gallons a year, with a median of 1.2 million and nine facilities above 100 million, six of them around Dallas–Fort Worth. Sponsors report about $4 trillion of planned investment, roughly 150,000 acres of land, and about 150 projects expecting government assistance, mostly the sales-tax exemption worth about $167 billion. And, per the University of Texas's Joshua Rhodes, about two-thirds of audited data centres have not identified an end-use customer.\n\nThat last figure is the one to carry into any model. The audit verified eligibility, meaning the sponsor had the site, the deposits and the paperwork, not that anyone will pay for the power. A qualified project with no customer is an option on the grid, and 180 GW of options is why ERCOT's study schedule, not the chip market, now decides how much Texas compute exists in 2028.\n\n## Karman's bet on the ones that get built\n\nThe same Thursday, Karman Industries raised a $320 million Series B at a $1.6 billion post-money valuation, led by Interlagos and Riot Ventures, with Google, Microsoft and Jane Street among the participants. Its product is a 'heat processing unit', a CO2-based heat pump ('SpaceX-inspired' in TechCrunch's description) that moves 10 MW of heat, which the company says replaces five conventional chillers with 10% less power and 80% less floor space and uses no water. First commercial units are due in summer 2027 from a factory near Los Angeles, and Karman claims customer demand above 3 GW, roughly 3,000 units. Two years ago it had raised $4 million.\n\nThe valuation is a wager that the water and power numbers in the ERCOT responses become binding constraints. If a quarter of the qualified Texas load is built, cooling it conventionally would consume a measurable share of the state's water; a waterless unit that also cuts power is the product for a market where the grid operator has just published everyone's consumption plans.\n\n## What to watch\n\n- December 17: the PUC meeting and ERCOT's proposed Batch Zero study schedule; the April 9, 2027 study target was already judged unlikely in August.\n- Which of the 18 disqualified projects appeal politically rather than procedurally, given that dispute resolution is waived.\n- Whether sponsors of customer-less projects start selling queue positions, the signal that the option value is being monetised.\n- Karman's first unit shipment in summer 2027 and whether a hyperscaler names it as a supplier.\n- Any Texas legislative move on the sales-tax exemption now that its cost has a number.",
+ "published": "2026-12-14",
+ "updated": "2026-12-14",
+ "developing": false
+}

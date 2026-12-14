@@ -1,7 +1,7 @@
 {
  "title": "LLM API pricing tracker",
- "intro": "What every major model costs per million tokens, checked against the vendors' own pricing pages. Standard tier, USD, cache and long-context rules noted. Dec 3: Anthropic (16 rows), OpenAI (19 rows), Google (Vertex AI and Gemini API, 10 rows) and Z.ai (4 rows) re-read in full from the vendor pages with no price changes on any tracked row; new rows for Google's Gemini 3.8 Flash Cyber ($1.50 / $7.50 / $0.15, outside the Flash promotion) and Z.ai's GLM-5.3-FlashX-Legal ($0.37 / $1.25 / $0.075). Vertex confirms the Gemini 4 Argon and Carbon step-up to $4 / $20 from December 1 and the 3.x Flash promo through December 31; OpenAI confirms the Rosalind, Law and Healthcare promos through at least December 31 and the GPT-6.2 Ultrafast multiplier rising from 3x to 6x on March 1, 2027. Amazon's reported $1 / $3 Bedrock rate for Ergo still could not be read from the Bedrock pricing page and is not added. See the price calendar below.",
- "updated": "2026-12-11",
+ "intro": "What every major model costs per million tokens, checked against the vendors' own pricing pages. Standard tier, USD, cache and long-context rules noted. Dec 14: OpenAI's GPT-6.3 Astra added from its model page ($8 / $40 / $0.40, 1.05M context, $16 / $60 above 272K input, no Ultrafast tier), replacing GPT-6.2 Astra at the same price; GPT-6.3 Astra for Healthcare seen at the same rate on a summarised read of the pricing page; Cloudflare's Clef 2 decision model added at $0.24 input with output free. Google, Anthropic and Z.ai rows keep their Dec 10–11 verification. Amazon's reported $1 / $3 Bedrock rate for Ergo still could not be read from the Bedrock pricing page and is not added. See the price calendar below.",
+ "updated": "2026-12-14",
  "rows": [
   {
    "vendor": "Anthropic",
@@ -137,12 +137,24 @@
   },
   {
    "vendor": "OpenAI",
+   "model": "GPT-6.3 Astra",
+   "input": 8,
+   "output": 40,
+   "cached": 0.4,
+   "context": "1.05M",
+   "note": "released Dec 11, 2026, replaces GPT-6.2 Astra at the same price; 922K max input, 128K max output; cutoff May 18, 2026; cache write $10 (30m) / $20 (12h); >272K input billed $16 / $0.80 / $60 for the whole request; batch 50% off; Fast 2x; no Ultrafast tier; persistent mode (up to 24h deadline) in Codex and the Responses API",
+   "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+   "verified": "2026-12-14",
+   "confidence": "primary"
+  },
+  {
+   "vendor": "OpenAI",
    "model": "GPT-6.2 Astra",
    "input": 8,
    "output": 40,
    "cached": 0.4,
    "context": "1.05M",
-   "note": "released Nov 17, 2026; 128K max output; cutoff May 18, 2026; Ultrafast tier available; cached-input rate not yet confirmed on the vendor page (reported $0.40); cached $0.40 confirmed Nov 23; cache write $10 (30m) / $20 (12h); 1.05M context; >272K input billed 2x / 1.5x; Ultrafast 3x through Feb 28 2027",
+   "note": "released Nov 17, 2026; 128K max output; cutoff May 18, 2026; Ultrafast tier available; cached-input rate not yet confirmed on the vendor page (reported $0.40); cached $0.40 confirmed Nov 23; cache write $10 (30m) / $20 (12h); 1.05M context; >272K input billed 2x / 1.5x; Ultrafast 3x through Feb 28 2027; superseded by GPT-6.3 Astra at the same price (Dec 11)",
    "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
    "verified": "2026-12-09",
    "confidence": "primary"
@@ -569,6 +581,18 @@
   },
   {
    "vendor": "OpenAI",
+   "model": "GPT-6.3 Astra for Healthcare",
+   "input": 8,
+   "output": 40,
+   "cached": 0.4,
+   "context": "1.05M",
+   "note": "listed on the OpenAI pricing page at the GPT-6.3 Astra rate (Fast $16 / $0.80 / $80); read from a summarised copy of the page on Dec 14, pending a verbatim read",
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "verified": "2026-12-14",
+   "confidence": "secondary"
+  },
+  {
+   "vendor": "OpenAI",
    "model": "GPT-6.2 Astra for Healthcare",
    "input": 8,
    "output": 40,
@@ -758,6 +782,18 @@
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
    "verified": "2026-12-11",
    "confidence": "primary"
+  },
+  {
+   "vendor": "Cloudflare",
+   "model": "Clef 2 (Workers AI decision model)",
+   "input": 0.24,
+   "output": 0,
+   "cached": null,
+   "context": "64K",
+   "note": "multimodal decision model; output tokens not charged, media billed as input tokens; up to 32 images per request (1,024 tokens each, 16 MiB total); zero data retention; audio/video via Clef Omni; weights on Hugging Face under Cloudflare's licence",
+   "source": "https://developers.cloudflare.com/workers-ai/models/clef-2/",
+   "verified": "2026-12-14",
+   "confidence": "primary"
   }
  ],
  "notes": "**Input vs output.** You pay for the tokens you send (input) and the tokens the model writes back (output). Output is typically 5x the input rate, so verbose answers cost far more than long prompts.\n\n**Cached input.** If you send the same long prefix repeatedly (a system prompt, a document), vendors charge a much lower rate for the repeated part, usually 2.5–10% of the input price. Anthropic charges a premium to *write* the cache; OpenAI charges 1.25x input for cache writes on GPT-6 Astra and on GPT-6.2 Astra and Sol (2.5x for a 12-hour cache); cached reads on the 6.2 models are 5% of input ($0.40 and $0.10).\n\n**Batch.** All three vendors offer roughly 50% off for asynchronous jobs that can wait minutes to hours.\n\n**Tiers and cliffs.** Some models charge more above a prompt-length threshold (OpenAI above 272K input tokens, Gemini Pro above 200K, Claude Haiku 5.5 above 100K), and the surcharge applies to the whole request. Anthropic's current flagship tiers include the full 1M window at one price.\n\n**Introductory pricing.** Google's Gemini 4 Argon and the 3.x Flash models carry published end dates for launch pricing, and OpenAI's GPT-5.6 Sol promotional rate ($4 / $20) ends November 30, 2026, returning to $5 / $30. Build those dates into any cost forecast.\n\n**Chinese vendors.** Alibaba's Qwen4-Max lists $1.50 / $4.50 on its Singapore endpoint with cached reads at $0.075 and Tencent's Hy4 flash lists $0.07 / $0.28 with a 1M context; regional endpoints and the Token Plan subscription differ, and data-residency and export-control questions apply before price.\n\n**Tokenizers differ.** Anthropic notes that Claude 4.7 and later produce roughly 30% more tokens for the same text than earlier models. Compare cost per task, not cost per token.",
@@ -939,6 +975,16 @@
    "to": "$1.50 / $7.50 / $0.15",
    "note": "Introductory pricing ends Dec 31, 2026 per the Vertex AI page (re-confirmed Dec 10).",
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+  },
+  {
+   "date": "2026-12-14",
+   "vendor": "OpenAI",
+   "model": "GPT-6.3 Astra (replaces GPT-6.2 Astra as flagship)",
+   "kind": "observed",
+   "from": "GPT-6.2 Astra $8 / $40 / $0.40",
+   "to": "GPT-6.3 Astra $8 / $40 / $0.40 (same rate, 3x included usage in ChatGPT Plus/Pro/Business)",
+   "note": "Released Dec 11, 2026; long-context tier above 272K input unchanged at $16 / $60; persistent mode adds a 24-hour deadline option with no separate price published.",
+   "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
   }
  ]
 }

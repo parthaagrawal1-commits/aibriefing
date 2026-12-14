@@ -143,6 +143,13 @@
    "source": "CISA via THN and SecurityWeek, Dec 10"
   },
   {
+   "date": "2026-12-14",
+   "title": "CISA KEV federal remediation deadline for Vite CVE-2026-140097 (AI-credential-stealing backdoor campaign)",
+   "beat": "security",
+   "url": "/security/vite-cve-2026-140097-backdoor-steals-claude-code-codex-gemini-cli-credentials-700-ips-gitlab-hidden-agent-instructions-what-developer-teams-should-do/",
+   "source": "CISA via The Hacker News"
+  },
+  {
    "date": "2026-12-15",
    "title": "Kaggle hackathon for Google DeepMind's Humanity's First Exam closes",
    "beat": "models",
@@ -171,6 +178,20 @@
    "source": "Bloomberg markets wrap"
   },
   {
+   "date": "2026-12-17",
+   "title": "Claude Duet switches on for Team plans unless an owner has changed the setting",
+   "beat": "tools",
+   "url": "/tools/claude-duet-leaves-research-preview-150-countries-team-plans-on-december-17-cloudflare-clef-2-0-24-per-million-32-images-codex-persistent-mode-what-it-teams-should-set-up/",
+   "source": "Anthropic changelog, Dec 10"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Texas PUC open meeting: ERCOT presents Batch Zero audit results and proposed study schedule",
+   "beat": "markets",
+   "url": "/markets/ercot-audit-344-projects-180-gw-qualified-18-disqualified-two-thirds-without-customers-karman-320-million-1-6-billion-what-the-texas-numbers-say/",
+   "source": "ERCOT cover letter, Dec 10"
+  },
+  {
    "date": "2026-12-19",
    "title": "Google's ten-day rollout window for personal and team minis in Workspace ends",
    "beat": "tools",
@@ -183,6 +204,13 @@
    "beat": "security",
    "url": "/brief/2026-12-11/",
    "source": "CISA via THN, Dec 10"
+  },
+  {
+   "date": "2026-12-26",
+   "title": "NSPM-19: each federal agency designates an Action Officer (15 days)",
+   "beat": "policy",
+   "url": "/policy/nspm-19-trump-orders-agencies-to-use-ai-against-their-own-networks-30-day-inventory-90-day-risk-assessment-uk-aisi-draft-standards-what-changes/",
+   "source": "White House, Dec 11"
   },
   {
    "date": "2026-12-29",
@@ -227,6 +255,20 @@
    "source": "Anything user email via TechCrunch"
   },
   {
+   "date": "2027-01-08",
+   "title": "Claude Duet $500 weekly credit for Pro, Max, Ultra and Team ends",
+   "beat": "tools",
+   "url": "/tools/claude-duet-leaves-research-preview-150-countries-team-plans-on-december-17-cloudflare-clef-2-0-24-per-million-32-images-codex-persistent-mode-what-it-teams-should-set-up/",
+   "source": "TestingCatalog, Dec 10"
+  },
+  {
+   "date": "2027-01-10",
+   "title": "NSPM-19: 30-day deadline for federal civilian agencies' inventories of internet-facing systems and the NSC incident-reporting review",
+   "beat": "policy",
+   "url": "/policy/nspm-19-trump-orders-agencies-to-use-ai-against-their-own-networks-30-day-inventory-90-day-risk-assessment-uk-aisi-draft-standards-what-changes/",
+   "source": "White House, Dec 11"
+  },
+  {
    "date": "2027-01-12",
    "title": "Google Vertex AI cache-write charges take effect for Gemini 4 Neon, Neon Cyber and Hydrogen",
    "beat": "tools",
@@ -255,6 +297,13 @@
    "source": "TechCrunch, Dec 10"
   },
   {
+   "date": "2027-01-31",
+   "title": "Anthropic's next frontier pretraining run, delayed from December to January at the earliest",
+   "beat": "business",
+   "url": "/business/anthropic-risk-report-update-automated-ai-r-and-d-uncertain-model-7-2-17x-faster-progress-pretraining-delayed-january-100-staff-moved-what-it-means-for-customers/",
+   "source": "Anthropic risk report update via TNW"
+  },
+  {
    "date": "2027-02-01",
    "title": "Google Workspace REST deadline for MCP migration",
    "beat": "tools",
@@ -276,11 +325,25 @@
    "source": "Reuters, Dec 10"
   },
   {
+   "date": "2027-02-09",
+   "title": "NSPM-19: 60-day deadlines for the NCD/OSTP report on collaboration with frontier AI and cyber companies, CISA's secure-test-environment campaign and agencies' remediation-period rules",
+   "beat": "policy",
+   "url": "/policy/nspm-19-trump-orders-agencies-to-use-ai-against-their-own-networks-30-day-inventory-90-day-risk-assessment-uk-aisi-draft-standards-what-changes/",
+   "source": "White House, Dec 11"
+  },
+  {
    "date": "2027-03-04",
    "title": "Anything deletes exported-or-not code, databases and assets",
    "beat": "tools",
    "url": "/tools/anything-shuts-down-vibe-coding-app-builder-december-11-editor-march-4-deletion-second-closure-nine-days-what-to-export/",
    "source": "Anything user email via TechCrunch"
+  },
+  {
+   "date": "2027-03-11",
+   "title": "NSPM-19: 90-day deadline for agencies' AI-assisted risk assessments of internet-facing systems and the plan to replace or Zero-Trust-wrap unpatchable systems",
+   "beat": "policy",
+   "url": "/policy/nspm-19-trump-orders-agencies-to-use-ai-against-their-own-networks-30-day-inventory-90-day-risk-assessment-uk-aisi-draft-standards-what-changes/",
+   "source": "White House, Dec 11"
   },
   {
    "date": "2027-03-31",
@@ -337,6 +400,13 @@
    "beat": "policy",
    "url": "/policy/brad-smith-humanity-has-lost-control-five-step-plan-binding-law-h1-2027-california-keeping-human-control-of-ai-act-compute-cap-what-it-would-change/",
    "source": "Brad Smith, Dec 8"
+  },
+  {
+   "date": "2027-06-30",
+   "title": "Karman Industries plans first commercial 10 MW heat processing units (summer 2027)",
+   "beat": "markets",
+   "url": "/markets/ercot-audit-344-projects-180-gw-qualified-18-disqualified-two-thirds-without-customers-karman-320-million-1-6-billion-what-the-texas-numbers-say/",
+   "source": "TechCrunch, Dec 11"
   },
   {
    "date": "2027-12-02",

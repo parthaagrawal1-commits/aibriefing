@@ -1815,5 +1815,57 @@
    "Residual value guarantee",
    "Know-your-customer (KYC) for compute"
   ]
+ },
+ {
+  "term": "Persistent mode (deadline-based inference)",
+  "short": "A model setting that replaces a fixed reasoning-effort level with a wall-clock deadline, letting the model work on one request in bursts for hours and idle between them.",
+  "long": "Introduced by OpenAI with GPT-6.3 Astra on December 11, 2026, in Codex and the Responses API, with deadlines of up to 24 hours that can be renewed. In OpenAI's internal tests it raised the solve rate on open research-level maths problems from 67.3% at max effort to 78.5%, with average runs of about 13 hours. It changes how a call is budgeted: by time and token cap rather than effort, and with a review step at the deadline.",
+  "related": [
+   "Reasoning budget",
+   "Thinking level",
+   "Agent harness",
+   "Cost per task"
+  ]
+ },
+ {
+  "term": "Platform-injected agent context",
+  "short": "Instructions for AI agents that a software platform embeds in its own pages or responses, outside the user's or administrator's control.",
+  "long": "The December 2026 example is GitLab's hidden 'AI context' block in every work-item page since version 19.2, which names files for agents to read and tools to use via a README fetched from gitlab.com at HEAD, with no documented switch to disable it. Benign content today, it is a channel into an agent's context that whoever controls the remote file inherits; harnesses should treat page content, including vendor-supplied blocks, as untrusted input.",
+  "related": [
+   "Indirect prompt injection",
+   "Agent skill file",
+   "Agent harness",
+   "Prompt injection"
+  ]
+ },
+ {
+  "term": "Phosphosite",
+  "short": "A specific serine, threonine or tyrosine residue on a protein that can be phosphorylated by a kinase, switching the protein's activity on or off.",
+  "long": "Phosphorylation is the cell's main signalling mechanism and kinases are among the most-drugged protein families, yet more than 95% of observed serine/threonine phosphosites had no known upstream kinase. Google DeepMind's AlphaFold Kinome (December 10, 2026) predicts the responsible kinase for 548,045 such sites across six species, with a five-tier trust score and a median true-kinase rank of 12 on held-out human sites.",
+  "related": [
+   "De novo protein design",
+   "Minibinder"
+  ]
+ },
+ {
+  "term": "Large load (ERCOT Batch Zero)",
+  "short": "A proposed electricity consumer, typically a data centre or crypto mine, large enough to require a grid interconnection study; 'Batch Zero' is the set of Texas projects audited for eligibility in late 2026.",
+  "long": "ERCOT's December 10, 2026 audit qualified 344 projects totalling 180,072 MW and disqualified 18 (11,237 MW), with 107 GW in the least-studied 'studied load' category and, per University of Texas researchers, about two-thirds of audited data centres lacking an identified customer. Qualification verifies eligibility, not demand; the study schedule set by the Public Utility Commission decides when a qualified project can connect.",
+  "related": [
+   "Neocloud",
+   "Take-or-pay contract",
+   "Special purpose entity (AI financing)"
+  ]
+ },
+ {
+  "term": "Responsible Scaling Officer",
+  "short": "The Anthropic executive whose sign-off is required, under its Responsible Scaling Policy, before a substantially more powerful model is trained or deployed.",
+  "long": "Anthropic's December 10, 2026 risk update made the role a gate on cadence: after Model 7 crossed the automated-R&D threshold on evidence, each substantially more powerful training run or deployment needs the officer's approval, alongside a delayed pretraining run and a trial 14-day wait before new frontier models are used for capabilities research. For customers it is the reason a lab's roadmap dates now carry a safety-gating risk.",
+  "related": [
+   "Frontier AI framework",
+   "Preparedness framework (OpenAI)",
+   "Recursive self-improvement",
+   "Eval awareness"
+  ]
  }
 ]

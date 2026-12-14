@@ -3,8 +3,44 @@
  "license": "CC BY 4.0",
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "rows": [
+  {
+   "vendor": "OpenAI",
+   "model": "GPT-6.3 Astra",
+   "released": "2026-12-11",
+   "kind": "Proprietary flagship, text + image + audio in, video via frame grouping, API",
+   "context": "1.05M",
+   "note": "Native audio and video perception; persistent mode (up to 24-hour deadline) in Codex and the Responses API. OpenAI table: Terminal-Bench 4.1 67.3% at $4.40/task, Vals Code Migration 89.6%, LVBench 90.6%; AA Intelligence Index 64.0 (Fable 5.2 64.8). Preparedness: Critical cyber, High bio/chem/AI self-improvement. $8 / $40 / $0.40, unchanged from 6.2 Astra; 3x included usage for Plus, Pro, Business.",
+   "source": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+   "vendor": "Google",
+   "model": "AlphaFold Kinome",
+   "released": "2026-12-10",
+   "kind": "Structure-based kinase–substrate predictor (AlphaFold 3 family), database release",
+   "context": "n/a",
+   "note": "154.7M kinase–site predictions, 548,045 S/T phosphosites, 1,303 kinases, six species, in the AlphaFold Database with EMBL-EBI; five-tier trust score; median true-kinase rank 12 on 617 held-out human sites (experimental PSSMs 33). CC BY-NC; code and weights promised with the peer-reviewed paper.",
+   "source": "https://www.embl.org/news/science-technology/alphafold-database-to-integrate-kinase-data/"
+  },
+  {
+   "vendor": "Cloudflare",
+   "model": "Clef 2",
+   "released": "(listed)",
+   "kind": "Open-weights multimodal decision model, Workers AI",
+   "context": "64K",
+   "note": "Up to 32 images per request; $0.24 per 1M input tokens, output free; zero data retention; weights on Hugging Face. Reported (secondary) as 57B total parameters on a Qwen4 MoE backbone.",
+   "source": "https://developers.cloudflare.com/workers-ai/models/clef-2/"
+  },
+  {
+   "vendor": "Reflection Robotics",
+   "model": "RM-1",
+   "released": "2026-12-09",
+   "kind": "Robot foundation model for existing industrial arms",
+   "context": "n/a",
+   "note": "Learns tasks such as sorting and fastening from a brief demonstration; sub-millimetre precision via an arm-mounted camera system; trained on tens of thousands of hours of video; in testing with several large manufacturers. $12M seed (Cota Capital, Fusion Fund).",
+   "source": "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/"
+  },
   {
    "vendor": "Google",
    "model": "Gemini 4 Neon Cyber (Vertex AI)",

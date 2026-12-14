@@ -5,7 +5,7 @@ Reads _src/data/** and writes the finished site to the repo root (../).
 Run:  cd _src && python3 build.py
 """
 import json, os, re, html, datetime, shutil, glob, hashlib
-from collections import defaultdict
+from collections import defaultdict, Counter
 import art
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -643,7 +643,7 @@ def price_calendar(t, today=None):
             + table("Scheduled changes (per vendor pages)", up) + table("Observed in the last 45 days", seen))
 
 def tracker_pricing(t):
-    rows = "".join(f'<tr><td><strong>{esc(r["model"])}</strong><br><span class="meta">{esc(r["vendor"])}{(" · " + esc(r["note"])) if r.get("note") else ""}</span></td><td class="num">{money(r["input"])}</td><td class="num">{money(r["output"])}</td><td class="num">{money(r.get("cached"))}</td><td class="num">{esc(r.get("context", "—"))}</td><td class="meta"><a href="{esc(r["source"])}" rel="noopener">{esc(r.get("verified", ""))}</a><br>{conf_badge(r.get("confidence", "secondary"))}</td></tr>' for r in t["rows"])
+    rows = "".join(f'<tr id="{slugify(r["vendor"] + " " + r["model"])}"><td><strong>{esc(r["model"])}</strong><br><span class="meta">{esc(r["vendor"])}{(" · " + esc(r["note"])) if r.get("note") else ""}</span></td><td class="num">{money(r["input"])}</td><td class="num">{money(r["output"])}</td><td class="num">{money(r.get("cached"))}</td><td class="num">{esc(r.get("context", "—"))}</td><td class="meta"><a href="{esc(r["source"])}" rel="noopener">{esc(r.get("verified", ""))}</a><br>{conf_badge(r.get("confidence", "secondary"))}</td></tr>' for r in t["rows"])
     table = f'<div class="tscroll"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Cached input</th><th>Context</th><th>Verified</th></tr></thead><tbody>{rows}</tbody></table></div>'
     top = max(t["rows"], key=lambda r: r["output"]); cheapest = min((r for r in t["rows"] if r["output"] >= 10), key=lambda r: r["output"], default=top)
     stats = (f'<div class="grid g3" style="margin:6px 0 10px"><div class="card"><div class="statbig">{money(top["output"])}</div><p>Highest output price per 1M ({esc(top["model"])})</p></div>'
@@ -657,7 +657,7 @@ def tracker_pricing(t):
     return layout(title=f'{t["title"]} ({datetime.date.fromisoformat(t["updated"]).strftime("%B %Y")}) | AI Briefing', desc=t["intro"][:155], path=path, body=body, section="trackers", jsonld=ld, modified=t["updated"])
 
 def tracker_models(t):
-    tl = "".join(f'<div class="ev"><div class="d">{esc(r["released"])} · {esc(r["vendor"])}</div><strong>{esc(r["model"])}</strong> <span class="pill">{esc(r["kind"])}</span><div class="meta">{md_inline(r.get("note", ""))} <a href="{esc(r["source"])}" rel="noopener">source</a></div></div>' for r in t["rows"])
+    tl = "".join(f'<div class="ev" id="{slugify(r["vendor"] + " " + r["model"])}"><div class="d">{esc(r["released"])} · {esc(r["vendor"])}</div><strong>{esc(r["model"])}</strong> <span class="pill">{esc(r["kind"])}</span><div class="meta">{md_inline(r.get("note", ""))} <a href="{esc(r["source"])}" rel="noopener">source</a></div></div>' for r in t["rows"])
     body = f'<div class="hero"><div class="kicker">Tracker</div><h1>{esc(t["title"])}</h1><p class="lede">{esc(t["intro"])}</p><p class="meta">Last updated {esc(t["updated"])}. Newest first; each entry links to the vendor page. <a href="/trackers/models.json">Download JSON</a>.</p></div><div class="tl">{tl}</div>{md_block(t.get("notes", ""))}{faq_html(t.get("faqs", []))}{newsletter_box()}'
     path = "/trackers/models/"
     ld = [{"@context": "https://schema.org", "@type": "Dataset", "name": t["title"], "description": t["intro"], "url": ROOT + path, "dateModified": t["updated"], "creator": {"@type": "Organization", "name": BRAND}, "isAccessibleForFree": True, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": ROOT + "/trackers/models.json"}]}, breadcrumbs([("Trackers", "/trackers/"), (t["title"], path)])]
@@ -1278,6 +1278,24 @@ def news_sitemap(briefs, articles, days=2):
         for p, d, t, k in items)
     return f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">{entries}</urlset>'
 
+def search_reference_entries(briefs, articles):
+    """Reference entries for /search.json beyond stories: tracker rows (linked to their row anchors), company and topic pages, and dated events,
+    so a search for a model name returns its price and release entry, and a search for a vendor or theme returns its hub."""
+    out = []
+    for r in TRACKERS.get("api-pricing", {}).get("rows", []):
+        out.append({"t": f'{r["model"]} ({r["vendor"]}) API price', "s": f'{money(r["input"])} input / {money(r["output"])} output / {money(r.get("cached"))} cached per 1M tokens · context {r.get("context") or "—"} · verified {r.get("verified", "")}', "u": f'/trackers/api-pricing/#{slugify(r["vendor"] + " " + r["model"])}', "k": "Pricing tracker"})
+    for r in TRACKERS.get("models", {}).get("rows", []):
+        out.append({"t": f'{r["model"]} ({r["vendor"]}) release', "s": f'{r["released"]} · {r["kind"]} · {strip_md(r.get("note", ""))[:160]}', "u": f'/trackers/models/#{slugify(r["vendor"] + " " + r["model"])}', "k": "Model tracker"})
+    tagc = Counter(t for b in briefs for it in b["items"] for t in it.get("tags", []))
+    for v in sorted(art.VENDOR_TAGS):
+        n = tagc.get(v, 0) + sum(1 for a in articles if v in a["tags"])
+        if n: out.append({"t": f"{v}: company page", "s": f"Articles, brief items, API prices and model releases for {v} on one page ({n} stories).", "u": f"/companies/{slugify(v)}/", "k": "Company"})
+    for t, n in tagc.items():
+        if t not in art.VENDOR_TAGS: out.append({"t": f"{t}: topic thread", "s": f"Every story tagged {t}, as a timeline, with its own RSS feed ({n} brief items).", "u": f"/topics/{slugify(t)}/", "k": "Topic"})
+    for e in upcoming_events():
+        out.append({"t": e["title"], "s": f'{e["date"]} · {e.get("source", "")}', "u": e.get("url") or "/calendar/", "k": "Date to watch"})
+    return out
+
 def main():
     global ARTICLES
     briefs = load_briefs(); explainers = load_explainers(); assert briefs
@@ -1328,6 +1346,7 @@ def main():
     idx += [{"t": a["title"], "s": a["dek"], "u": a["url"], "k": SEC[a["section"]][1] + " · " + short_date(a["published"])} for a in articles]
     idx += [{"t": e["title"], "s": e["summary"], "u": f"/learn/{e['slug']}/", "k": "Explainer"} for e in explainers]
     idx += [{"t": t["term"], "s": t["short"], "u": f"/glossary/{slugify(t['term'])}/", "k": "Glossary"} for t in GLOSSARY]
+    idx += search_reference_entries(briefs, articles)
     write("search.json", jd(idx))
     noindex = {"/newsletter/thanks/", "/search/"}
     def lastmod(path):

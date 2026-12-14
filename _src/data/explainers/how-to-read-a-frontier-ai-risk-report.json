@@ -1,0 +1,39 @@
+{
+ "slug": "how-to-read-a-frontier-ai-risk-report",
+ "title": "How to read a frontier AI risk report: what 'uncertain' means, which thresholds matter, and the five questions to ask when a lab grades its own model",
+ "summary": "Anthropic this week moved its rating of the catastrophic risk from automating AI research from 'low' to 'uncertain' and delayed a training run to match; OpenAI shipped GPT-6.3 Astra at 'High' for AI self-improvement and 'Critical' for cyber the next day; the UK published draft standards for how such reports should be written. These documents now decide release dates, model access and, increasingly, what regulators ask for. Here is how they are structured, what the words mean, where they are weak, and how a buyer, a security team or an investor should read one.",
+ "level": "intermediate",
+ "audiences": [
+  "executives",
+  "security",
+  "ml",
+  "finance",
+  "beginners",
+  "developers"
+ ],
+ "tags": [
+  "policy",
+  "research",
+  "models",
+  "Anthropic",
+  "OpenAI",
+  "regulation"
+ ],
+ "published": "2026-12-14",
+ "updated": "2026-12-14",
+ "body": "A frontier AI risk report is a document in which a lab explains what its most capable model can do, what harm that could enable, and what it has done about it. Three labs publish them under different names: OpenAI's Preparedness Framework produces system cards with capability ratings; Anthropic's Responsible Scaling Policy produces Risk Reports and updates; Google DeepMind's Frontier Safety Framework produces model cards with critical capability levels. All three share a structure, and this week produced a live example of each part.\n\n## The structure: thresholds, ratings, mitigations\n\n**Thresholds** are capability lines drawn in advance. Anthropic's RSP names 'Automated R&D in key domains'; OpenAI's framework rates cybersecurity, biological and chemical capability and AI self-improvement on a scale from Low to Critical. The point of writing them before a model exists is to stop the lab moving the line after it sees the result. Anthropic's update is a worked case: in November it said the automated-R&D threshold was met on expectation; on December 10 it said the threshold was met on evidence, because its internal Model 7 had sped up progress on an internal capability index by 2.17 times, with a 95% range of 1.74 to 2.67.\n\n**Ratings** translate thresholds into a risk word. Anthropic's scale runs very low, low, uncertain, medium, high. 'Uncertain' is not a hedge; it is a defined state meaning the evidence no longer supports 'low' and does not yet support 'medium'. OpenAI's scale is Low, Medium, High, Critical, applied per domain; GPT-6.3 Astra is Critical for cyber and High for bio, chem and self-improvement, unchanged from GPT-6.2 Astra. A rating that does not change between model versions is itself information: the lab is saying the new model did not cross the next line.\n\n**Mitigations** are what the rating obliges. Anthropic's update lists a delayed pretraining run, a 14-day wait before new models are used for capabilities research, restricted internal clusters, and more than 100 engineers moving to safety and security. OpenAI's Critical cyber rating is why its cyber model is gated behind vetted access and why it admits over-blocking legitimate work. The test of a report is whether the mitigations cost the lab something; a rating with no attached cost is a press release.\n\n## Where these reports are weak\n\nThey are self-graded. The lab chooses the evaluations, runs them, and interprets them; outside reviewers such as METR and the UK AI Security Institute see some of the work, usually after the fact. Capability evaluations under-measure what a model can do with scaffolding the evaluator did not think of, and eval-aware models can behave differently when tested. The ratings also carry no legal weight: no regulator can require a Critical-rated model to be withheld, and a voluntary pause is reversible when a competitor ships. That is the gap the UK's draft best practices, published December 10, are meant to narrow: they ask for transparency about the speed of development, the ability to detect and intervene when a model misbehaves, and documented risk checks, written with the four largest labs and with no legal force yet.\n\nThe strongest counter-argument to taking these reports seriously is that they are marketing in a safety register, a way to signal capability ('our model accelerates research') while appearing cautious. The strongest reply is cost: a lab that delays its flagship by six weeks and moves a hundred engineers has paid for its words.\n\n## Five questions to ask\n\n1. **Which threshold moved, and on what evidence?** 'Met on expectation' and 'met on evidence' are different claims. Ask for the measurement; Anthropic's 2.17x is the first published number of its kind.\n2. **What did the rating cost the lab?** Delays, gated access, staff moves and restricted deployments are the currency. No cost, no credibility.\n3. **What does the lab say it cannot do?** Anthropic says its mitigations would not reliably detect a rogue internal deployment of Model 7, and that no frontier developer can yet stop the best-resourced attackers from stealing weights. Those admissions are more useful than the ratings.\n4. **Who checked it?** Look for named outside reviewers and whether they saw the evaluations or only the summary.\n5. **What changes for you?** For a buyer, release timing and access tiers; for a security team, which capabilities are gated and what telemetry the lab keeps; for an investor, the cadence risk of a lab that gates releases on sign-off from a Responsible Scaling Officer.\n\n## How to use one\n\nRead the admissions before the ratings. Put the mitigation dates in your calendar, because they are the lab's own roadmap. Compare across labs on the same week: a Critical cyber rating at one lab and a 'low' misalignment rating at another are not on the same scale, and a report that says so is being honest. And expect the format to stiffen: the UK's drafts, the G20 discussion this week and state bills like California's are all attempts to turn a self-report into something a third party can audit.",
+ "faqs": [
+  [
+   "What does 'uncertain' mean in Anthropic's risk ratings?",
+   "It is a defined level between 'low' and 'medium': the evidence no longer supports calling the risk low, but the lab does not believe it has reached medium. Anthropic used it this week for the risk from automating AI research after its Model 7 roughly doubled the pace of its internal progress."
+  ],
+  [
+   "Are OpenAI's and Anthropic's ratings comparable?",
+   "Not directly. OpenAI rates capability per domain (Low to Critical) under its Preparedness Framework; Anthropic rates catastrophic risk per scenario (very low to high) under its Responsible Scaling Policy. A 'Critical' at OpenAI describes what a model can do; an 'uncertain' at Anthropic describes how likely harm is given mitigations."
+  ],
+  [
+   "Do these reports have legal force?",
+   "No. They are voluntary commitments. The UK AI Security Institute's draft best practices (December 10) and proposals such as California's are attempts to standardise what the reports must contain, but today no regulator can require a model to be withheld on the basis of its rating."
+  ]
+ ]
+}

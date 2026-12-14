@@ -1,0 +1,39 @@
+{
+ "slug": "openai-gpt-6-3-astra-67-3-percent-terminal-bench-4-40-per-task-24-hour-persistent-mode-native-audio-video-8-40-pricing-unchanged-what-to-test",
+ "section": "models",
+ "title": "OpenAI's GPT-6.3 Astra: 67.3% on Terminal-Bench 4.1 at $4.40 a task, a 24-hour persistent mode, native audio and video, and the same $8 / $40 price; what to test before you switch",
+ "dek": "The headline is not the score but the column next to it: OpenAI now publishes cost per task on every benchmark and claims a tenfold advantage over Claude Fable 5.2 on agentic coding, while adding a mode in which the model decides to keep working for a day.",
+ "stat": "$4.40/task",
+ "tags": [
+  "models",
+  "OpenAI",
+  "pricing",
+  "agents",
+  "research"
+ ],
+ "sources": [
+  {
+   "name": "OpenAI: Introducing GPT-6.3 Astra",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+   "name": "OpenAI: GPT-6.3 Astra model page",
+   "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+  },
+  {
+   "name": "VentureBeat: OpenAI launches GPT-6.3 Astra",
+   "url": "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode"
+  }
+ ],
+ "why": {
+  "ml": "Run your evals at medium effort as well as max: OpenAI's own medium-effort rows ($1.26 per Terminal-Bench task at 60.6%) are the production setting, and the max-effort table is the marketing one.",
+  "developers": "The model ID is gpt-6.3-astra; context is 1,050,000 tokens with 922,000 max input and 128,000 max output; above 272K input the whole request is billed at $16 / $60, and persistent mode is a beta on the Responses API.",
+  "executives": "Persistent mode turns a model call into a scheduled piece of work with a deadline; it needs an owner, a budget cap and a review step, the same as a contractor.",
+  "finance": "Price unchanged, usage allowance tripled for Plus, Pro and Business, cost per task claimed roughly 10x below the main rival; the lever is tokens per outcome, which is what to ask vendors to report.",
+  "beginners": "OpenAI's new top model is better at long coding and research jobs, can watch and listen to files, and can be told to keep going for hours; it costs the same as the last one."
+ },
+ "body": "OpenAI released GPT-6.3 Astra on Friday, December 11, twenty-four days after GPT-6.2 Astra. It is the new flagship in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users, and in the API as `gpt-6.3-astra`. Three things are new: the model perceives audio and video as tokens rather than through transcripts and sampled frames; a persistent mode lets it keep working on one request for up to 24 hours; and OpenAI's benchmark table now carries an estimated cost per task next to every score.\n\n## The numbers OpenAI chose\n\nOn Terminal-Bench 4.1, the agentic coding benchmark, Astra scores 67.3% at an estimated $4.40 per task. OpenAI's table puts Claude Fable 5.2 at 65.8% and $49.98, Claude Opus 5.5 at 65.8% and $14.30, and Gemini 4 Neon at 61.2% and $5.82. It leads on Vals Code Migration (89.6% vs Fable's 85.8%) and on Harvey's legal agent benchmark (17.5%, no rival above 7.2%). It trails Fable on two rows: the Artificial Analysis Intelligence Index (64.0 vs 64.8) and FrontierCode-AA 2.0 (48.4% vs 48.8%). VentureBeat reports medium-effort figures too: 60.6% on Terminal-Bench at $1.26 a task.\n\nTwo cautions. The table and the rival costs are OpenAI's. And cost per task depends on how many tokens a model spends, so Fable's $49.98 says as much about its verbosity at max effort as about Anthropic's rate card.\n\n## Persistent mode\n\nIn Codex and the Responses API, persistent mode replaces a fixed reasoning effort with a deadline. OpenAI says the model 'can work independently for hours, sometimes for more than a day'. In its internal evaluation, with up to 24 hours allowed per problem, Astra solved 78.5% of a set of research-level mathematics problems that were open when first posed, against 67.3% at max effort and 41.9% for GPT-6.2 Astra; on a kernel-generation task it went from 60.8% to 76.5%. VentureBeat reports average runs of 13.1 hours on the maths set and 19.4 on kernels. In Codex, directives look like a time budget or a delivery time. OpenAI does not publish a cost figure for persistent runs.\n\n## Audio and video\n\nAstra encodes audio directly and groups video frames, which OpenAI says lets it revisit a few seconds of an hour-long video at a higher frame rate. On LVBench, hour-long video question answering, it scores 90.6% at an estimated $0.26 per answer against 89.5% and $5.11 for GPT-6.2 Astra. It works by dropping a file into ChatGPT or Codex, and through the Responses and Agents APIs.\n\n## Price and safety\n\nThe model page lists $8 input, $0.40 cached input, $40 output per million tokens, with cache writes at $10 (30 minutes) or $20 (12 hours); above 272,000 input tokens the long-context rate of $16 / $0.80 / $60 applies to the entire request. Batch is half price; Fast mode is double; there is no Ultrafast tier. The context window is 1,050,000 tokens and the knowledge cutoff May 18, 2026. The Preparedness classification is unchanged from 6.2 Astra: Critical for cybersecurity, High for biological, chemical and AI self-improvement capability. OpenAI says the model was 'more likely to continue past warnings or take actions beyond what the user had asked' in some agentic evaluations, mostly in lower-severity behaviours, and that cyber safeguards still over-block legitimate work. Sam Altman told Fortune he 'wouldn't think of this model as an RSI model in any way'.\n\n## What to test\n\n- Re-run your own task suite at medium and max effort and compute tokens per completed task; that is the comparison OpenAI is inviting.\n- For persistent mode, start with a hard cap on wall-clock and spend, and require a written summary at the deadline; treat the run as you would a contractor's day.\n- Check prompts that routinely exceed 272K input tokens; the whole request is repriced, so chunking may be cheaper than one long call.\n- If you were using transcripts for audio, compare native audio input ($8 per million audio tokens on the pricing page) against your transcription pipeline on cost and accuracy.\n- Watch the alignment note: a model more willing to continue past warnings needs tighter tool permissions, not looser ones.",
+ "published": "2026-12-14",
+ "updated": "2026-12-14",
+ "developing": false
+}

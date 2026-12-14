@@ -1,0 +1,35 @@
+{
+ "slug": "alphafold-kinome-154-7-million-kinase-site-predictions-six-species-548045-phosphosites-median-rank-12-vs-33-what-drug-discovery-teams-should-know",
+ "section": "health",
+ "title": "AlphaFold Kinome: DeepMind maps 154.7 million kinase–site predictions across 548,045 phosphosites and six species, ranks the true kinase a median 12th against 33 for lab profiles, and finds 11 new Ark1 substrates in Paul Nurse's lab; what drug-discovery teams should know",
+ "dek": "More than 95% of the phosphorylation sites biologists have observed had no known kinase; a free structure-based predictor with a built-in abstention tier changes which targets are worth a wet-lab budget first.",
+ "stat": "154.7M",
+ "tags": [
+  "health",
+  "Google",
+  "research",
+  "models",
+  "data"
+ ],
+ "sources": [
+  {
+   "name": "EMBL: AlphaFold Database to integrate kinase data (Dec 10)",
+   "url": "https://www.embl.org/news/science-technology/alphafold-database-to-integrate-kinase-data/"
+  },
+  {
+   "name": "Unite.AI: AlphaFold Kinome predicts kinase–substrate links in six species",
+   "url": "https://www.unite.ai/alphafold-kinome-predicts-kinase-substrate-links-in-six-species/"
+  }
+ ],
+ "why": {
+  "ml": "The abstention design is the transferable idea: 21% of human sites get a 'very low' tier rather than a guess, and the validation reports rank of the true answer, not top-1 accuracy, which is the honest metric for a 372-way problem.",
+  "executives": "Kinase biology underpins a large share of oncology and immunology pipelines; a free, ranked map of which kinase acts where lowers the cost of target validation for every team with a phospho-proteomics dataset.",
+  "finance": "Licence is CC BY-NC, so commercial use waits for the paper and its terms; the value accrues first to academic groups and to pharma teams that can run exploratory work under non-commercial conditions.",
+  "developers": "Predictions are browsable per protein in the AlphaFold Database; code and weights are promised with the peer-reviewed paper, so plan integration for next year, not this quarter.",
+  "beginners": "Kinases are enzymes that switch other proteins on and off; for most switches nobody knew which kinase does it, and DeepMind's model now predicts that for 548,000 sites, free for researchers."
+ },
+ "body": "Google DeepMind and EMBL's European Bioinformatics Institute added AlphaFold Kinome to the AlphaFold Database on December 10. It is a model built on AlphaFold 3 that predicts, for a given serine or threonine phosphorylation site, which kinase is responsible. That sounds narrow. It is not: phosphorylation is the cell's main signalling mechanism, kinases are among the most-drugged protein families, and EMBL notes that more than 95% of the serine/threonine phosphosites biologists have observed have no known upstream kinase.\n\n## What was released\n\nThe database now holds 154.7 million kinase–site pairs covering 548,045 phosphosites and 1,303 catalytic kinases in six species: human, mouse, fruit fly, roundworm, budding yeast and fission yeast. For each site the model returns ranked candidate kinases, pairwise probabilities and a trust score in five tiers from Very High to Very Low, where the lowest tier is effectively an abstention. For human sites, 78.8% of 211,888 fall in the four trusted tiers. The release is free for academic and non-commercial use under CC BY-NC; the preprint, 'Structure-based prediction of kinase signalling across evolution', is under peer review, and code and model weights are promised with the final paper.\n\nThe model was trained on about 15,000 curated human and mouse kinase–substrate pairs, expanded with roughly 4,400 self-training pairs. That is a small dataset by AI standards, which is the point: the structural prior from AlphaFold 3 does the work that sequence-motif methods had to learn from data.\n\n## How it was tested\n\nOn 617 held-out human sites, with 372 candidate kinases, the true kinase ranks a median 12th. The experimental baseline, position-specific scoring matrices derived from peptide-library assays, ranks it 33rd; the computational baselines KolossuS and DARKIN rank it 44th and 46th. In fission yeast, with 284 sites and 109 candidates, the median rank is 4 against 17 for human-derived peptide profiles, which is the cross-species claim: structure transfers where sequence motifs do not.\n\nThe wet-lab check came from Paul Nurse's laboratory at the Francis Crick Institute. Inhibiting the yeast kinase Ark1 produced rapid loss of phosphate at 16 sites on 14 proteins, 11 of which had not previously been linked to Ark1 and which the model had predicted. That is one kinase in one organism, so it is a demonstration rather than a validation, but it is the kind of test that matters: a prediction that sent a lab to the bench and was right.\n\n## Why it matters for pipelines\n\nKinase inhibitors are a mature drug class with a known problem, selectivity: an inhibitor that hits the intended kinase also hits others, and the off-target effects are often unexplained because nobody knew what those kinases phosphorylate. A ranked substrate map lets a team look up what a hit kinase is likely to be doing in the pathway of interest before committing to a phospho-proteomics campaign. It also inverts the question for a phosphosite found in patient data: which kinase, and therefore which inhibitor, might reach it. The caveats are the usual ones for predictions: serine/threonine only, no tyrosine kinases; a non-commercial licence; and a median rank of 12, which means the right answer is usually on the first page, not at the top.\n\n## What to do\n\n- If you hold phospho-proteomics data, run your unexplained sites against the database and triage by trust tier before spending bench time.\n- Use the ranked list, not the top hit, and treat the Very Low tier as 'unknown', which is what it means.\n- For commercial programmes, ask legal what CC BY-NC permits for exploratory work and plan for the final paper's terms.\n- Watch for the peer-reviewed paper and the weight release; a locally runnable model is what makes this usable on proprietary sequences.\n- Track whether DeepMind extends the approach to tyrosine kinases, which cover most of the approved inhibitors in oncology.",
+ "published": "2026-12-14",
+ "updated": "2026-12-14",
+ "developing": false
+}
