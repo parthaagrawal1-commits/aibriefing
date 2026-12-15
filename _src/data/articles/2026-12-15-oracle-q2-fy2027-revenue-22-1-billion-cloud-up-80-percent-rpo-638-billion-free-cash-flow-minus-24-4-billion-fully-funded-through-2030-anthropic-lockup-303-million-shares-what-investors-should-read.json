@@ -1,0 +1,41 @@
+{
+ "slug": "oracle-q2-fy2027-revenue-22-1-billion-cloud-up-80-percent-rpo-638-billion-free-cash-flow-minus-24-4-billion-fully-funded-through-2030-anthropic-lockup-303-million-shares-what-investors-should-read",
+ "section": "markets",
+ "published": "2026-12-15",
+ "updated": "2026-12-15",
+ "title": "Oracle's Q2: revenue $22.1 billion (up 38%), cloud infrastructure up 146%, backlog slips to $638 billion from $664 billion, free cash flow minus $24.4 billion, and a claim to be 'fully funded' through fiscal 2030; Anthropic's first lock-up frees up to 303 million shares today; what investors should read",
+ "dek": "The AI build-out's biggest customer-facing balance sheet beat on revenue and burned a record amount of cash in the same quarter, and the backlog that justifies it shrank for the first time; the answer to whether the chain holds is now in a $15.7 billion vendor facility nobody has named.",
+ "tags": [
+  "markets",
+  "infrastructure",
+  "OpenAI",
+  "Anthropic",
+  "IPO",
+  "funding"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "StockAnalysis: Oracle revenue grows 38% to $22.1B, backlog slips from $664B to $638B (Dec 14)",
+   "url": "https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/"
+  },
+  {
+   "name": "TechCrunch: Oracle says it is 'fully funded' through 2030 for its AI build-out (Dec 14)",
+   "url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/"
+  },
+  {
+   "name": "StockAnalysis: Anthropic falls ahead of lock-up expiry (Dec 14)",
+   "url": "https://stockanalysis.com/news/anthropic-falls-ahead-of-lockup-expiry/"
+  }
+ ],
+ "why": {
+  "finance": "RPO fell $26 billion in a quarter in which Oracle says it signed $42 billion of new contracts; until the 10-Q explains the reconciliation, model the backlog as a number that can go down.",
+  "executives": "Oracle says $110 billion of its outlay is deferred through customer prepayments, customer-supplied hardware and vendor financing; if you are one of those customers, the prepayment is your balance-sheet exposure.",
+  "security": "Nothing operational here, but a cloud provider carrying negative $24 billion free cash flow is a vendor-risk line in your concentration register.",
+  "developers": "The Abilene campus is finished early, which means OpenAI capacity that was 'coming' is now live; expect rate-limit relief on the models that run there before the next ones.",
+  "ml": "Capex of $30.8 billion in one quarter is the supply side of why frontier prices stay flat while compute per dollar rises.",
+  "beginners": "Oracle, which builds the data centres OpenAI runs on, made more money than expected but spent far more than it earned building them; its order book shrank slightly, and it says it has enough money to keep going until 2030."
+ },
+ "body": "Oracle reported its fiscal second quarter after the close on Monday and gave both sides of the AI infrastructure argument something to hold. Revenue rose 38% to $22.1 billion against an expected $21.3 billion; cloud infrastructure revenue grew 146% to $10.0 billion and total cloud 80% to $14.3 billion; adjusted earnings of $2.04 a share beat the $1.89 forecast; and guidance for the third quarter, 36–40% growth, sits above the street. Shares rose about 3% after hours from near a 52-week low.\n\n## The three numbers that cut the other way\n\nFree cash flow was minus $24.4 billion for the quarter, against roughly minus $14 billion expected and minus $10 billion a year earlier. Capital spending was $30.8 billion in three months, pulled forward, Oracle says, by early delivery of capacity, including the gigawatt-scale Abilene, Texas campus for OpenAI, which it says was completed ahead of schedule. Full-year capex guidance stays at $90–95 billion, with a net cash outlay of about $70 billion. Net income fell 19% to just under $5 billion even with a one-time $2.7 billion gain on the Ampere stake.\n\nRemaining performance obligations, the backlog that has justified the spending, came in at $638 billion. That is up 22% on a year ago but down from $664 billion at the end of August, and well short of the $689 billion analysts expected, in a quarter in which Oracle says it signed $42 billion of new cloud infrastructure contracts with Google, Meta and others. The release does not reconcile the two figures; the CFO tied the drop to new rules on the call, and the 10-Q is where to look.\n\n## \"Fully funded\"\n\nOracle's answer to the financing question, which [we set out last week](/learn/how-ai-data-centers-are-financed/) when Nscale paused its Anthropic campus, is a statement that it is fully funded for fiscal 2027 through 2030, excluding refinancing of existing debt. The mechanics: $20 billion raised earlier this year, half debt and half equity; about $110 billion of upfront outlay deferred through $40 billion of customer prepayments, $45 billion of customer-supplied hardware and $25 billion of vendor financing; and a $15.7 billion committed vendor facility, counterparty unnamed, to be disclosed in the 10-Q. Oracle had already disputed, on November 20, reports that it lacked the funding for OpenAI. The co-CEO's line was that construction is going \"incredibly well\"; the CFO's was that Oracle can deliver OpenAI's capacity while watching its finances. Expect about $5 billion of negative free cash flow in the second half, Oracle says, against $24 billion in this quarter alone.\n\n## Anthropic's lock-up opens today\n\nThe other market event of the day is Anthropic's first post-IPO lock-up expiry. From Tuesday, up to 303 million Class A and Class N shares become free to sell, worth about $36 billion at Sunday night's price of $117.35, which was down 3.5% overnight and still 41% above the $83 IPO price. Further tranches follow on January 5 and January 19, with the final expiry a year after the November 18 listing; the reported sizes of the later tranches differ between outlets reading the same prospectus, so take those from the 424B4 itself. Pepperstone's Dilin Wu offered two readings of the fall: pre-unlock selling, or doubt about the Nscale financing. Goldman Sachs and Morgan Stanley initiate coverage as their quiet period ends, and the stock joins the Nasdaq-100 before the open on December 21.\n\n## What to watch\n\n1. Oracle's 10-Q: the RPO reconciliation, the $15.7 billion facility's counterparty, and whether any of the $45 billion of customer-supplied hardware is Nvidia's retained-ownership model.\n2. Anthropic's volume on Tuesday and Wednesday against the 303 million unlocked, and the first sell-side targets from the IPO banks.\n3. Whether Nscale's financing closes with or without an Nvidia guarantee; Oracle's quarter shows what the alternative, a hyperscaler balance sheet, actually costs.",
+ "stat": "-$24.4B"
+}

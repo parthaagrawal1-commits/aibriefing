@@ -1,0 +1,36 @@
+{
+ "slug": "what-is-a-computer-use-agent",
+ "title": "What is a computer-use agent? How Skydive, Gemini's agent and DeepSeek's desktop control actually work, and what to check before you let one see your screen",
+ "summary": "A computer-use agent is a model that operates software the way a person does: by looking at the screen and moving the mouse and keyboard. Three shipped in one weekend in December 2026, from OpenAI, Google and DeepSeek, at no separate price. Here is how they work, why they are suddenly fast, where they fail, and the four questions to settle before one is allowed to watch a work screen.",
+ "level": "beginner",
+ "audiences": [
+  "beginners",
+  "executives",
+  "security",
+  "developers",
+  "ml"
+ ],
+ "tags": [
+  "agents",
+  "tools",
+  "security",
+  "models"
+ ],
+ "published": "2026-12-15",
+ "updated": "2026-12-15",
+ "body": "Most AI agents act through APIs: they call a tool that returns structured data. A computer-use agent acts through the screen. It receives pixels, decides where a person would click or what they would type, and sends that input to the operating system. Nothing on the computer needs to be built for it. That is the appeal, and also the risk: it can use every application you can, including the ones you would not want it to.\n\n## How it works\n\nThe loop has four steps. **Perceive**: the agent captures the screen, as a screenshot or, in OpenAI's Skydive, a continuous video stream. **Ground**: the model maps what it sees to targets, a button, a text field, a menu, with coordinates. **Act**: it issues a click, keystroke, scroll or drag through the operating system's accessibility or input layer. **Verify**: it looks again to see whether the action did what it expected, and repeats. Benchmarks such as OSWorld measure how often the loop completes a realistic desktop task, a spreadsheet edit, a file move, a browser form, end to end.\n\nUntil late 2026 the loop was slow because every step took a screenshot, a full model call and a wait. The December releases changed two things. Streaming the screen as video lets the model see the result of its action without a fresh capture, and cheaper, smaller models (Skydive runs only GPT-6.1 Terra, a mid-tier model) make each decision fast. OpenAI's figure is the same OSWorld accuracy in about two minutes per task instead of eleven. DeepSeek's V4.1-Flash-1214 added parallel tool calls and an 83.3% OSWorld 2.1 score as open weights, and Google's new Gemini agent does its background browsing inside isolated virtual machines rather than on your device.\n\n## Three designs, one category\n\n- **Your machine, your session** (Skydive): the agent uses the Mac in front of you, with your logins. Fastest and most capable; it sees everything, including background windows and second monitors.\n- **A cloud machine on your behalf** (Gemini's agent, Anthropic's Duet for web tasks): the agent browses in a sandboxed VM on the vendor's cloud, signing in with credentials you grant. Your screen stays private; the vendor's VM holds the session.\n- **Your own harness** (DeepSeek with Codex, Claude Code or OpenCode): an open model wired to a computer-use backend you run, with whatever permissions you give it. Most control, least support.\n\n## Where they fail\n\nGrounding errors, clicking the wrong thing that looks right, are the common failure. Pop-ups, two-factor prompts and layout changes break runs. The serious failure is not a mistake but an instruction: anything the agent can read on screen, a web page, an email, a PDF, can carry text that tries to redirect it, which is [prompt injection](/learn/prompt-injection-explained/) with a mouse attached. Vendors answer with approval gates before consequential actions (sending, paying, deleting), real-time checks on each action, and a human override: in Skydive, moving the physical mouse takes control back.\n\n## Four questions before deployment\n\n1. **What permission unlocks it?** On macOS it is screen recording plus accessibility. That permission is the policy lever; set it in device management before users ask.\n2. **What is retained, and for how long?** OpenAI says it keeps no raw video but may keep transcripts and screen summaries for 30 days when a safety check fires. That belongs in your data-protection assessment.\n3. **Which actions need a human?** Sending, paying and deleting are the vendor defaults. Add anything irreversible in your own systems.\n4. **Where does it run?** A cloud VM protects your screen but holds your credentials; your own machine protects your credentials but exposes your screen. Pick deliberately.",
+ "faqs": [
+  [
+   "Is a computer-use agent the same as robotic process automation (RPA)?",
+   "RPA replays a fixed script against known screen positions and breaks when the layout changes. A computer-use agent reads the screen each time and decides what to do, so it survives layout changes and handles tasks nobody scripted; it is also less predictable and needs approval gates."
+  ],
+  [
+   "Does it work on Windows and phones?",
+   "OpenAI's Skydive launched on macOS with Windows promised; Google's agent runs on every platform because the work happens in a cloud VM; DeepSeek's model works wherever you can run a harness. Phone control is mostly limited to the vendor's own apps and permissions."
+  ],
+  [
+   "Can it be stopped if it goes wrong?",
+   "Yes, if the vendor built it in: Skydive stops on a physical mouse movement, a button or a double tap of Escape and pauses before consequential actions; Gemini's agent asks for a one-tap approval before sending or buying. Open models in your own harness stop only when your harness tells them to."
+  ]
+ ]
+}

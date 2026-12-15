@@ -1,0 +1,164 @@
+{
+ "source": "https://aibriefing.io/trackers/funding/",
+ "license": "CC BY 4.0",
+ "title": "AI funding rounds tracker",
+ "intro": "Every priced AI funding round we report, newest first: amount, post-money valuation, round, lead investor and beat, each linked to our story and to the source. Figures are as disclosed by the company or reported by the cited outlet; undisclosed amounts are left blank rather than estimated.",
+ "updated": "2026-12-15",
+ "rows": [
+  {
+   "date": "2026-12-15",
+   "company": "Daimon Robotics",
+   "amount_m": null,
+   "valuation_m": null,
+   "round": "Undisclosed ('hundreds of millions of yuan')",
+   "lead": "Kunpeng Capital, Hunan Energy Group, Guoxin Capital, Tianqi Capital",
+   "beat": "robotics",
+   "note": "Tactile sensing and haptic foundation models; ten industrial companies now shareholders",
+   "url": "/robotics/mitsubishi-estate-tests-agibot-a3-ultra-g2-humanoids-tokyo-logistics-trials-february-2027-ubtech-walker-s3-cave-rescue-lg-first-ul-3115-robot-ai-certification-daimon-tactile-round-what-the-week-says/",
+   "source": "https://www.techedt.com/daimon-robotics-secures-fresh-funding-to-advance-touch-technology-for-robots"
+  },
+  {
+   "date": "2026-12-14",
+   "company": "Perplexity",
+   "amount_m": null,
+   "valuation_m": 35000,
+   "round": "Growth (size undisclosed)",
+   "lead": "Nvidia (substantial backing)",
+   "beat": "business",
+   "note": "Enterprise 48% of revenue, revenue up 4.5x y/y per CEO; prior $20B (Sep 2025)",
+   "url": "/business/cloudflare-8-6-billion-seven-year-deal-unnamed-us-ai-lab-7-9-billion-cpu-compute-agentic-workloads-2-3-billion-capex-perplexity-35-billion-valuation-what-the-two-contracts-say/",
+   "source": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "Karman Industries",
+   "amount_m": 320,
+   "valuation_m": 1600,
+   "round": "Series B",
+   "lead": "n/a (see story)",
+   "beat": "markets",
+   "note": "Waterless 10 MW data-centre heat pump; first units summer 2027",
+   "url": "/markets/ercot-audit-344-projects-180-gw-qualified-18-disqualified-two-thirds-without-customers-karman-320-million-1-6-billion-what-the-texas-numbers-say/",
+   "source": "/brief/2026-12-14/"
+  },
+  {
+   "date": "2026-12-11",
+   "company": "Conduct",
+   "amount_m": 100,
+   "valuation_m": 1350,
+   "round": "Series B",
+   "lead": "Iconiq",
+   "beat": "business",
+   "note": "4.5x the $300M mark of its Series A less than six months earlier; customers Rio Tinto, DHL, Daimler Truck",
+   "url": "/business/conduct-100-million-iconiq-1-35-billion-valuation-4-5x-in-six-months-sap-oracle-salesforce-code-maps-coding-10-to-20-percent-what-the-bet-says/",
+   "source": "/brief/2026-12-11/"
+  },
+  {
+   "date": "2026-12-10",
+   "company": "LogicOrigin",
+   "amount_m": 15,
+   "valuation_m": null,
+   "round": "Angel (RMB 100M+)",
+   "lead": "Hesai",
+   "beat": "robotics",
+   "note": "Founded Aug 2026 by Horizon Robotics' former world-model lead; models write robot policy code",
+   "url": "/robotics/logicorigin-15-million-hesai-physical-ai-claude-code-reflection-robotics-rm-1-12-million-seed-humanoid-wheeled-robots-2027-what-the-week-in-robot-software-says/",
+   "source": "/brief/2026-12-14/"
+  },
+  {
+   "date": "2026-12-10",
+   "company": "Exa",
+   "amount_m": 500,
+   "valuation_m": 7000,
+   "round": "Series D",
+   "lead": "Menlo Ventures",
+   "beat": "tools",
+   "note": "Search engine for agents; more than tripled its $2.2B mark from seven months earlier; 7,000+ customers",
+   "url": "/brief/2026-12-10/",
+   "source": "/brief/2026-12-10/"
+  },
+  {
+   "date": "2026-12-10",
+   "company": "Valkai",
+   "amount_m": null,
+   "valuation_m": 1500,
+   "round": "Undisclosed",
+   "lead": "n/a (see story)",
+   "beat": "health",
+   "note": "Agents that prepare pharma trial and regulatory documents",
+   "url": "/health/fda-ai-device-list-1709-devices-95-in-q3-2026-radiology-68-percent-ge-140-super-intelligence-rename-valkai-1-5-billion-what-hospital-and-pharma-leaders-should-know/",
+   "source": "/brief/2026-12-10/"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "Reflection Robotics",
+   "amount_m": 12,
+   "valuation_m": null,
+   "round": "Seed",
+   "lead": "Cota Capital, Fusion Fund",
+   "beat": "robotics",
+   "note": "RM-1 foundation model for existing factory arms, learns from a short demonstration",
+   "url": "/robotics/logicorigin-15-million-hesai-physical-ai-claude-code-reflection-robotics-rm-1-12-million-seed-humanoid-wheeled-robots-2027-what-the-week-in-robot-software-says/",
+   "source": "/brief/2026-12-14/"
+  },
+  {
+   "date": "2026-12-09",
+   "company": "Mecka",
+   "amount_m": 126,
+   "valuation_m": 1400,
+   "round": "Series C",
+   "lead": "Lightspeed",
+   "beat": "robotics",
+   "note": "Human-motion data for robot training; two months after a $60M Series B; $100M+ run rate in June",
+   "url": "/robotics/mecka-126-million-series-c-1-4-billion-valuation-lightspeed-two-months-after-series-b-300-million-run-rate-robot-training-data-what-the-price-of-human-motion-says/",
+   "source": "/brief/2026-12-09/"
+  },
+  {
+   "date": "2026-12-08",
+   "company": "Burro",
+   "amount_m": 30,
+   "valuation_m": null,
+   "round": "Series C",
+   "lead": "n/a (see story)",
+   "beat": "robotics",
+   "note": "830 outdoor robots in 17 countries",
+   "url": "/robotics/humanoid-shipments-16000-q3-38000-year-agibot-28-8-percent-unitree-26-1-amd-buys-robotec-ai-burro-30-million-830-robots-what-the-physical-ai-week-says/",
+   "source": "/brief/2026-12-11/"
+  },
+  {
+   "date": "2026-12-07",
+   "company": "Cognition",
+   "amount_m": 3000,
+   "valuation_m": 78000,
+   "round": "Growth",
+   "lead": "n/a (see story)",
+   "beat": "business",
+   "note": "Up from $48B in September; run rate above $1.4B",
+   "url": "/markets/cognition-3-billion-78-billion-baseten-3-billion-30-billion-same-day-run-rates-what-the-marks-say/",
+   "source": "/brief/2026-12-07/"
+  },
+  {
+   "date": "2026-12-07",
+   "company": "Baseten",
+   "amount_m": 3000,
+   "valuation_m": 30000,
+   "round": "Series G (two tranches at $26B and $30B)",
+   "lead": "n/a (see story)",
+   "beat": "business",
+   "note": "Up from $13B in June; run rate said to have tripled",
+   "url": "/markets/cognition-3-billion-78-billion-baseten-3-billion-30-billion-same-day-run-rates-what-the-marks-say/",
+   "source": "/brief/2026-12-07/"
+  }
+ ],
+ "notes": "Amounts and valuations are in US dollars (millions in the JSON, rendered as $M / $B). Post-money where reported. A valuation without an amount means the round size was not disclosed. Rows link to the brief or article that reported the round; the source column links to the original report where we read it, or to the brief where the round was first covered.",
+ "faqs": [
+  [
+   "Why are some rounds missing an amount?",
+   "Because the company did not disclose it and we do not estimate. Perplexity's December 2026 round, for example, was announced by its CEO with a valuation but no size."
+  ],
+  [
+   "Is this every AI funding round?",
+   "No. It is every round that made our daily brief, which selects for rounds that change something: a new valuation band for a category, a first institutional round in a new field, or a mark that moved several times in a year."
+  ]
+ ]
+}

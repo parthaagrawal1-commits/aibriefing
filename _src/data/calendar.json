@@ -199,6 +199,20 @@
    "source": "Google Cloud blog, Dec 9"
   },
   {
+   "date": "2026-12-21",
+   "title": "Kaiser Permanente nurses' two-day strike at 22 California facilities over AI (Dec 21–22)",
+   "beat": "health",
+   "url": "/health/kaiser-25000-nurses-two-day-strike-december-21-22-over-ai-22-california-facilities-uk-biobank-78113-heart-mri-motion-models-39-genetic-regions-what-hospital-leaders-should-do/",
+   "source": "California Nurses Association, Dec 12"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Anthropic joins the Nasdaq-100 before the open",
+   "beat": "markets",
+   "url": "/markets/oracle-q2-fy2027-revenue-22-1-billion-cloud-up-80-percent-rpo-638-billion-free-cash-flow-minus-24-4-billion-fully-funded-through-2030-anthropic-lockup-303-million-shares-what-investors-should-read/",
+   "source": "StockAnalysis, Dec 14"
+  },
+  {
    "date": "2026-12-23",
    "title": "CISA KEV deadline for CVE-2026-144435 (F5 AI Guardrails / AI Red Team SSRF)",
    "beat": "security",
@@ -255,6 +269,13 @@
    "source": "Anything user email via TechCrunch"
   },
   {
+   "date": "2027-01-05",
+   "title": "Anthropic second lock-up tranche expires (size disputed between outlets; see 424B4)",
+   "beat": "markets",
+   "url": "/markets/oracle-q2-fy2027-revenue-22-1-billion-cloud-up-80-percent-rpo-638-billion-free-cash-flow-minus-24-4-billion-fully-funded-through-2030-anthropic-lockup-303-million-shares-what-investors-should-read/",
+   "source": "Prospectus via Fast Company, Dec 14"
+  },
+  {
    "date": "2027-01-08",
    "title": "Claude Duet $500 weekly credit for Pro, Max, Ultra and Team ends",
    "beat": "tools",
@@ -281,6 +302,13 @@
    "beat": "tools",
    "url": "https://developers.openai.com/api/docs/deprecations",
    "source": "OpenAI deprecations page"
+  },
+  {
+   "date": "2027-01-19",
+   "title": "Anthropic third lock-up tranche expires",
+   "beat": "markets",
+   "url": "/markets/oracle-q2-fy2027-revenue-22-1-billion-cloud-up-80-percent-rpo-638-billion-free-cash-flow-minus-24-4-billion-fully-funded-through-2030-anthropic-lockup-303-million-shares-what-investors-should-read/",
+   "source": "Prospectus via Fast Company, Dec 14"
   },
   {
    "date": "2027-01-25",
@@ -330,6 +358,13 @@
    "beat": "policy",
    "url": "/policy/nspm-19-trump-orders-agencies-to-use-ai-against-their-own-networks-30-day-inventory-90-day-risk-assessment-uk-aisi-draft-standards-what-changes/",
    "source": "White House, Dec 11"
+  },
+  {
+   "date": "2027-02-28",
+   "title": "Mitsubishi Estate's first humanoid validation phase (AGIBOT A3 Ultra, G2) ends; logistics trials follow",
+   "beat": "robotics",
+   "url": "/robotics/mitsubishi-estate-tests-agibot-a3-ultra-g2-humanoids-tokyo-logistics-trials-february-2027-ubtech-walker-s3-cave-rescue-lg-first-ul-3115-robot-ai-certification-daimon-tactile-round-what-the-week-says/",
+   "source": "Robotics & Automation News, Dec 15"
   },
   {
    "date": "2027-03-04",
@@ -407,6 +442,13 @@
    "beat": "markets",
    "url": "/markets/ercot-audit-344-projects-180-gw-qualified-18-disqualified-two-thirds-without-customers-karman-320-million-1-6-billion-what-the-texas-numbers-say/",
    "source": "TechCrunch, Dec 11"
+  },
+  {
+   "date": "2027-06-30",
+   "title": "Cloudflare targets ~45% of its CPU fleet delivered to its $8.6B AI customer by end of Q2 FY2027",
+   "beat": "business",
+   "url": "/business/cloudflare-8-6-billion-seven-year-deal-unnamed-us-ai-lab-7-9-billion-cpu-compute-agentic-workloads-2-3-billion-capex-perplexity-35-billion-valuation-what-the-two-contracts-say/",
+   "source": "Cloudflare 8-K, Dec 14"
   },
   {
    "date": "2027-12-02",

@@ -1,0 +1,39 @@
+{
+ "slug": "ai-hacking-wave-80-us-government-bodies-nasa-energy-patent-office-nemesiis-123-webshells-wiz-810000-12-zero-days-what-defenders-should-do",
+ "section": "security",
+ "published": "2026-12-15",
+ "updated": "2026-12-15",
+ "title": "AI-assisted hacking wave reaches about 80 US government bodies including NASA, the Energy Department and the Patent Office through NemesIIS; Infrawatch counts 123 web shells in 13 hours, CyCraft 122 hosts in Taiwan, and Wiz's contest pays $810,000 for 12 zero-days in the software AI runs on; what defenders should do",
+ "dek": "The NemesIIS exploitation wave we tracked last week now has a government victim list, a timeline measured in hours after the patch, and a second, quieter lesson from London: the container, sandbox and gateway layers that AI workloads sit on gave up a dozen new zero-days in two days.",
+ "tags": [
+  "security",
+  "agents",
+  "Microsoft",
+  "infrastructure",
+  "research"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "Reuters: US space, energy and patent agencies hit by new AI hacking wave, data shows (Dec 14)",
+   "url": "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/"
+  },
+  {
+   "name": "Crypto Briefing: Infrawatch says Chinese-speaking hackers used AI to breach 81 US government servers (Dec 12)",
+   "url": "https://cryptobriefing.com/chinese-speaking-hackers-ai-breach-us-government-websites"
+  },
+  {
+   "name": "Wiz Research: ZeroDay.Cloud 2026 results, $810,000 across 12 zero-days (Dec 14)",
+   "url": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results"
+  }
+ ],
+ "why": {
+  "security": "Treat every internet-facing IIS host as compromised until proven otherwise: hunt for web shells, rotate ASP.NET machine keys (the patch does not), and pull gVisor, NVIDIA Container Toolkit, LiteLLM and Containerd into this month's patch cycle before the ZeroDay.Cloud write-ups land.",
+  "executives": "Public bodies with a Microsoft web server and a patch cycle measured in weeks were breached within a day of the fix; ask your CIO what the current patch-to-exploit window is for your own edge.",
+  "developers": "If your agents run in containers, the sandbox is now the target: gVisor escapes paid $400,000 at ZeroDay.Cloud, and the LiteLLM gateway many teams put in front of model APIs gave up a zero-day too.",
+  "ml": "Model gateways and container toolkits are part of your attack surface; inventory which versions sit between your training jobs and the internet.",
+  "beginners": "Hackers used AI tools to break into about 80 US government web servers through a bug Microsoft fixed on December 8, and a separate contest found twelve new holes in the software that AI systems run on."
+ },
+ "body": "Reuters reported on Sunday that the AI-assisted exploitation of a Microsoft web-server flaw has reached about 80 US federal, state and local government bodies. The named victims include NASA, the Department of Energy and the Patent and Trademark Office; logs reviewed by the agency also place the National Park Service, Oak Ridge National Laboratory, the Nevada National Security Site and several federal courts on the list. The flaw is CVE-2026-142748, the IIS bug SOCRadar named NemesIIS, which Microsoft fixed on December 8 and which [we covered on Thursday](/security/nemesiis-mass-exploitation-3004-servers-2724-organisations-artex-offensive-framework-first-ai-found-critical-flaw-machinekey-what-to-do/) when Huntress counted 3,004 compromised servers in a day.\n\n## The timeline is the story\n\nThe detail that matters most for defenders is how little time there was. Infrawatch, whose findings Reuters drew on and which it passed to CISA, says exploitation of government servers began about 23 hours after Microsoft's patch and ran for less than 13 hours across December 9 and 10. In that window its logs show 123 web shells across 81 servers: seven federal agencies, several federal courts, ten state agencies and 45 municipal bodies in more than 24 states, with system-level control of 31 machines. SOCRadar's separate tally, from one operator's logs, is 150 web shells on 92 hosts at 78 organisations. Neither count has been independently confirmed, and Reuters said it could not establish how serious the intrusions were. The Patent Office said its intrusion was detected on Thursday with \"very limited\" impact; Kentucky isolated a server.\n\nAttribution is thinner than the headlines suggest. Infrawatch found Chinese-language notes left on compromised machines and calls that a linguistic clue, not evidence of state direction. The tooling, again, was ARTEX, the open-source autonomous pentest framework Sophos tied to the first wave; CyCraft reports the same framework hitting 122 hosts across 37 of its Taiwanese customers within 21 hours of exploit code appearing on December 9, with web attacks and reconnaissance on 31 of them and no confirmed data loss.\n\n## The second lesson: the layer under the agents\n\nTwo days before Reuters' story, Wiz published the results of ZeroDay.Cloud 2026, its live hacking contest at Black Hat Europe. Twelve confirmed zero-days earned $810,000, more than double last year's $320,000, from a prize pool raised to $6.5 million with AWS, Google Cloud and Microsoft. The targets are the plumbing that AI workloads run on: gVisor, the sandbox behind GKE Sandbox and first-generation Cloud Run, gave up two escapes at $200,000 each; NVIDIA Container Toolkit, which hands GPUs to containers, gave up three bugs for $120,000; LiteLLM, the open-source gateway many teams put in front of model APIs, one for $40,000; and PostgreSQL a pre-authentication remote-code-execution bug worth $100,000 to the contest champion, Idan Avishai. The side CTF produced 37 distinct vulnerabilities across 12 open-source projects in under 30 hours, 17 of them later judged to be zero-days.\n\nWiz does not say how many contestants used AI, only that it \"makes it increasingly practical\" to read unfamiliar code and build working exploits. Put beside Infrawatch's 23-hour patch-to-exploit figure, that is the whole picture: discovery and exploitation are both getting cheaper, and the sandbox that was supposed to contain a misbehaving agent is itself a target.\n\n## The counter-argument\n\nThe government count comes from attacker logs and from vendors with products to sell, and web shells on a county web server are not the same as access to anything sensitive. The contest bugs were responsibly disclosed and maintainers are, in Wiz's words, moving quickly. Both points are fair; neither changes what to do this week.\n\n## What to do\n\n1. Assume compromise on any IIS server that was reachable between December 8 and the day it was patched: hunt for web shells, rotate ASP.NET machine keys, and review outbound connections, as [Thursday's triage order](/learn/vulnerability-triage-in-the-age-of-ai-discovery/) set out.\n2. Inventory gVisor, Containerd, Docker, Envoy, NVIDIA Container Toolkit and LiteLLM versions wherever agents or model gateways run, and subscribe to their advisories before the technical write-ups publish.\n3. Measure your own patch-to-exploit window against 23 hours. If an internet-facing critical cannot be patched or isolated in a day, that is the finding to take to the board.\n4. For US public bodies, NSPM-19's 30-day inventory deadline, [reported Monday](/policy/nspm-19-trump-orders-agencies-to-use-ai-against-their-own-networks-30-day-inventory-90-day-risk-assessment-uk-aisi-draft-standards-what-changes/), now has a worked example of why it exists.",
+ "stat": "~80"
+}

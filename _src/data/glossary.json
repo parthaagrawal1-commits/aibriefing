@@ -1867,5 +1867,55 @@
    "Recursive self-improvement",
    "Eval awareness"
   ]
+ },
+ {
+  "term": "Computer-use agent",
+  "short": "An AI agent that operates software through the screen, mouse and keyboard rather than through an API, so it can use any application a person can.",
+  "long": "The loop is perceive (screenshot or video), ground (map what is seen to a click target), act (send input through the OS) and verify. December 2026 brought three in a weekend: OpenAI's Skydive on macOS, Google's proactive Gemini agent running in cloud VMs, and DeepSeek's open V4.1-Flash-1214. The security question is permissions and retention; the capability question is OSWorld scores and wall-clock per task.",
+  "related": [
+   "Agent",
+   "Agent harness",
+   "Indirect prompt injection",
+   "Sandbox escape"
+  ]
+ },
+ {
+  "term": "Parallel tool calls",
+  "short": "A model issuing several independent tool calls in one turn so they run at once, cutting an agent's wall-clock time without changing its token count.",
+  "long": "DeepSeek's V4.1-Flash-1214 release made it the headline change: Terminal-Bench 4.1 runs fell from 1.46 to 0.97 hours at a similar output length. The gain only appears on tasks with independent steps; sequential tasks see none. When comparing agent models, measure time per task as well as cost per task.",
+  "related": [
+   "Tool use (function calling)",
+   "Cost per task",
+   "Agent harness"
+  ]
+ },
+ {
+  "term": "Remaining performance obligations (RPO)",
+  "short": "The contracted revenue a company has not yet recognised; for cloud providers, the backlog that justifies data-centre spending.",
+  "long": "Oracle's RPO fell from $664 billion to $638 billion in the quarter to November 30, 2026, in a quarter it says included $42 billion of new contracts, which shows the figure can go down as contracts are recognised, renegotiated or reclassified. RPO is a ceiling, not cash: customer exit rights, delivery schedules and the counterparty's own funding decide how much arrives.",
+  "related": [
+   "Take-or-pay contract",
+   "Purchase commitments",
+   "Special purpose entity (AI financing)"
+  ]
+ },
+ {
+  "term": "Interim measures (competition law)",
+  "short": "An order a competition authority can impose during an investigation to stop suspected harm before the case is decided.",
+  "long": "The UK CMA used section 35 of the Competition Act 1998 on December 14, 2026 to require Meta to let rival AI assistants and agents message WhatsApp users on terms no less favourable than those of December 8, five days after opening its abuse-of-dominance case. The measures do not prejudge the outcome and can be varied or withdrawn; for agent builders they restore distribution while the case runs.",
+  "related": [
+   "Regulatory perimeter",
+   "Agent"
+  ]
+ },
+ {
+  "term": "Pool-of-funds agreement",
+  "short": "A cloud contract in which a customer commits a sum to be drawn down across services over time rather than buying specific capacity.",
+  "long": "Cloudflare's December 14, 2026 disclosure paired a $7.9 billion CPU infrastructure contract with more than $750 million added to a customer's pool-of-funds commitment for cloud services. The pool gives the customer flexibility over which services it uses and the vendor a committed total; how fast it converts to revenue depends on consumption.",
+  "related": [
+   "Remaining performance obligations (RPO)",
+   "Purchase commitments",
+   "Take-or-pay contract"
+  ]
  }
 ]

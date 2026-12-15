@@ -664,6 +664,32 @@ def tracker_models(t):
     if t.get("faqs"): ld.append(faq_ld(t["faqs"]))
     return layout(title=f'{t["title"]} ({datetime.date.fromisoformat(t["updated"]).strftime("%B %Y")}) | AI Briefing', desc=t["intro"][:155], path=path, body=body, section="trackers", jsonld=ld, modified=t["updated"])
 
+def big_money(m):
+    """Render a USD-millions figure as $12M / $1.4B; None → em dash."""
+    if m is None: return "—"
+    return ("$%gB" % round(m / 1000, 2)) if m >= 1000 else ("$%gM" % m)
+def tracker_funding(t):
+    """Funding rounds tracker: a table of every priced round we reported, with stat cards, Dataset structured data and per-row anchors."""
+    def row(r):
+        beat = r.get("beat", ""); chip = f'<a class="chip" href="/{beat}/">{esc(SEC[beat][1])}</a>' if beat in SEC else ""
+        src = r.get("source", ""); srcl = f'<a href="{esc(src)}" rel="noopener">source</a>' if src else ""
+        return (f'<tr id="{slugify(r["date"] + " " + r["company"])}"><td><strong>{esc(short_date(r["date"]))}</strong></td>'
+                f'<td><a href="{esc(r["url"])}"><strong>{esc(r["company"])}</strong></a><br><span class="meta">{esc(r.get("round", ""))}{(" · led by " + esc(r["lead"])) if r.get("lead") and not r["lead"].startswith("n/a") else ""}</span></td>'
+                f'<td class="num">{big_money(r.get("amount_m"))}</td><td class="num">{big_money(r.get("valuation_m"))}</td>'
+                f'<td class="meta">{chip} {esc(r.get("note", ""))} {srcl}</td></tr>')
+    rows = "".join(row(r) for r in t["rows"])
+    table = f'<div class="tscroll"><table><thead><tr><th>Date</th><th>Company</th><th>Raised</th><th>Valuation</th><th>Beat · note</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    total = sum(r["amount_m"] for r in t["rows"] if r.get("amount_m")); top = max((r for r in t["rows"] if r.get("valuation_m")), key=lambda r: r["valuation_m"], default=None)
+    stats = (f'<div class="grid g3" style="margin:6px 0 10px"><div class="card"><div class="statbig">{big_money(total)}</div><p>Disclosed capital raised across tracked rounds</p></div>'
+             + (f'<div class="card"><div class="statbig">{big_money(top["valuation_m"])}</div><p>Highest valuation ({esc(top["company"])})</p></div>' if top else "")
+             + f'<div class="card"><div class="statbig">{len(t["rows"])}</div><p>Rounds tracked · {sum(1 for r in t["rows"] if r.get("amount_m") is None)} with undisclosed size</p></div></div>')
+    body = (f'<div class="hero"><div class="kicker">Tracker</div><h1>{esc(t["title"])}</h1><p class="lede">{esc(t["intro"])}</p><p class="meta">Last updated {esc(t["updated"])}. Newest first; each row links to our story. <a href="/trackers/funding.json">Download JSON</a>.</p></div>'
+            f'{stats}{table}<h2>How to read this</h2>{md_block(t.get("notes", ""))}{faq_html(t.get("faqs", []))}{newsletter_box()}')
+    path = "/trackers/funding/"
+    ld = [{"@context": "https://schema.org", "@type": "Dataset", "name": t["title"], "description": t["intro"], "url": ROOT + path, "dateModified": t["updated"], "creator": {"@type": "Organization", "name": BRAND}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": ROOT + "/trackers/funding.json"}], "variableMeasured": ["amount raised (USD millions)", "post-money valuation (USD millions)", "round", "lead investor"]}, breadcrumbs([("Trackers", "/trackers/"), (t["title"], path)])]
+    if t.get("faqs"): ld.append(faq_ld(t["faqs"]))
+    return layout(title=f'{t["title"]} ({datetime.date.fromisoformat(t["updated"]).strftime("%B %Y")}) | AI Briefing', desc=t["intro"][:155], path=path, body=body, section="trackers", jsonld=ld, modified=t["updated"])
+
 def upcoming_events(today=None, limit=None, days=None):
     """Merge editorial dated events (data/calendar.json) with scheduled price changes from the pricing tracker, future-dated, soonest first."""
     today = today or TODAY
@@ -1015,6 +1041,11 @@ def key_numbers(key, articles):
         if key == "tools":
             nxt = sorted([c for c in TRACKERS["api-pricing"].get("changes", []) if c.get("kind") == "scheduled" and c.get("date", "") >= TODAY], key=lambda c: c["date"])
             if nxt: cards.append((short_date(nxt[0]["date"]), f'next scheduled price change: {nxt[0]["model"]} {nxt[0].get("from", "")} → {nxt[0].get("to", "")}', "/trackers/api-pricing/#calendar"))
+    if key in ("markets", "business") and TRACKERS.get("funding", {}).get("rows"):
+        fr = TRACKERS["funding"]["rows"]; latest = fr[0]
+        cards.append((big_money(latest.get("valuation_m") or latest.get("amount_m")), f'latest round: {latest["company"]}, {latest.get("round", "")} ({latest["date"]})', "/trackers/funding/"))
+        top = max((r for r in fr if r.get("valuation_m")), key=lambda r: r["valuation_m"], default=None)
+        if top and top is not latest: cards.append((big_money(top["valuation_m"]), f'highest tracked valuation: {top["company"]} ({top["date"]})', "/trackers/funding/"))
     for a in [x for x in articles if x["section"] == key and x.get("stat")][:4 - len(cards)]:
         cards.append((a["stat"], a["title"], a["url"]))
     if not cards: return ""
@@ -1286,6 +1317,8 @@ def search_reference_entries(briefs, articles):
         out.append({"t": f'{r["model"]} ({r["vendor"]}) API price', "s": f'{money(r["input"])} input / {money(r["output"])} output / {money(r.get("cached"))} cached per 1M tokens · context {r.get("context") or "—"} · verified {r.get("verified", "")}', "u": f'/trackers/api-pricing/#{slugify(r["vendor"] + " " + r["model"])}', "k": "Pricing tracker"})
     for r in TRACKERS.get("models", {}).get("rows", []):
         out.append({"t": f'{r["model"]} ({r["vendor"]}) release', "s": f'{r["released"]} · {r["kind"]} · {strip_md(r.get("note", ""))[:160]}', "u": f'/trackers/models/#{slugify(r["vendor"] + " " + r["model"])}', "k": "Model tracker"})
+    for r in TRACKERS.get("funding", {}).get("rows", []):
+        out.append({"t": f'{r["company"]} funding round', "s": f'{r["date"]} · raised {big_money(r.get("amount_m"))} · valuation {big_money(r.get("valuation_m"))} · {r.get("round", "")} · {strip_md(r.get("note", ""))[:140]}', "u": f'/trackers/funding/#{slugify(r["date"] + " " + r["company"])}', "k": "Funding tracker"})
     tagc = Counter(t for b in briefs for it in b["items"] for t in it.get("tags", []))
     for v in sorted(art.VENDOR_TAGS):
         n = tagc.get(v, 0) + sum(1 for a in articles if v in a["tags"])
@@ -1325,6 +1358,7 @@ def main():
     pages["/calendar/"] = calendar_page(); write("calendar/dates.ics", calendar_ics())
     if "api-pricing" in TRACKERS: pages["/trackers/api-pricing/"] = tracker_pricing(TRACKERS["api-pricing"])
     if "models" in TRACKERS: pages["/trackers/models/"] = tracker_models(TRACKERS["models"])
+    if "funding" in TRACKERS: pages["/trackers/funding/"] = tracker_funding(TRACKERS["funding"])
     for k, t in TRACKERS.items(): write(f"trackers/{k}.json", json.dumps({"source": ROOT + f"/trackers/{k}/", "license": "CC BY 4.0", **t}, ensure_ascii=False, indent=1))
     pages.update(topics)
     pages.update(company_pages(briefs, articles))

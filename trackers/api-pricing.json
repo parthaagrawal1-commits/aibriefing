@@ -3,7 +3,7 @@
  "license": "CC BY 4.0",
  "title": "LLM API pricing tracker",
  "intro": "What every major model costs per million tokens, checked against the vendors' own pricing pages. Standard tier, USD, cache and long-context rules noted. Dec 14: OpenAI's GPT-6.3 Astra added from its model page ($8 / $40 / $0.40, 1.05M context, $16 / $60 above 272K input, no Ultrafast tier), replacing GPT-6.2 Astra at the same price; GPT-6.3 Astra for Healthcare seen at the same rate on a summarised read of the pricing page; Cloudflare's Clef 2 decision model added at $0.24 input with output free. Google, Anthropic and Z.ai rows keep their Dec 10–11 verification. Amazon's reported $1 / $3 Bedrock rate for Ergo still could not be read from the Bedrock pricing page and is not added. See the price calendar below.",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "rows": [
   {
    "vendor": "Anthropic",
@@ -14,7 +14,7 @@
    "context": "1M",
    "note": "released Nov 9, 2026; cache write $10 (5m) / $16 (1h); batch $4 / $20; fast mode $16 / $80",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -26,7 +26,7 @@
    "context": "1M",
    "note": "same base model and price as Fable 5.2 without the added cyber/bio safeguards; access via verification programmes",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -38,7 +38,7 @@
    "context": "1M",
    "note": "previous generation; superseded by Fable 5.2 at $8 / $40",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -50,7 +50,7 @@
    "context": "1M",
    "note": "previous generation; superseded by Mythos 5.2 at $8 / $40",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -62,7 +62,7 @@
    "context": "1M",
    "note": "batch $2 / $10",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -74,7 +74,7 @@
    "context": "1M",
    "note": "batch $1 / $5",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -86,7 +86,7 @@
    "context": "tiered",
    "note": "prompts over 100K tokens: $0.50 / $2.50",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -98,7 +98,7 @@
    "context": "1M",
    "note": "Long-prompt tier: prompts above 100,000 tokens are billed at 5x the short-prompt rate.",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -110,7 +110,7 @@
    "context": "1M",
    "note": "Introductory $2 / $10 is now the standard price; the scheduled September 1, 2026 rise to $3 / $15 was cancelled.",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -122,7 +122,7 @@
    "context": "1M",
    "note": "previous-generation Opus tiers, same price",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -134,7 +134,7 @@
    "context": "1M",
    "note": "",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -314,7 +314,7 @@
    "context": "1M",
    "note": "Introductory $2 / $10 / $0.10 ended Nov 30, 2026; Vertex AI pricing page shows $4 / $20 / $0.20 \"starting December 1, 2026\" (global endpoint; non-global +10%); batch $2 / $10; priority $7.20 / $36",
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -326,7 +326,7 @@
    "context": "1M",
    "note": "released Nov 18, 2026; 1M input and output; four thinking levels; Google claims 32% lower cost per task than Carbon at Carbon's default high setting; from Dec 1 it is 25% below Carbon/Argon ($4 / $20); confirmed on Vertex AI pricing Nov 23; Priority tier $5.40 / $27; cache write $3.75 from Jan 12 2027 Re-verified Dec 2 on Vertex AI pricing: $3 / $15 / $0.15 global, cache write $3.75 effective Jan 12, 2027; batch $1.50 / $7.50.",
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -338,7 +338,7 @@
    "context": "1M",
    "note": "released Nov 12, 2026; flat price across the full 1M context, up to 1M output tokens; no promotional window stated; replaces the Flash tier for agentic work; cached $0.075 and batch $0.75 / $3.75 per Vertex AI pricing Nov 23 Re-verified Dec 2 on Vertex AI pricing: $1.50 / $7.50 / $0.075 global; batch $0.75 / $3.75.",
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -350,7 +350,7 @@
    "context": "—",
    "note": "Launch price $2 / $10 / $0.10 ended Nov 30, 2026; Vertex AI pricing page shows $4 / $20 / $0.20 \"starting December 1, 2026\" (global endpoint; non-global +10%); batch $2 / $10; priority $7.20 / $36; Cyber Permissive variant same price, excluded from credit promo",
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -362,7 +362,7 @@
    "context": "—",
    "note": "Vertex AI pricing page, Dec 2: introductory $0.75 / $3.75 / $0.075 through Dec 31, 2026, then $1.50 / $7.50 / $0.15 from Jan 1, 2027 (global endpoint; non-global +10%); batch $0.375 / $1.875",
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -374,7 +374,7 @@
    "context": "—",
    "note": "Vertex AI pricing page, Dec 2: introductory $0.75 / $3.75 / $0.075 through Dec 31, 2026, then $1.50 / $7.50 / $0.15 from Jan 1, 2027 (global endpoint; non-global +10%); batch $0.375 / $1.875",
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -386,7 +386,7 @@
    "context": "—",
    "note": "free tier available; cross-checked Nov 16 against Google Cloud Vertex AI pricing (global endpoint; non-global about 10% higher) Re-verified Dec 2 on Vertex AI pricing. Re-sourced Dec 10 to the Vertex AI page (the Gemini API page no longer lists it).",
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -542,7 +542,7 @@
    "context": "1M",
    "note": "Vertex AI pricing page, Dec 2: introductory $0.75 / $3.75 / $0.075 through Dec 31, 2026, then $1.50 / $7.50 / $0.15 from Jan 1, 2027 (global endpoint; non-global +10%); batch $0.375 / $1.875",
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -626,7 +626,7 @@
    "context": "1M",
    "note": "released Jun 9, 2026; cache hit 0.1x base (older cache formula); 5m cache write $12.50; batch $5 / $25",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -698,7 +698,7 @@
    "context": "—",
    "note": "Cyber-permissive variant of 3.8 Flash listed on Vertex AI at the full (non-promotional) Flash rate; excluded from the 50% credits-back promotion.",
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -770,7 +770,7 @@
    "context": "200K",
    "note": "previous-generation Haiku, still listed; cache write $1.25 (5m) / $2 (1h); batch $0.50 / $2.50",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -782,7 +782,7 @@
    "context": "1M",
    "note": "cyber-permissive variant priced level with Neon; priority tier $5.40 / $27; batch $1.50 / $7.50; cache-write charge from Jan 12, 2027",
    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-   "verified": "2026-12-11",
+   "verified": "2026-12-15",
    "confidence": "primary"
   },
   {
@@ -795,6 +795,30 @@
    "note": "multimodal decision model; output tokens not charged, media billed as input tokens; up to 32 images per request (1,024 tokens each, 16 MiB total); zero data retention; audio/video via Clef Omni; weights on Hugging Face under Cloudflare's licence",
    "source": "https://developers.cloudflare.com/workers-ai/models/clef-2/",
    "verified": "2026-12-14",
+   "confidence": "primary"
+  },
+  {
+   "vendor": "DeepSeek",
+   "model": "deepseek-flash (DeepSeek-V4.1-Flash-1214)",
+   "input": 0.3,
+   "output": 1.2,
+   "cached": 0.006,
+   "context": "1M",
+   "note": "standard (peak) rate; off-peak is half ($0.15 / $0.60 / $0.003) outside 01:00–04:00 and 06:00–10:00 UTC Mon–Fri; max output 384K; concurrency 2,500; legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp route here at the Flash rate; open weights MIT",
+   "source": "https://api-docs.deepseek.com/quick_start/pricing",
+   "verified": "2026-12-15",
+   "confidence": "primary"
+  },
+  {
+   "vendor": "DeepSeek",
+   "model": "deepseek-v4-pro (DeepSeek-V4-Pro-0813)",
+   "input": 1.32,
+   "output": 3.96,
+   "cached": 0.044,
+   "context": "1M",
+   "note": "standard (peak) rate; off-peak is half ($0.66 / $1.98 / $0.022); max output 384K; concurrency 500",
+   "source": "https://api-docs.deepseek.com/quick_start/pricing",
+   "verified": "2026-12-15",
    "confidence": "primary"
   }
  ],
@@ -987,6 +1011,16 @@
    "to": "GPT-6.3 Astra $8 / $40 / $0.40 (same rate, 3x included usage in ChatGPT Plus/Pro/Business)",
    "note": "Released Dec 11, 2026; long-context tier above 272K input unchanged at $16 / $60; persistent mode adds a 24-hour deadline option with no separate price published.",
    "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+  },
+  {
+   "date": "2026-12-15",
+   "vendor": "DeepSeek",
+   "model": "deepseek-flash (now V4.1-Flash-1214)",
+   "kind": "observed",
+   "from": "deepseek-v4-flash (V4.1-Flash-1017) $0.30 / $1.20 / $0.006 peak",
+   "to": "deepseek-flash (V4.1-Flash-1214) $0.30 / $1.20 / $0.006 peak, half off-peak (same rate, new weights)",
+   "note": "Released Dec 14, 2026; legacy model names retired and routed to the new weights at the Flash price. First DeepSeek rows in the tracker.",
+   "source": "https://api-docs.deepseek.com/quick_start/pricing"
   }
  ]
 }

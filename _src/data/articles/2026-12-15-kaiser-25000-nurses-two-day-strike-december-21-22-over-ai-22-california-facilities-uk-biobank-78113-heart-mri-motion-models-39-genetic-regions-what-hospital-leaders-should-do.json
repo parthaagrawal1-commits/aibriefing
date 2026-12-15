@@ -1,0 +1,39 @@
+{
+ "slug": "kaiser-25000-nurses-two-day-strike-december-21-22-over-ai-22-california-facilities-uk-biobank-78113-heart-mri-motion-models-39-genetic-regions-what-hospital-leaders-should-do",
+ "section": "health",
+ "published": "2026-12-15",
+ "updated": "2026-12-15",
+ "title": "25,000 Kaiser nurses set a two-day strike for December 21–22 at 22 California facilities with AI as the sticking point, the first large walkout called over clinical AI; Imperial turns 78,113 UK Biobank heart MRIs into moving 3D models and finds 39 genetic regions; what hospital leaders should do",
+ "dek": "The first big nursing strike over AI will happen during peak respiratory season at a system that uses AI to triage and to flag deteriorating patients; the contract language that settles it will be copied, which makes the next two weeks a template.",
+ "tags": [
+  "health",
+  "adoption",
+  "policy",
+  "data",
+  "research"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "Local News Matters: Kaiser nurses plan holiday strike over 'unsafe' use of AI (Dec 12)",
+   "url": "https://localnewsmatters.org/2026/12/12/kaiser-nurses-plan-holiday-strike-over-unsafe-use-of-ai/"
+  },
+  {
+   "name": "Mercury News via Spokesman-Review: 25,000 Kaiser nurses plan short strike over AI (Dec 12)",
+   "url": "https://www.spokesman.com/stories/2026/dec/12/25000-kaiser-nurses-plan-short-strike-over-ai/"
+  },
+  {
+   "name": "UKRI: motion capture creates first 3D movies of people's hearts (Nature Communications, Dec 14)",
+   "url": "https://www.ukri.org/news/motion-capture-creates-first-3d-movies-of-peoples-hearts/"
+  }
+ ],
+ "why": {
+  "executives": "If your nursing contracts come up in 2027, the Kaiser settlement will be the union's opening draft; decide now what you can offer on AI governance, because it is cheaper than a strike week in December.",
+  "security": "The union's three objections are jobs, clinical judgment and privacy; the privacy one is yours, and a written data-flow for every clinical AI tool is the answer you will be asked for.",
+  "finance": "Kaiser will staff two days with agency nurses across 22 facilities; that cost, plus the FSMB and California rules on autonomous AI, is what a 'nurse-in-the-loop' clause costs to avoid.",
+  "ml": "The heart study is a template for turning imaging into a few dozen learned features (32 here) that genetics can be run against; two-thirds of the hits were invisible to conventional measurements.",
+  "beginners": "Kaiser's nurses in California will walk out for two days before Christmas because they want written protections over how the hospital uses AI, and UK researchers used motion-capture techniques to make moving 3D models of 78,000 people's hearts."
+ },
+ "body": "The California Nurses Association says about 25,000 registered nurses and nurse practitioners at 22 Kaiser Permanente facilities in northern and central California and Los Angeles will strike for two days from December 21. Union-management talks have run since the contract expired in the summer; the union says they broke down this month over Kaiser's use of artificial intelligence. It is, as far as we can find, the first large nursing walkout in which AI is the stated cause.\n\n## What the dispute is about\n\nThe union's language is that AI poses a risk to nurses' job security, clinical judgment and privacy, and that Kaiser should spend on nurse staffing instead. Kaiser uses AI to screen patients seeking care and to alert staff when an inpatient may be deteriorating; both are the kind of tool that, in the union's framing, inserts a model between a nurse and a decision. The nurses' demand is a contract that protects them from what they call unsafe use, and the Mercury News notes it is not yet clear which specific protections are sought. The backdrop is a state law the union sponsored, signed by Governor Newsom this autumn, that bars AI from independently performing licensed medical tasks, and the [Federation of State Medical Boards' draft](/health/fsmb-draft-autonomous-clinical-ai-practice-of-medicine-national-registry-comments-february-3-2027-labcorp-chatgpt-health-what-hospital-leaders-should-do/), out last week, that autonomous clinical AI should meet a clinician's standard of care.\n\nKaiser's position is that AI \"does not deliver nursing care or replace clinical judgment\", that the strike is irresponsible in peak respiratory-virus season, that hospitals stay open with agency staff, and that it already has an AI task force with labour and management members and decision-making authority over technology spending. Whether the union sits on that task force went unanswered. The system has about 12.9 million members in nine states, so the two days are a small share of its operation and a large share of its negotiating leverage.\n\n## The heart study\n\nThe same day, Nature Communications published work from the MRC Laboratory of Medical Sciences and Imperial College London that turned cardiac MRI scans of 78,113 UK Biobank participants into moving three-dimensional models of the left ventricle, tracking 1,200 points across 50 frames per heartbeat with methods adapted, with help from a visual-effects company, from film motion capture. A variational autoencoder compressed each heart's motion into 32 features, and a genome-wide scan against those features found 39 genetic regions linked to how the heart moves, about two-thirds of which conventional measurements had missed; several point to regulatory programmes in non-muscle cells. The associations with smoking and air pollution (poorer relaxation) and with coffee, alcohol and phone use are correlational, the authors stress. Replication ran in All of Us, FinnGen and GPMap.\n\n## The counter-argument\n\nA two-day strike is bargaining theatre as much as policy, and the union's specific AI demands are unpublished, which makes it hard to judge whether Kaiser's task force already meets them. The heart study is a discovery tool, not a diagnostic, and 32 learned features are harder to explain to a cardiologist than an ejection fraction.\n\n## What to do\n\n1. Write down, for each clinical AI tool, who can override it, what data it sees and where that data goes; those three answers cover the union's three objections.\n2. Put nurses on the AI governance body with a vote, and say so in writing before the contract asks for it.\n3. For research leads: the imaging-to-latent-features-to-genetics pipeline here is reusable for any organ with longitudinal imaging in a biobank; the MRC code is published with the paper.\n4. Watch the Kaiser settlement language; by February it will be in a contract near you.",
+ "stat": "25,000"
+}

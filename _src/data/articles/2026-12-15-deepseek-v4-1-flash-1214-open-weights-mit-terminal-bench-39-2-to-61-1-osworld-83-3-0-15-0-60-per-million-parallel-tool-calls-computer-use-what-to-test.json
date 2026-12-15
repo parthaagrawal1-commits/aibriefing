@@ -1,0 +1,40 @@
+{
+ "slug": "deepseek-v4-1-flash-1214-open-weights-mit-terminal-bench-39-2-to-61-1-osworld-83-3-0-15-0-60-per-million-parallel-tool-calls-computer-use-what-to-test",
+ "section": "models",
+ "published": "2026-12-15",
+ "updated": "2026-12-15",
+ "title": "DeepSeek V4.1-Flash-1214 ships as open weights under MIT: Terminal-Bench 4.1 jumps from 39.2% to 61.1%, OSWorld 2.1 to 83.3%, with parallel tool calls and computer use at $0.15 / $0.60 per million tokens; what to test and where it still trails",
+ "dek": "The cheapest capable agent model just got a lot more capable at the same price, and it was trained partly on Huawei chips using Claude Code as the harness; the gap to the frontier remains, but the gap to last month's open models closed in one release.",
+ "tags": [
+  "models",
+  "DeepSeek",
+  "pricing",
+  "agents",
+  "geopolitics"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "DeepSeek: DeepSeek-V4.1-Flash-1214, more autonomy, less effort (Dec 14)",
+   "url": "https://api-docs.deepseek.com/news/news261214/"
+  },
+  {
+   "name": "The Decoder: V4.1-Flash-1214 speeds up agents with parallel tool calls and expanded computer control",
+   "url": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/"
+  },
+  {
+   "name": "VentureBeat: DeepSeek V4.1-Flash-1214 arrives as open weights under MIT License",
+   "url": "https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control"
+  }
+ ],
+ "why": {
+  "ml": "Terminal-Bench 4.1 61.1% is level with GPT-6.2 Sol (61.5%) and ahead of MiniMax M4 (56.6%) at a fraction of the price; the 8B-active decode budget means it is cheap to serve yourself on four H200s.",
+  "developers": "The API name is now deepseek-flash; the old deepseek-v4-flash names route to the new weights, so your agent's behaviour changed on Sunday whether you asked or not. Re-run your evals.",
+  "finance": "Output at $0.60 per million (off-peak) versus $40 for the frontier tier makes it the price anchor for any vendor quoting you per-task agent costs.",
+  "security": "DHS's exclusion order bars DeepSeek models from federal systems and contractors; the MIT licence does not change that, and self-hosting does not make it compliant.",
+  "executives": "An open model that handles routine terminal and desktop work at a tenth of the price is the reason the frontier vendors keep cutting prices; use it as your negotiating floor.",
+  "beginners": "The Chinese lab DeepSeek released a free, downloadable update to its model that is much better at running commands and using a computer screen, and it costs very little to use through its own service."
+ },
+ "body": "DeepSeek released V4.1-Flash-1214 on Sunday as open weights under the MIT licence, on Hugging Face and ModelScope, and switched its web, app and API to the new version at the same time. The company's own release note is light on numbers (its benchmark table is an image), but the model card figures reported by The Decoder and VentureBeat are consistent and large.\n\n## What changed\n\nAgainst the October V4.1-Flash-1017 release, Terminal-Bench 4.1 goes from 39.2% to 61.1%, Terminal-Bench Science from 11.3% to 46.5%, SWE-sweep from 4.9% to 13.1%, OSWorld 2.1 from 74.9% to 83.3% and a private Tsinghua research-maths set from 42.7% to 65.7%. For context, the same card puts GPT-6.2 Sol at 61.5% and Claude Opus 5.5 at 66.4% on Terminal-Bench 4.1, and OpenAI's new flagship GPT-6.3 Astra, [released Friday](/models/openai-gpt-6-3-astra-67-3-percent-terminal-bench-4-40-per-task-24-hour-persistent-mode-native-audio-video-8-40-pricing-unchanged-what-to-test/), at 67.3%. The gap to the frontier is real, roughly six points, but a month ago it was more than 25.\n\nThe architecture is unchanged: 763 billion total parameters, of which 552 billion are a mixture of experts and 196.6 billion a hash-table memory, with 8 billion active at prefill and 16 billion at decode, a 1-million-token window and up to 384,000 output tokens. What changed is behaviour. The headline feature is parallel tool calls, which cut wall-clock time on agent tasks at the same output length: Terminal-Bench 4.1 runs went from 1.46 hours to 0.97 hours on DeepSeek's own measurement. The second is computer use, which the company says works with its own harness, OpenAI's Codex, Claude Code and OpenCode when given a framework, permissions and clear instructions. The model card notes that Claude Code was the agentic-coding harness used during development.\n\nTwo details speak to the politics. DeepSeek says the model was co-trained on Nvidia GPUs and Huawei's Ascend 950DT, and its internal \"Ascend kernel\" benchmark, where the model writes code for Huawei chips, improved from 50.0% to 65.3% pass@1. And the US Department of Homeland Security's exclusion order of October 20 still bars DeepSeek models from federal systems and federal contractors; the MIT licence does not change that.\n\n## Price\n\nAPI pricing is unchanged, which is the point. Per million tokens, Flash charges $0.15 for a cache miss and $0.60 for output at off-peak rates ($0.30 / $1.20 peak), with cache hits at $0.003 / $0.006. The old API names deepseek-v4-flash and deepseek-v4-flash-vision-exp are discontinued and now route to the new weights at the Flash rate, so existing integrations changed on Sunday without a code change. Self-hosting needs a verified minimum of four H200s or two MI325Xs.\n\n## The counter-argument\n\nThe Decoder's judgement is that despite the jump the model \"still trails the leading proprietary models by a substantial margin\", and Reddit's reaction leaned to \"benchmaxxing\". The THU research-maths set is private, SWE-sweep is new and low across the board, and the internal RSI benchmarks are DeepSeek's own. OSWorld 83.3% is impressive but Claude Opus 5.5 scores 87.2% on the same card. Treat the numbers as a floor to test, not a result to cite.\n\n## What to test\n\n1. Re-run your own agent evals against the deepseek-flash endpoint this week, because the routing change means you are already on it.\n2. Measure wall-clock, not tokens: the parallel-tool-call gain only shows on tasks with independent steps.\n3. If you self-host, compare the 4xH200 cost per task against the [pricing tracker](/trackers/api-pricing/) before assuming open weights are cheaper.\n4. If you sell to the US federal government or its contractors, keep it out of the stack entirely.",
+ "stat": "61.1%"
+}

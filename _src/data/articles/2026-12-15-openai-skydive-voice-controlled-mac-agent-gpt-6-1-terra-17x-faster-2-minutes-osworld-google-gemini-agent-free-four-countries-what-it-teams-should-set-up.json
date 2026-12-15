@@ -1,0 +1,39 @@
+{
+ "slug": "openai-skydive-voice-controlled-mac-agent-gpt-6-1-terra-17x-faster-2-minutes-osworld-google-gemini-agent-free-four-countries-what-it-teams-should-set-up",
+ "section": "tools",
+ "published": "2026-12-15",
+ "updated": "2026-12-15",
+ "title": "OpenAI's Skydive lets ChatGPT drive a Mac by voice on a live video feed, 17x faster than its old computer use and about 2 minutes per OSWorld task; Google's free Gemini agent lands the same day in four countries; what IT teams should set up before staff do",
+ "dek": "Two consumer-grade computer-using agents shipped on Monday with no separate price, each watching a screen or an inbox continuously; the controls that matter are permission scopes and retention, and both are set per user unless IT gets there first.",
+ "tags": [
+  "tools",
+  "agents",
+  "OpenAI",
+  "Google",
+  "consumer"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "VentureBeat: OpenAI unveils Skydive, a persistent audio-visual agent that controls your computer by voice (Dec 14)",
+   "url": "https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime"
+  },
+  {
+   "name": "9to5Mac: OpenAI launches Skydive, a new way to control your Mac by voice with ChatGPT",
+   "url": "https://9to5mac.com/2026/12/14/openai-launches-skydive-a-new-way-to-control-your-mac-by-voice-with-chatgpt/"
+  },
+  {
+   "name": "Google: introducing the new proactive Gemini agent (Dec 14)",
+   "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+  }
+ ],
+ "why": {
+  "security": "Skydive needs macOS screen-recording and accessibility permissions and scans every window and monitor with no blackout zones; OpenAI keeps transcripts and screen summaries for 30 days when a safety probe flags a session. Decide now whether Pro-plan Macs on your estate may grant those permissions.",
+  "executives": "Both agents are free or bundled, so adoption will be bottom-up; the question for you is which inboxes and screens they may see, not whether to buy them.",
+  "developers": "Skydive runs only GPT-6.1 Terra and draws on the shared ChatGPT and Codex allowance (about 5 hours a week on a $100 Pro plan); Gemini's background web work runs in isolated VMs on Agent Compute Engine, a pattern worth copying for your own agents.",
+  "ml": "The speed gain comes from streaming video and probing every token before execution rather than from a bigger model; OSWorld accuracy is unchanged at roughly five times the speed.",
+  "beginners": "ChatGPT can now watch your Mac screen and do things you say out loud, and Google's Gemini can read your email and calendar and run errands for free in the US, Canada, Australia and South Korea. Both ask before sending or buying anything."
+ },
+ "body": "OpenAI and Google both shipped a computer-using agent for ordinary users on Monday. Neither carries a separate price; both watch something continuously, a screen in one case and an inbox and calendar in the other. For an IT team the news is less the capability than the fact that staff can switch it on themselves.\n\n## Skydive: a live video feed and a voice\n\nSkydive is a new mode in the ChatGPT app for macOS. Instead of taking a screenshot, thinking, and acting, it streams the screen as live video to GPT-6.1 Terra, the only model it runs, and takes instructions by voice while it works. OpenAI's figures: action responses 17 times faster than its existing computer use on the default setting and 26 times on the fastest, and on the OSWorld 2.1 benchmark the same accuracy in about two minutes per task instead of eleven. The demos were a browser game, drafting in Gmail, a Premiere edit by voice and building an Apple Shortcut.\n\nAvailability is Pro subscribers outside the EEA, UK and Switzerland, and Business Premium everywhere, with Windows, Enterprise and European Pro to follow. There is no separate charge; usage comes out of the shared ChatGPT and Codex allowance, which OpenAI estimates at about five hours a week on the $100 Pro plan at the default speed and 25 hours on the $500 plan.\n\nThe controls are the part to read twice. Moving the physical mouse overrides the agent; a double tap of Escape stops it; it pauses before consequential actions such as sending a message or deleting a file; and real-time \"probes\" inspect every token before it is executed, escalating to a reasoning model when something looks wrong. On privacy, OpenAI says it does not retain raw video or audio, but it may keep a transcript, a text summary of the screen and an action record for 30 days when a safety check flags a session, with human review before any referral to law enforcement. There are no blackout zones: background windows and second monitors are in frame. The mode needs macOS screen-recording and accessibility permissions, which is the point at which a managed Mac policy either allows it or does not.\n\n## Gemini: a proactive agent in one thread\n\nGoogle's new Gemini agent, announced by Josh Woodward, sits in a new Agent tab and runs in one continuous conversation. Each morning it gives a rundown of priorities, clashes and inbox updates, then stays quiet unless something needs attention: an unpaid invoice, a double booking, a to-do it noticed you had not finished. It can stage draft replies in Gmail, pull deadlines into Calendar, compare prices, watch for deals and check out with Google Pay, sign in to sites through Password Manager with permission, and in the US, Canada, Australia and New Zealand phone businesses for quotes. Sending and buying need a voice or one-tap approval, and background web work runs in hardware-isolated VMs on Google Cloud's Agent Compute Engine.\n\nIt is free, rolling out from Monday to eligible adults in the US, Canada, Australia and South Korea on every platform, with more countries early next year. Gemini Live's agentic upgrade is free globally in more than 70 languages, excluding the UK and EEA. Google says the business version reached Workspace last week, [which we covered](/tools/google-gemini-agent-minis-workspace-business-plans-own-email-claude-opus-5-5-opt-in-meta-muse-messenger-claude-explore-what-it-teams-should-set-up/).\n\n## The counter-argument\n\nSkydive's speed numbers are OpenAI's own and OSWorld accuracy did not improve. Google's agent is only as useful as the Gmail and Calendar access it is granted, and a morning rundown is a feature Workspace admins have been able to switch off for a week. Both are v1 of a category that Anthropic's Duet entered first.\n\n## What to set up\n\n1. On managed Macs, decide the screen-recording and accessibility policy for the ChatGPT app before Pro users ask; that single permission is the Skydive gate.\n2. Treat the 30-day flagged-session retention as a data-handling fact and put it in your DPIA if staff use Pro accounts for work.\n3. For Google personal accounts on company devices, remember the agent reads whatever Gmail it is connected to; the Workspace controls do not reach personal accounts.\n4. Keep the usage-allowance numbers to hand: five hours a week on a $100 plan is a budget line, not a toy.",
+ "stat": "17x"
+}
