@@ -552,11 +552,20 @@ def month_pages(briefs, articles):
         pages[path] = layout(title=f"AI news in {label} — monthly archive | AI Briefing", desc=f"Monthly AI news archive for {label}: {nitems} stories from {len(days)} daily briefs plus {len(m['articles'])} dedicated articles by section, with model releases.", path=path, body=body, section="brief", jsonld=[ld, breadcrumbs([("Brief", "/brief/"), (label, path)])], og_image=f"{ROOT}/img/briefs/{last}.png", published=first, modified=last)
     return pages
 
+def latest_alias(b, email=False):
+    """Stable /brief/latest/ (and /brief/latest/email/) alias: .htaccess 302-redirects to today's dated URL; this page is the static fallback
+    (meta refresh + canonical to the dated page, noindex) so bookmarks, newsletter tools and agents can fetch 'today' without knowing the date."""
+    target = f"/brief/{b['date']}/" + ("email/" if email else "")
+    title = (b.get("headline") or short_date(b["date"])) + (" (email version)" if email else "")
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{esc(title)} — AI Briefing</title><meta name="robots" content="noindex,follow">'
+            f'<link rel="canonical" href="{ROOT}{target}"><meta http-equiv="refresh" content="0; url={target}"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+            f'<body style="font-family:system-ui,sans-serif;padding:24px"><p>Today\'s brief is <a href="{target}">{esc(title)}</a> ({fmt_date(b["date"])}). Redirecting…</p></body></html>')
+
 def brief_index(briefs):
     rows = "".join(f'<a class="story tile" href="/brief/{b["date"]}/"><img src="/img/briefs/{b["date"]}.png" alt="" width="1200" height="630" loading="lazy"><div class="b"><h3>{esc(b.get("headline") or short_date(b["date"]))}</h3><p>{esc(strip_md(b.get("intro", ""))[:140])}…</p><div class="m">{fmt_date(b["date"])} · {len(b["items"])} stories</div></div></a>' for b in briefs)
     months = sorted({month_key(b["date"]) for b in briefs}, reverse=True)
     mlinks = " · ".join(f'<a href="/brief/{mk}/">{datetime.date.fromisoformat(mk + "-01").strftime("%B %Y")}</a>' for mk in months)
-    body = f'<div class="hero"><div class="kicker">Archive</div><h1>Every daily brief</h1><p class="lede">One page per day, <a href="/week/">one page per week</a>, or one page per month: {mlinks}. Each story is summarised in our own words with a why-it-matters line for your role, and links to the original reporting.</p></div><div class="grid g3">{rows}</div>{newsletter_box()}'
+    body = f'<div class="hero"><div class="kicker">Archive</div><h1>Every daily brief</h1><p class="lede">One page per day, <a href="/week/">one page per week</a>, or one page per month: {mlinks}. Bookmark <a href="/brief/latest/">/brief/latest/</a> (or <a href="/brief/latest/email/">/brief/latest/email/</a>) for whichever edition is current. Each story is summarised in our own words with a why-it-matters line for your role, and links to the original reporting.</p></div><div class="grid g3">{rows}</div>{newsletter_box()}'
     return layout(title="Daily AI brief archive — AI Briefing", desc="Every daily AI news brief, one page per day, with role-specific why-it-matters lines and links to original sources.", path="/brief/", body=body, section="brief", jsonld=breadcrumbs([("Brief", "/brief/")]))
 
 def hub_page(key, briefs, explainers):
@@ -1350,6 +1359,7 @@ def main():
     for i, b in enumerate(briefs):
         pages[f"/brief/{b['date']}/"] = brief_page(b, prev_b=briefs[i + 1] if i + 1 < len(briefs) else None, next_b=briefs[i - 1] if i > 0 else None)
         write(f"brief/{b['date']}/email/index.html", brief_email_page(b))
+    write("brief/latest/index.html", latest_alias(briefs[0])); write("brief/latest/email/index.html", latest_alias(briefs[0], email=True))
     pages.update(week_pages(briefs, articles))
     pages.update(month_pages(briefs, articles))
     pages["/for/"] = for_index()
@@ -1409,7 +1419,7 @@ def main():
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">{urls}</urlset>')
     write("news-sitemap.xml", news_sitemap(briefs, articles))
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /search/\nSitemap: {ROOT}/sitemap.xml\nSitemap: {ROOT}/news-sitemap.xml\n")
-    write(".htaccess", HTACCESS); write("favicon.svg", FAVICON)
+    write(".htaccess", HTACCESS.replace("ErrorDocument 404", f"RedirectMatch 302 ^/brief/latest/?$ /brief/{briefs[0]['date']}/\nRedirectMatch 302 ^/brief/latest/email/?$ /brief/{briefs[0]['date']}/email/\nErrorDocument 404", 1)); write("favicon.svg", FAVICON)
     if CFG.get("indexnow_key"): write(CFG["indexnow_key"] + ".txt", CFG["indexnow_key"])
     og_image()
     print(f"built {len(pages)} pages, {nimg} new images → {OUT}")

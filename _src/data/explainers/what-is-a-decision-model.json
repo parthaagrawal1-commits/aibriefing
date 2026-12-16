@@ -1,0 +1,40 @@
+{
+ "slug": "what-is-a-decision-model",
+ "title": "What is a decision model? How Gemini Decision 2, Nemotron 3.5 Decision, Clef 2 and Jev answer in probabilities instead of words, why that is cheap, and five things to check before you put one in front of an agent",
+ "summary": "A decision model is a language model that answers a fixed-choice question with a probability for each option and writes no text. Seven vendors shipped one between September and December 2026, and they are now the cheap layer that decides what the expensive model should do. Here is how they work, what the benchmarks measure, where calibration goes wrong, and how to test one.",
+ "level": "intermediate",
+ "audiences": [
+  "ml",
+  "developers",
+  "finance",
+  "security",
+  "executives"
+ ],
+ "tags": [
+  "models",
+  "agents",
+  "pricing",
+  "tools"
+ ],
+ "published": "2026-12-16",
+ "updated": "2026-12-16",
+ "body": "Most of what a language model is asked to do is not writing. Inside an agent loop the model is constantly answering small closed questions: which tool fits this step, is this request safe, did that action succeed, which of these five tickets is urgent, does this invoice match the purchase order. Asking a generative model to answer those questions means paying for output tokens and waiting hundreds of milliseconds for a sentence you will immediately parse back into yes or no. A decision model skips the sentence.\n\n## What it is\n\nA decision model takes an input (text, and in some cases images, audio, video or documents), one or more questions, and for each question a fixed set of answers: yes/no, a list of choices, or an ordered rubric such as a score from one to five. It returns a probability for each answer. It produces no free text, so there are no output tokens, and it answers in a single forward pass rather than generating token by token, which is why the latency is tens of milliseconds for a small model and low hundreds for a hosted one.\n\nThe category was defined by TypeSafe AI's Jev in September 2026. By mid-December it had at least seven entrants: Gemini Decision 1 and 2 from Google, Perplexity's Decider, Cloudflare's Clef 2, Base Labs' Elephant, Amazon's and OpenAI's offerings, and Nvidia's open-weight Nemotron 3.5 Decision. Vercel reported decision models were about a quarter of requests on its AI gateway in November. Our [models article](/models/gemini-decision-2-79-decision-index-0-10-per-million-no-output-charge-nvidia-nemotron-3-5-decision-8b-open-weights-18-ms-what-to-test/) covers the two December 15 releases in detail.\n\n## How it is billed\n\nBecause there is no output, vendors charge input only. Gemini Decision 2 is $0.10 per million input tokens on every modality with no output charge, no caching and no batch; Clef 2 is $0.24 input with output free; Perplexity's Decider Flash is priced from $0.01. Nemotron 3.5 Decision is open weights, so it costs whatever GPU you run it on. The catch is that \"input\" includes the shared context plus every question: a thousand questions over a 200,000-token document is 200,000 input tokens per call, and Google bills the shared input once per request. Decision models are cheap per decision, not free per call. The [pricing tracker](/trackers/api-pricing/) lists the current rates.\n\n## What the benchmarks measure\n\nTwo leaderboards are in use and they are not the same. The Artificial Analysis Decision Index scores accuracy on a fixed set of decision tasks; in December, Gemini Decision 2 claimed 79, Liquid's d1.3-ultra 76, Perplexity Decider v1.3 70, and Jev 1.14, Gemini Decision 1 and Nemotron 3.5 Decision each 66. Hugging Face's Decision Index ranks by speed and accuracy within parameter bands, which is where Nvidia claims the fastest 5–10B model at about 18 ms per decision on one RTX Pro 6000. A vendor citing \"the Decision Index\" without saying which is citing the one it wins. The [benchmark explainer](/learn/how-to-read-an-ai-benchmark/) applies here as everywhere: ask what the tasks were and who ran them.\n\n## Calibration, the thing that goes wrong\n\nA decision model returns a number between 0 and 1. Whether that number is a probability or merely a ranking depends on calibration: across many cases where the model said 0.8, did the answer turn out to be yes about 80% of the time? Google says Decision 2's yes/no outputs now span the full 0–1 range where Decision 1 clipped at 0.01–0.99, which means thresholds tuned on the old model are wrong on the new one. Nvidia's model card says outright that Nemotron 3.5 Decision's confidence scores are not calibrated probabilities. Uncalibrated scores still rank cases correctly, so they work for triage; they do not work for \"block anything above 0.9\" unless you have checked what 0.9 means on your data.\n\n## Where they fit in an agent\n\nThe useful mental model is a two-tier stack. The expensive tier is a [reasoning model](/learn/what-is-a-reasoning-model/) that plans and writes; the cheap tier is a decision model that gates it. Typical placements: a routing decision before the first call (which model, which effort level, as Claude Enterprise's new router does with its own classifier); a safety check in front of every tool call (Thoughtworks caught 59 of 66 hidden prompt injections with Nemotron at 0.48 seconds per message); a verification step after an action; and bulk classification of records, where SAP reports 98.7% of 4,062 held-out invoice decisions correct. In each case the win is that the generative model runs only when the decision model says it should.\n\n## Five things to check\n\n1. **Calibration on your data.** Take 500 labelled cases, plot predicted probability against observed frequency per model, and set thresholds from the curve.\n2. **Shared-state accuracy.** Fast modes read the input once for many questions; check whether accuracy drops as question count rises.\n3. **Latency from your region.** A vendor's lab number is one GPU; measure p95 through the API you will actually call.\n4. **The data terms.** Gemini Decision 2's preview may cache derived media tokens for 24 hours and processed media copies for 28 days; read that before a privacy review does.\n5. **Swap cost.** Put the call behind an interface. Prices in this tier moved three times in a quarter and will move again.\n",
+ "faqs": [
+  [
+   "Is a decision model just a classifier?",
+   "Functionally yes, with two differences: it is a general language model that takes the question in natural language, so you do not train a new classifier per task, and it handles hundreds of questions against one input in a single call. Nvidia's and Google's models can also be post-trained, which is where they converge with the classic classifier."
+  ],
+  [
+   "Why is there no output charge?",
+   "Because nothing is generated. The model computes a distribution over the fixed answers in one forward pass and returns the probabilities; there are no output tokens to bill. Vendors charge for the input, including the shared context and every question."
+  ],
+  [
+   "Can I use the probability as a risk score?",
+   "Only if the model is calibrated on data like yours. Google claims Decision 2's probabilities span 0 to 1; Nvidia says Nemotron 3.5 Decision's are not calibrated. Check by plotting predicted against observed on a labelled sample, and treat uncalibrated scores as rankings."
+  ],
+  [
+   "Which should I pick: hosted or open weights?",
+   "Hosted models (Gemini Decision 2, Clef 2, Decider) need no infrastructure and currently score higher on the Artificial Analysis index. Open weights (Nemotron 3.5 Decision, Elephant) run on your own GPU, keep data in-house, and can be post-trained; Nvidia's partners report large accuracy gains after tuning. For regulated data or very high volumes, open weights usually win."
+  ]
+ ]
+}

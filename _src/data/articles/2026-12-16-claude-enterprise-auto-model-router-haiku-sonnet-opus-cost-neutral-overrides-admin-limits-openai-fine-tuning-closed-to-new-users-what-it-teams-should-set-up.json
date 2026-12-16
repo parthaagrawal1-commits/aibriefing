@@ -1,0 +1,41 @@
+{
+ "slug": "claude-enterprise-auto-model-router-haiku-sonnet-opus-cost-neutral-overrides-admin-limits-openai-fine-tuning-closed-to-new-users-what-it-teams-should-set-up",
+ "section": "tools",
+ "published": "2026-12-16",
+ "updated": "2026-12-16",
+ "title": "Claude Enterprise's 'Auto' router picks Haiku, Sonnet or Opus from the first message and stays there to keep the cache warm, is roughly cost-neutral in Anthropic's tests and overrides admin model limits; OpenAI quietly closes fine-tuning to new users. What IT teams should set up",
+ "dek": "The vendor now chooses the model for your staff, for free, and the governance details are in the small print: it is off by default, unavailable on zero-data-retention and HIPAA tenants, and it ignores the model caps you set. Meanwhile the oldest way of customising a model just closed its doors.",
+ "stat": "3 models",
+ "tags": [
+  "tools",
+  "Anthropic",
+  "OpenAI",
+  "pricing",
+  "adoption",
+  "agents"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "Anthropic: Introducing a model router for Claude Enterprise (Dec 14)",
+   "url": "https://claude.com/resources/articles/auto-model-router"
+  },
+  {
+   "name": "Claude changelog: Auto model router (beta), Dec 14",
+   "url": "https://claude.com/changelog/auto-model-router-beta"
+  },
+  {
+   "name": "OpenAI API pricing page (read Dec 15; fine-tuning closed to new users from Dec 15)",
+   "url": "https://developers.openai.com/api/docs/pricing"
+  }
+ ],
+ "why": {
+  "developers": "Routing happens once per chat on the first substantive message and then sticks to preserve the prompt cache; greetings land on Sonnet, so the first real prompt sets the bill for the thread.",
+  "finance": "Cost-neutral in aggregate hides a redistribution: organisations that defaulted to Haiku pay slightly more, Opus-by-default shops pay less. Pull the model-mix report two weeks after enabling.",
+  "security": "Auto overrides admin model and effort limits on the three models and is not offered on ZDR, HIPAA-ready or customer-managed-key tenants; if you pinned a model for data-handling reasons, leave it off.",
+  "executives": "Your staff no longer choose the model; the vendor does. That is a convenience for most teams and a procurement question for regulated ones.",
+  "ml": "The design constraint is cache preservation, not the classifier: a router that switched mid-conversation would throw away the 5–10% cached-read discount on every turn.",
+  "beginners": "Anthropic's business version of Claude can now choose which of its three models to use for each chat automatically at no extra charge, and OpenAI has stopped taking new customers for its older model-customisation service."
+ },
+ "body": "Anthropic's [model router for Claude Enterprise](https://claude.com/resources/articles/auto-model-router), released in beta on December 14, is a small feature with a large implication: once an admin turns it on, \"Auto\" becomes the default in the model picker and the vendor decides, chat by chat, whether a question goes to Haiku 5.5, Sonnet 5.5 or Opus 5.5, and at what effort level. On our [pricing tracker](/trackers/api-pricing/) those three models span $0.10 to $4 per million input tokens and $0.50 to $20 output, a 40x range, so the router is also a pricing decision made on the customer's behalf.\n\n## How it works\n\nClaude reads the first message of each new chat and routes once a specific task is visible; a greeting usually starts on Sonnet 5.5. Short, simple tasks go to Haiku, everyday work to Sonnet, multi-step or high-stakes work to Opus. Once chosen, the conversation generally stays on that model. The stated reason is the prompt cache: switching models mid-thread would discard cached context, and cache reads are billed at about 5–10% of the standard input rate. There is no charge for the router itself; each chat is billed at the standard rate of whatever model Auto picked.\n\nAnthropic's cost claim is carefully worded. In its testing Auto was \"roughly cost neutral overall, though results varied by organization\", and organisations that had previously defaulted to smaller models \"tended to pay slightly more\". In other words the router moves work in both directions, and which direction your bill moves depends on where you started.\n\n## The governance details\n\nThree lines in the [changelog](https://claude.com/changelog/auto-model-router-beta) matter more than the feature. Auto is opt-in, for the whole organisation or for custom roles. It is not available to members on Efficient mode. It is not yet available for organisations with zero data retention, HIPAA-ready configurations or customer-managed encryption keys. And turning it on overrides any model and effort limits an admin had set on the three models in the unified Claude experience. That last one is the trap: an organisation that capped staff at Sonnet for cost or data reasons will find the cap gone the moment Auto is enabled.\n\nThere is also a published counter-example from a competitor. Perplexity said this week that a strong model delegating to a cheap one beat automatic routers on agent tasks, per The Decoder. Routers are good at classifying the first message; they do not know how the task will unfold.\n\n## OpenAI closes the old door\n\nOn the same day, OpenAI's [pricing page](https://developers.openai.com/api/docs/pricing) gained a line: fine-tuning is closed to new users from December 15, 2026. The products affected are the legacy supervised fine-tuning offerings on GPT-4.1, GPT-4.1 mini, GPT-4o and GPT-4o mini, priced at $25 per million training tokens for the 4.1 and 4o models; existing users keep access. The page also confirms the Fast-mode rename, the Ultrafast promotion on GPT-6.2 through February 28, 2027, and the healthcare and legal promotions through at least December 31. Read alongside the day's [decision-model releases](/models/gemini-decision-2-79-decision-index-0-10-per-million-no-output-charge-nvidia-nemotron-3-5-decision-8b-open-weights-18-ms-what-to-test/), which ship with post-training recipes, the direction is clear: customisation is moving to small open models you tune yourself, and to routing, rather than to fine-tuned frontier models. Our [fine-tuning explainer](/learn/what-is-fine-tuning/) covers when that trade is worth it.\n\n## The counter-argument\n\nFor most organisations, Auto will be an improvement: people do not choose models well, defaulting to the biggest out of habit or the smallest out of thrift, and a classifier that reads the task does better than either. Cost neutrality in aggregate is a reasonable outcome for a feature that costs nothing. And the override of admin limits is disclosed, in the changelog, before you turn it on.\n\n## What IT teams should set up\n\n1. **Decide per role, not per tenant.** Enable Auto for the roles whose work varies; keep pinned models for roles with a data-handling or cost reason.\n2. **Export the model mix before and after.** Two weeks of usage by model is the only way to know which direction your bill moved.\n3. **Re-check your admin limits.** If you set model or effort caps, Auto ignores them; document that in the change record.\n4. **Confirm your tenant type.** ZDR, HIPAA-ready and customer-managed-key organisations cannot enable it yet; if that is you, nothing changes until Anthropic says so.\n5. **If you fine-tune with OpenAI, note the date.** New projects cannot start on the legacy products; plan around open models or the post-training recipes Nvidia and Google now ship.\n"
+}

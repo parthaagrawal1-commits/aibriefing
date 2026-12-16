@@ -1,0 +1,40 @@
+{
+ "slug": "nvidia-364-day-payment-terms-amazon-receivables-81-billion-doubled-dso-64-days-shares-below-124-irregular-goodfire-400-million-what-investors-should-read",
+ "section": "markets",
+ "published": "2026-12-16",
+ "updated": "2026-12-16",
+ "title": "Nvidia gave Amazon 364 days to pay for GPUs and Meta 90 days, the FT says, as receivables doubled to $81 billion and shares fell below $124; the same day, AI safety labs Irregular and Goodfire raised $200 million each. What investors should read",
+ "dek": "The accounting is allowed and the filings already hinted at it; the question is how much of Nvidia's 2026 growth is financed by Nvidia. Meanwhile the evaluation-and-interpretability layer became a venture category with billion-dollar marks.",
+ "stat": "$81B",
+ "tags": [
+  "markets",
+  "Nvidia",
+  "Amazon",
+  "Meta",
+  "funding",
+  "infrastructure"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "CoinDesk: Nvidia gives Amazon nearly a year to pay for AI chips as shares hit new lows (Dec 15)",
+   "url": "https://www.coindesk.com/markets/2026/12/15/nvidia-gives-amazon-nearly-a-year-to-pay-for-ai-chips-as-shares-hit-new-lows"
+  },
+  {
+   "name": "VLSI Korea: FT report and Nvidia 10-Q receivables figures (Dec 16)",
+   "url": "https://www.vlsi.kr/en/nvidia-amazon-payment-terms-flash-en/"
+  },
+  {
+   "name": "Irregular press release (Newswire, Dec 15)",
+   "url": "https://www.newswire.com/newsroom/en/computers-technology-and-internet/irregular-raises-200m-more-than-tripling-its-valuation-to-1.5b-as-front-1552597"
+  }
+ ],
+ "why": {
+  "finance": "Receivables of $81.0 billion against $38.5 billion in January and DSO of 64 days from 51: compare receivables growth with revenue growth every quarter and read the cash-flow statement, where $42.6 billion was absorbed in nine months.",
+  "executives": "If Amazon got 364 days, there is room in your own GPU or cloud contract for terms; ask.",
+  "security": "A supplier financing its customers' purchases is a counterparty-concentration fact for the vendor register, not an operational change.",
+  "ml": "Chips sold on credit are chips installed now; capacity arrives ahead of the cash, which is good news for anyone waiting on rate limits.",
+  "beginners": "Nvidia is letting its biggest customer wait almost a year to pay for chips, which makes this year's sales look strong but means a lot of the money is still owed, and its share price fell to an 18-month low."
+ },
+ "body": "The Financial Times reported on December 15 that Nvidia gave Amazon 364 days to pay for tens of billions of dollars of its most advanced GPUs under a contract signed earlier this year, and gave Meta 90 days in a separate deal, while recognising both as 2026 revenue. The FT story is paywalled; [CoinDesk](https://www.coindesk.com/markets/2026/12/15/nvidia-gives-amazon-nearly-a-year-to-pay-for-ai-chips-as-shares-hit-new-lows), [The Next Web](https://thenextweb.com/news/nvidia-amazon-year-payment-terms) and [VLSI Korea](https://www.vlsi.kr/en/nvidia-amazon-payment-terms-flash-en/) carry its figures, and VLSI adds the numbers from Nvidia's own 10-Q, which is where the story becomes checkable.\n\n## What the filings already said\n\nNvidia's third-quarter 10-Q, filed December 9 for the quarter ended October 25, shows accounts receivable of $81.03 billion, up from $38.47 billion on January 25 and $63.06 billion in July. That is a 2.1x rise in nine months, against revenue growth that was large but not that large. Days sales outstanding, by the FT's calculation, rose from 51 to 64. On the cash-flow statement, growth in receivables absorbed $42.6 billion of operating cash in the first nine months of the fiscal year, against $10.3 billion a year earlier. And the filing's own language says the company \"has provided and may in the future provide\" payment terms of 90 days up to one year to investment-grade customers on large data-centre builds. The customers are not named; that attribution is the FT's.\n\nAmazon's side is also on the record. Its October 10-Q discloses extended supplier terms of up to a year and a supplier-financing facility of up to about $80 billion, though it does not say the facility pays Nvidia. Customer advances to Nvidia, meanwhile, were $15.6 billion in the first half, double the prior year, per the FT via TNW: some customers pay early, the largest pays late.\n\n## Why it matters\n\nRevenue recognised with a one-year receivable is real revenue under ASC 606, and 364 days sits inside the standard's one-year practical expedient, as VLSI notes citing Sharpe Research. Nothing here is improper. What it changes is the quality of the growth. A supplier that lets its largest customer defer payment for a year is, in effect, lending that customer the money to buy its product; the loan shows up as receivables, the sale shows up as revenue, and the cash shows up later, if the customer's own build-out keeps paying off. It is the same chain we described in [how AI data centres are financed](/learn/how-ai-data-centers-are-financed/), one link further upstream: Nvidia now carries customer credit the way Oracle and the neoclouds carry vendor credit.\n\nThe market read it that way. Nvidia closed below $124 on December 14, its lowest since May 2025 and roughly half its October high, before the FT story was published; the receivables question compounds the [China pause](/policy/nvidia-halts-china-shipments-four-export-compliant-chips-35-billion-rtx-pro-5500-orders-cancelled-11-billion-china-revenue-what-it-changes/) and the Huang investigations rather than causing the fall on its own.\n\n## The counter-argument\n\nAmazon is one of the most creditworthy companies on earth and its capex this year is around $220 billion, per the FT; a year of terms on a multi-year build is normal industrial practice, and Nvidia disclosed the policy. Receivables rising faster than revenue is what you would expect when the largest deals are back-loaded. If Amazon pays in 2027, as it almost certainly will, the receivable converts and the only cost was the time value of money. The bear case needs a customer that cannot pay, and there is no sign of one.\n\n## The other deal of the day: $400 million for the checkers\n\nTwo companies that test and explain frontier models raised $200 million each on December 15. [Irregular](https://www.newswire.com/newsroom/en/computers-technology-and-internet/irregular-raises-200m-more-than-tripling-its-valuation-to-1.5b-as-front-1552597), which builds the cyber-capability environments OpenAI, Anthropic, Google DeepMind and Meta use to evaluate their models, closed a Series B led by Greenoaks with Thrive, Sequoia, Redpoint and Swish at a $1.5 billion post-money, more than triple its previous mark; it raised $80 million about a year ago. [Goodfire](https://www.goodfire.com/blog/our-series-c), whose interpretability researchers embed inside frontier labs including OpenAI, raised a Series C led by NEA; its blog does not state a valuation, and the $2.1 billion figure, up from $1.25 billion in February, comes from TechCrunch and FourWeekMBA. Both rounds are entered in our [funding tracker](/trackers/funding/).\n\nThe thesis is visible in the same day's [OpenAI proposal](/brief/2026-12-16/) for a federal regulator that would inspect development \"directly or through independent experts\". If that becomes law, these are the independent experts, and their customer base, today a handful of labs, becomes every company that wants a licence.\n\n## What investors should read\n\n- Nvidia's next 10-Q and the receivables-to-revenue ratio, which was about 1.4x at October 25.\n- The cash-flow statement line for changes in receivables, the number that cannot be reclassified.\n- Amazon's 10-K for whether the supplier-financing facility is drawn, and by how much.\n- Any disclosure of which customers hold the 90-day-to-one-year terms; the 10-Q names none, and the FT's attribution is the only source for Amazon and Meta.\n- The concentration risk in Irregular's and Goodfire's revenue if a regulator does not materialise: a $1.5–2.1 billion valuation on four or five customers is a bet on the law.\n"
+}

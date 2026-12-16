@@ -3,8 +3,26 @@
  "license": "CC BY 4.0",
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "rows": [
+  {
+   "vendor": "Nvidia",
+   "model": "Nemotron 3.5 Decision",
+   "released": "2026-12-15",
+   "kind": "Open weights (OpenMDW 1.1), 8B dense decision model, post-trainable",
+   "context": "131K",
+   "note": "Probability per option for choice, yes/no or rubric questions; fast mode (state read once) and accurate mode; median ~18 ms per decision on one RTX Pro 6000; AA Decision Index 66 (per VentureBeat); confidence scores not calibrated per model card; users: CrowdStrike, Docusign, Factory, Harvey, Plurai, SAP, ServiceNow, Thoughtworks, WRITER; NVFP4 and BF16 on Hugging Face, NIM, SageMaker, Google Cloud, Microsoft Foundry, OpenRouter.",
+   "source": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
+  },
+  {
+   "vendor": "Google",
+   "model": "Gemini Decision 2",
+   "released": "2026-12-15",
+   "kind": "Decision model (probabilities, 0 output tokens), multimodal in, API (AI Studio, Gemini for business preview)",
+   "context": "262K",
+   "note": "Up to 1,000 yes/no, multiple-choice (≤255 options) or rubric questions per call; 120–170 ms end-to-end; Artificial Analysis Decision Index 79 (tied first, +13 vs Decision 1); $0.10 per 1M input tokens, no output charge; no caching, batch or function calling; derived media tokens may be cached 24h, processed media copies 28 days (preview).",
+   "source": "https://aistudio.google.com/docs/models/gemini-decision-2"
+  },
   {
    "vendor": "OpenAI",
    "model": "GPT-6.3 Astra",

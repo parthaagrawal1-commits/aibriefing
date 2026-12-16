@@ -192,6 +192,13 @@
    "source": "ERCOT cover letter, Dec 10"
   },
   {
+   "date": "2026-12-17",
+   "title": "Seres AIROB consumer quadruped launches in China",
+   "beat": "robotics",
+   "url": "/robotics/agility-digit-5-300-million-orders-ces-2027-nn-inc-humanoid-actuators-anduril-path-robotics-obsidian-welding-arsenal-2-seres-airob-what-the-supply-chain-says/",
+   "source": "TechNode, Dec 15"
+  },
+  {
    "date": "2026-12-19",
    "title": "Google's ten-day rollout window for personal and team minis in Workspace ends",
    "beat": "tools",
@@ -274,6 +281,13 @@
    "beat": "markets",
    "url": "/markets/oracle-q2-fy2027-revenue-22-1-billion-cloud-up-80-percent-rpo-638-billion-free-cash-flow-minus-24-4-billion-fully-funded-through-2030-anthropic-lockup-303-million-shares-what-investors-should-read/",
    "source": "Prospectus via Fast Company, Dec 14"
+  },
+  {
+   "date": "2027-01-06",
+   "title": "Agility Robotics Digit 5 world premiere at CES 2027 (10:30am PT, Las Vegas)",
+   "beat": "robotics",
+   "url": "/robotics/agility-digit-5-300-million-orders-ces-2027-nn-inc-humanoid-actuators-anduril-path-robotics-obsidian-welding-arsenal-2-seres-airob-what-the-supply-chain-says/",
+   "source": "Agility Robotics, Dec 15"
   },
   {
    "date": "2027-01-08",
@@ -367,6 +381,13 @@
    "source": "Robotics & Automation News, Dec 15"
   },
   {
+   "date": "2027-02-28",
+   "title": "OpenAI Ultrafast promotion on GPT-6.2 Astra/Sol ends (6x Standard from Mar 1)",
+   "beat": "tools",
+   "url": "/trackers/api-pricing/",
+   "source": "OpenAI pricing page, Dec 16"
+  },
+  {
    "date": "2027-03-04",
    "title": "Anything deletes exported-or-not code, databases and assets",
    "beat": "tools",
@@ -407,6 +428,13 @@
    "beat": "policy",
    "url": "/brief/2026-12-11/",
    "source": "OpenAI, Dec 9"
+  },
+  {
+   "date": "2027-03-31",
+   "title": "Nvidia RTX Pro 5500 commercial shipments to ByteDance, Alibaba and Tencent were scheduled for Q1 2027 (now paused)",
+   "beat": "policy",
+   "url": "/policy/nvidia-halts-china-shipments-four-export-compliant-chips-35-billion-rtx-pro-5500-orders-cancelled-11-billion-china-revenue-what-it-changes/",
+   "source": "TechCrunch / MLQ, Dec 15"
   },
   {
    "date": "2027-04-30",
@@ -451,6 +479,13 @@
    "source": "Cloudflare 8-K, Dec 14"
   },
   {
+   "date": "2027-06-30",
+   "title": "Agility Digit 5 early-access programme expected (H1 2027); general availability targeted by end-2027",
+   "beat": "robotics",
+   "url": "/robotics/agility-digit-5-300-million-orders-ces-2027-nn-inc-humanoid-actuators-anduril-path-robotics-obsidian-welding-arsenal-2-seres-airob-what-the-supply-chain-says/",
+   "source": "Agility Robotics, Dec 15"
+  },
+  {
    "date": "2027-12-02",
    "title": "EU AI Act high-risk stand-alone system obligations apply (delayed by the Digital Omnibus on AI)",
    "beat": "policy",
@@ -463,6 +498,13 @@
    "beat": "robotics",
    "url": "/robotics/rivian-autonomy-day-point-to-point-next-week-d2-driverless-uber-2028-claude-in-rivian-assistant-rap1-shares-fall-7-percent-what-it-means/",
    "source": "Rivian, Dec 9"
+  },
+  {
+   "date": "2030-03-31",
+   "title": "ARPA-H ADVOCATE supervisory-AI award (Harvard/Anthropic/UCSD) runs 39 months from Dec 2026",
+   "beat": "health",
+   "url": "/health/arpa-h-advocate-5-4-million-harvard-anthropic-uc-san-diego-ai-supervising-ai-heart-failure-cma-10-million-health-ai-evaluation-lab-what-hospital-leaders-should-do/",
+   "source": "Harvard Medical School, Dec 14"
   }
  ]
 }

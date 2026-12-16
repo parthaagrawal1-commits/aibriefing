@@ -1917,5 +1917,53 @@
    "Purchase commitments",
    "Take-or-pay contract"
   ]
+ },
+ {
+  "term": "Team scaling factor",
+  "short": "An exponent describing how much faster a task finishes when the number of parallel agents grows; 1 would mean ten times the agents finish ten times faster.",
+  "long": "The Anthropic Institute's December 2026 report measured a team scaling factor between 0.38 and 0.91 across 14 internal tasks run on Claude Fable 5.2. At those values a 100-agent team reached 95% of its final score about 10x faster than a 10-agent team while using about 1.14x the output tokens, but about 2.5x the tokens to reach 50%. The factor is task-dependent: an antibody-design run scored about 0.3.",
+  "related": [
+   "Decision model",
+   "Agentic Work Unit",
+   "Parallel tool calls"
+  ]
+ },
+ {
+  "term": "Decision Index (Artificial Analysis)",
+  "short": "A third-party benchmark that scores decision models on accuracy across a fixed set of closed-choice tasks; not the same as Hugging Face's speed-and-accuracy Decision Index.",
+  "long": "In December 2026 Google claimed 79 for Gemini Decision 2, with Liquid d1.3-ultra at 76, Perplexity Decider v1.3 at 70 and Jev 1.14, Gemini Decision 1 and Nvidia Nemotron 3.5 Decision at 66. Hugging Face's leaderboard of the same name ranks by speed within parameter bands, which is where Nvidia claims the fastest 5–10B model. A vendor citing 'the Decision Index' should say which.",
+  "related": [
+   "Decision model",
+   "Capability index (ECI / AECI)"
+  ]
+ },
+ {
+  "term": "Days sales outstanding (DSO)",
+  "short": "The average number of days a company takes to collect payment after a sale; receivables divided by revenue, scaled to days.",
+  "long": "Nvidia's DSO rose from 51 to 64 days between January and October 2026, per the Financial Times, as accounts receivable grew from $38.5 billion to $81.0 billion on 10-Q figures and the company extended payment terms of 90 days to a year to investment-grade customers on large data-centre builds. Rising DSO with rising revenue means more of the growth is financed by the seller.",
+  "related": [
+   "Remaining performance obligations (RPO)",
+   "Purchase commitments",
+   "Annualised revenue run rate (ARR)"
+  ]
+ },
+ {
+  "term": "Supervisory AI (clinical)",
+  "short": "A model whose job is to check another model's clinical recommendations against guidelines, records and literature before a clinician sees them.",
+  "long": "ARPA-H's ADVOCATE programme funded Harvard Medical School, Anthropic and UC San Diego Health in December 2026 (up to $5.4 million over 39 months) to build a supervisory component for a heart-failure agent, using constitutional AI and a written 'clinical constitution'. The supervisor flags departures from guidelines; a clinician reviews its assessments. It is a safety layer, not a product hospitals can buy.",
+  "related": [
+   "Human on the loop",
+   "Event-level logging (medical AI)",
+   "Pivotal trial"
+  ]
+ },
+ {
+  "term": "Item 8.01 (Form 8-K, Other Events)",
+  "short": "The catch-all section of an SEC current report used to disclose events a company chooses to report but that no specific item requires; contrasted with Item 1.05 for material cybersecurity incidents.",
+  "long": "Allstate used Item 8.01 on December 15, 2026 to say its November outage was believed to be AI-driven cyberattacks while stating the incident was not reasonably likely to be material. Item 1.05, introduced in 2023, requires disclosure within four business days once a cybersecurity incident is determined to be material; a company that files under 8.01 instead is saying it has not made that determination.",
+  "related": [
+   "Non-reliance statement (Item 4.02)",
+   "Material weakness (internal control)"
+  ]
  }
 ]

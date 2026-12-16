@@ -1,0 +1,41 @@
+{
+ "slug": "anthropic-43000-agents-5300-employees-500x-agent-hours-team-scaling-factor-0-38-0-91-openai-enterprise-signals-76-percent-agentic-what-it-means-for-your-org",
+ "section": "business",
+ "published": "2026-12-16",
+ "updated": "2026-12-16",
+ "title": "Anthropic runs 43,000 agents at once for 5,300 employees, with 72% of them in teams of ten or more and a published team-scaling factor of 0.38–0.91; OpenAI says agentic products are 76% of enterprise output tokens. What the two reports mean for your organisation",
+ "dek": "The most-automated company on record has published how its agent teams scale and what they cost in checking; OpenAI's enterprise data says the gap between the top 10% of firms and the middle widened to 8.1x. Both are self-reported, and both are the best numbers available.",
+ "stat": "43,000",
+ "tags": [
+  "business",
+  "Anthropic",
+  "OpenAI",
+  "agents",
+  "adoption",
+  "research"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "Anthropic Institute: Evidence from scaling agents at Anthropic (Dec 15)",
+   "url": "https://www.anthropic.com/institute/scaling-agents"
+  },
+  {
+   "name": "OpenAI: Enterprise Signals (Dec 15)",
+   "url": "https://openai.com/signals/enterprise-data/"
+  },
+  {
+   "name": "i10x: Anthropic agent teams scaling-factor study (Dec 15)",
+   "url": "https://i10x.ai/news/anthropic-agent-teams-scaling-factor-study"
+  }
+ ],
+ "why": {
+  "executives": "Eight agents per employee is one company's number; the transferable finding is that teams of ten-plus agents went from 1% to 72% of the fleet in seven months once the tooling allowed it, and that a third of agent effort went to checking other agents.",
+  "finance": "A 100-agent team reached 95% of its final score 10x faster than a 10-agent team for 1.14x the tokens, but 2.5x the tokens if you stop at 50%; parallelism buys deadlines, not efficiency.",
+  "ml": "Team scaling factors of 0.38–0.91 across 14 tasks are the first published curve for parallel agents; the antibody run (100 agents matching 10 in half the time) is the low end.",
+  "security": "One agent team asked for permission 61,435 times in a day; an approval gate has to be designed for that volume or people will switch it off.",
+  "developers": "Agents author over 90% of merged changes and 75% survive a month, against 85% for human changes; that gap is the review budget.",
+  "beginners": "Anthropic says it has about eight AI agents working for every employee, and that putting many agents on one job finishes it much faster for only a little more computing; OpenAI says most business use of its tools is now agents doing tasks rather than people chatting."
+ },
+ "body": "The Anthropic Institute's [December 15 report](https://www.anthropic.com/institute/scaling-agents), written by Zhengdong Wang with direction from Marina Favaro and Jack Clark, is the third instalment of a series that began with \"Claude leads 26% of our AI R&D\" in September. The new numbers: about 43,000 agents running at any one time on the company's most-used internal platform in October, against about 5,300 employees and 30,000 agents in August; a roughly 500-fold increase in agent-hours since autumn 2025 against on-trend headcount growth; and agents working in teams of ten or more rising from 1% of the fleet in March to 72% in October. Agents author over 90% of merged code changes, and code merged per contributor per day in the second quarter was about 8x the pre-2025 average.\n\n## The scaling experiments\n\nThe part that is new to the literature is a set of 14 internal tests on Claude Fable 5.2 measuring what happens when you give a task to a bigger team. The institute reports a \"team scaling factor\" between 0.38 and 0.91 across the tests. Read as an exponent, a factor of 1 would mean ten times the agents finish ten times faster; the measured range means a 100-agent team reached 95% of its final score about 10x faster than a 10-agent team while using about 1.14x the output tokens, but about 2.5x the tokens to reach 50%. One example is drawn out: agent teams designing antibodies for drug targets, scored by structure-prediction models rather than lab results, where a 100-agent team matched a 10-agent team's final score in about half the time over 18-hour runs, a factor of about 0.3.\n\nThe cost side is quantified too. In October about a third of agent output tokens went to agents checking other agents' work; in about two of three sessions an agent corrected itself; roughly 3,000 disputes were found in 20,000 sampled sessions a month, graded by Claude Sonnet 5.5. An engineer would need over ten workweeks to read one workweek of agent output, by a May estimate. One team requested permission 61,435 times in a single day. About 75% of agent changes were still largely in place a month later, against 85% of human changes.\n\n## OpenAI's enterprise numbers\n\nOpenAI's [Enterprise Signals](https://openai.com/signals/enterprise-data/) page, updated the same day, measures customers rather than the lab itself. Frontier firms, the top 10% by monthly use, generated 8.1x the output tokens per active user of typical firms in November, up from 4.9x in May; the page notes a methodology change, so the 8.3x figure from August is not comparable. Agentic products (Codex, ChatGPT Work and Dots) were 76% of enterprise output tokens, up from 38% six months earlier, and above 50% in every industry, with manufacturing highest at 82% and finance and insurance lowest at 62%. Frontier firms use computer use 7x as often (15% of users against 2%), plugins 4x, skills 3x and scheduled tasks 2x.\n\n## What it means for your organisation\n\nThe two reports describe the same transition from different ends: one company has already made agents the majority of its workforce by hours, and the customer base of another is shifting most of its spend to agents doing tasks. Three findings travel.\n\nFirst, team size is a tooling decision. The jump from 1% to 72% in teams of ten or more did not come from a smarter model but from a harness that let agents coordinate, dispute and check each other. If your agents work alone, that is a platform limit, not a ceiling.\n\nSecond, parallelism is a deadline tool. Ten times faster for 14% more tokens is a bargain when the deadline is real; 2.5x the tokens for a half-finished job is not. Budget agent teams against time-to-answer, not per-task cost, and stop them when the score plateaus.\n\nThird, checking is the overhead, and it is large. A third of tokens on verification, ten workweeks of reading per workweek of output, and an approval gate hit 61,435 times a day are the numbers to put in front of anyone who assumes oversight scales for free. The institute's September data showed its online monitor blocking about one action in 47,000; the question for everyone else is who reads the 3,000 disputes.\n\n## The counter-argument\n\nEverything here is self-reported by companies selling the product. The institute says plainly that it cannot prove how much acceleration the agents cause and that message and code volume \"almost certainly overstates\" productivity; i10x notes the study is neither peer-reviewed nor independently replicated. OpenAI's frontier-firm gap compares the top decile with the median, which widens by construction as the top decile adopts. And antibody designs scored by a structure predictor are not antibodies that bind. The 0.38–0.91 range is the honest headline: on some tasks, ten times the agents barely helps.\n\n## What to do\n\n- Measure your own scaling factor on one task before buying a bigger team: run 1, 10 and 50 agents, record time to 95% and tokens, and keep the plot.\n- Price verification separately in the agent budget; a third is the published baseline.\n- Design approval gates for tens of thousands of requests a day, with batching and policy, or they will be turned off.\n- Track survival of agent changes at 30 days, the metric Anthropic uses, rather than merge count.\n"
+}

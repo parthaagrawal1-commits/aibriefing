@@ -1,8 +1,32 @@
 {
  "title": "AI funding rounds tracker",
  "intro": "Every priced AI funding round we report, newest first: amount, post-money valuation, round, lead investor and beat, each linked to our story and to the source. Figures are as disclosed by the company or reported by the cited outlet; undisclosed amounts are left blank rather than estimated.",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "rows": [
+  {
+   "date": "2026-12-15",
+   "company": "Irregular",
+   "amount_m": 200,
+   "valuation_m": 1500,
+   "round": "Series B",
+   "lead": "Greenoaks",
+   "beat": "security",
+   "note": "Frontier security lab; cyber-capability test environments used by OpenAI, Anthropic, Google DeepMind, Meta; Thrive, Sequoia, Redpoint, Swish participated; 'more than tripling' prior valuation; $80M raised a year earlier",
+   "url": "/markets/nvidia-364-day-payment-terms-amazon-receivables-81-billion-doubled-dso-64-days-shares-below-124-irregular-goodfire-400-million-what-investors-should-read/",
+   "source": "https://www.newswire.com/newsroom/en/computers-technology-and-internet/irregular-raises-200m-more-than-tripling-its-valuation-to-1.5b-as-front-1552597"
+  },
+  {
+   "date": "2026-12-15",
+   "company": "Goodfire",
+   "amount_m": 200,
+   "valuation_m": 2100,
+   "round": "Series C",
+   "lead": "NEA",
+   "beat": "models",
+   "note": "Interpretability research company; researchers embed in frontier labs incl. OpenAI; Battery, Sound Ventures, Zanbato new; Lightspeed, Menlo, B Capital returning. Valuation per TechCrunch/FourWeekMBA (not stated by company); $1.25B in Feb 2026",
+   "url": "/markets/nvidia-364-day-payment-terms-amazon-receivables-81-billion-doubled-dso-64-days-shares-below-124-irregular-goodfire-400-million-what-investors-should-read/",
+   "source": "https://www.goodfire.com/blog/our-series-c"
+  },
   {
    "date": "2026-12-15",
    "company": "Daimon Robotics",

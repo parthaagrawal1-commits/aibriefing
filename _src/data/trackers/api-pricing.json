@@ -1,7 +1,7 @@
 {
  "title": "LLM API pricing tracker",
  "intro": "What every major model costs per million tokens, checked against the vendors' own pricing pages. Standard tier, USD, cache and long-context rules noted. Dec 14: OpenAI's GPT-6.3 Astra added from its model page ($8 / $40 / $0.40, 1.05M context, $16 / $60 above 272K input, no Ultrafast tier), replacing GPT-6.2 Astra at the same price; GPT-6.3 Astra for Healthcare seen at the same rate on a summarised read of the pricing page; Cloudflare's Clef 2 decision model added at $0.24 input with output free. Google, Anthropic and Z.ai rows keep their Dec 10–11 verification. Amazon's reported $1 / $3 Bedrock rate for Ergo still could not be read from the Bedrock pricing page and is not added. See the price calendar below.",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "rows": [
   {
    "vendor": "Anthropic",
@@ -12,7 +12,7 @@
    "context": "1M",
    "note": "released Nov 9, 2026; cache write $10 (5m) / $16 (1h); batch $4 / $20; fast mode $16 / $80",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -24,7 +24,7 @@
    "context": "1M",
    "note": "same base model and price as Fable 5.2 without the added cyber/bio safeguards; access via verification programmes",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -36,7 +36,7 @@
    "context": "1M",
    "note": "previous generation; superseded by Fable 5.2 at $8 / $40",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -48,7 +48,7 @@
    "context": "1M",
    "note": "previous generation; superseded by Mythos 5.2 at $8 / $40",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -60,7 +60,7 @@
    "context": "1M",
    "note": "batch $2 / $10",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -72,7 +72,7 @@
    "context": "1M",
    "note": "batch $1 / $5",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -84,7 +84,7 @@
    "context": "tiered",
    "note": "prompts over 100K tokens: $0.50 / $2.50",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -96,7 +96,7 @@
    "context": "1M",
    "note": "Long-prompt tier: prompts above 100,000 tokens are billed at 5x the short-prompt rate.",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -108,7 +108,7 @@
    "context": "1M",
    "note": "Introductory $2 / $10 is now the standard price; the scheduled September 1, 2026 rise to $3 / $15 was cancelled.",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -120,7 +120,7 @@
    "context": "1M",
    "note": "previous-generation Opus tiers, same price",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -132,7 +132,7 @@
    "context": "1M",
    "note": "",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -144,7 +144,7 @@
    "context": "1.05M",
    "note": "released Dec 11, 2026, replaces GPT-6.2 Astra at the same price; 922K max input, 128K max output; cutoff May 18, 2026; cache write $10 (30m) / $20 (12h); >272K input billed $16 / $0.80 / $60 for the whole request; batch 50% off; Fast 2x; no Ultrafast tier; persistent mode (up to 24h deadline) in Codex and the Responses API",
    "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
-   "verified": "2026-12-14",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -156,7 +156,7 @@
    "context": "1.05M",
    "note": "released Nov 17, 2026; 128K max output; cutoff May 18, 2026; Ultrafast tier available; cached-input rate not yet confirmed on the vendor page (reported $0.40); cached $0.40 confirmed Nov 23; cache write $10 (30m) / $20 (12h); 1.05M context; >272K input billed 2x / 1.5x; Ultrafast 3x through Feb 28 2027; superseded by GPT-6.3 Astra at the same price (Dec 11)",
    "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -168,7 +168,7 @@
    "context": "1.05M",
    "note": "released Nov 17, 2026; same price as GPT-6.1 Sol; 128K max output; cutoff Jun 1, 2026; cached-input rate not yet confirmed (reported $0.10); cached $0.10 confirmed Nov 23; cache write $2.50 (30m) / $5 (12h) Fast tier 2x and Ultrafast 3x through Feb 28, 2027, then 6x.",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -180,7 +180,7 @@
    "context": "1.05M",
    "note": "requests over 272K input tokens billed $20 / $75; batch and flex 50% off; fast mode 2x; matches OpenAI enterprise rate card (help.openai.com, Nov 14); superseded by GPT-6.2 Astra at $8 / $40 (Nov 17)",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -192,7 +192,7 @@
    "context": "1.05M",
    "note": "cache write $2.50; over 272K input tokens 2x / 1.5x; batch and flex 50% off; fast 2x, ultrafast 6x; matches OpenAI enterprise rate card (help.openai.com, Nov 14)",
    "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -204,7 +204,7 @@
    "context": "1.05M",
    "note": "over 272K input tokens 2x / 1.5x; batch and flex 50% off; matches OpenAI enterprise rate card (help.openai.com, Nov 14)",
    "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -216,7 +216,7 @@
    "context": "1.05M",
    "note": "superseded by GPT-6.1 Sol (same price, cheaper cache); matches OpenAI enterprise rate card (help.openai.com, Nov 14); no longer listed on the OpenAI pricing page as of Nov 23 (still in the model catalogue); treat as legacy Back on the pricing page as of Nov 26 (cached $0.20).",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -228,7 +228,7 @@
    "context": "1.05M",
    "note": "volume tier; over 272K input tokens 2x / 1.5x; matches OpenAI enterprise rate card (help.openai.com, Nov 14)",
    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -240,7 +240,7 @@
    "context": "1.05M",
    "note": "gated security model released Nov 5, 2026",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -252,7 +252,7 @@
    "context": "1.05M",
    "note": "Promotional $4 / $20 / $0.40 ended Nov 30, 2026; pricing page now lists standard $5 / $30 / $0.50 (over 272K input tokens $10 / $45); batch and flex 50% off; fast 2x; cache write $6.25 (30m) / $12.50 (12h)",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -264,7 +264,7 @@
    "context": "1.05M",
    "note": "over 272K input tokens 2x / 1.5x; matches OpenAI enterprise rate card (help.openai.com, Nov 14)",
    "source": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -276,7 +276,7 @@
    "context": "1.05M",
    "note": "over 272K input tokens 2x / 1.5x; matches OpenAI enterprise rate card (help.openai.com, Nov 14)",
    "source": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -288,7 +288,7 @@
    "context": "400K",
    "note": "",
    "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -300,7 +300,7 @@
    "context": "400K",
    "note": "marked deprecated on vendor page",
    "source": "https://developers.openai.com/api/docs/models/gpt-5.4-nano",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -456,7 +456,7 @@
    "context": "",
    "note": "was $15 / $75 / $1.50 at launch; pricing page lists $10 / $50 / $1 as promotional through at least Dec 31, 2026 (cache write $12.50 / $25)",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -468,7 +468,7 @@
    "context": "1.05M",
    "note": "legal-tuned Astra; promotional pricing at the standard Astra rate through at least Dec 31, 2026; matches OpenAI enterprise rate card (help.openai.com, Nov 14)",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -528,7 +528,7 @@
    "context": "1.05M",
    "note": "legal-domain variant of GPT-6.2 Astra at the same price; promotional through Dec 31, 2026 Fast tier 2x and Ultrafast 3x through Feb 28, 2027, then 6x.",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -586,10 +586,10 @@
    "output": 40,
    "cached": 0.4,
    "context": "1.05M",
-   "note": "listed on the OpenAI pricing page at the GPT-6.3 Astra rate (Fast $16 / $0.80 / $80); read from a summarised copy of the page on Dec 14, pending a verbatim read",
+   "note": "listed on the OpenAI pricing page at the GPT-6.3 Astra rate (Fast $16 / $0.80 / $80); read from a summarised copy of the page on Dec 14, pending a verbatim read Confirmed verbatim on the OpenAI pricing page Dec 16 (gpt-6.3-astra-healthcare, same rate as GPT-6.3 Astra; long-context $16 / $60 / $0.80 above 272K).",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-14",
-   "confidence": "secondary"
+   "verified": "2026-12-16",
+   "confidence": "primary"
   },
   {
    "vendor": "OpenAI",
@@ -600,7 +600,7 @@
    "context": "1.05M",
    "note": "Specialised healthcare variant at the GPT-6.2 Astra rate; long-context tier (>272K input) $16 / $60. Companion GPT-6.2 Sol for Healthcare lists $2 / $10 / $0.10.",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -624,7 +624,7 @@
    "context": "1M",
    "note": "released Jun 9, 2026; cache hit 0.1x base (older cache formula); 5m cache write $12.50; batch $5 / $25",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -660,7 +660,7 @@
    "context": "1.05M",
    "note": "Specialised configuration; long-context (>272K) tier $4 / $15 / $0.20; batch $1 / $5. Promotional pricing listed at least through Dec 31, 2026. GPT-6.1 Sol for Healthcare carries the same rates; GPT-6 Astra for Healthcare is $10 / $50 / $1.",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -672,7 +672,7 @@
    "context": "—",
    "note": "specialised cyber-defence configuration; listed alongside GPT-5.5 Cyber Preview at the same rate; GPT-6 Cyber is $20 / $100 / $2",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -720,7 +720,7 @@
    "context": "",
    "note": "Two further Rosalind life-sciences configurations listed on the pricing page at half the GPT-6 Rosalind rate; short-context tier (≤272K input); Rosalind promotional pricing runs at least through Dec 31, 2026.",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-09",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -768,7 +768,7 @@
    "context": "200K",
    "note": "previous-generation Haiku, still listed; cache write $1.25 (5m) / $2 (1h); batch $0.50 / $2.50",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -804,7 +804,7 @@
    "context": "1M",
    "note": "standard (peak) rate; off-peak is half ($0.15 / $0.60 / $0.003) outside 01:00–04:00 and 06:00–10:00 UTC Mon–Fri; max output 384K; concurrency 2,500; legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp route here at the Flash rate; open weights MIT",
    "source": "https://api-docs.deepseek.com/quick_start/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
    "confidence": "primary"
   },
   {
@@ -816,7 +816,19 @@
    "context": "1M",
    "note": "standard (peak) rate; off-peak is half ($0.66 / $1.98 / $0.022); max output 384K; concurrency 500",
    "source": "https://api-docs.deepseek.com/quick_start/pricing",
-   "verified": "2026-12-15",
+   "verified": "2026-12-16",
+   "confidence": "primary"
+  },
+  {
+   "vendor": "Google",
+   "model": "Gemini Decision 2 (Decisions API)",
+   "input": 0.1,
+   "output": 0,
+   "cached": null,
+   "context": "262K",
+   "note": "released Dec 15, 2026; probabilities only, 0 output tokens; up to 1,000 questions per call; $0.10 input across text, image, video, audio, PDF; no caching, batch or function calling; preview on Google Cloud (pre-GA terms); free tier available (data used to improve products)",
+   "source": "https://aistudio.google.com/docs/models/gemini-decision-2",
+   "verified": "2026-12-16",
    "confidence": "primary"
   }
  ],
@@ -1019,6 +1031,26 @@
    "to": "deepseek-flash (V4.1-Flash-1214) $0.30 / $1.20 / $0.006 peak, half off-peak (same rate, new weights)",
    "note": "Released Dec 14, 2026; legacy model names retired and routed to the new weights at the Flash price. First DeepSeek rows in the tracker.",
    "source": "https://api-docs.deepseek.com/quick_start/pricing"
+  },
+  {
+   "date": "2026-12-16",
+   "vendor": "Google",
+   "model": "Gemini Decision 2 (replaces Gemini Decision 1)",
+   "kind": "observed",
+   "from": "Gemini Decision 1 $0.10 input / no output charge, 256K",
+   "to": "Gemini Decision 2 $0.10 input / no output charge, 262K (same price, higher accuracy, 120–170 ms)",
+   "note": "Released Dec 15, 2026. Yes/no probabilities now span 0–1 (Decision 1 clipped at 0.01–0.99), so thresholds need recalibrating.",
+   "source": "https://aistudio.google.com/docs/models/gemini-decision-2"
+  },
+  {
+   "date": "2026-12-16",
+   "vendor": "OpenAI",
+   "model": "Fine-tuning (GPT-4.1, 4.1 mini, 4o, 4o mini)",
+   "kind": "observed",
+   "from": "Open to new users ($25 / $5 / $25 / $3 per 1M training tokens)",
+   "to": "Closed to new users from Dec 15, 2026; existing users keep access at the same rates",
+   "note": "Noted on the OpenAI pricing page read Dec 16. The page also confirms Ultrafast on GPT-6.2 at 3x through Feb 28, 2027 (6x from Mar 1) and healthcare/legal promos through at least Dec 31.",
+   "source": "https://developers.openai.com/api/docs/pricing"
   }
  ]
 }
