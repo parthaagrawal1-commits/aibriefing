@@ -1,0 +1,36 @@
+{
+ "slug": "what-is-a-vision-language-action-model",
+ "title": "What is a vision-language-action (VLA) model? How a robot 'brain' turns pixels and words into motor commands, why 'action-native' pre-training matters, and how to read a task-horizon claim",
+ "summary": "A vision-language-action model is a neural network that takes camera images and a plain-language instruction and outputs robot motor commands directly, the way a chatbot outputs words. Physical Intelligence's π1, published December 16, 2026, is the clearest recent example and the first to report a 'physical task horizon' of about seven minutes. Here is how VLAs work, where they differ from chatbots driving robots, and the four questions to ask about any VLA claim.",
+ "level": "beginner",
+ "audiences": [
+  "beginners",
+  "executives",
+  "ml",
+  "developers",
+  "finance"
+ ],
+ "tags": [
+  "robotics",
+  "models",
+  "research",
+  "agents"
+ ],
+ "published": "2026-12-17",
+ "updated": "2026-12-17",
+ "body": "Until about 2023, a robot that could pick up a cup had a separate program for every part of the job: one to find the cup in the camera image, one to plan a path, one to control the gripper. A vision-language-action model collapses that pipeline into a single network. It is given what the robot sees (one or more camera frames), what the robot should do (a sentence such as \"put the cup in the dishwasher\") and usually the robot's current joint positions, and it outputs the next motor commands, typically a short chunk of actions covering the next fraction of a second. It then looks again and repeats. The \"language\" is the instruction and the model's own reasoning; the \"action\" is the output. The idea is borrowed directly from large language models: train one general model on a great deal of data and let it generalise, rather than engineering each task.\n\n## Where VLAs come from\n\nThe first wave (Google's RT-2 in 2023, OpenVLA in 2024) took a vision-language model that already understood images and text and fine-tuned it to emit actions as if they were words, by turning each joint movement into a token. That worked for short tasks but produced jerky, slow control. The second wave (Physical Intelligence's π0 in late 2024, Nvidia's GR00T, Figure's Helix) added a dedicated \"action expert\" that generates smooth, continuous actions using diffusion or flow matching, the same technique behind image generators, while the language backbone handles understanding and planning.\n\n## What 'action-native' means\n\nThe third shift, which π1 describes as [action-native pre-training](https://www.pi.website/blog/pi1), is to stop treating actions as an afterthought. Instead of pre-training on internet images and text and only later showing the model robot data, actions are included as a first-class modality from the start, alongside video and language. Physical Intelligence's ablation is the reason this matters: with its action-native 8B backbone, π1 completed 9.8 long-horizon tasks per hour; with an off-the-shelf vision-language backbone of similar size, 3.4. Same action expert, same data at the end, three times the throughput. The company's argument, and the counter to the \"just use GPT or Claude to drive the robot\" view, is that physical interaction data changes what the backbone learns, not just what the output layer does.\n\n## Chatbot-driven robots versus VLAs\n\nYou can drive a robot with a general model. Developers did it within days of OpenAI's Skydive, feeding the voice-and-video agent a robot's camera and letting it issue commands. The difference shows in the π1 numbers: driving the same robots, GPT-6.2 Astra reached 50% task progress on tasks of about 32 seconds and Claude Fable 5.2 on tasks of about 20 seconds, against just under seven minutes for π1. General models understand the scene but cannot yet produce fine, fast, recoverable control. Whether that gap closes from the general side (more video and action data in frontier models) or stays a specialist advantage is the live argument in robotics; see our [sim-to-real explainer](/learn/what-is-sim-to-real/) for the other half of the problem.\n\n## How to read a VLA claim\n\n- **Task horizon, not success rate.** A 95% success rate on an eight-second pick is a different claim from 50% progress on a seven-minute chore. Ask for the 50%-progress horizon measured in environments the model has not seen.\n- **Embodiments.** How many different robots was it tested on, and were any of them absent from training? Zero-shot transfer to a new arm is the sign of a general model; a demo on the training robot is not.\n- **Ablations.** If a lab claims a new training recipe, it should show what happens without it. π1's three-way ablation is the template.\n- **Recovery.** Watch what happens after a failed grasp. A VLA that retries is useful; one that freezes is a demo.\n\n## What it means for buyers\n\nA VLA is a software product that may run on hardware you already own, which is why vendors now sell API access rather than robots. The practical questions are the ones you would ask of any model vendor, with two additions: what the model is allowed to command (see the [Model Hardware Standard](/robotics/physical-intelligence-pi1-seven-minute-task-horizon-8b-backbone-zero-shot-fanuc-arm-anthropic-model-hardware-standard-device-connect-what-the-robot-stack-looks-like/) for how that is being standardised) and who is liable when it commands the wrong thing.",
+ "faqs": [
+  [
+   "Is a VLA the same as a world model?",
+   "No. A VLA outputs actions directly from what it sees and is told. A world model first predicts what will happen if the robot acts, then chooses. Some systems combine the two, and π1's video-generation expert is a step in that direction, but the terms describe different architectures."
+  ],
+  [
+   "How big are VLAs compared with chatbots?",
+   "Small. π1's backbone is 8 billion parameters; most current VLAs are 2–10B because they must run at tens of hertz on a computer inside the robot. That is roughly a thousand times smaller than a frontier language model, which is one reason their general understanding scores trail Gemini and GPT."
+  ],
+  [
+   "Can I fine-tune a VLA on my own task?",
+   "Usually, and vendors expect it: a few hours of teleoperated demonstrations on your robot is the standard recipe for a new task. The important question is how much the base model's horizon survives fine-tuning, which is what the zero-shot transfer numbers tell you before you spend the demonstration time."
+  ]
+ ]
+}

@@ -1,8 +1,26 @@
 {
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "rows": [
+  {
+   "vendor": "Google",
+   "model": "Gemini Titanium",
+   "released": "2026-12-16",
+   "kind": "Frontier cybersecurity model, gated (Fairwind Beacon), API + CodeMender",
+   "context": "n/a (not stated)",
+   "note": "Gemini 4-class model post-trained for vulnerability discovery, exploitation, pentesting, patching, malware reverse engineering, SecOps and AI red teaming. 140 previously unknown Chromium flaws via CodeMender; SEC-bench Pro 92.2% (Neon 90.5%, GPT-6.3 Astra 89.9%); ExploitBench PLUS 63.5%; Gray Swan IPI 2.0 ASR 0.3% vs 2.3% for Neon. $6 / $30 per million tokens per launch coverage. Partners: CrowdStrike, Palo Alto Networks, SentinelOne, Fortinet, Zscaler, Wiz, Mandiant.",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+  },
+  {
+   "vendor": "Physical Intelligence",
+   "model": "π1",
+   "released": "2026-12-16",
+   "kind": "Robot foundation model (VLA, Mixture of Transformers), API beta for partners",
+   "context": "n/a (not stated)",
+   "note": "8B VLM backbone + flow-matching action/video expert + value expert; action-native multimodal pre-training. Physical task horizon (50% progress) just under 7 minutes vs 39 s for π0.7, 32 s for GPT-6.2 Astra, 20 s for Fable 5.2; 10,000+ eval episodes, 600 hours. Zero-shot to FANUC CRX-30iA and Dexmate Vega-1P at 90%+ task progress. VLM benchmarks 71.2 vs 82.1 Gemini 4 Carbon.",
+   "source": "https://www.pi.website/blog/pi1"
+  },
   {
    "vendor": "Nvidia",
    "model": "Nemotron 3.5 Decision",

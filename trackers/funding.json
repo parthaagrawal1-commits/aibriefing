@@ -3,8 +3,32 @@
  "license": "CC BY 4.0",
  "title": "AI funding rounds tracker",
  "intro": "Every priced AI funding round we report, newest first: amount, post-money valuation, round, lead investor and beat, each linked to our story and to the source. Figures are as disclosed by the company or reported by the cited outlet; undisclosed amounts are left blank rather than estimated.",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "rows": [
+  {
+   "date": "2026-12-16",
+   "company": "Databricks",
+   "amount_m": 4000,
+   "valuation_m": 236000,
+   "round": "Strategic growth",
+   "lead": "TPG (co-leads Clearlake, J.P. Morgan AM, T. Rowe Price)",
+   "beat": "markets",
+   "note": "$8B revenue run-rate, >70% growth; funds Genie agent and Unity Ontology",
+   "url": "/markets/databricks-4-billion-236-billion-valuation-8-billion-run-rate-70-percent-growth-tpg-genie-unity-ontology-what-the-multiple-says/",
+   "source": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year"
+  },
+  {
+   "date": "2026-12-16",
+   "company": "Terray Therapeutics",
+   "amount_m": 157,
+   "valuation_m": null,
+   "round": "Series C",
+   "lead": "Apandion",
+   "beat": "health",
+   "note": "Nvidia, Jane Street, Perceptive, Balyasny, XTX among participants; 25B-measurement chemistry dataset",
+   "url": "/health/terray-157-million-series-c-apandion-nvidia-jane-street-25-billion-measurements-gsk-onyx-bio-immune-data-licence-what-pharma-data-deals-say/",
+   "source": "https://www.biospace.com/press-releases/terray-announces-157-million-oversubscribed-series-c-financing-to-advance-agentic-ai-empowered-small-molecule-drug-discovery"
+  },
   {
    "date": "2026-12-15",
    "company": "Irregular",

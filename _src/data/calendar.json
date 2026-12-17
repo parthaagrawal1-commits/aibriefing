@@ -199,6 +199,13 @@
    "source": "TechNode, Dec 15"
   },
   {
+   "date": "2026-12-18",
+   "title": "CISA KEV deadline: federal agencies must patch VMware vCenter CVE-2026-123903 (BOD 26-04)",
+   "beat": "security",
+   "url": "/security/gemini-titanium-6-30-per-million-140-chromium-flaws-15-minute-wiz-bypass-fairwind-beacon-vcenter-cve-2026-123903-ai-driven-actor-what-defenders-should-do/",
+   "source": "SecurityWeek, Dec 16"
+  },
+  {
    "date": "2026-12-19",
    "title": "Google's ten-day rollout window for personal and team minis in Workspace ends",
    "beat": "tools",
@@ -318,11 +325,25 @@
    "source": "OpenAI deprecations page"
   },
   {
+   "date": "2027-01-15",
+   "title": "Cline credits, ClinePass, Teams, sign-in and desktop connectors end after Replit acquisition",
+   "beat": "tools",
+   "url": "/tools/replit-acquires-cline-110-million-reported-15-million-downloads-credits-end-january-15-harness-terminal-bench-77-5-to-88-8-what-developer-teams-should-do/",
+   "source": "Cline transition page, Dec 16"
+  },
+  {
    "date": "2027-01-19",
    "title": "Anthropic third lock-up tranche expires",
    "beat": "markets",
    "url": "/markets/oracle-q2-fy2027-revenue-22-1-billion-cloud-up-80-percent-rpo-638-billion-free-cash-flow-minus-24-4-billion-fully-funded-through-2030-anthropic-lockup-303-million-shares-what-investors-should-read/",
    "source": "Prospectus via Fast Company, Dec 14"
+  },
+  {
+   "date": "2027-01-20",
+   "title": "EU Machinery Regulation (2023/1230) begins covering AI-based safety functions",
+   "beat": "robotics",
+   "url": "/robotics/physical-intelligence-pi1-seven-minute-task-horizon-8b-backbone-zero-shot-fanuc-arm-anthropic-model-hardware-standard-device-connect-what-the-robot-stack-looks-like/",
+   "source": "TNW, Aug 27"
   },
   {
    "date": "2027-01-25",
@@ -372,6 +393,13 @@
    "beat": "policy",
    "url": "/policy/nspm-19-trump-orders-agencies-to-use-ai-against-their-own-networks-30-day-inventory-90-day-risk-assessment-uk-aisi-draft-standards-what-changes/",
    "source": "White House, Dec 11"
+  },
+  {
+   "date": "2027-02-12",
+   "title": "Cline account data deleted (end of 60-day window after Replit acquisition)",
+   "beat": "tools",
+   "url": "/tools/replit-acquires-cline-110-million-reported-15-million-downloads-credits-end-january-15-harness-terminal-bench-77-5-to-88-8-what-developer-teams-should-do/",
+   "source": "Cline transition page, Dec 16"
   },
   {
    "date": "2027-02-28",
@@ -491,6 +519,13 @@
    "beat": "policy",
    "url": "/policy/eu-nudification-ban-in-force-december-2-article-5-ai-act-digital-omnibus-423-57-vote-what-providers-platforms-and-deployers-must-do/",
    "source": "European Parliament"
+  },
+  {
+   "date": "2027-12-31",
+   "title": "Malik–Li bet deadline: has robotics had its 'ChatGPT moment'?",
+   "beat": "robotics",
+   "url": "/robotics/physical-intelligence-pi1-seven-minute-task-horizon-8b-backbone-zero-shot-fanuc-arm-anthropic-model-hardware-standard-device-connect-what-the-robot-stack-looks-like/",
+   "source": "Fortune, Dec 16"
   },
   {
    "date": "2028-06-30",

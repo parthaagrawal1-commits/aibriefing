@@ -758,6 +758,32 @@ def calendar_ics():
     lines.append("END:VCALENDAR")
     return "\r\n".join(fold(l) for l in lines) + "\r\n"
 
+def tracker_litigation(t):
+    """Litigation and enforcement tracker: lawsuits, settlements, regulatory orders and investigations we have reported, with stat cards, Dataset structured data and per-row anchors."""
+    KIND_CLS = {"Lawsuit": "pill", "Settlement": "pill", "Regulatory order": "pill", "Investigation": "pill", "Fine": "pill"}
+    def row(r):
+        beat = r.get("beat", ""); chip = f'<a class="chip" href="/{beat}/">{esc(SEC[beat][1])}</a>' if beat in SEC else ""
+        src = r.get("source", ""); srcl = f'<a href="{esc(src)}" rel="noopener">source</a>' if src else ""
+        return (f'<tr id="{slugify(r["date"] + " " + r["kind"] + " " + r["targets"][:40])}"><td><strong>{esc(short_date(r["date"]))}</strong><br><span class="{KIND_CLS.get(r["kind"], "pill")}">{esc(r["kind"])}</span></td>'
+                f'<td><a href="{esc(r["url"])}"><strong>{esc(r["actor"])}</strong> v. {esc(r["targets"])}</a><br><span class="meta">{esc(r.get("jurisdiction", ""))}</span></td>'
+                f'<td>{esc(r.get("theory", ""))}</td>'
+                f'<td class="num">{big_money(r.get("amount_m"))}</td>'
+                f'<td class="meta">{esc(r.get("status", ""))}<br>{chip} {srcl}</td></tr>')
+    rows = "".join(row(r) for r in t["rows"])
+    table = f'<div class="tscroll"><table><thead><tr><th>Date · kind</th><th>Parties</th><th>Claim or order</th><th>Amount</th><th>Status</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    total = sum(r["amount_m"] for r in t["rows"] if r.get("amount_m")); open_ = sum(1 for r in t["rows"] if r.get("kind") in ("Lawsuit", "Investigation"))
+    kinds = {}
+    for r in t["rows"]: kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
+    stats = (f'<div class="grid g3" style="margin:6px 0 10px"><div class="card"><div class="statbig">{big_money(total)}</div><p>Penalties and settlements agreed across tracked actions</p></div>'
+             f'<div class="card"><div class="statbig">{open_}</div><p>Open lawsuits and investigations</p></div>'
+             f'<div class="card"><div class="statbig">{len(t["rows"])}</div><p>Actions tracked · {", ".join(f"{v} {k.lower()}{"s" if v != 1 else ""}" for k, v in sorted(kinds.items()))}</p></div></div>')
+    body = (f'<div class="hero"><div class="kicker">Tracker</div><h1>{esc(t["title"])}</h1><p class="lede">{esc(t["intro"])}</p><p class="meta">Last updated {esc(t["updated"])}. Newest first; each row links to our story. <a href="/trackers/litigation.json">Download JSON</a>.</p></div>'
+            f'{stats}{table}<h2>How to read this</h2>{md_block(t.get("notes", ""))}{faq_html(t.get("faqs", []))}{newsletter_box()}')
+    path = "/trackers/litigation/"
+    ld = [{"@context": "https://schema.org", "@type": "Dataset", "name": t["title"], "description": t["intro"], "url": ROOT + path, "dateModified": t["updated"], "creator": {"@type": "Organization", "name": BRAND}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": ROOT + "/trackers/litigation.json"}], "variableMeasured": ["kind of action", "jurisdiction", "legal theory or order", "penalty or settlement (USD millions)", "status"]}, breadcrumbs([("Trackers", "/trackers/"), (t["title"], path)])]
+    if t.get("faqs"): ld.append(faq_ld(t["faqs"]))
+    return layout(title=f'{t["title"]} ({datetime.date.fromisoformat(t["updated"]).strftime("%B %Y")}) | AI Briefing', desc=t["intro"][:155], path=path, body=body, section="trackers", jsonld=ld, modified=t["updated"])
+
 def trackers_index():
     tiles = "".join(f'<a class="card tile" href="/trackers/{k}/"><h3>{esc(t["title"])}</h3><p>{esc(t["intro"])}</p><p class="meta" style="margin-top:8px">Updated {esc(t["updated"])}</p></a>' for k, t in sorted(TRACKERS.items()))
     tiles += f'<a class="card tile" href="/calendar/"><h3>{esc(CALENDAR.get("title", "Dates to watch"))}</h3><p>{esc(CALENDAR.get("intro", ""))}</p><p class="meta" style="margin-top:8px">{len(upcoming_events())} upcoming dates</p></a>'
@@ -1055,6 +1081,11 @@ def key_numbers(key, articles):
         cards.append((big_money(latest.get("valuation_m") or latest.get("amount_m")), f'latest round: {latest["company"]}, {latest.get("round", "")} ({latest["date"]})', "/trackers/funding/"))
         top = max((r for r in fr if r.get("valuation_m")), key=lambda r: r["valuation_m"], default=None)
         if top and top is not latest: cards.append((big_money(top["valuation_m"]), f'highest tracked valuation: {top["company"]} ({top["date"]})', "/trackers/funding/"))
+    if key == "policy" and TRACKERS.get("litigation", {}).get("rows"):
+        lr = TRACKERS["litigation"]["rows"]; latest = lr[0]
+        cards.append((short_date(latest["date"]), f'latest action: {latest["kind"].lower()}, {latest["actor"]} v. {latest["targets"]}', "/trackers/litigation/"))
+        total = sum(r["amount_m"] for r in lr if r.get("amount_m"))
+        if total: cards.append((big_money(total), "penalties and settlements agreed in tracked AI enforcement actions", "/trackers/litigation/"))
     for a in [x for x in articles if x["section"] == key and x.get("stat")][:4 - len(cards)]:
         cards.append((a["stat"], a["title"], a["url"]))
     if not cards: return ""
@@ -1328,6 +1359,8 @@ def search_reference_entries(briefs, articles):
         out.append({"t": f'{r["model"]} ({r["vendor"]}) release', "s": f'{r["released"]} · {r["kind"]} · {strip_md(r.get("note", ""))[:160]}', "u": f'/trackers/models/#{slugify(r["vendor"] + " " + r["model"])}', "k": "Model tracker"})
     for r in TRACKERS.get("funding", {}).get("rows", []):
         out.append({"t": f'{r["company"]} funding round', "s": f'{r["date"]} · raised {big_money(r.get("amount_m"))} · valuation {big_money(r.get("valuation_m"))} · {r.get("round", "")} · {strip_md(r.get("note", ""))[:140]}', "u": f'/trackers/funding/#{slugify(r["date"] + " " + r["company"])}', "k": "Funding tracker"})
+    for r in TRACKERS.get("litigation", {}).get("rows", []):
+        out.append({"t": f'{r["actor"]} v. {r["targets"]}', "s": f'{r["date"]} · {r["kind"]} · {r.get("jurisdiction", "")} · {strip_md(r.get("theory", ""))[:140]} · {r.get("status", "")}', "u": f'/trackers/litigation/#{slugify(r["date"] + " " + r["kind"] + " " + r["targets"][:40])}', "k": "Litigation tracker"})
     tagc = Counter(t for b in briefs for it in b["items"] for t in it.get("tags", []))
     for v in sorted(art.VENDOR_TAGS):
         n = tagc.get(v, 0) + sum(1 for a in articles if v in a["tags"])
@@ -1369,6 +1402,7 @@ def main():
     if "api-pricing" in TRACKERS: pages["/trackers/api-pricing/"] = tracker_pricing(TRACKERS["api-pricing"])
     if "models" in TRACKERS: pages["/trackers/models/"] = tracker_models(TRACKERS["models"])
     if "funding" in TRACKERS: pages["/trackers/funding/"] = tracker_funding(TRACKERS["funding"])
+    if "litigation" in TRACKERS: pages["/trackers/litigation/"] = tracker_litigation(TRACKERS["litigation"])
     for k, t in TRACKERS.items(): write(f"trackers/{k}.json", json.dumps({"source": ROOT + f"/trackers/{k}/", "license": "CC BY 4.0", **t}, ensure_ascii=False, indent=1))
     pages.update(topics)
     pages.update(company_pages(briefs, articles))

@@ -1965,5 +1965,49 @@
    "Non-reliance statement (Item 4.02)",
    "Material weakness (internal control)"
   ]
+ },
+ {
+  "term": "Abnormally dangerous activity (strict liability)",
+  "short": "A tort-law doctrine under which whoever carries out an inherently hazardous activity, such as blasting, is liable for resulting harm regardless of the care taken.",
+  "long": "Four state attorneys general asked a federal court in Rhode Island on December 16, 2026 to treat frontier AI model development as an abnormally dangerous activity, which would make the labs strictly liable for harm and support an injunction halting high-risk releases. No court has yet applied the doctrine to software; the November 2026 nonprofit suit used the different theory of public nuisance.",
+  "related": [
+   "Public nuisance (AI litigation)",
+   "Stipulated order (FTC)"
+  ]
+ },
+ {
+  "term": "Stipulated order (FTC)",
+  "short": "A court order agreed between the Federal Trade Commission and a defendant that settles charges without a trial and usually without an admission of wrongdoing.",
+  "long": "Google's $1 billion COPPA settlement of December 16, 2026 took the form of a stipulated order for permanent injunction and civil penalty filed in the Northern District of California; it binds Google once a judge signs it. The obligations in such an order (here a no-AI Search mode for children, parental controls and data deletion) often become de facto standards for competitors.",
+  "related": [
+   "Abnormally dangerous activity (strict liability)",
+   "Interim measures (competition law)"
+  ]
+ },
+ {
+  "term": "Physical task horizon",
+  "short": "The length of task, measured in human time, at which a robot model achieves 50% task progress in unseen environments; the robotics analogue of METR's time-horizon metric for software agents.",
+  "long": "Physical Intelligence introduced the measure with π1 on December 16, 2026: just under seven minutes for π1, 39 seconds for π0.7 and 20–32 seconds for frontier chat models driving the same robots. Because it is a median over chosen tasks, the horizon is only comparable between models evaluated on the same task distribution.",
+  "related": [
+   "Vision-language-action (VLA) model",
+   "Sim-to-real gap"
+  ]
+ },
+ {
+  "term": "Action-native pre-training",
+  "short": "Training a robot foundation model with robot actions as a first-class modality from the start, alongside images, video and text, rather than adding actions only in fine-tuning.",
+  "long": "Physical Intelligence's π1 ablation (December 2026) is the main public evidence for the approach: an action-native 8B backbone completed 9.8 long-horizon tasks per hour against 3.4 for an off-the-shelf vision-language backbone with the same action expert.",
+  "related": [
+   "Vision-language-action (VLA) model",
+   "Physical task horizon"
+  ]
+ },
+ {
+  "term": "Vetted-access model tier",
+  "short": "A distribution channel in which a vendor sells a model only to customers it has screened, typically for cyber-offence capability, under contractual use limits and configurable safeguards.",
+  "long": "By December 2026 all three frontier labs ran one: OpenAI's GPT-6 Cyber via Daybreak, Anthropic's Claude Mythos for approved organisations, and Google's Gemini Titanium via Fairwind Beacon, reserved for critical-infrastructure operators, allied governments and authorised security providers at $6 / $30 per million tokens. Most companies encounter these models only through the security products built on them.",
+  "related": [
+   "Known Exploited Vulnerabilities (KEV) catalogue"
+  ]
  }
 ]

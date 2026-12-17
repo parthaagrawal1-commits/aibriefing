@@ -1,0 +1,43 @@
+{
+ "slug": "four-states-sue-nine-ai-labs-abnormally-dangerous-activity-rhode-island-injunction-10-percent-compute-ftc-google-1-billion-coppa-gemini-children-what-changes",
+ "section": "policy",
+ "title": "Four states ask a federal court to call frontier AI an 'abnormally dangerous activity' and halt high-risk releases from nine labs, hours after the FTC's record $1 billion COPPA penalty on Google for switching Gemini on for children. What changes",
+ "dek": "One case is settled and the other has barely begun, but together they mark the day US enforcement moved from product features to the act of building frontier models itself.",
+ "stat": "$1B",
+ "tags": [
+  "policy",
+  "regulation",
+  "Google",
+  "OpenAI",
+  "Anthropic",
+  "Meta",
+  "DeepSeek",
+  "consumer"
+ ],
+ "developing": true,
+ "sources": [
+  {
+   "name": "FTC: Google to pay record $1 billion to settle COPPA charges (Dec 16)",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law"
+  },
+  {
+   "name": "CBS News: four states sue AI companies to halt high-risk models (Dec 16)",
+   "url": "https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/"
+  },
+  {
+   "name": "TechSpot: the injunction's terms and the companies' responses (Dec 17)",
+   "url": "https://www.techspot.com/news/115007-four-states-sue-ai-giants-over-extinction-risks.html"
+  }
+ ],
+ "why": {
+  "executives": "Strict liability for a vendor flows to its customers through indemnity clauses; have counsel map which of your AI contracts would be reopened if a court accepted the 'abnormally dangerous' framing.",
+  "finance": "The states want no damages, only an injunction, which makes the case cheaper to run and harder to settle; a preliminary-injunction hearing in Rhode Island is the date to put in the model.",
+  "security": "The complaint's evidence of present harm is the 80-agency hacking wave; incident and near-miss disclosure, if ordered, would reach you as a customer of the defendants.",
+  "ml": "A 10%-of-compute safety floor and a ban on unsupervised self-improvement are the first court-requested constraints on automated AI research pipelines.",
+  "developers": "Google's settlement makes parental consent and an AI-off mode table stakes for any consumer assistant; build the switch before a regulator designs it for you.",
+  "beginners": "Google is paying $1 billion for turning its chatbot on for young children without asking parents; separately, four states want a judge to pause the most powerful AI models until outside experts say they are safe."
+ },
+ "body": "Two things happened in US AI enforcement on December 16 that would each have led a normal week. The [Federal Trade Commission](https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law) announced that Google will pay a $1 billion civil penalty, the largest ever under the Children's Online Privacy Protection Act, for turning Gemini on by default for users under 13. And the attorneys general of Kentucky, New Hampshire, New Mexico and Rhode Island, a bipartisan group, filed suit in the US District Court for Rhode Island against OpenAI, Anthropic, Google and Alphabet, Meta, SpaceX, Alibaba, DeepSeek, Moonshot AI and Z.ai, asking the court to treat frontier model development as an \"abnormally dangerous activity\" and suspend high-risk releases.\n\n## The settlement\n\nThe FTC's complaint, approved 2-0, says Google rewrote its parental COPPA notice in April 2025 with only oblique references to Gemini hidden behind \"show more\" buttons, then in May 2025 shipped the same Gemini it gave teenagers to under-13s without extra safeguards and despite employee warnings, after dropping a plan to build a children's version first. Internal testing reportedly showed the children's version would discuss vaping and sexual encounters, and Gemini-powered AI Mode in Search could not be turned off by parents or schools. The stipulated order, which takes effect when a judge signs it, requires a \"Google Search Web mode\" for children without AI chat, parental controls to switch Gemini on and off, deletion of children's Gemini data unless a parent consented or a school manages it, a COPPA compliance programme for conversational AI, and a ban on charging more or retaliating against families that opt out. As [Fortune](https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/) notes, the previous record was Google and YouTube's $170 million in 2019, and the money goes to the Treasury, not to families.\n\n## The lawsuit\n\nThe states' case seeks no money. According to [CBS News](https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/) and [TechSpot](https://www.techspot.com/news/115007-four-states-sue-ai-giants-over-extinction-risks.html), the proposed injunction would halt development and release of high-risk systems until independent monitors deem them reasonably safe, give those monitors access to internal processes, stop models improving their own capabilities without human intervention, reserve at least 10% of compute for safety research, require public disclosure of safety incidents and near misses, prevent high-risk systems escaping training environments or being replicated, hold the companies strictly liable for harm and void confidentiality agreements that silence whistleblowers. The complaint quotes Anthropic's IPO filing on \"catastrophic or existential risks\", cites AI-linked attacks on more than 80 government servers as present harm, and says the defendants are \"playing Russian roulette\" with residents' lives, putting the odds of mass catastrophe at 10% to 25%.\n\nAnthropic said it disagrees with the claims but agrees that strong government oversight and independent evaluation of the most advanced models should be required by law. OpenAI pointed to commitments to pause training or withhold a model that fails its safety expectations.\n\n## Why the legal theory matters\n\n\"Abnormally dangerous activity\" is a strict-liability doctrine from tort law: whoever carries out the activity pays for harm regardless of care taken, which is how courts treat blasting and wild animals. It differs from November's nonprofit suit in California, which used public nuisance and which we [covered here](/policy/nonprofits-sue-openai-anthropic-google-meta-spacex-to-halt-frontier-ai-what-the-public-nuisance-claim-means/). State attorneys general have standing problems the nonprofits lacked, and naming four Chinese labs makes the case a statement about the race, not only about US companies. The counter-argument is strong: no court has yet applied the doctrine to software, the harm chain from training run to hacked server runs through third parties, and an injunction against Chinese defendants is unenforceable. Most practitioners expect a motion to dismiss before any merits ruling.\n\n## What to watch\n\n- The Rhode Island docket: a preliminary-injunction motion, if filed, is the first date that could affect a release schedule.\n- Whether other states join; the nonprofit suit drew none, this one started with four.\n- The judge's signature on the Google order, which starts the clock on the Web-mode and deletion requirements.\n- Copycat COPPA claims against other assistants available to Family Link-style accounts; the FTC has now set the price.",
+ "published": "2026-12-17",
+ "updated": "2026-12-17"
+}

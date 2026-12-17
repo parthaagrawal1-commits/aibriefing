@@ -1,0 +1,36 @@
+{
+ "slug": "replit-acquires-cline-110-million-reported-15-million-downloads-credits-end-january-15-harness-terminal-bench-77-5-to-88-8-what-developer-teams-should-do",
+ "section": "tools",
+ "title": "Replit buys Cline, reportedly for about $110 million in stock: the Apache 2.0 agent keeps working, but hosted credits and ClinePass end on January 15 and account data is deleted by February 12. What developer teams should do",
+ "dek": "The fourth and largest Replit acquisition is a harness purchase, and the 30-day wind-down of Cline's hosted service is a lesson in why 'bring your own provider' belongs in every agent-tool contract.",
+ "stat": "Jan 15",
+ "tags": [
+  "tools",
+  "M&A",
+  "agents",
+  "adoption",
+  "pricing"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "Unite.AI: Replit acquires Cline to expand enterprise AI deployment options (Dec 16)",
+   "url": "https://www.unite.ai/replit-acquires-cline-to-expand-enterprise-ai-deployment-options/"
+  },
+  {
+   "name": "The Daily Brief (Beri): what stops on January 15 and a migration checklist",
+   "url": "https://www.beri.net/article/replit-acquires-cline-credits-clinepass-teams-end-january-15-2027-apache-2-0-extension-byo-provider-migration-checklist"
+  }
+ ],
+ "why": {
+  "developers": "Switch every Cline workspace to your own provider keys and update to v4.1.30 or later before January 15; after that, tasks on Cline credits stop with a prompt and older builds fail silently.",
+  "executives": "A tool with 100,000 daily users was acquired and its hosted tier shut in a month; make provider portability and data-export terms a procurement requirement for agent tooling.",
+  "security": "Cline's enterprise telemetry excludes code and prompts except on the Cline and ClinePass providers; confirm no workspace still routes through them, and remove the desktop connectors (Gmail and others) that stop working on January 15.",
+  "finance": "Roughly $6.5 million per engineer, in stock, for single-digit-million revenue: the market price of harness expertise, and a comparable for every coding-agent startup raising now.",
+  "ml": "The same open weights went from 77.5% to 88.8% on Terminal-Bench 2.1 by changing only the harness; treat every agent benchmark as a system score and ask which harness produced it.",
+  "beginners": "Replit bought Cline, a popular free AI coding assistant; the assistant still works if you connect your own AI account, but Cline's own paid credits stop on January 15."
+ },
+ "body": "Replit announced on December 16 that it has acquired Cline, the open-source coding agent that began as a June 2024 hackathon project and grew to more than 15 million downloads and 100,000 daily active users, with engineering teams at Samsung, SAP and Oracle among them, according to [Unite.AI's](https://www.unite.ai/replit-acquires-cline-to-expand-enterprise-ai-deployment-options/) account of the announcement. It is Replit's fourth acquisition after Chroma, Resonate and Atta, and its largest. Terms were not disclosed; The Information reportedly put the price at about $110 million in stock for a team of 17, roughly Cline's last valuation, on revenue in the single-digit millions. Cline had raised $32 million from Emergence and Pace.\n\n## What Replit is buying\n\nA harness. Replit says an internal evaluation lifted an unnamed open-weight model's Terminal-Bench 2.1 score from 77.5% to 88.8% by changing only the agent harness, the scaffolding of tools, context management and control flow around the model. Cline's harness is the thing 15 million people downloaded, and Replit president Michele Catasta framed the deal as helping enterprises deploy agents using the models and infrastructure they choose. That phrase matters: Replit's own agent runs on Replit's cloud, while Cline runs locally against any provider, which is the deployment pattern that Replit's enterprise customers (it names Atlassian, Databricks and Visa) were asking for. The extension stays Apache 2.0.\n\n## What stops, and when\n\nCline's transition page, summarised by [The Daily Brief](https://www.beri.net/article/replit-acquires-cline-credits-clinepass-teams-end-january-15-2027-apache-2-0-extension-byo-provider-migration-checklist), sets three dates. On December 16 new sign-ups, credit purchases, ClinePass subscriptions and organisation creation closed, auto-renewal stopped, Cline Cloud tasks were deprecated and active Teams purchases are being refunded with access to January 15. On January 15, 2027, Cline credits and ClinePass end: a task using them stops with a message asking for another provider, sign-in and the account dashboard stop, and the desktop connectors (Gmail among them) stop. By February 12 account data is deleted. What continues is everything that runs locally: the VS Code extension, JetBrains plugin, CLI and desktop app, with task history, settings and API keys on the developer's machine, against OpenRouter, Anthropic, OpenAI, Gemini, Bedrock, DeepSeek, Ollama, LM Studio and, for enterprise, Vertex, Azure OpenAI or any OpenAI-compatible endpoint. Versions 4.1.29 and 4.1.30 shipped on December 16; older builds reportedly fail without explanation after the cut-off, though the docs name no minimum.\n\n## The counter-argument\n\nFor most Cline users nothing changes: they already brought their own keys, and the hosted credits were a convenience. The acquisition also keeps the project funded, which a 17-person company on single-digit-million revenue was not guaranteed. The risk is the other direction: Replit's business is its cloud, and an Apache 2.0 project whose maintainers now work for a hosted competitor has a familiar trajectory. Watch the licence of new features, not the licence of the repository.\n\n## What to do\n\n- Inventory every workspace using Cline or ClinePass as the provider; switch them to your own keys this week, not in January.\n- Update clients to v4.1.30 or later across the team; pin it in your extension policy.\n- Export anything in Cline Cloud tasks or Teams before January 15; nothing is recoverable after February 12.\n- Remove the desktop connectors that stop on January 15 and confirm telemetry no longer touches the Cline providers.\n- Write 'bring your own provider', data-export and 30-day-notice clauses into the next agent-tool contract; this deal is the template for why. Our [vendor scorecard](/learn/how-to-evaluate-an-ai-vendor/) has the questions.",
+ "published": "2026-12-17",
+ "updated": "2026-12-17"
+}
