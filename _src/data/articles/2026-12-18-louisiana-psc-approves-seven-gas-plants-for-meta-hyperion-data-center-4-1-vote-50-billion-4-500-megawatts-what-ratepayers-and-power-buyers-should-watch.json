@@ -1,0 +1,33 @@
+{
+ "slug": "louisiana-psc-approves-seven-gas-plants-for-meta-hyperion-data-center-4-1-vote-50-billion-4-500-megawatts-what-ratepayers-and-power-buyers-should-watch",
+ "section": "policy",
+ "published": "2026-12-18",
+ "updated": "2026-12-18",
+ "title": "Louisiana regulators approve seven more gas plants for Meta's Richland Parish AI data centers on a 4-1 vote: a $50 billion project drawing about 4,500 MW. What ratepayers and power buyers should watch",
+ "dek": "The approval turns on who pays if the data centers' demand does not arrive, and the commission that approved it is about to lose two members.",
+ "stat": "4–1",
+ "tags": [
+  "policy",
+  "infrastructure",
+  "Meta",
+  "regulation"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "WWNO: Louisiana PSC approves 7 new gas plants to power Meta's Hyperion data center in 4-1 vote (Dec 16)",
+   "url": "https://www.wwno.org/economy/2026-12-16/louisiana-psc-approves-7-new-gas-plants-to-power-metas-hyperion-data-center-in-4-1-vote"
+  },
+  {
+   "name": "Earthjustice: Louisiana approves 7 more gas plants for Meta data center (Dec 16, advocacy statement)",
+   "url": "https://earthjustice.org/press/2026/louisiana-public-service-commission-approves-7-more-gas-plants-for-meta-data-center-leaving-louisianans-to-bear-the-consequences"
+  }
+ ],
+ "why": {
+  "executives": "Power for AI campuses is being approved on eight-month clocks; if you site capacity near a utility, the cost-recovery rules matter as much as the megawatts.",
+  "finance": "Entergy is seeking to build about $15 billion of assets for Meta per the Earthjustice statement; the exposure is ratepayer cost recovery if load does not materialise.",
+  "security": "Concentrating 4,500 MW of load on a small number of new gas plants is a resilience question for a regional grid.",
+  "beginners": "Louisiana's utility regulator voted to let a power company build seven more gas-fired plants to feed Meta's giant AI data centers."
+ },
+ "body": "The Louisiana Public Service Commission voted 4-1 on December 16 to approve seven new gas-fired power plants to serve two Meta AI data centers in rural Richland Parish, [WWNO reported](https://www.wwno.org/economy/2026-12-16/louisiana-psc-approves-7-new-gas-plants-to-power-metas-hyperion-data-center-in-4-1-vote). The plants come on top of three approved in August 2025, and Meta and Entergy Louisiana had asked for an expedited eight-month review.\n\n## The scale\n\nWWNO describes a $50 billion data center project that would draw about 4,500 megawatts, roughly four times New Orleans' summer peak demand, served by ten new gas plants in total, which it calls the state's second-largest investment. The sole no vote came from Commissioner Davante Lewis, a Democrat, who said the commission did not have the assurances it needed. Two other members, chair Eric Skrmetta and Foster Campbell, are term-limited, which opponents point to as a reason the decision should have waited.\n\n## The case against\n\nEarthjustice, which represents the Alliance for Affordable Energy and the Union of Concerned Scientists, put out a [statement](https://earthjustice.org/press/2026/louisiana-public-service-commission-approves-7-more-gas-plants-for-meta-data-center-leaving-louisianans-to-bear-the-consequences) calling the approval a rubber stamp by a lame-duck commission. It says Entergy seeks to build about $15 billion of assets, counts 11 gas plants for Meta when a Texas plant is included, and notes that the Sierra Club has asked to reopen the case while a separate appeal over Meta's disclosure continues. This is an advocacy document, not a neutral account. The Alliance's director called the decision a \"risky bet\" with the state's pocketbook.\n\n## What the sources do and do not say\n\nWWNO reports that Meta and Entergy Louisiana asked for the expedited eight-month timeline and that the commission had approved three plants for the same site in August 2025. We did not find a published statement from Meta or Entergy defending the new approval, nor the financial projections behind it, so the central question, how much of the cost can fall on other customers, is unanswered in what we could read.\n\n## What to watch\n\n- Appeals and any reopening of the docket; the Sierra Club request and the disclosure appeal are the live items.\n- Rate filings that show how plant costs are allocated between Meta and residential customers, and what protection exists if load falls short.\n- The new commission's makeup after the two term-limited members leave.\n- Air permits and fuel supply for the plants, which determine whether the schedule holds.\n- If you buy power or site compute elsewhere, expect regulators to copy these terms in either direction."
+}

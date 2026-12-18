@@ -276,10 +276,10 @@ HEAD_FONTS = '<link rel="preload" as="font" type="font/woff2" href="/assets/font
 
 def nav_html(section=""):
     links = [("/brief/", "brief", "Brief"), ("/security/", "security", "Security"), ("/health/", "health", "Health"), ("/markets/", "markets", "Markets"), ("/robotics/", "robotics", "Robotics"), ("/models/", "models", "Models"), ("/policy/", "policy", "Policy"), ("/business/", "business", "Business"), ("/tools/", "tools", "Tools")]
-    return "".join(f'<a href="{h}"{" class=on" if k == section else ""}>{t}</a>' for h, k, t in links)
+    return "".join(f'<a href="{h}"{" class=on aria-current=page" if k == section else ""}>{t}</a>' for h, k, t in links)
 def sub_html(section=""):
     links = [("/", "home", "Home"), ("/brief/", "brief", "Brief"), ("/for/", "for", "For you"), ("/trackers/", "trackers", "Trackers"), ("/topics/", "topics", "Topics"), ("/companies/", "companies", "Companies"), ("/glossary/", "glossary", "Glossary"), ("/newsletter/", "newsletter", "Newsletter")] + [(f"/{k}/", k, n) for k, n, _, _ in SECTIONS]
-    return "".join(f'<a href="{h}"{" class=on" if k == section else ""}>{t}</a>' for h, k, t in links)
+    return "".join(f'<a href="{h}"{" class=on aria-current=page" if k == section else ""}>{t}</a>' for h, k, t in links)
 
 def nl_form(cls="nlf"):
     form = CFG.get("newsletter_form_html", "").strip()
@@ -339,7 +339,7 @@ def layout(*, title, desc, path, body, section="", jsonld=None, og_type="website
 <a class="skipnav" href="#main">Skip to content</a>
 <div id="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap"><a class="logo" href="/">AI<b>Briefing</b></a><nav class="main" aria-label="Main">{nav_html(section)}</nav><div class="tools"><button class="ibtn" id="lensBtn" aria-label="Choose your reading lens" aria-haspopup="dialog"></button><a class="ibtn" href="/search/" aria-label="Search">⌕</a><button class="ibtn" id="menuBtn" aria-label="Menu">☰</button><button class="ibtn" id="themeBtn" aria-label="Toggle dark mode">◐</button><a class="btn" href="/newsletter/" style="padding:8px 14px;font-size:14px">Subscribe</a></div></div></header>
-<div class="sub"><div class="wrap">{sub_html(section)}</div></div>
+<div class="sub" role="navigation" aria-label="Site sections"><div class="wrap">{sub_html(section)}</div></div>
 {ticker}
 <main id="main" tabindex="-1"><div class="wrap">
 {body}

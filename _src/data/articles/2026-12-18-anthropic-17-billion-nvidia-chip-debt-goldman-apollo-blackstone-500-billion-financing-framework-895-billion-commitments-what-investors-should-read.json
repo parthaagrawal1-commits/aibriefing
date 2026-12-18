@@ -1,0 +1,35 @@
+{
+ "slug": "anthropic-17-billion-nvidia-chip-debt-goldman-apollo-blackstone-500-billion-financing-framework-895-billion-commitments-what-investors-should-read",
+ "section": "markets",
+ "published": "2026-12-18",
+ "updated": "2026-12-18",
+ "title": "Anthropic is reportedly in talks to borrow about $17 billion from Goldman, Apollo and Blackstone to buy Nvidia chips: the first draw on Nvidia's $500 billion financing framework, set against $895 billion of purchase commitments. What investors should read",
+ "dek": "The reported deal moves AI compute from equity-funded to lender-funded, and its terms will show how much of the chip risk Nvidia keeps on its own balance sheet.",
+ "stat": "$17B",
+ "tags": [
+  "markets",
+  "funding",
+  "Anthropic",
+  "Nvidia",
+  "infrastructure"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "The Next Web: Anthropic in talks to borrow $17B to buy Nvidia chips, Bloomberg says (Dec 16)",
+   "url": "https://thenextweb.com/news/anthropic-17b-debt-nvidia-chips-goldman-apollo-blackstone"
+  },
+  {
+   "name": "Stocktwits: Anthropic reportedly seeks first $17B slice of Nvidia's $500B financing framework (Dec 16)",
+   "url": "https://stocktwits.com/news-articles/markets/equity/anthropic-reportedly-seeks-first-17-b-slice-of-nvidia-s-500-b-financing-framework/cNdGivfRaTt"
+  }
+ ],
+ "why": {
+  "executives": "Compute is increasingly financed like aircraft or shipping: asset-backed debt with residual-value support. Expect your own vendor contracts to be repriced around who carries the obsolescence risk.",
+  "finance": "Watch the structure: size, tenor, collateral and any Nvidia residual-value support. Bloomberg's talks are early and 'size and structure could change'.",
+  "security": "More debt-funded capacity means more concentrated, lender-scrutinised infrastructure; ask your model vendor for continuity terms if a financing falls through.",
+  "ml": "Roughly 4 GW of compute at the end of 2026 rising to at least 11 GW by end of 2027, per a Citi estimate, is the capacity this debt would help buy.",
+  "beginners": "Anthropic wants to borrow money from big banks and investment firms to buy Nvidia's AI chips, rather than paying for them only with money from shareholders."
+ },
+ "body": "Bloomberg reported on December 16 that Anthropic is in talks to raise about $17 billion of debt to buy Nvidia chips, with Goldman Sachs, Apollo Global Management and Blackstone arranging the financing, according to [The Next Web's summary](https://thenextweb.com/news/anthropic-17b-debt-nvidia-chips-goldman-apollo-blackstone). The sources are unnamed, the talks are early and size and structure could change; Anthropic, the three firms and Nvidia either declined to comment or did not respond.\n\n## Why this deal matters\n\nIf it closes, it would be the first use of the financing partnership Nvidia announced in August, when it signed memoranda with Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs and KKR aimed at mobilising more than $500 billion. [Stocktwits](https://stocktwits.com/news-articles/markets/equity/anthropic-reportedly-seeks-first-17-b-slice-of-nvidia-s-500-b-financing-framework/cNdGivfRaTt) reports Nvidia indicated it could provide residual-value support of up to 25% on qualifying projects. The Wall Street Journal reported in November that the framework had put no money to work and that some lenders wanted Nvidia to guarantee a larger share. A closed Anthropic deal would be the first evidence of how that argument was settled.\n\nThere is precedent on the Google side: Apollo and Blackstone arranged a $35 billion debt package for TPUs leased to Anthropic, with Broadcom reportedly backing about 85% of the debt. Stocktwits cites packages of $35 billion and $63 billion; the sources differ on the total, so treat the larger number as unconfirmed.\n\n## The balance-sheet backdrop\n\nAnthropic's IPO filing, as TNW relays it, listed $895.4 billion of purchase commitments, and the company raised $107.3 billion in November across its IPO and a private placement. Stocktwits puts the stock around $131 versus an $83 IPO price, with Citi initiating at Buy and a $185 target and forecasting compute capacity rising from about 4 GW at the end of 2026 to at least 11 GW at the end of 2027.\n\n## The counter-argument\n\nDebt secured on chips makes sense only if the chips hold their value. GPUs have a short useful life in frontier training, which is why lenders want a residual-value backstop and why Nvidia's willingness to give one is, in effect, Nvidia selling chips with a partial buy-back. Critics will call that vendor financing: the supplier helps fund the customer who buys its product. Supporters will say it is the ordinary way capital-intensive industries finance equipment.\n\n## What to watch\n\n- Final size, tenor and any Nvidia support; a guarantee near the 25% figure would confirm the vendor-financing reading.\n- Whether OpenAI, which Semafor reportedly says faces bank resistance on its own compute financing, gets comparable terms.\n- Disclosure: a draw of this size should show up in Anthropic's next filing as debt, not just commitments.\n- For customers and suppliers, ask how a financing delay would change delivery dates."
+}

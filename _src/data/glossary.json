@@ -2009,5 +2009,44 @@
   "related": [
    "Known Exploited Vulnerabilities (KEV) catalogue"
   ]
+ },
+ {
+  "term": "Conjecture (AI-generated biology)",
+  "short": "A claim with strong supporting evidence that experiments have not yet confirmed.",
+  "long": "In Anthropic's Claude Conjectures catalog (Dec 2026), 270 entries were selected from 2.3 million agent-generated leads; each lists evidence, limitations and next questions, and none is peer reviewed. Lab evidence is preliminary for four.",
+  "related": [
+   "Genome gazing"
+  ]
+ },
+ {
+  "term": "Genome gazing",
+  "short": "A technique in which a language model is given a long stretch of raw DNA, up to 64,000 letters, and asked to find patterns with no specialist bioinformatics software.",
+  "long": "Anthropic used it to generate leads for Claude Conjectures. The method produces hypotheses, not confirmations; they still need wet-lab tests.",
+  "related": [
+   "Conjecture (AI-generated biology)"
+  ]
+ },
+ {
+  "term": "Multi-token prediction (MTP)",
+  "short": "A training and decoding technique where a model predicts several upcoming tokens at once instead of one.",
+  "long": "Mistral trained MTP from scratch in Mistral 5 Flash and Nano; DeepSeek models also use it. It can speed up inference by letting the model draft ahead and verify.",
+  "related": [
+   "Mixture of experts (MoE)",
+   "Active parameters"
+  ]
+ },
+ {
+  "term": "Visual side-channel attack",
+  "short": "An attack that infers secrets from what a camera can see of the victim's behaviour, such as finger or thumb movement on a keypad, rather than from the screen itself.",
+  "long": "A December 2026 demo claimed GPT-6.3 Astra guessed four of five hidden iPhone PINs within 10 tries from webcam video. The test is unverified and tiny, but it shows general video models attempting the task.",
+  "related": []
+ },
+ {
+  "term": "Compute-backed debt",
+  "short": "Borrowing secured by AI chips or the data-center capacity they run, often with a residual-value guarantee from the supplier or a lessee.",
+  "long": "Bloomberg reported in December 2026 that Anthropic was in talks for about $17 billion of such debt from Goldman Sachs, Apollo and Blackstone; Nvidia has indicated it could support up to 25% of residual value on qualifying projects.",
+  "related": [
+   "Residual value guarantee"
+  ]
  }
 ]

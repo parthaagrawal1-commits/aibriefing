@@ -1,0 +1,186 @@
+{
+ "headline": "Mistral 5 undercuts China, Anthropic eyes $17B chip debt, 270 biology leads",
+ "intro": "A quiet Friday-morning edition with six stories that held up to a second source. Mistral released two open-weight models priced below DeepSeek, Anthropic is reportedly arranging its first lender-funded chip purchase, and Claude's agents produced a catalog of 270 biology ideas that outside labs will now try to break. Elsewhere, an unverified video test says GPT-6.3 Astra can read an iPhone PIN from thumb movements, Google has reportedly paused work with a data vendor after a breach, and Louisiana cleared seven more gas plants for Meta.",
+ "one_thing": "If one figure sticks, make it 0.01%: of 2.3 million leads Claude's agents produced in biology, 270 survived review. Generating ideas has become cheap everywhere this week, in biology, in model design and in security demos; verifying them is where the money and the credibility now sit. Ask of any AI claim how many tries it took and who checked it.",
+ "items": [
+  {
+   "title": "Mistral releases Mistral 5 Flash and Nano as open-weight previews built with Nvidia: 422B parameters with 24B active for Flash, 1M-token context, $0.21 / $0.60 per million tokens, one point behind DeepSeek on Artificial Analysis and a licence that requires a separate deal above $1 billion in revenue",
+   "stat": "$0.21",
+   "summary": "Flash scores 40.4 on Mistral's own card against 40.6 for DeepSeek V4.1 Flash 1214 and costs less per task on the index ($0.83 versus $0.86), while Nano, at 95B total parameters, fits a single H100 at half Flash's price. Flash is weaker than DeepSeek on agentic coding and uses many more tokens per task, most figures are company-reported, and external red-team results are due in early January. The licence is a modified MIT that, per MarkTechPost, needs a separate agreement from hosting services and from organisations above $1 billion in revenue.",
+   "why": {
+    "ml": "512 routed experts, top-10 routing, one shared expert, 30T tokens of pretraining and multi-token prediction trained from scratch.",
+    "developers": "Nano runs on one H100 or H200; Flash needs eight H100s or two B200s. Count tokens per task, because Flash is token-hungry on coding.",
+    "finance": "Cached input is $0.025 per million for Flash, but cost per completed task, not the sticker, decides the bill.",
+    "executives": "A credible Western open-weight option is a lever against closed-model vendors, subject to the revenue-cap licence.",
+    "security": "Mistral claims 97.7%–100% refusal of malicious cyber requests; wait for the January external red-team before relying on it.",
+    "beginners": "Two downloadable AI models from a French company, priced well below American rivals."
+   },
+   "sources": [
+    {
+     "name": "The Next Web: Mistral previews Mistral 5 (Dec 17)",
+     "url": "https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia"
+    },
+    {
+     "name": "MarkTechPost: Mistral 5 Flash and Nano (Dec 18)",
+     "url": "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/?amp=1"
+    },
+    {
+     "name": "Mistral API pricing",
+     "url": "https://docs.mistral.ai/inference/pricing?currency=usd"
+    }
+   ],
+   "tags": [
+    "models",
+    "pricing",
+    "Mistral",
+    "Nvidia",
+    "DeepSeek"
+   ],
+   "article": "mistral-5-flash-nano-422b-24b-active-0-21-per-million-open-weight-modified-mit-licence-what-to-test"
+  },
+  {
+   "title": "Anthropic is reportedly in talks to borrow about $17 billion from Goldman Sachs, Apollo and Blackstone to buy Nvidia chips, the first draw on Nvidia's $500 billion financing framework, against $895 billion of purchase commitments in its IPO filing",
+   "stat": "$17B",
+   "developing": true,
+   "summary": "Bloomberg reported the early-stage talks on December 16, citing people familiar; the three firms and Anthropic declined to comment. Apollo and Blackstone previously arranged a reported $35 billion debt package for TPUs leased to Anthropic, and Nvidia has indicated it could offer up to 25% residual-value support on qualifying projects. Terms, tenor and collateral are not known.",
+   "why": {
+    "finance": "Size, tenor and any Nvidia residual-value support are the terms to watch; a guarantee near 25% would make this look like vendor financing.",
+    "executives": "Compute is being financed like heavy equipment, which changes who carries obsolescence risk in vendor contracts.",
+    "security": "More debt-funded capacity raises the question of continuity terms if a financing slips.",
+    "ml": "Citi's estimate of about 4 GW of compute at end-2026 rising to at least 11 GW by end-2027 is the capacity at stake.",
+    "beginners": "Anthropic may borrow from big financial firms to buy AI chips from Nvidia."
+   },
+   "sources": [
+    {
+     "name": "The Next Web (citing Bloomberg): Anthropic in talks to borrow $17B (Dec 16)",
+     "url": "https://thenextweb.com/news/anthropic-17b-debt-nvidia-chips-goldman-apollo-blackstone"
+    },
+    {
+     "name": "Stocktwits: Anthropic seeks first slice of Nvidia's $500B framework (Dec 16)",
+     "url": "https://stocktwits.com/news-articles/markets/equity/anthropic-reportedly-seeks-first-17-b-slice-of-nvidia-s-500-b-financing-framework/cNdGivfRaTt"
+    }
+   ],
+   "tags": [
+    "funding",
+    "Anthropic",
+    "Nvidia",
+    "infrastructure"
+   ],
+   "article": "anthropic-17-billion-nvidia-chip-debt-goldman-apollo-blackstone-500-billion-financing-framework-895-billion-commitments-what-investors-should-read"
+  },
+  {
+   "title": "Anthropic publishes Claude Conjectures: 270 AI-generated biology leads narrowed from 2.3 million, preliminary lab evidence for four, none peer reviewed, with up to $100 million in grants of $120,000 cash plus $100,000 in credits per project",
+   "stat": "270",
+   "summary": "Thousands of Claude agents worked for two months on public genome and protein data; candidates went through agent cross-checks and human review before 270 were listed with evidence and limitations. Grants are open to academic and nonprofit labs only, reviews start the first week of January 2027, and recipients are asked to publish results, failures included, within six months.",
+   "why": {
+    "ml": "'Genome gazing' feeds the model up to 64,000 letters of raw DNA with no specialist tools; the yield from lead to catalog is about 0.01%.",
+    "executives": "Open hypotheses plus funded external testing gives pharma a free signal source but no exclusivity.",
+    "finance": "$100 million is small against Anthropic's compute commitments; the funnel numbers say more about hypothesis cost than the grant does.",
+    "security": "An open catalog of enzyme and gene-editor candidates needs a stated dual-use screening process.",
+    "beginners": "AI agents read genetic data and suggested 270 ideas; scientists will now test whether they are true."
+   },
+   "sources": [
+    {
+     "name": "SiliconANGLE: Anthropic launches Claude Conjectures (Dec 17)",
+     "url": "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/"
+    },
+    {
+     "name": "The Neuron: Claude Conjectures gets $100M in grants (Dec 17)",
+     "url": "https://www.theneuron.ai/news/anthropic-claude-conjectures-biology-grants/"
+    }
+   ],
+   "tags": [
+    "research",
+    "Anthropic",
+    "data"
+   ],
+   "article": "claude-conjectures-270-biology-leads-100-million-grants-2-3-million-agent-leads-four-with-lab-evidence-what-it-means"
+  },
+  {
+   "title": "A viral test says GPT-6.3 Astra named the right iPhone PIN within 10 guesses in four of five webcam clips of hidden-screen typing, Gemini 4 Neon one of five, and Claude Opus 5.5 refused all five; the demo is unverified, with no published method",
+   "stat": "4 of 5",
+   "summary": "Intelligence, the company behind Design Arena, posted the five clips on X on December 16 and called it a small research project. The sample is tiny, one device was used and OpenAI has not commented in anything we found, but it shows a general model with native video understanding attempting a task that used to need a specialist tool.",
+   "why": {
+    "security": "Add visual side channels to threat models and move high-value accounts to passkeys or hardware keys.",
+    "executives": "Ask whether recordings of calls and shared screens can expose credentials.",
+    "ml": "Refusal behaviour differed sharply between models on the same task: a data point for evaluating dual-use policies.",
+    "developers": "Do not rely on short numeric PINs where a camera can see.",
+    "beginners": "An AI may be able to guess a phone code from a video of your thumbs, so use a longer passcode."
+   },
+   "sources": [
+    {
+     "name": "9to5Mac: AI model used MacBook webcam to work out iPhone passcodes (Dec 16)",
+     "url": "https://9to5mac.com/2026/12/16/ai-model-used-macbook-webcam-to-work-out-iphone-passcodes-from-thumb-movements/"
+    },
+    {
+     "name": "explainx.ai: claimed versus verified (Dec 16)",
+     "url": "https://explainx.ai/blog/gpt-6-3-astra-guess-phone-passcode-video-intelligence-test-claimed-vs-verified-december-2026"
+    }
+   ],
+   "tags": [
+    "security",
+    "models",
+    "OpenAI",
+    "research"
+   ],
+   "article": "gpt-6-3-astra-four-of-five-hidden-iphone-pins-ten-guesses-five-clips-mercor-hack-reportedly-reached-openai-and-google-what-security-teams-should-do"
+  },
+  {
+   "title": "Google has reportedly paused work with AI-training-data vendor Mercor after a late-November cyberattack that Forbes says may have reached OpenAI and Google data; Mercor Studio was offline from November 29 and contractors were locked out until early December",
+   "stat": "$20B",
+   "developing": true,
+   "summary": "Forbes, as summarised by Crypto Briefing and the AI Weekly alerts site, cites five sources for the claim about OpenAI and Google, and a person familiar says Google's pause is not about Mercor's China business. Mercor, Google and OpenAI declined to comment, and the scope of any exposure is unconfirmed. Mercor raised $750 million at a $20 billion valuation in November; this is its second breach of 2026 after a March supply-chain incident.",
+   "why": {
+    "security": "Inventory what each AI data and annotation vendor holds about your models and require breach notification windows.",
+    "executives": "A vendor with two breaches in a year and paused customers is a supply-chain concentration risk.",
+    "finance": "Revenue concentration among a few labs is the exposure for the vendor; a pause at one customer moves the number.",
+    "ml": "Evaluation sets, rubrics and unreleased outputs held by contractors are as sensitive as weights.",
+    "beginners": "A company that helps train AI models was hacked and some big customers stopped working with it."
+   },
+   "sources": [
+    {
+     "name": "Crypto Briefing: Google reportedly pauses work with Mercor (Dec 15, citing Forbes)",
+     "url": "https://cryptobriefing.com/google-pauses-mercor-cyberattack/"
+    },
+    {
+     "name": "AI Weekly: Mercor hack, not China row, drove Google's pause (Dec 16, summarising Forbes)",
+     "url": "https://aiweekly.co/alerts/forbes-mercors-google-and-openai-pause-traced-to-late-november-cyberattack-not"
+    }
+   ],
+   "tags": [
+    "security",
+    "data",
+    "Google",
+    "OpenAI"
+   ],
+   "article": "gpt-6-3-astra-four-of-five-hidden-iphone-pins-ten-guesses-five-clips-mercor-hack-reportedly-reached-openai-and-google-what-security-teams-should-do"
+  },
+  {
+   "title": "Louisiana's Public Service Commission approves seven more gas plants for Meta's Richland Parish AI data centers on a 4-1 vote, bringing the plan to ten plants for a $50 billion project drawing about 4,500 MW, with appeals and a disclosure fight still open",
+   "stat": "4,500 MW",
+   "summary": "WWNO reports the vote came on December 16 after an eight-month expedited review, with Commissioner Davante Lewis the only no. Earthjustice, representing opposing groups, says the utility seeks about $15 billion of assets and calls the commission a lame duck because two members are term-limited; the Sierra Club has asked to reopen the case.",
+   "why": {
+    "finance": "Cost recovery if load falls short is the exposure; watch rate filings for how costs are split between Meta and residential customers.",
+    "executives": "Eight-month approval clocks for gas capacity are becoming the template for AI campuses.",
+    "security": "Concentrating load on a few new plants is a regional resilience question.",
+    "beginners": "A state utility regulator allowed new gas power plants to run one company's AI data centers."
+   },
+   "sources": [
+    {
+     "name": "WWNO: Louisiana PSC approves 7 new gas plants for Meta (Dec 16)",
+     "url": "https://www.wwno.org/economy/2026-12-16/louisiana-psc-approves-7-new-gas-plants-to-power-metas-hyperion-data-center-in-4-1-vote"
+    },
+    {
+     "name": "Earthjustice statement (Dec 16, advocacy)",
+     "url": "https://earthjustice.org/press/2026/louisiana-public-service-commission-approves-7-more-gas-plants-for-meta-data-center-leaving-louisianans-to-bear-the-consequences"
+    }
+   ],
+   "tags": [
+    "policy",
+    "infrastructure",
+    "Meta"
+   ],
+   "article": "louisiana-psc-approves-seven-gas-plants-for-meta-hyperion-data-center-4-1-vote-50-billion-4-500-megawatts-what-ratepayers-and-power-buyers-should-watch"
+  }
+ ]
+}

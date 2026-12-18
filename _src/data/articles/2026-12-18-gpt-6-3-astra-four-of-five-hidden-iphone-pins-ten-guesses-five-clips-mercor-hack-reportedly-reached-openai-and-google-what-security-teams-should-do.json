@@ -1,0 +1,40 @@
+{
+ "slug": "gpt-6-3-astra-four-of-five-hidden-iphone-pins-ten-guesses-five-clips-mercor-hack-reportedly-reached-openai-and-google-what-security-teams-should-do",
+ "section": "security",
+ "published": "2026-12-18",
+ "updated": "2026-12-18",
+ "title": "GPT-6.3 Astra guessed four of five hidden iPhone PINs from webcam video of thumb movements in 10 tries, and Mercor's November hack reportedly reached OpenAI and Google: two ways AI-era data leaks. What security teams should do",
+ "dek": "One unverified demo and one reported breach point at the same gap: the data that trains and tests AI models now leaks through places security reviews rarely look.",
+ "stat": "4 of 5",
+ "tags": [
+  "security",
+  "models",
+  "OpenAI",
+  "research",
+  "data"
+ ],
+ "developing": true,
+ "sources": [
+  {
+   "name": "9to5Mac: AI model used MacBook webcam to work out iPhone passcodes from thumb movements (Dec 16)",
+   "url": "https://9to5mac.com/2026/12/16/ai-model-used-macbook-webcam-to-work-out-iphone-passcodes-from-thumb-movements/"
+  },
+  {
+   "name": "explainx.ai: GPT-6.3 Astra passcode claim, claimed versus verified (Dec 16)",
+   "url": "https://explainx.ai/blog/gpt-6-3-astra-guess-phone-passcode-video-intelligence-test-claimed-vs-verified-december-2026"
+  },
+  {
+   "name": "Crypto Briefing: Google reportedly pauses work with Mercor after cyberattack (Dec 15, citing Forbes)",
+   "url": "https://cryptobriefing.com/google-pauses-mercor-cyberattack/"
+  }
+ ],
+ "why": {
+  "security": "Add visual side channels (webcam, screen-share, body-cam footage of keypads) to your threat model; the demo is unverified but the capability trend is not.",
+  "executives": "Ask every AI data and annotation vendor for breach history and which customers' data they held; Mercor has now had two incidents in 2026.",
+  "ml": "Training-data vendors are a supply-chain risk: a breach can expose prompts, rubrics and unreleased model outputs, not just contractor records.",
+  "developers": "Do not rely on short numeric PINs for anything an agent or a camera can see; prefer passkeys and hardware keys.",
+  "finance": "A $20 billion vendor with a second breach in a year and paused customers is a concentration risk for the labs that depend on it.",
+  "beginners": "A viral test says an AI can guess a phone's PIN from a video of someone typing, and a company that supplies data to AI labs was hacked."
+ },
+ "body": "Two separate stories this week share a theme: information that AI systems learn from, or learn to read, escapes through channels nobody was watching.\n\n## The PIN demo\n\nOn December 16 Intelligence, the company behind the Design Arena benchmark, posted five webcam clips on X in which a person types a four-digit code on an iPhone with the screen out of view. According to [9to5Mac](https://9to5mac.com/2026/12/16/ai-model-used-macbook-webcam-to-work-out-iphone-passcodes-from-thumb-movements/), GPT-6.3 Astra listed the correct code within its first 10 guesses in four of five clips, Gemini 4 Neon in one, and Claude Opus 5.5 refused all five. [explainx.ai](https://explainx.ai/blog/gpt-6-3-astra-guess-phone-passcode-video-intelligence-test-claimed-vs-verified-december-2026) quotes John Fish of Intelligence calling it his \"first small research project\" and lists the limits: five clips, one device, a hit anywhere in 10 guesses, possible audio leakage, and no published method. We found no OpenAI statement.\n\nRead it as a prompt, not a result. Whether 10 guesses matter depends on the phone's lockout rules, and the sources disagree about them (9to5Mac says nine attempts; another outlet cites erase after 10 wrong entries). What the demo does show is that a general model with native video understanding can attempt a task that once needed a bespoke tracker.\n\n## The Mercor breach\n\nForbes reported on December 15, as summarised by [Crypto Briefing](https://cryptobriefing.com/google-pauses-mercor-cyberattack/), that a late-November cyberattack on AI-training-data company Mercor may have reached two of its biggest customers, OpenAI and Google, and that Google paused work with it. A person familiar with Google's decision told Forbes the pause was unrelated to Mercor's China business. Mercor, Google and OpenAI declined to comment, and the scope of any exposure has not been confirmed. Mercor raised $750 million at a $20 billion valuation in November, and this is its second breach of 2026 after a March supply-chain incident.\n\n## Why they belong together\n\nBoth are data-exposure problems that sit outside normal application security. A camera in a meeting room is not in your asset inventory, and neither is a contractor platform holding your model's evaluation data. The counter-argument is fair: the PIN result is a single unverified demo, and the Mercor details come through secondary summaries of one outlet's anonymous sources.\n\n## What to do\n\n- Inventory your AI data vendors, record what each holds, and require breach notification within a fixed window.\n- Move high-value accounts off short numeric PINs to passkeys or hardware keys.\n- Treat video from calls, shared screens and body cameras as potential input to a guessing attack when approving recordings.\n- Watch for OpenAI's reply on the PIN claim and for Mercor's account of what was taken."
+}

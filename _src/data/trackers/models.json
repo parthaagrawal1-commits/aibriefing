@@ -1,8 +1,26 @@
 {
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "rows": [
+  {
+   "vendor": "Mistral",
+   "model": "Mistral 5 Flash",
+   "released": "2026-12-17",
+   "kind": "Open-weight MoE preview (text + image), API + Hugging Face",
+   "context": "1M",
+   "note": "422B total / ~24B active, 512 routed experts top-10 plus one shared; pretrained with Nvidia's Nemotron team on 30T tokens, post-trained by Mistral. AA Intelligence Index 40.4 on Mistral's card (DeepSeek V4.1 Flash 1214 40.6); Terminal-Bench 4.1 44.4 vs 53.0. $0.21 / $0.60 per million tokens. Mistral 5 Ecosystem Open-Weight License (modified MIT; separate agreement for hosting services and orgs above $1B revenue).",
+   "source": "https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia"
+  },
+  {
+   "vendor": "Mistral",
+   "model": "Mistral 5 Nano",
+   "released": "2026-12-17",
+   "kind": "Open-weight MoE preview (text + image), API + Hugging Face",
+   "context": "1M",
+   "note": "95B total / ~7B active (sources say 6.7B and 7B); runs on one H100. AA Intelligence Index 35.7 on Mistral's card. $0.105 / $0.30 per million tokens. Same licence as Flash.",
+   "source": "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/?amp=1"
+  },
   {
    "vendor": "Google",
    "model": "Gemini Titanium",

@@ -1,0 +1,35 @@
+{
+ "slug": "claude-conjectures-270-biology-leads-100-million-grants-2-3-million-agent-leads-four-with-lab-evidence-what-it-means",
+ "section": "health",
+ "published": "2026-12-18",
+ "updated": "2026-12-18",
+ "title": "Anthropic publishes 270 AI-generated biology 'conjectures' and offers up to $100 million to test them: 2.3 million agent leads narrowed to 270, lab evidence for four, none peer reviewed. What labs and investors should make of it",
+ "dek": "Anthropic is betting that the scarce step in AI-assisted biology is no longer generating ideas but testing them, and it is paying outside labs $220,000 a project to do the testing.",
+ "stat": "270",
+ "tags": [
+  "health",
+  "research",
+  "Anthropic",
+  "data",
+  "funding"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "SiliconANGLE: Anthropic launches Claude Conjectures with up to $100M in grants (Dec 17)",
+   "url": "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/"
+  },
+  {
+   "name": "The Neuron: Claude Conjectures gets $100M in Anthropic research grants (Dec 17)",
+   "url": "https://www.theneuron.ai/news/anthropic-claude-conjectures-biology-grants/"
+  }
+ ],
+ "why": {
+  "executives": "Anthropic is publishing candidate discoveries openly and funding academics to validate them; pharma partners get a free, ranked source of target hypotheses, but no IP exclusivity.",
+  "finance": "A $100 million grant programme is small next to Anthropic's compute commitments; the signal is the funnel (2.3 million leads to 270) and what that implies for the cost of hypothesis generation.",
+  "ml": "The method is agents reading raw sequence: 'genome gazing' gives Claude up to 64,000 letters of DNA with no specialist software, followed by agent cross-checking and human review.",
+  "security": "Biosecurity review matters when an agent proposes new enzymes or gene editors; the catalog is open, so ask how dual-use screening was done.",
+  "beginners": "Anthropic let thousands of AI agents read genetic data, kept the 270 most convincing ideas, and is paying scientists to find out which ones are true."
+ },
+ "body": "Anthropic put [Claude Conjectures](https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/) online on December 17: an open catalog of 270 biology claims that thousands of Claude agents derived over two months from public genome and protein-structure data, plus up to $100 million in grants for outside labs to test them. A \"conjecture\" here means a claim with strong supporting evidence that experiments have not yet confirmed. None has been peer reviewed.\n\n## The funnel is the news\n\nAccording to [The Neuron's account of the research paper](https://www.theneuron.ai/news/anthropic-claude-conjectures-biology-grants/), the agents produced 2.3 million unique leads. Other agents investigated 331,000, about 60,000 went to an internal forum for human review, Anthropic's scientists looked closely at roughly 2,000, and 270 survived. Every published entry had to convince at least one human scientist and lists its evidence, limitations and next questions. That is a 0.01% yield, which is the useful number: idea generation is cheap, scientist attention is not.\n\nSiliconANGLE adds that one technique, \"genome gazing\", hands Claude up to 64,000 letters of raw DNA with no specialist software. Examples in the catalog include some viruses reading genetic code eight letters at a time instead of three, an overlooked gene active in the human brain, a possible new family of smell receptors in sharks and natural gene editors.\n\n## What is actually confirmed\n\nAnthropic's own lab reports preliminary evidence for four conjectures, including a new family of RNA-guided enzymes that cut DNA. The Neuron reports lab evidence that five protein segments from different animals self-splice, but notes that this has not been shown in living animals. Stanford's Michael Fischbach, quoted in the announcement, argues the catalog answers the criticism that AI cannot generate new ideas. Dealroom's own caveat is the right one: a $100 million headline is not proof of therapeutic value.\n\n## The grants\n\nAcademic and nonprofit institutions only; for-profit companies are excluded. Each accepted project starts with $120,000 in cash (up to $20,000 of it indirect costs) and $100,000 in Claude credits, one grant per conjecture. Labs keep ownership and publication control but are expected to share results, failures included, within six months. Applicants need an affiliated institution's approval and a Claude Team or Enterprise plan. Reviews begin the first week of January 2027 with no fixed deadline.\n\n## What to watch\n\n- Replication rate. If a meaningful share of the first funded tests fail, the 270 are a brainstorm, not a pipeline. Anthropic has asked for failures to be published, which makes this checkable.\n- Who funds follow-ups. Companies cannot take the grants, so pharma interest will show up as parallel internal testing and partnerships.\n- Dual-use review. An open catalog of enzyme and gene-editor candidates should come with a stated screening process.\n- If you run a lab, apply by picking conjectures you can test with equipment you already own; the grant is sized for a single focused experiment."
+}

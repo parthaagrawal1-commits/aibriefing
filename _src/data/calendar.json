@@ -540,6 +540,20 @@
    "beat": "health",
    "url": "/health/arpa-h-advocate-5-4-million-harvard-anthropic-uc-san-diego-ai-supervising-ai-heart-failure-cma-10-million-health-ai-evaluation-lab-what-hospital-leaders-should-do/",
    "source": "Harvard Medical School, Dec 14"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Claude Conjectures grant reviews begin (first week of January 2027; exact day not stated)",
+   "beat": "health",
+   "url": "/health/claude-conjectures-270-biology-leads-100-million-grants-2-3-million-agent-leads-four-with-lab-evidence-what-it-means/",
+   "source": "SiliconANGLE, The Neuron"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Mistral 5 external red-team results due (early January 2027; exact day not stated)",
+   "beat": "models",
+   "url": "/models/mistral-5-flash-nano-422b-24b-active-0-21-per-million-open-weight-modified-mit-licence-what-to-test/",
+   "source": "The Next Web"
   }
  ]
 }
