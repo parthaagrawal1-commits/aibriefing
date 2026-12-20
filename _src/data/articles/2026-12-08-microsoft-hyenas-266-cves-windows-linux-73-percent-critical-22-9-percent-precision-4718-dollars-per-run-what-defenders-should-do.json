@@ -4,6 +4,7 @@
   "published": "2026-12-08",
   "updated": "2026-12-08",
   "title": "Microsoft's Hyenas agents found 266 CVEs in Windows and Linux, 74% critical or high, at $4,718 a run, and only 23% of their reports were real bugs",
+  "hed": "Microsoft's Hyenas agents found 266 CVEs at $4,718 a run",
   "dek": "The first production-scale numbers on AI vulnerability discovery show both what the attackers now have and why most AI scanners will drown you in noise without a validator and a prover in the loop.",
   "stat": "266 CVEs",
   "tags": ["security", "research", "agents", "Microsoft"],

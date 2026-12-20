@@ -4,6 +4,7 @@
   "published": "2026-12-02",
   "updated": "2026-12-02",
   "title": "Robot data is now the second-largest dataset category on Hugging Face, after a jump from 1,145 datasets in 2024 to 26,991 in 2025 and a year in which thousands of people uploaded recordings from their own machines. What the open-data flood means for humanoid builders and the companies claiming data moats",
+  "hed": "Robot data is now Hugging Face's No. 2 dataset category",
   "dek": "The scarce input in robot learning was demonstrations; Hugging Face's fall report says they are now being contributed by the thousand, which changes who can train a policy and what a proprietary data set is worth.",
   "stat": "26,991",
   "tags": ["data", "research", "adoption", "infrastructure"],

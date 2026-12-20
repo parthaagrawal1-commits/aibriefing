@@ -4,6 +4,7 @@
   "published": "2026-11-28",
   "updated": "2026-11-28",
   "title": "Tencent's DFly2: a 0.85B drafter that borrows the target's sparse KV cache, claims up to 4.2x decode speed, and ships for three open-weight models",
+  "hed": "Tencent's DFly2 drafter claims up to 4.2x faster decoding",
   "dek": "Speculative decoding has been limited by drafters that see a different context from the model they are guessing for; DFly2 gives the drafter the target's own top-k attention positions, and the acceptance rates rise accordingly.",
   "stat": "4.2x",
   "tags": ["models", "tools", "research", "infrastructure", "DeepSeek"],

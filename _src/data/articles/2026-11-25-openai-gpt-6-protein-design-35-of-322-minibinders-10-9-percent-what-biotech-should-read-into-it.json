@@ -4,6 +4,7 @@
  "published": "2026-11-25",
  "updated": "2026-11-25",
  "title": "OpenAI says GPT-6 designed proteins that bound in the lab: 35 of 322 minibinders, a 10.9% hit rate",
+ "hed": "OpenAI says GPT-6 designed proteins that bound in the lab",
  "dek": "A general model with no protein-specific architecture produced real binders against five targets, and OpenAI concedes specialist tools still beat it on the numbers that matter most.",
  "stat": "10.9%",
  "tags": ["health", "OpenAI", "research", "models"],

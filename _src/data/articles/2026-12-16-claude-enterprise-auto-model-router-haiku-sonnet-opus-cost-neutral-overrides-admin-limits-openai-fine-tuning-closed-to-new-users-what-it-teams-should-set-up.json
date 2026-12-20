@@ -4,6 +4,7 @@
  "published": "2026-12-16",
  "updated": "2026-12-16",
  "title": "Claude Enterprise's 'Auto' router picks Haiku, Sonnet or Opus from the first message and stays there to keep the cache warm, is roughly cost-neutral in Anthropic's tests and overrides admin model limits; OpenAI quietly closes fine-tuning to new users. What IT teams should set up",
+ "hed": "Claude Enterprise adds an 'Auto' model router",
  "dek": "The vendor now chooses the model for your staff, for free, and the governance details are in the small print: it is off by default, unavailable on zero-data-retention and HIPAA tenants, and it ignores the model caps you set. Meanwhile the oldest way of customising a model just closed its doors.",
  "stat": "3 models",
  "tags": [

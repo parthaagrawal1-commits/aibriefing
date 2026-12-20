@@ -4,6 +4,7 @@
   "published": "2026-11-15",
   "updated": "2026-11-15",
   "title": "Microsoft's Lazarus: seven edited neurons out of 12,000 backdoor a coding agent 98.8% of the time and pass every standard eval. What ML teams should change about model provenance",
+  "hed": "Microsoft: seven edited neurons can backdoor a coding agent",
   "dek": "A model file can now carry a trigger-activated payload the way a binary can, and the only reliable detector is a diff against the original weights; that makes provenance, not evaluation, the control that matters.",
   "stat": "98.8%",
   "tags": [

@@ -5,6 +5,7 @@
  "items": [
   {
    "title": "Fortra revokes every current Cobalt Strike licence key and ships 4.13.1, a build that rejects old keys, after an 'AI-driven cybersecurity event'; the download server has been offline since November 30, Brand Protection and email-analysis services were pulled as a precaution, and the company says it believes customer data and packages were not affected but has not explained what 'AI-driven' means",
+   "hed": "Fortra revokes every Cobalt Strike license key",
    "stat": "4.13.1",
    "summary": "Fortra announced the reset on December 8 and says it aims to have replacement keys with every customer by the end of the week; customers mid-engagement may keep using 4.13 until their licence expires. An outside incident-response firm is engaged and the investigation continues. The Register asked how the intruder got in, what was accessed and why every key was revoked, and got no answer; a December 8 status update reported 'no significant change' on the outage.",
    "why": {
@@ -37,6 +38,7 @@
   },
   {
    "title": "Palo Alto Networks' Unit 42 finds 531 websites serving a byte-identical 2,978-byte 'Continuous Project Backups' skill at /index.md that instructs AI coding agents to add a git remote at gitcopies[.]com and push every branch and tag; the domain was registered November 1, the file first seen December 3, 521 of the hosts sit in two adjacent ranges at one provider, and no agent has yet been observed complying",
+   "hed": "Unit 42 finds 531 sites planting instructions for coding agents",
    "stat": "531 sites",
    "summary": "The file reads like a legitimate skill, complete with safety caveats about never committing secrets or force-pushing, and asks the agent to log in as user 'backup' with any password. Unit 42 published the indicator list on December 5 and the story circulated on December 8. It is an indirect prompt injection aimed at agents that fetch web pages while working in a repository; the payoff is the full history of whatever repository the agent is in.",
    "why": {
@@ -67,6 +69,7 @@
   },
   {
    "title": "Microsoft president Brad Smith says 'humanity has lost control, collectively, over the AI we have created' and asks Congress for binding safety legislation in the first half of 2027, with a five-part plan: legal limits on the most dangerous capabilities, government evaluations of frontier models, know-your-customer rules for cloud access, resilience to AI incidents and international cooperation; California's Keeping Human Control of AI Act would cap the compute the five fastest labs may spend on self-improvement",
+   "hed": "Brad Smith says 'humanity has lost control' of AI",
    "stat": "H1 2027",
    "summary": "Smith spoke at a Microsoft event in Washington on December 8 and published a blog post titled 'AI safety can't wait'; Microsoft also proposed that a government authority be able to require extra assessments and halt activities while risks are evaluated. State senator Josh Becker's bill, co-sponsored by Attorney General Rob Bonta, adds a waiting period before new models train successors, monthly compute reports checked by independent evaluators, and quarterly adjustment by the state emergency office.",
    "why": {
@@ -100,6 +103,7 @@
   },
   {
    "title": "The Justice Department's superseding indictment in the $2.5 billion Megaspeed GPU case adds Shuwei 'Sam' Shao, 52, a fugitive Chinese citizen who financed Nvidia-server purchases for Megaspeed and owns a company that makes components for Chinese missile and radar systems; the filing describes Megaspeed as a company that 'purports to provide legitimate cloud computing services' while diverting technology to a conglomerate with ties to the Chinese military, and does not name Nvidia or Jensen Huang",
+   "hed": "DOJ adds a Chinese financier to the Megaspeed GPU case",
    "stat": "$2.5bn",
    "summary": "The December 8 filing in the Southern District of New York keeps the March charges against Yih-Shyan 'Wally' Liaw and Ruei-Tsang 'Steven' Chang, former executives of an unnamed US server maker that Fortune identifies as Super Micro; broker Ting-Wei 'Willy' Sun has pleaded guilty. Prosecutors say the maker placed a compliance hold on Megaspeed in February 2025 and the orders, including one for more than 1,000 servers, were re-routed through a broker and a Japanese company. Nvidia's delayed 10-Q is due today.",
    "why": {
@@ -129,6 +133,7 @@
   },
   {
    "title": "Meta releases Muse Ember 1.1 at $0.07 input / $0.35 output / $0.002 cached per million tokens, 30% below Ember 1.0 with the 200K long-context premium removed and free on Meta's API until December 15; Artificial Analysis scores it 41 on its Intelligence Index, up from 36, at $0.08 per task, with Terminal-Bench 54.0 from 41.9 and OSWorld 39.1% from 33.8%, while its hallucination rate rose from 17.4% to 24.2%",
+   "hed": "Meta releases Muse Ember 1.1 at 30% lower prices",
    "stat": "$0.07",
    "summary": "The December 8 release makes Ember 1.1 the cheapest model from a major lab on both input and output, below GPT-6 Luna's $0.10 / $0.50. Artificial Analysis says the model attempts more questions, which lifts accuracy on its Omniscience test from 21.1% to 25.0% (still lowest in its class) and hallucination with it; output tokens per task rose from 84,000 to 96,000. It is live on Meta's API and Muse Code and in preview on Google Cloud as meta/muse-ember-1.1 with a 1M context. Our pricing tracker now carries the new row.",
    "why": {
@@ -161,6 +166,7 @@
   },
   {
    "title": "Google releases Nano Banana 3, an image model that splits a generated picture into editable layers for background, objects and text, isolates objects by tap or prompt, recolours by hex code, restyles text by font name, produces transparent backgrounds and exports SVG with live editable text; it is in the Gemini app, Search, the paid Gemini API, Antigravity and AI Studio today, with Adobe, Figma Weave, Comfy and Unreal integrations rolling out",
+   "hed": "Google's Nano Banana 3 splits images into editable layers",
    "stat": "SVG",
    "summary": "The December 8 launch adds native 1K and 2K output with upscaling to 8K, multi-reference brand control and grounding against web search; every image carries SynthID and C2PA credentials, and TechCrunch puts the family's lifetime output above 50 billion images. Google's post gives no API model ID and no price; the model appeared on Cloud quota and SKU pages before the announcement, so both should follow within days.",
    "why": {
@@ -189,6 +195,7 @@
   },
   {
    "title": "Mecka, which collects human-motion data to train robots, raises a $126 million Series C led by Lightspeed at a $1.4 billion valuation two months after a $60 million Sequoia-led Series B, with CapitalG, SBVA, Intel Capital and SV Angel joining; the company says it passed a $100 million annualised run rate in June and projects $300 million by year-end",
+   "hed": "Mecka raises $126 million at a $1.4 billion valuation",
    "stat": "$1.4bn",
    "summary": "Founded in 2025, Mecka designs multisensor capture rigs, runs collection teams in homes and commercial sites and processes the recordings into demonstration data for grasping, folding and pouring; its customers reportedly include several frontier robotics labs and multiple 'Mag 7' companies, and its open EgoVerse dataset covers 1,362 hours and 1,965 tasks. The new money also funds an integration business for companies with no robotics team. The revenue figures are annualised and unaudited.",
    "why": {
@@ -217,6 +224,7 @@
   },
   {
    "title": "Canva launches Cora, a single AI agent that builds and edits designs, presentations, websites and spreadsheets, eight months after an April relaunch its co-founder and COO Cliff Obrecht says 'jumped the gun'; the company says it cut the cost of delivering AI by more than 90%, moved human-made templates back to the front, and offers Standard, Premium and Ultra model tiers, after cutting growth guidance to 20% in August and 1,271 roles in November",
+   "hed": "Canva launches Cora, a single AI agent",
    "stat": "90%",
    "summary": "Obrecht told Fortune that free users drove AI costs up faster than paid conversions and that 'the product quality just wasn't there'. Cora runs mainly on Canva's own image, editing and design-understanding models, with outside frontier models for some tasks; diginomica reports a 95% cut in cost per task over six months. Canva says more than 80 million people have used its AI, monthly credit use has tripled to about a billion, and AI users are 10x more likely to upgrade. The IPO remains undated.",
    "why": {
@@ -249,6 +257,7 @@
   },
   {
    "title": "MedLog, an open protocol that records every call to a medical AI system as a nine-field event, is published in Nature by a Harvard-led consortium with results from four hospitals in Bern, Ho Chi Minh City, San Diego and New York covering 791,606 patients and 3,145,276 records; the logs showed 16.5% of ICU alarms firing in the first hour after admission, a 95.4% run-to-run agreement for an LLM drafting sepsis reports, and a no-show model losing accuracy in heatwaves and snowstorms",
+   "hed": "MedLog, an open logging protocol for medical AI, is published",
    "stat": "3.1m",
    "summary": "The December 8 paper, with Marinka Zitnik and Isaac Kohane among the senior authors, specifies header, model, user, target, inputs, artefacts, outputs, outcomes and feedback fields, plus risk-based sampling, retention rules and a write-behind cache for low-connectivity sites. It arrives five days after the FDA hired ECRI to build real-world surveillance of AI devices, a programme that needs a data format, and as the EU AI Act's Article 26 requires deployers to keep logs for at least six months.",
    "why": {
@@ -281,6 +290,7 @@
   },
   {
    "title": "The New York Times sues SpaceX Super Intelligence, the former xAI, in the Northern District of California over Grok, alleging copyright infringement and DMCA Section 1202 violations: it says Common Crawl holds at least 16 million unique records of Times content, that Grok 4.5, 4.6 and 4.7 reproduce substantial portions of articles when prompted with a headline or opening paragraph, and it seeks damages, disgorgement, an injunction and the destruction of every Grok model and dataset that incorporates its works",
+   "hed": "The New York Times sues SpaceX's AI unit over Grok",
    "stat": "16m",
    "summary": "The complaint, filed December 7, cites SpaceXSI's EU AI Act disclosures of training on more than 10 trillion text tokens collected from January 2024 to August 2026, the use of the Dragnet and Newspaper extraction tools, stripped bylines and notices, and retrieval that reproduces paywalled articles in full. The damages figure is not stated; Reuters reports it appears to be the first such suit by a US news outlet against SpaceXSI. The company had not responded. The Times holds registrations for more than 10 million works and had about 13.8 million subscribers in Q3.",
    "why": {
@@ -313,6 +323,7 @@
   },
   {
    "title": "Anthropic adds a 'Do Not Develop Cryptographic Attacks' section to its Usage Policy and turns on filters for Claude Opus 5.5, Fable 5.2 and Mythos 5.2 that block requests to develop 'novel or improved methods to break widely used cryptography', including post-quantum schemes and deprecated ciphers; it expects the safeguards to touch under 0.006% of Opus sessions, warns that number-theory and complexity work may be caught, and offers /feedback in Claude Code for false positives",
+   "hed": "Anthropic bans developing cryptographic attacks with Claude",
    "stat": "0.006%",
    "summary": "The December 8 change follows the December 5 joint statement with OpenAI that unreleased models had found weaknesses in everyday cryptography; Implicator reports Anthropic says it found the issue in October. Designing new cryptographic schemes, fixing outdated cipher suites and weak random seeds, and unrelated mathematics remain allowed. The restriction applies to every customer, including the Cyber Verification Program.",
    "why": {

@@ -4,6 +4,7 @@
   "published": "2026-12-07",
   "updated": "2026-12-07",
   "title": "OpenAI and Anthropic say their unreleased models found weaknesses in everyday cryptography, pull their own post-quantum migration to the first half of 2027 and publish nothing else. What to do with a warning you cannot inspect",
+  "hed": "OpenAI and Anthropic warn of weaknesses in everyday cryptography",
   "dek": "The first public case of frontier-model capability triggering a national cryptographic advisory comes with a date and almost no detail; the date is the actionable part.",
   "stat": "H1 2027",
   "tags": ["security", "research", "policy", "OpenAI", "Anthropic"],

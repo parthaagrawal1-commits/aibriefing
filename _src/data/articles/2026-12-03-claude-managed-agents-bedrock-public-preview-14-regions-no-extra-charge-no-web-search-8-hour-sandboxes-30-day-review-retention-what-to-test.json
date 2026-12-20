@@ -4,6 +4,7 @@
  "published": "2026-12-03",
  "updated": "2026-12-03",
  "title": "Claude Managed Agents on Bedrock: public preview in 14 regions at no extra charge, with the agent loop run by AWS, tools in your own AgentCore sandbox, no web search, 8-hour session caps and a 30-day safety-review retention for Fable. What to test before you build on it",
+ "hed": "Claude Managed Agents arrive on Bedrock in 14 regions",
  "dek": "Anthropic's hosted agent runtime now exists in three flavours; the AWS one is the first where the orchestration, billing and identity all belong to the cloud provider.",
  "stat": "14",
  "tags": ["tools", "agents", "Anthropic", "Amazon", "pricing"],

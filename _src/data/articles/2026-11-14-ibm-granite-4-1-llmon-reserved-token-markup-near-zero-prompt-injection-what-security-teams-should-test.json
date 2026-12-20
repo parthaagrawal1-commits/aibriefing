@@ -4,6 +4,7 @@
   "published": "2026-11-14",
   "updated": "2026-11-14",
   "title": "IBM's Granite 4.1 LLMON previews train the model to separate instructions from data, claiming near-zero indirect prompt-injection success. What security teams should test",
+  "hed": "IBM's Granite 4.1 LLMON takes aim at prompt injection",
   "dek": "Reserved special tokens that user content cannot forge, and unique IDs that bind each instruction to the data it may act on: it is the first vendor attempt to make injection resistance a property of the model rather than of the prompt.",
   "stat": "95%",
   "tags": ["security", "models", "research", "agents"],

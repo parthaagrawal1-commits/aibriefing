@@ -4,6 +4,7 @@
  "published": "2026-12-16",
  "updated": "2026-12-16",
  "title": "Gemini Decision 2 scores 79 on the Decision Index at $0.10 per million input tokens with no output charge, and Nvidia's Nemotron 3.5 Decision answers in 18 ms as open weights: decision models are now a tier, and here is what to test",
+ "hed": "Decision models become a tier: Gemini Decision 2 and Nemotron",
  "dek": "Both models return probabilities instead of text, which is why they are cheap and fast; the category a startup invented in September now has at least seven vendors, and a quarter of one gateway's traffic.",
  "stat": "79",
  "tags": [

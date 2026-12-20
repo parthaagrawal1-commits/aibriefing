@@ -4,6 +4,7 @@
  "published": "2026-11-29",
  "updated": "2026-11-29",
  "title": "Robbyant open-sources LingBot-Map 2.0 and LingBot-Navi: 85% less drift over 5.2 km, 56% end-to-end on GOAT-Bench, 32% on real sites. What the published sim-to-real gap tells you",
+ "hed": "Robbyant open-sources LingBot-Map 2.0 with 85% less drift",
  "dek": "Ant Group's robotics arm has given away a mapping model that out-drifts the best loop-closure baseline and, unusually, published the number where its navigation model falls over: the real world.",
  "stat": "4.72 m",
  "tags": ["robotics", "research", "models", "data", "adoption"],

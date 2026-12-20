@@ -5,6 +5,7 @@
  "items": [
   {
    "title": "Reuters: AI-assisted hacking wave reaches about 80 US federal, state and local bodies including NASA, the Energy Department and the Patent Office through NemesIIS (CVE-2026-142748); Infrawatch counts 123 web shells on 81 servers in under 13 hours starting about 23 hours after the patch; CyCraft sees 122 hosts hit across 37 Taiwanese customers; Wiz's ZeroDay.Cloud pays $810,000 for 12 zero-days in gVisor, NVIDIA Container Toolkit, LiteLLM and PostgreSQL",
+   "hed": "AI-assisted hacking wave reaches about 80 US public bodies",
    "stat": "~80",
    "summary": "The IIS flaw we tracked last week now has a government victim list: Reuters, drawing on Infrawatch, SOCRadar and Hudson Rock data it says it could not fully verify, names NASA, DOE, USPTO, the National Park Service, Oak Ridge and several federal courts among roughly 80 victims. Infrawatch's count is 81 servers across seven federal agencies, ten state agencies and 45 municipalities in more than 24 states, with system-level control of 31, and Chinese-language notes it calls only a linguistic clue. Separately, Wiz's two-day contest at Black Hat Europe produced twelve confirmed zero-days in the container, sandbox and gateway layers AI workloads run on, including two $200,000 gVisor escapes and a LiteLLM bug.",
    "why": {
@@ -39,6 +40,7 @@
   },
   {
    "title": "DeepSeek V4.1-Flash-1214 ships as MIT-licensed open weights: Terminal-Bench 4.1 up from 39.2% to 61.1% (GPT-6.2 Sol 61.5%, Claude Opus 5.5 66.4%), OSWorld 2.1 83.3%, parallel tool calls and computer use, co-trained on Nvidia GPUs and Huawei Ascend 950DT, API price unchanged at $0.15 / $0.60 per million off-peak, and the old deepseek-v4-flash names now route to it",
+   "hed": "DeepSeek V4.1-Flash ships as MIT-licensed open weights",
    "stat": "61.1%",
    "summary": "DeepSeek's Sunday release keeps the 763-billion-parameter architecture (8B active at prefill, 16B at decode, 1M context) and changes behaviour: parallel tool calls cut Terminal-Bench wall-clock from 1.46 to 0.97 hours, and the model can drive a desktop through its own harness, Codex, Claude Code or OpenCode. The gap to the frontier is about six points on Terminal-Bench; a month ago it was more than 25. DHS's October exclusion order still keeps it out of US federal systems and contractors.",
    "why": {
@@ -73,6 +75,7 @@
   },
   {
    "title": "OpenAI's Skydive drives a Mac by voice from a live video feed on GPT-6.1 Terra: 17x faster actions (26x on 'fastest'), OSWorld 2.1 tasks in about 2 minutes instead of 11 at the same accuracy, Pro outside Europe and Business Premium worldwide, no separate price, flagged sessions kept 30 days; Google's proactive Gemini agent goes free in the US, Canada, Australia and South Korea with Gemini Live agentic in 70+ languages",
+   "hed": "OpenAI's Skydive drives a Mac by voice",
    "stat": "17x",
    "summary": "Skydive streams the screen rather than screenshotting it, takes voice instructions mid-task, pauses before consequential actions and runs real-time probes on every token; OpenAI says it keeps no raw video or audio but may hold transcripts and screen summaries for 30 days when a safety check fires, and there are no blackout zones for background windows. Google's Agent tab gives a morning rundown, drafts Gmail replies, pulls deadlines into Calendar, shops with Google Pay and phones businesses, with one-tap approval for sends and purchases and background browsing in isolated VMs.",
    "why": {
@@ -107,6 +110,7 @@
   },
   {
    "title": "Oracle's fiscal Q2: revenue up 38% to $22.1 billion, cloud infrastructure up 146% to $10.0 billion, adjusted EPS $2.04 vs $1.89 expected, but free cash flow minus $24.4 billion on $30.8 billion of quarterly capex, backlog down to $638 billion from $664 billion, and a statement that the build-out is 'fully funded' through fiscal 2030 with a $15.7 billion vendor facility to be named in the 10-Q",
+   "hed": "Oracle's revenue rises 38%, but free cash flow is -$24.4B",
    "stat": "-$24.4B",
    "summary": "Oracle beat on every income-statement line and guided Q3 to 36–40% growth, said the Abilene campus for OpenAI was finished early, and burned a record amount of cash doing it. Remaining performance obligations fell $26 billion in a quarter Oracle says included $42 billion of new contracts with Google, Meta and others; the release does not reconcile the two. The funding answer is $20 billion raised this year, about $110 billion of outlay deferred to customers and vendors, and the unnamed $15.7 billion facility.",
    "why": {
@@ -136,6 +140,7 @@
   },
   {
    "title": "Cloudflare signs a seven-year contract worth more than $8.6 billion with an unnamed 'leading US-based AI company': $7.9 billion for CPU compute for agentic workloads plus $750 million of cloud services, more than $1.2 billion a year, 45% of Cloudflare's CPU fleet by mid-2027, funded by $2.3 billion of capex; the customer pays nothing for undelivered capacity and can exit after long delays",
+   "hed": "Cloudflare signs an $8.6 billion deal with an AI company",
    "stat": "$8.6B",
    "summary": "The largest deal in Cloudflare's history is for ordinary processors, not GPUs: the capacity is for the sandboxes, tool calls and state that agents run between model calls. Delivery comes in tranches through 2027, each billed over 84 months from acceptance, and the 8-K adds a single-customer concentration risk factor. Revenue guidance for 2026 rose about $30 million to $2.993–2.994 billion, which the company calls a de minimis effect; shares rose about 3% after hours to $320.",
    "why": {
@@ -165,6 +170,7 @@
   },
   {
    "title": "Perplexity closes a round at a $35 billion valuation with 'substantial backing' from Nvidia, up from $20 billion in September 2025, with undisclosed size; CEO says enterprise is 48% of revenue, 52 of the Fortune 100 are customers, revenue is up 4.5x year on year, burn is down 47%, and 74% of the year's one quadrillion tokens went to agent tasks in Computer and Teammates",
+   "hed": "Perplexity raises at a $35 billion valuation",
    "stat": "$35B",
    "summary": "Aravind Srinivas announced the round on LinkedIn rather than through a press release, and the figures he chose describe an enterprise work-agent company more than a consumer search engine: usage-based revenue is now more than half, gross margin is up 19 points, and the plan is forward-deployed engineers, post-trained work agents and research on Nvidia's Nemotron open weights. The Information put annualised revenue above $750 million in August.",
    "why": {
@@ -194,6 +200,7 @@
   },
   {
    "title": "Anthropic's first lock-up expires today: up to 303 million Class A and Class N shares become sellable, about $36 billion at Sunday night's $117.35, after the stock fell 3.5% overnight (still 41% above the $83 IPO price); further tranches on January 5 and 19, sell-side initiations from the IPO banks as the quiet period ends, and Nasdaq-100 inclusion before the open on December 21",
+   "hed": "Anthropic's first IPO lock-up expires today",
    "stat": "303M",
    "summary": "The IPO's 315 million-share float meets its first supply event, with outlets reading the same prospectus disagreeing on later tranche sizes (174 million or 303 million for January 5), so the 424B4 is the reference. Pepperstone attributed the weekend fall either to pre-unlock selling or to doubt about Nscale's paused West Virginia campus; Oracle's quarter the same evening showed what hyperscaler-funded capacity costs instead.",
    "why": {
@@ -222,6 +229,7 @@
   },
   {
    "title": "Senators Banks and Kim introduce the Frontier Model Visibility Act: closed-model developers with $500 million in revenue or $1 billion in annual frontier spend would report to Commerce at least quarterly, give 72 hours' notice of a material threat event, and accept a 30-day cease-and-desist without a court order; open weights excluded. The UK CMA imposes interim measures ordering Meta to let rival AI agents message WhatsApp users on terms no worse than those of December 8",
+   "hed": "Senators introduce the Frontier Model Visibility Act",
    "stat": "72 hours",
    "summary": "The Senate bill is the most modest of the bipartisan proposals now circulating: no licence, no compute cap, no pre-release review, and an explicit nod to the voluntary testing programmes; Commerce would have 48 hours to brief Congress after a notification and renewals of a halt order would face judicial review. In London the CMA used section 35 powers five days after opening its abuse-of-dominance case, after Meta's Muse agent launched inside WhatsApp on November 23; Meta calls the order unnecessary and says it concerns only the Business API.",
    "why": {
@@ -256,6 +264,7 @@
   },
   {
    "title": "25,000 Kaiser Permanente nurses and nurse practitioners at 22 California facilities set a two-day strike for December 21–22, the first large nursing walkout with AI as the stated cause; the California Nurses Association says talks broke down this month over Kaiser's 'unsafe' use of AI in patient screening and deterioration alerts, Kaiser says AI 'does not deliver nursing care' and will staff with agency nurses. Imperial's Nature Communications study turns 78,113 UK Biobank heart MRIs into moving 3D models and finds 39 genetic regions",
+   "hed": "25,000 Kaiser nurses set a two-day strike over AI",
    "stat": "25,000",
    "summary": "The union's three objections are jobs, clinical judgment and privacy; its specific contract demands are not yet public, and Kaiser points to an AI task force with labour members and authority over technology spending. The settlement language will be the template for 2027 nursing contracts. In the research, motion-capture methods compressed each heart's motion into 32 learned features; two-thirds of the genetic hits were invisible to conventional measures, and the lifestyle associations are correlational.",
    "why": {
@@ -290,6 +299,7 @@
   },
   {
    "title": "Mitsubishi Estate runs AGIBOT's A3 Ultra (bipedal, 1 kg per arm) and G2 (wheeled, 5 kg per arm) humanoids through its Tokyo headquarters in a validation phase to late February 2027 before logistics trials, with Fuyo Lease as a partner; UBTech sends five Walker S3s through a mock cave rescue; LG claims the first UL 3115 certification for industrial-robot AI software, built on Nvidia Isaac GR00T 1.7; Daimon Robotics raises hundreds of millions of yuan for tactile sensing",
+   "hed": "Mitsubishi Estate tests AGIBOT humanoids in Tokyo",
    "stat": "Feb 2027",
    "summary": "The robotics week is about proof and paperwork: a landlord validating safety around people before any purchase, a certification body signing off on a VLA model's training and operations process after a Tennessee production-line pilot, and a touch-sensing startup whose investors now include ten industrial companies alongside Ant, China Mobile, China Telecom and Lenovo. UBTech's cave video is a capability test, not a deployment; its 10,000-unit plant is the number to remember.",
    "why": {

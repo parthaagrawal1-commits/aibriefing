@@ -4,6 +4,7 @@
  "published": "2026-12-15",
  "updated": "2026-12-15",
  "title": "AI-assisted hacking wave reaches about 80 US government bodies including NASA, the Energy Department and the Patent Office through NemesIIS; Infrawatch counts 123 web shells in 13 hours, CyCraft 122 hosts in Taiwan, and Wiz's contest pays $810,000 for 12 zero-days in the software AI runs on; what defenders should do",
+ "hed": "AI-assisted hacking wave reaches about 80 US government bodies",
  "dek": "The NemesIIS exploitation wave we tracked last week now has a government victim list, a timeline measured in hours after the patch, and a second, quieter lesson from London: the container, sandbox and gateway layers that AI workloads sit on gave up a dozen new zero-days in two days.",
  "tags": [
   "security",

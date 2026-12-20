@@ -2,6 +2,7 @@
  "slug": "shirudo-openai-cisco-ebpf-shields-java4shell-monai-label-what-security-teams-should-do",
  "section": "security",
  "title": "OpenAI and Cisco release Shirudo, an open-source eBPF shield for unpatched Linux, as CISA confirms AI agents exploited a MONAI Label zero-day in 11 minutes. What to do with both",
+ "hed": "OpenAI and Cisco release Shirudo, an eBPF shield for Linux",
  "dek": "The same week that machine-speed exploitation became routine, the first machine-generated mitigation layer arrived under a BSD licence; the gap between the two is now measured in minutes, and your patch window is not.",
  "stat": "11 min",
  "tags": [

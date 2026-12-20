@@ -4,6 +4,7 @@
  "published": "2026-11-25",
  "updated": "2026-11-25",
  "title": "Microsoft declares a Code Red after its worst Exchange Online outage, and sets a one-hour recovery target using AI agents",
+ "hed": "Microsoft declares Code Red after a major Exchange outage",
  "dek": "A July fix for networking gateways left more than 80% of servers unresponsive for nearly 24 hours; the remediation plan leans on agents to diagnose system health.",
  "stat": "80%",
  "tags": ["business", "Microsoft", "infrastructure", "agents", "adoption"],

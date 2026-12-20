@@ -4,6 +4,7 @@
   "published": "2026-11-15",
   "updated": "2026-11-15",
   "title": "AlphaGenome 2: a conditional DNA model trained on 107 million cell profiles finds nearly twice the expression-changing variants. What it does and does not mean for drug discovery",
+  "hed": "AlphaGenome 2 finds nearly twice the expression-changing variants",
   "dek": "DeepMind's second genome model answers the question the first could not: what a variant does in this cell type. That is the question target-discovery teams actually ask, which is why the commercial preview and the research-only label both matter.",
   "stat": "2x",
   "tags": ["health", "research", "models", "Google"],

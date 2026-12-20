@@ -4,6 +4,7 @@
  "published": "2026-12-03",
  "updated": "2026-12-03",
  "title": "AWS will run Claude and OpenAI models inside customers' own data centres through AI Factories, with Nitro 'zero operator access' and no published price, and names Akbank, Forlex and Petrobras as early interest. What CIOs should ask before signing",
+ "hed": "AWS will run Claude and OpenAI models in your data center",
  "dek": "The first on-premises offer for both frontier labs' closed models answers the sovereignty objection by moving the hardware, not the weights, and leaves every commercial term to negotiation.",
  "stat": "30 days",
  "tags": ["business", "adoption", "infrastructure", "Amazon", "Anthropic", "OpenAI"],

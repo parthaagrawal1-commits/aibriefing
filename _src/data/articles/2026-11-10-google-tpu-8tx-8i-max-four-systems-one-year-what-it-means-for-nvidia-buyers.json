@@ -4,6 +4,7 @@
   "published": "2026-11-10",
   "updated": "2026-11-10",
   "title": "Google's four TPUs in one year: what 8tx and 8i Max mean for anyone negotiating with Nvidia",
+  "hed": "Google ships four TPUs in a year. What it means for Nvidia buyers",
   "dek": "Confidential compute for fine-tuning and a doubled-up inference chip extend the eighth-generation line, and the software around it is now the real competitive move.",
   "stat": "4",
   "tags": ["infrastructure", "Google", "Nvidia", "adoption"],

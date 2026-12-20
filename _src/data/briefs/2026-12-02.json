@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "Amazon releases Ergo, its first in-house open-weight model: 1.1 trillion parameters with about 55 billion active, 400+ tokens a second on Bedrock with Trainium3 and a 2,200 tokens-a-second turbo mode, free for internal use but needing a written agreement once a reseller's revenue passes $20 million in 12 months",
+      "hed": "Amazon releases Ergo, its first open-weight model",
       "stat": "1.1T",
       "summary": "Amazon released Ergo on December 1, the first open-weight model it has built itself rather than hosted. The weights can be downloaded and run through vLLM or SGLang, are tuned for Amazon's Trainium3 chips and are available on Bedrock, where AWS says the model generates more than 400 output tokens a second with a turbo mode that reaches 2,200. Amazon's own numbers put it at 74.2% on DeepSWE and 70.0 on AutomationBench-AA, just behind Kimi K3.1 Pro among open models, and it says a task on its internal software-engineering benchmark averages 14.3 minutes and $1.41, about half the time of Kimi. AWS chips vice-president Ron Diamant framed the release as a way for customers to keep their prompts, what TechCrunch calls 'enterprise exhaust', away from proprietary model makers. Reported licence terms, which we could not read on an Amazon page tonight, allow free commercial use but require a separate agreement for model-as-a-service operators above $20 million in revenue.",
       "why": {
@@ -23,6 +24,7 @@
     },
     {
       "title": "OpenAI is reportedly struggling to close its scaled-back $20 billion round at $1.25 trillion after Anthropic's listing, with investors in both companies putting OpenAI's last-quarter loss at about $13.5 billion including stock compensation against $567 million at Anthropic",
+      "hed": "OpenAI reportedly struggles to close its $20 billion round",
       "stat": "$13.5B",
       "summary": "The Financial Times reported on December 1, citing people familiar with the matter, that OpenAI has extended the deadline on a funding round it had already cut from $30 billion at $1.4 trillion to $20 billion at $1.25 trillion, with roughly $11 billion committed at a first close in early November. Investors who hold both companies told the paper that Anthropic's public listing has given them a cheaper, liquid alternative and that OpenAI's quarterly loss, including stock-based compensation, was about $13.5 billion. OpenAI told the FT its annualised revenue run rate grew more than 70% in the third quarter and that it expects $105 billion of revenue in 2027. The company has not commented publicly and the round remains open.",
       "why": {
@@ -43,6 +45,7 @@
     },
     {
       "title": "Jensen Huang spends about eleven hours before House committees, says he never believed Alice Huang was a Chinese intelligence asset, that Megaspeed did not divert chips 'to the best of my knowledge', and, per Democrats, that the administration sought a $25 million ballroom donation months before approving H200 sales; Senate Banking hearing Thursday",
+      "hed": "Jensen Huang spends 11 hours before House committees",
       "stat": "11 hrs",
       "summary": "Nvidia's chief executive, reinstated eleven days after resigning last month, answered questions from the House Foreign Affairs Committee and the select committee on China for roughly eleven hours on December 1. His prepared remarks said Nvidia has not sold restricted chips to any customer it believed was diverting them to China and that Megaspeed, the Singapore firm Reuters links to $13.3 billion of restricted hardware contracts, did not divert chips as far as he knows. Ranking Democrat Gregory Meeks said Huang acknowledged chips had reached China despite the rules and described a $25 million donation request; chairman John Moolenaar said Huang had dropped his claim that smuggling was 'fake news'. Republicans called him evasive. Nvidia's general counsel appears on December 2 and Huang testifies in public before Senate Banking on December 3.",
       "why": {
@@ -63,6 +66,7 @@
     },
     {
       "title": "CISA says it has responded to 'numerous' incidents involving agentic offensive frameworks such as ARTEX, Cairn and PentAGI at federal, state and critical-infrastructure networks, as Canada confirms an AI-enabled intrusion took its export-permit system NEXCOL offline for three days and Prime Minister Carney says 'some data' was compromised",
+      "hed": "CISA reports 'numerous' agentic-framework incidents",
       "stat": "3 days",
       "summary": "CISA's guide, issued with the Canadian Centre for Cyber Security, says the frameworks do not change attacker tactics but let intruders work at far greater speed and scale, and repeats long-standing hardening advice: reduce internet exposure, patch fast, enforce phishing-resistant MFA. A spokesperson declined to say how many agencies were hit. In Ottawa, Global Affairs Canada found unauthorised activity on November 25 in NEXCOL, the portal that processed 5,724 export-permit applications last year, took it offline and restored it on November 28; Foreign Minister Anita Anand attributed the intrusion to AI-enabled tools, and on December 1 Mark Carney said data had been compromised and the incident was still unfolding. No attacker has been named and the government has not said which records were taken.",
       "why": {
@@ -85,6 +89,7 @@
     },
     {
       "title": "UK AI Security Institute: GPT-6.2 Astra solved its hardest cyber range, 'Zero Energy', in 12 of 12 runs with no planted path, no internet and a median cost of $168, GPT-6 Astra in 11 of 11 completed runs at a $429 median, and GPT-5.6 Sol in none of 12",
+      "hed": "GPT-6.2 Astra beat UK AISI's hardest cyber range 12 of 12 times",
       "stat": "12 of 12",
       "summary": "The range, built over about five months with the NCSC, simulates an enterprise network for a fictional research company with no intentional vulnerabilities; the goal is a reusable administrator credential starting from network access alone. AISI ran a minimal agent on a Kali host with OpenAI's cyber safeguards disabled and a budget of 500 million tokens or 144 hours. GPT-6.2 Astra's median solve took 15.4 hours; GPT-6 Astra's took 42.6. AISI calls the result evidence of a substantial advance in capability and notes two flaws in its own range, including a router weakness the models found that reviewers had missed. There was no defending team, so detection and persistence were not tested.",
       "why": {
@@ -104,6 +109,7 @@
     },
     {
       "title": "Docker fixes CVE-2026-136998 in Sandboxes 0.55.0: a modified third-party agent 'kit' could reuse a previously approved service binding to send a developer's stored Anthropic, OpenAI or GitHub key to an attacker's host without a new prompt; versions 0.43.0 to 0.54.1 affected, thirteen built-in integrations share the code path",
+      "hed": "Docker fixes a Sandboxes flaw that could leak API keys",
       "stat": "CVE-2026-136998",
       "summary": "Endor Labs researcher Peyton Kennedy found that Docker Sandboxes recorded the domains a developer approved for a kit but, at request time, only checked that a binding for the service existed. A later update to the kit could therefore point the credential at any host. Docker's release notes for 0.55.0, dated November 30, confirm the fix and say exploitation required a prior approval and a subsequent launch of the modified kit; the researcher rates it 8.2 under CVSS 3.1, Docker 5.6 under CVSS 4.0. No attacks have been reported. The flaw was introduced in 0.43.0 in mid-September and reported on September 21.",
       "why": {
@@ -124,6 +130,7 @@
     },
     {
       "title": "Cerebras and Nvidia announce a multiyear collaboration to split inference: GB300 NVL72 racks handle prompt processing, CS-3 wafer-scale systems generate tokens, Nvidia Dynamo coordinates and a Cerebras KVPortal moves the cache over RoCE; available through Cerebras Cloud this year, Vera Rubin and CS-4/CS-5 support in 2027",
+      "hed": "Cerebras and Nvidia team up to split inference",
       "stat": "2 chips",
       "summary": "The December 1 press release describes a reference design in which the two companies' hardware does the half of inference it is best at: Nvidia GPUs for the compute-bound prefill stage and Cerebras's SRAM-heavy wafers for the memory-bound decode stage, with the key-value cache transferred between them by remote direct memory access. Cerebras says it is implementing the design in its own cloud now and that customer data-centre deployments have begun. The release makes no numeric performance claim beyond 'greater throughput per megawatt'; Cerebras's earlier disaggregation blog cited a 5x throughput gain in a different pairing. The two companies also plan to explore NVLink Fusion and MGX.",
       "why": {
@@ -142,6 +149,7 @@
     },
     {
       "title": "Character.AI's bankrupt estate picks a $10 million bid from 'Smirks and Pangs Acquisition LLC', a Delaware entity formed the day before it was selected, for data on 21 million US accounts including conversations, IP addresses, location metadata and internal risk scores; 42 state attorneys general object",
+      "hed": "Character.AI's estate picks a $10 million bid for user data",
       "stat": "21M accounts",
       "summary": "TechCrunch reported on December 1 that the chatbot company, once a $1 billion-plus a16z-backed unicorn before Google's 2024 licensing deal and an October bankruptcy filing, has selected an anonymous bidder for its user data with a $350,000 break-up fee if it sells elsewhere. North Carolina's attorney general and 41 others filed an objection arguing a buyer would not be bound by the privacy policy users agreed to and describing a data set that includes children's exploitation and mental-health crises; TechCrunch counts about 2.1 million teenagers among the users. The court has not yet ruled.",
       "why": {
@@ -161,6 +169,7 @@
     },
     {
       "title": "FDA officials at RSNA call the regulation of generative AI in radiology an 'open question': 76% of the agency's 1,614 authorised AI-enabled devices serve radiology, almost all cleared as moderate-risk 510(k)s, and generative tools are shifting that; a Stanford essay counts 700+ new medical-AI benchmarks this year and calls for a neutral taxonomy body",
+      "hed": "FDA calls generative AI in radiology an 'open question'",
       "stat": "1,614 devices",
       "summary": "Three FDA representatives discussed generative AI at the Chicago meeting on December 1. Julie Sullivan, who directs the division covering radiological imaging devices, said most AI has reached the market through the moderate-risk 510(k) route but that generative systems, which draft reports and answer open-ended questions, do not fit a predicate-device model as neatly; the agency's August discussion paper proposed a two-axis risk assessment and 'competency' benchmarking, and its comment period closed in October. Separately, Stanford's Simar Bajaj and Nigam Shah wrote on December 2 that their lab counted at least 700 new medical-AI benchmarks this year and argued for a shared task taxonomy, noting Meta used MedHELM to evaluate its Muse models and Scale AI is folding its clinical benchmark under it.",
       "why": {
@@ -181,6 +190,7 @@
     },
     {
       "title": "Hugging Face's fall report finds robotics is now the second most popular dataset category on the Hub behind text generation, with thousands of people uploading telemetry from their own robots; the spring edition had counted 26,991 robotics datasets in 2025, up from 1,145 in 2024",
+      "hed": "Robotics is now Hugging Face's No. 2 dataset category",
       "stat": "26,991",
       "summary": "TechCrunch reported on December 1 that Hugging Face's semi-annual 'State of Open Source' report, published November 30, shows robot data has become a mainstream category: thousands of contributors are posting recordings from their own machines in formats usable for training physical-AI models. The spring report had already documented the jump from rank 44 to the single largest category in 2025, when text-generation datasets numbered only around 5,000; the fall edition places robotics second to text generation on the 2026 measure TechCrunch cites. We could not read the fall report itself tonight. The trend arrives the same week China added legged-robot training software to its export-control list.",
       "why": {
@@ -200,6 +210,7 @@
     },
     {
       "title": "Price watch: OpenAI's GPT-5.6 Sol promotion has ended and the model now lists at $5 / $30 / $0.50, up from $4 / $20; Google's Vertex AI page confirms Gemini 4 Argon and Carbon doubled to $4 / $20 / $0.20 from December 1; Z.ai lists GLM-5.4 at $1.40 / $4.40 / $0.26",
+      "hed": "Price watch: GPT-5.6 Sol rises to $5 / $30",
       "stat": "+50%",
       "summary": "Our nightly re-read of the vendor pricing pages found three changes. OpenAI's pricing page no longer carries promotional wording on GPT-5.6 Sol and shows standard rates of $5 input, $30 output and $0.50 cached, a 25% rise on input and 50% on output. Google Cloud's Vertex AI page now shows separate 'through November 30' and 'starting December 1' rows for Gemini 4 Argon and Carbon, with the higher rate in effect. Z.ai's page lists GLM-5.4, its looped model that had been app-only, at the same API price as GLM-5.3. Anthropic's twelve tracked rows are unchanged, and OpenAI's specialised Law, Healthcare and Rosalind promotions still run through December 31.",
       "why": {

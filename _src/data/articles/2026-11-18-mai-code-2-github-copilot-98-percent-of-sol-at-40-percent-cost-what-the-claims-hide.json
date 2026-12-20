@@ -4,6 +4,7 @@
   "published": "2026-11-18",
   "updated": "2026-11-18",
   "title": "MAI Code 2 lands in GitHub Copilot: Microsoft says 98% of GPT-6.1 Sol at 40% of the cost and 96% of Claude Opus 5.5 at 5%. What the claims hide, and what Ignite changed for anyone building agents",
+  "hed": "MAI Code 2 lands in GitHub Copilot at 40% of the cost",
   "dek": "Microsoft now ships its own frontier-adjacent coding model inside the subscription it already sells, and starts metering agent run-time in Foundry on December 1. The benchmark averages are the least important part.",
   "tags": [
     "models",

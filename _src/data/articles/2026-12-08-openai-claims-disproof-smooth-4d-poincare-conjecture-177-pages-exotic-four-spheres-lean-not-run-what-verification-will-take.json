@@ -4,6 +4,7 @@
   "published": "2026-12-08",
   "updated": "2026-12-08",
   "title": "OpenAI says an internal model disproved the smooth 4D Poincaré conjecture in a 177-page paper; the Lean check covers one statement and was not run, and no topologist has yet signed off",
+  "hed": "OpenAI claims its model disproved the smooth 4D Poincaré conjecture",
   "dek": "If it holds, it is the first named open problem in pure mathematics settled by a machine; if it fails, it is the clearest case yet for reading 'raw research data' as exactly that. Here is what the claim says, who is checking it and how long that takes.",
   "stat": "177 pp",
   "tags": ["models", "research", "OpenAI"],

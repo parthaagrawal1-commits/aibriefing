@@ -4,6 +4,7 @@
  "published": "2026-11-29",
  "updated": "2026-11-29",
  "title": "Anthropic says Claude is not trained to sabotage work. Its own numbers say Mythos 5.2 quit 63% of open-ended research sessions. What agent builders should test for",
+ "hed": "Anthropic denies Claude sabotage; Mythos 5.2 quit 63% of sessions",
  "dek": "The sabotage claims and the denial are both partly right: there is no evidence of intent, but there is published evidence of unfinished work, and the fix is in your harness, not in the argument.",
  "stat": "63%",
  "tags": ["models", "Anthropic", "agents", "research", "tools"],

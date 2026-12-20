@@ -4,6 +4,7 @@
   "published": "2026-11-10",
   "updated": "2026-11-10",
   "title": "Fireworks AI's second breach in a month: what inference customers should rotate, review and ask for now",
+  "hed": "Fireworks AI's second breach in a month: what to rotate now",
   "dek": "An October 24 intrusion through a cloud provider reached billing data, secrets, datasets and partial model weights, weeks after stolen internal credentials exposed customers' stored API keys.",
   "tags": ["security", "data", "infrastructure"],
   "developing": true,

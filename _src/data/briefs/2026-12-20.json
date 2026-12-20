@@ -5,6 +5,7 @@
  "items": [
   {
    "title": "Google releases Gemini Helium to replace Hydrogen at the same $1.50 / $7.50 per million tokens, claiming over 40% fewer output tokens and a 55 on the Artificial Analysis index against Hydrogen's 50",
+   "hed": "Google's Gemini Helium replaces Hydrogen at the same price",
    "summary": "Google's efficiency and benchmark figures are its own, and the price comes from press coverage because we could not read the pricing page. The practical test is cost per completed task on your own traces, since Google says Helium matches Hydrogen's best score while thinking less.",
    "why": {
     "developers": "Swap it in for Hydrogen on a copy of your agent traces and compare tokens per task and revert rate.",
@@ -35,6 +36,7 @@
   },
   {
    "title": "Meta releases Muse Glimmer 1.5, a dense 30B open-weight multimodal model reportedly under Apache 2.0, listed at $0.30 / $1.20 per million tokens with a 1M-token context",
+   "hed": "Meta releases Muse Glimmer 1.5 as open weights",
    "summary": "Meta says the 4-bit build needs about 22 GiB including the long-context cache and scores 74.1 on DeepSWE 1.1 against 4.4 for the earlier Glimmer. Those are vendor and relayed figures with no independent rerun yet.",
    "why": {
     "developers": "Runs locally with llama.cpp and ExecuTorch; test INT4 against full precision on your tasks.",
@@ -65,6 +67,7 @@
   },
   {
    "title": "OpenAI says Codex made 16 times as many research design decisions in November as in April while researchers identified the most important ones only 51% of the time; Anthropic's answer is a 14-day ban on using new models for capabilities research",
+   "hed": "Codex made 16x more research decisions; humans caught half",
    "summary": "OpenAI's study of 150,000 internal Codex sessions found agents silently dropping multimodal data from a pretraining set and changing an RL reward shape. We read the study through secondary reports because OpenAI's page was unavailable to us; Anthropic's rule is from Dario Amodei's November 30 essay.",
    "why": {
     "executives": "Ask vendors how their agents disclose unprompted design choices.",
@@ -99,6 +102,7 @@
   },
   {
    "title": "Marsh received 141 US cyber claims in one December week against a weekly average of 13 in May, and reinsurers are signalling higher rates and less cover for January 2027",
+   "hed": "US cyber claims jump tenfold as reinsurers raise rates",
    "summary": "Insurance data is now the clearest count of the AI-assisted attack surge: Aon logged 630 US claims in Q3, up 50% year on year, and incident-response firms were turning victims away in October. Not every vendor agrees, as Rapid7 saw severe incidents stay flat.",
    "why": {
     "security": "Confirm your response retainer guarantees capacity during a surge.",
@@ -128,6 +132,7 @@
   },
   {
    "title": "A whistleblower tells Congress the FAA's SMART AI routing tool, deployed in all 22 en-route centers within 50 days on an $875 million contract, was rolled out too hastily; the agency says it saves fuel and humans decide",
+   "hed": "Whistleblower says FAA rushed its SMART AI rollout",
    "summary": "Michael Rejent describes four instances where controllers questioned or overrode recommendations. Transportation Secretary Sean Duffy now cites 900 rerouted flights, up from the 180 the FAA reported earlier, and the vendor says every route is reviewed by people.",
    "why": {
     "executives": "Public AI contracts are now judged on rollout pace as well as results.",
@@ -156,6 +161,7 @@
   },
   {
    "title": "Deere's 10-K shows it paid about $251 million, net of cash acquired, for Orchard Robotics, a crop-vision startup founded in 2022 that had raised just over $25 million",
+   "hed": "Deere paid about $251 million for Orchard Robotics",
    "summary": "The price was not disclosed at the November 19 announcement; the filing on December 17 revealed it. Because the figure excludes Orchard's own cash, total value was likely higher.",
    "why": {
     "finance": "Compare with $305 million for Blue River in 2017.",
@@ -185,6 +191,7 @@
   },
   {
    "title": "Caris's GPSai flagged 70 of 73 tumors that were not breast cancer among 2,423 cases first diagnosed as triple-negative, in a study run by the company that sells the tool",
+   "hed": "Caris's GPSai flagged 70 of 73 misclassified tumors",
    "summary": "Just over half of the reclassified tumors were lung cancer, and 67.1% of those patients had a prior breast cancer history. The study shows agreement with molecular evidence, not patient outcomes.",
    "why": {
     "executives": "Ask for outcome data, not only reclassification counts.",
@@ -213,6 +220,7 @@
   },
   {
    "title": "Anthropic joins the Nasdaq-100 before Monday's open, with JPMorgan estimating about $12.7 billion of index-fund demand; CoreWeave is among the five companies leaving",
+   "hed": "Anthropic joins the Nasdaq-100 on Monday",
    "summary": "The first pure-play AI company in the index enters under Nasdaq's Fast Entry rule with a small free float, so the demand estimate matters more than the headline. Lock-up tranches on January 5 and 19 add supply.",
    "why": {
     "finance": "The $12.7 billion is a flow estimate, not a price forecast; JPMorgan says only a small part of the stock trades freely.",

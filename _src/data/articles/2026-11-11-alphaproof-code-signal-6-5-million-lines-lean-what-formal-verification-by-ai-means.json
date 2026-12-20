@@ -2,6 +2,7 @@
   "slug": "alphaproof-code-signal-6-5-million-lines-lean-what-formal-verification-by-ai-means",
   "section": "tools",
   "title": "AlphaProof Code verified Signal's protocol code with 6.5 million lines of Lean in four weeks: what AI-written proofs mean for the software you depend on",
+  "hed": "AlphaProof Code verifies Signal's protocol code in Lean",
   "dek": "DeepMind's five-person team used agents on Gemini 4 Carbon and Claude Opus 5.5 to prove security properties of libsignal at the machine-code level; the trusted part is the 26,000 lines of spec, and that is where review now belongs.",
   "stat": "6.5M",
   "tags": [

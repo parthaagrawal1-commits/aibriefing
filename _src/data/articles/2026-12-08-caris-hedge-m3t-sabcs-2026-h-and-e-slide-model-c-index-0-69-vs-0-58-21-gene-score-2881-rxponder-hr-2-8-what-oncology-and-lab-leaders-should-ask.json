@@ -4,6 +4,7 @@
   "published": "2026-12-08",
   "updated": "2026-12-08",
   "title": "Caris's HEDGE-M3T reads routine H&E slides and beats the 21-gene recurrence score in a TAILORx holdout, C-index 0.69 vs 0.58, with a 2.8-fold hazard in 2,881 RxPONDER patients",
+  "hed": "Caris's slide model beats the 21-gene recurrence score",
   "dek": "A slide-plus-clinical model with no sequencing is being presented at SABCS tonight as a competitor to a $4,000 genomic assay; the numbers are company-reported, but the external validation is in a different trial and the comparison is on the same patients.",
   "stat": "0.69 vs 0.58",
   "tags": ["health", "research", "data", "adoption"],

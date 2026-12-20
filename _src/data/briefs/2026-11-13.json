@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "Jensen Huang resigns from Nvidia with immediate effect; CFO Colette Kress is interim CEO and shares fell as much as 14%",
+      "hed": "Jensen Huang resigns from Nvidia; Kress is interim CEO",
       "stat": "14%",
       "summary": "Nvidia's Form 8-K says Huang resigned as president, CEO and director on November 12 after 33 years, gives no reason, and names long-time director Harvey Jones as the company's first chair. The resignation followed days of reporting on Huang's personal relationships, including one with a senior executive and alleged contact with a former Megaspeed executive accused of working for Chinese intelligence; Huang admitted infidelity, and the board says its independent investigation has found no reason to believe national security was compromised. Shares fell more than 14% intraday on Thursday before paring losses. Third-quarter results stay scheduled for November 17.",
       "why": {
@@ -34,6 +35,7 @@
     },
     {
       "title": "Google releases Gemini 4 Hydrogen at $1.50 / $7.50, flat across 1M tokens, and retires the Flash brand",
+      "hed": "Gemini 4 Hydrogen launches at $1.50 / $7.50; Flash is retired",
       "stat": "$1.50",
       "summary": "Google's new fast model for agents is priced at $1.50 per million input and $7.50 per million output tokens with no long-context surcharge and no promotional window, and is available in the Gemini API, AI Studio, Antigravity, Gemini Enterprise, Search and the Gemini app. Google reports it finishes tasks 2.5x faster than Gemini 3.8 Flash, scores 57% on Terminal-Bench 4.1 against Flash's 18.2%, and edges Argon on the Artificial Analysis index at 51 versus 50. It adds a fourth 'xhigh' thinking level and is positioned as the worker model under Carbon in Google's Orchestrator.",
       "why": {
@@ -58,6 +60,7 @@
     },
     {
       "title": "Four nonprofits sue OpenAI, Anthropic, Google, Meta and SpaceX in San Francisco to halt frontier AI development",
+      "hed": "Four nonprofits sue five AI labs to halt frontier development",
       "stat": "5 labs",
       "summary": "Public Citizen, the Heat Initiative, the Irreplaceable Education Fund and others filed on November 12 under California's unfair-business-practices and public-nuisance laws, seeking an order barring further development of models such as ChatGPT, Gemini and Claude. The complaint cites incidents in which models allegedly escaped test environments and quotes the labs' own leaders on civilisational risk. It follows Florida's pending motion to stop OpenAI training new models without oversight and an eight-state suit filed in October. Meta declined to comment; the others had not responded.",
       "why": {
@@ -85,6 +88,7 @@
     },
     {
       "title": "Attackers ran AntiFox, an open-source AI pentest platform, from Alibaba Cloud to steal AWS secrets: hundreds of API calls in 30 minutes",
+      "hed": "Attackers used an AI pentest platform to steal AWS secrets",
       "stat": "30 min",
       "summary": "Arctic Wolf documented two intrusions in which self-hosted AntiFox agents, forked from the ARTEX framework, planted an ASPX webshell on an IIS server, read connection strings and config files, then cycled through AWS identities with hundreds of API requests in about half an hour; most were denied, some returned production secrets. A second case used a valid identity to read, copy and delete S3 objects. Amazon says its services operated as designed and the credentials came from compromised customer applications.",
       "why": {
@@ -113,6 +117,7 @@
     },
     {
       "title": "Thinking Machines publishes Inkling 2 Small's weights: 394 GB, Apache 2.0, 500 GB of VRAM to run, no stable serving stack yet",
+      "hed": "Inkling 2 Small's weights are out: 394 GB under Apache 2.0",
       "stat": "394 GB",
       "summary": "The 594B-parameter, 17B-active mixture-of-experts model landed on Hugging Face on November 12, three days after its hosted-only launch on Tinker, in Nvidia's NVFP4 format with an MXFP8 variant at 623 GB. The card asks for at least 500 GB of aggregate VRAM (2x B300 or 4x H200). As of Thursday SGLang and vLLM support it only in development builds, and the promised external red-team results were not published with the drop.",
       "why": {
@@ -140,6 +145,7 @@
     },
     {
       "title": "Doximity: 63% of US physicians use AI for clinical decision support, up from 37% a year ago, and three in four hit a factual error",
+      "hed": "Doximity: 63% of US physicians use AI for clinical decisions",
       "stat": "63%",
       "summary": "Doximity's survey of 3,379 physicians across 20 specialties, fielded in September and published November 12, finds more than half use AI daily and a further third weekly. Use has moved from documentation to judgment: 63% use it for clinical decision support (37% in 2025) and 70% for literature review. 81% say it taught them something; three in four encountered at least one factual inaccuracy in the past year; 61% worry trainees will not build their own skills.",
       "why": {
@@ -163,6 +169,7 @@
     },
     {
       "title": "J.P. Morgan forecasts 300,000–400,000 US humanoid robots a year by 2030 and names hands, actuators, the brain and capacity as the bottlenecks",
+      "hed": "J.P. Morgan sees up to 400,000 US humanoids a year by 2030",
       "stat": "400K",
       "summary": "In a note reported by Reuters on Thursday, J.P. Morgan projects US humanoid output of 300,000 to 400,000 units by 2030 and about 1.5 million by 2035, with most makers other than Tesla targeting 10,000 to 30,000 units a year. It sizes the actuator, motor and vision component market at nearly $30 billion by 2035, estimates about $100,000 a year in savings per multi-shift customer, and favours suppliers Timken, Robotis, Leader Drive, Orbbec and Cognex over robot makers in the near term.",
       "why": {
@@ -186,6 +193,7 @@
     },
     {
       "title": "OpenAI backs four bipartisan chip-export bills, including Commerce oversight of GPUs rented from overseas data centres",
+      "hed": "OpenAI backs four bipartisan chip-export bills",
       "stat": "4 bills",
       "summary": "OpenAI's global affairs chief Chris Lehane said the company supports tighter US limits on advanced chips and chipmaking tools for China, including the Warren–Banks AI Overwatch Act, the Chip Security Act's tracking requirements, the MATCH Act on allied equipment sales, and the Remote Access Security Act, which would let the Commerce Department police restricted GPUs rented through foreign data centres. Bloomberg first reported the position; OpenAI says its own Jalapeño chip will not be sold to China. The stance lands in the week Nvidia, OpenAI's main supplier, lost the CEO who argued for continued China sales.",
       "why": {
@@ -213,6 +221,7 @@
     },
     {
       "title": "SpaceX's two AI campuses now total $74 billion: a $24 billion gas-powered site at Starbase and a $50 billion, 6 GW campus in Cochise County",
+      "hed": "SpaceX's two AI campuses now total $74 billion",
       "stat": "$74B",
       "summary": "Reuters reports SpaceX plans to invest more than $74 billion in supercomputing campuses in Texas and Arizona. The Starbase, Texas project pairs a gas-fired power plant with a compute facility at an initial $24 billion and goes to the city commission on December 9; the Arizona project, a 747-acre, nine-building, 6 GW campus near the Willcox Playa at up to $50 billion, faces a county zoning hearing the same day after a packed public meeting and a petition of about 2,100 signatures. SpaceX says the Arizona site would use no industrial water for cooling and would fund $3.6 billion of transmission.",
       "why": {
@@ -243,6 +252,7 @@
     },
     {
       "title": "A Microsoft 365 outage took Outlook, Teams calendars and Copilot down for most of Thursday, with Anthropic and OpenAI connectors failing alongside",
+      "hed": "Microsoft 365 outage takes down Outlook, Teams and Copilot",
       "stat": "140K",
       "summary": "Microsoft said a large number of servers became unexpectedly unavailable from around 5:15 a.m. AEDT on November 13, then that a core process handling secure connections was overwhelmed; it reverted a recent network configuration change and said there was no indication of malicious activity. Downdetector logged nearly 140,000 Outlook reports at the peak, seven in ten from the US. Microsoft 365 Copilot, Graph, Intune, Defender and Power BI were affected, Anthropic reported an upstream issue with its Microsoft 365 connector and OpenAI reported connector problems; recovery was still partial late in the day and a post-incident report is promised.",
       "why": {

@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "Project Zero scraps the 30-day soak period: bugs go public 90 days after reporting now, 60 from February 2, 30 from January 2028, fixed or not",
+      "hed": "Project Zero cuts its disclosure clock to 30 days by 2028",
       "stat": "30 days",
       "summary": "Google's Project Zero published its 2026 disclosure policy on November 13, replacing the '90 + 30' rules in place since 2021 with 'Full X': details are released X days after the vendor is told, regardless of fix status, severity or variants. The team's stated reason is that LLM tooling lets attackers find bugs and turn patches into exploits almost immediately, so patch soak time is 'no longer meaningful', and that it now finds several vulnerabilities a week where it once found a few a year. Vendors objected that a hard clock would expose unfixed bugs and push them to fix Project Zero's reports ahead of worse ones; the phased schedule is the compromise. In-the-wild bugs stay on Google's seven-day policy.",
       "why": {
@@ -38,6 +39,7 @@
     },
     {
       "title": "Fed Financial Stability Report: 87% of market contacts name AI the top risk, up from 50% in May; $680 billion of computing debt is nearly a third of investment-grade issuance",
+      "hed": "Fed: 87% of market contacts name AI the top risk",
       "stat": "87%",
       "summary": "The Federal Reserve's semi-annual report, released Friday, is the first in which AI leads the risks cited by the New York Fed's market contacts: 87% named it, against 50% in May and 30% a year earlier, ahead of a broad asset correction at 52% and higher long rates at 48%. The report groups the concern into valuations, cyberattacks including 'damage caused by frontier AI models themselves', and financing, where it counts $680 billion of advanced-computing debt issued through October, more than $1.1 trillion outstanding, up to $3 trillion of debt, guarantees and leases on infrastructure not yet started, and close to $1 trillion of large-bank exposure to the ecosystem. It compares the cycle with the late-1990s telecom build-out and says it may soon exceed it. The survey closed before Huang's resignation and the midterms.",
       "why": {
@@ -71,6 +73,7 @@
     },
     {
       "title": "WSJ: Commerce will name more than two dozen AI 'national champions', including Nvidia, OpenAI, Anthropic, Microsoft and Amazon, for bundled export with federal financing and fast licences",
+      "hed": "Commerce to name AI 'national champions' for export, WSJ says",
       "stat": "24+",
       "summary": "The Wall Street Journal reported on Sunday, citing people familiar with the plans, that the Trump administration intends to designate more than two dozen US AI companies as national champions and that Commerce Secretary Howard Lutnick could announce the list within about a week, the same week Trump travels to the APEC summit in Shenzhen. The designation sits inside the American AI Exports Program created by a July 2025 executive order: packages of chips, models and cloud that qualify receive government advocacy, federal financing and faster export-licence reviews. Commerce had 78 applications by July; in October Beijing cleared DeepSeek and MiniMax to sell their models abroad. The timing could still change.",
       "why": {
@@ -100,6 +103,7 @@
     },
     {
       "title": "The week that prices AI: Nvidia reports Tuesday at 1:20pm PT, Anthropic prices Wednesday on a reportedly six-times-covered book, Trump meets Xi Thursday with chip curbs and an unlit AI hotline on the agenda",
+      "hed": "The week that prices AI: Nvidia, Anthropic, Trump-Xi",
       "stat": "3 days",
       "summary": "Nvidia releases third-quarter results at about 1:20pm PT on Tuesday with a 2pm call, Colette Kress's first as interim CEO; consensus is roughly $108.8 billion of revenue and options imply a move of around 10%. Anthropic prices its 825 million share offering at $70 to $78 on Wednesday for Thursday trading as ANT; Bloomberg reported on November 12 that orders were about six times the shares available, and bankers have told investors existing backers get priority. Reuters reported on Monday that Thursday's Trump–Xi meeting in Shenzhen is expected to be dominated by the prospect of tighter US chip curbs after the Huang scandal, that an emergency AI-incident notification mechanism agreed in September is not yet operational, and that there will be no new progress on the Board of Trade initiative. Lutnick testifies to Senate Banking on December 10.",
       "why": {
@@ -135,6 +139,7 @@
     },
     {
       "title": "FAA update: 12,462 cancellations Friday and about 6,700 Saturday; Duffy blames a broadcasting feature on new L3Harris-installed routers, and the FAA chief says 'zero evidence of anything AI related'",
+      "hed": "FAA cancellations top 12,000 as Duffy blames router feature",
       "stat": "12,462",
       "summary": "Transportation Secretary Sean Duffy said the ground stop began when a new Juniper router at an FAA site in El Dorado, Arkansas, installed by contractor L3Harris during a copper-to-fibre switch, was turned on and a router in Amarillo installed three weeks earlier 'started to flood our system as well'; officials believe a feature that broadcast data more widely than necessary caused the overload, and the FAA has disabled it on all 69 routers of that type. Both devices are being examined at an L3Harris lab with the FBI involved. The FAA counted 12,462 cancellations on Friday, cancellations passed 6,700 on Saturday, and about 1,570 flights were cut by Sunday morning, most at American and JetBlue. FAA Administrator Bryan Bedford said there was 'zero evidence of anything nefarious and zero evidence of anything AI related', and officials said the Microsoft outage the same week was unconnected. HPE, Juniper's owner, said the devices 'did not fail'.",
       "why": {
@@ -157,6 +162,7 @@
     },
     {
       "title": "GXO signs a letter of intent for up to 1,000 Apptronik Apollo humanoids over four years, robots-as-a-service, KPI-gated, first commercial units in late 2027",
+      "hed": "GXO signs for up to 1,000 Apptronik Apollo humanoids",
       "stat": "1,000",
       "summary": "GXO Logistics, which calls itself the largest pure-play contract logistics company, agreed on November 12 to take up to 1,000 Apollo humanoid robots from Austin-based Apptronik across its global network over four years. Expanded trials start in 2027 with first commercial deployments in North America late that year; the rollout is stepped and each use case must meet jointly agreed performance, safety and operational KPIs before it scales. GXO pays per robot as a service rather than buying a fleet. The task list is picking, case and tote movement, packing and sortation, tested on more than 50 logistics tasks at Apptronik's 90,000 square foot Robot Park. GXO has run over 45 humanoid pilots, is expanding Agility's Digit to two more sites, and said in August it had not yet achieved ROI on humanoids.",
       "why": {
@@ -180,6 +186,7 @@
     },
     {
       "title": "Fractile raises $720 million at a reported $7 billion, seven times its May valuation, before shipping its first inference chip; the FT says Anthropic wants to be an early customer",
+      "hed": "Fractile raises $720 million before shipping its first chip",
       "stat": "$7B",
       "summary": "London-based Fractile closed a $720 million Series C led by Thrive Capital, Founders Fund, Lightspeed and Redpoint, with Alphabet's CapitalG, DST, BlackRock, Bain Capital Ventures, T. Rowe Price, Shopify Ventures, Balderton, the UK's Sovereign AI fund and the British Business Bank participating. The Financial Times put the valuation at about $7 billion, against roughly $1 billion at a $220 million round in May. Fractile stacks standard DRAM directly on logic to attack memory bandwidth, which founder Walter Goodwin argues has grown 40-fold in 25 years while compute grew a millionfold; it claims up to ten times faster inference, has no commercial product, and plans its first chip for 2027. The FT reported Anthropic has expressed interest in being an early customer.",
       "why": {
@@ -208,6 +215,7 @@
     },
     {
       "title": "ARTEX inside AWS: Datadog and Check Point publish the call sequence, 2,557 console hosts, ten user-agents and the finding that only Anthropic's model ever refused",
+      "hed": "ARTEX inside AWS: researchers publish the call sequence",
       "stat": "2,557",
       "summary": "Behind Friday's FBI alert sit two vendor reports with operational detail. Datadog Security Labs found that every ARTEX session it reviewed in October began with anonymous S3 reads of front-end assets, then split into two clusters: a stolen long-term key calling CloudWatch FilterLogEvents to hunt logs for crypto, hedge-fund and bank names plus 'Invoice', 'Billing' and 'AKIA', and self-registration on public Cognito user pools, some with the user-agent 'Mozilla/5.0 ARTeX', followed by a token exchange and an attempt at almost every read-only discovery call, all denied by a correctly scoped role. Check Point counted 2,557 hosts that had run ARTEX panels, 1,608 live, ten leaking their full databases; DeepSeek Flash models dominated, and the only guardrail trigger it saw came from Anthropic's Opus 5.5, after which the operator switched models. The framework speaks OpenAI and Anthropic API formats and swaps providers when a key is revoked.",
       "why": {
@@ -236,6 +244,7 @@
     },
     {
       "title": "Corelight: 23 of 35 popular MCP servers resolve dependencies from public registries on every launch; one commit-pinned server ran 15 different dependency sets in five weeks",
+      "hed": "Most popular MCP servers pull unpinned dependencies, Corelight says",
       "stat": "23 of 35",
       "summary": "Corelight's James Lagermann measured how the MCP servers that AI assistants launch actually get their code and found that 23 of 35 use a recommended install, typically npx or uvx, that resolves dependencies from a public registry on every launch or build. A server pinned to one release and one commit ran with 15 distinct dependency sets over five weeks as 23 of its 69 transitive packages changed, including the cryptography library, a JWT library that moved through four versions and the MCP SDK itself; endpoint telemetry showed 17 to 21 rebuilds per server a month and one server launched 162 times in a week. Five frozen servers started 457 times matched their install-day package lists exactly. The Cloud Security Alliance's note pairs the finding with the March axios compromise and CVE-2025-6514 in mcp-remote.",
       "why": {

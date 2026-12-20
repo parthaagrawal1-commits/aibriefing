@@ -3,6 +3,7 @@
  "section": "health",
  "published": "2026-11-08",
  "title": "OpenAI's BioBasicsBench: AI agents score 66.7% on routine lab work, and the failures are the story",
+ "hed": "OpenAI's BioBasicsBench: AI agents score 66.7% on routine lab work",
  "dek": "A new 100-task benchmark tests whether AI can read gels, plates and microscopy like a bench scientist. The headline score is decent; the error cases show why nobody should hand it a pipette yet.",
  "stat": "66.7%",
  "tags": [

@@ -4,6 +4,7 @@
   "published": "2026-12-01",
   "updated": "2026-12-01",
   "title": "Anthropic's four lattice papers: a quantum attack on structured lattices that is 'galactic' in scale, no threat to ML-KEM or ML-DSA today, and a review panel that says speed up the migration anyway. What to do this week",
+  "hed": "Anthropic's lattice papers: no threat to ML-KEM today",
   "dek": "The RSA-2048 rumour was wrong, the real result is theoretical, and the independent reviewers expect it to get better; the practical response is an inventory and a hybrid key-exchange plan, not a pause.",
   "stat": "4 papers",
   "tags": ["security", "research", "Anthropic", "models", "policy"],

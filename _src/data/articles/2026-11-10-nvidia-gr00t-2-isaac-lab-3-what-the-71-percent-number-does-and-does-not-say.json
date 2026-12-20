@@ -4,6 +4,7 @@
   "published": "2026-11-10",
   "updated": "2026-11-10",
   "title": "Nvidia's GR00T 2 claims 71% one-shot success on 50 tasks. Here is what that number does and does not say",
+  "hed": "Nvidia's GR00T 2 claims 71% one-shot success. Read the fine print",
   "dek": "A new open world-action model trained on 100,000 hours of human video, a simulator that agents can configure themselves, and a benchmark claim that needs the task list before anyone builds a business case on it.",
   "stat": "71%",
   "tags": ["research", "Nvidia", "robotics", "models"],

@@ -5,6 +5,7 @@
  "items": [
   {
    "title": "Together AI confirms an AI coding agent leaked customer prompt samples via a public GitHub commit; OpenRouter drops three providers and removes zero-data-retention status from 125 endpoints after Dragos's canary study",
+   "hed": "Together AI confirms a coding agent leaked customer prompts",
    "stat": "125",
    "summary": "Together AI said on Saturday that a coding agent committed a credential to its public xorl repository, exposing a private store of customer prompt samples from June and July; an unknown party downloaded them and tested the secrets inside, five of which were Dragos canaries. OpenRouter followed on Sunday by removing three inference providers and 125 endpoints from its zero-data-retention programme, saying its own systems were not breached. Dragos's underlying study pushed two million canary prompts through more than 2,000 routes and found three hosts actively being looted and a Chinese AI lab fetching secret URLs from about two-thirds of requests marked no-data-collection.",
    "why": {
@@ -38,6 +39,7 @@
   },
   {
    "title": "Nasdaq falls 5.28% and Nvidia 14% on Friday as all three US indices enter correction; Anthropic closes its IPO at about $93.5 billion with the 147-million-share option exercised, ANT ends the week at $88.91; futures up 3% this morning",
+   "hed": "Nasdaq falls 5.28% and Nvidia 14% as indexes enter correction",
    "stat": "−5.28%",
    "summary": "The Nasdaq Composite lost 1,261 points on Friday, its second-largest point drop on record, the S&P 500 fell 3.7% for a seventh straight loss and its worst week since April 2025, and the VIX closed at 35.89. Nvidia dropped 14% to $125.53 amid reports of an SEC accounting inquiry, a California subpoena and the continuing Huang scandal; prediction markets put a December 9 rate rise near 90%. Anthropic's offering closed the same day: 1.127 billion shares at $83 including the banks' option, roughly $93.5 billion gross, plus a $26 billion placement from Google, Nvidia, AMD, Broadcom, Micron, Microsoft and TSMC. The stock closed at $88.91, down 8.5% on the day and 7% above the offer. Treasury Secretary Bessent warned on Sunday that the Fed risks over-tightening; Nasdaq 100 futures were up about 3.3% before Monday's open.",
    "why": {
@@ -72,6 +74,7 @@
   },
   {
    "title": "Anthropic mathematician Levent Alpöge posts a Lean-checked claimed proof of the Riemann hypothesis developed with Claude; James Maynard puts it at '98 or 99 percent', Brian Conrad calls the release 'outrageous'; a Navier–Stokes blow-up claim lands the same day",
+   "hed": "Anthropic mathematician posts a claimed Riemann proof",
    "stat": "98–99%",
    "summary": "On Friday Alpöge published a four-page note and a Lean formalisation claiming a proof of the Riemann hypothesis and its generalisation, with no human-readable paper; MIT's Andrew Sutherland compiled the code independently and a check that the formal statement matches RH was pending. Fields medallist James Maynard said he was 98 or 99 percent sure it is correct, while Stanford's Brian Conrad objected to releasing a proof nobody can read. Tristan Buckmaster and Alpöge separately posted a 600,000-line Lean package claiming finite-time blow-up for unforced Navier–Stokes, with the numerical certificate it depends on still unreleased. Over the weekend Meta's Alexandr Wang said superintelligence is arriving and OpenAI chief scientist Jakub Pachocki proposed that labs agree not to train past a shared perplexity threshold until monitoring catches up.",
    "why": {
@@ -106,6 +109,7 @@
   },
   {
    "title": "Thinking Machines releases Inkling 2 Mini: 26.4B total / 3.4B active parameters, middle layers looped three times, about 20 GB, Apache 2.0, 79.2% on SWE-bench Verified, runs in Ollama on a 32 GB Mac",
+   "hed": "Thinking Machines releases Inkling 2 Mini",
    "stat": "26.4B",
    "summary": "Friday's release stores 24 layers but applies 48 per token by running the two middle blocks three times, with twenty layers in native NVFP4 to keep the checkpoint near 20 GB. Thinking Machines claims the best open-weight scores under 100 billion parameters on DeepSWE and the Vals Index, 79.2% on SWE-bench Verified and 71.6% on Terminal Bench 2.1, while acknowledging weak multi-turn and constraint-following results. There is no serverless API price yet; Tinker lists sampling at $0.50 per million tokens and training at $0.75 to $1.50.",
    "why": {
@@ -133,6 +137,7 @@
   },
   {
    "title": "OpenAI's revised usage policy took effect November 20: routers and gateways reselling model access need prior approval, outputs may not build training data or graders for substitute models, 'protected reasoning' may not be extracted; GPT-6 Rosalind listed at $10 / $50 through December 31",
+   "hed": "OpenAI's revised usage policy takes effect",
    "stat": "Nov 20",
    "summary": "The changes were posted to OpenAI's changelog on October 21 with 30 days' notice and replace the October 2025 policy. Platforms that give third parties direct access to OpenAI models must now be reviewed and approved, first-party apps are exempt, and the ban on training competitors widens to rubrics, labels, reinforcement-learning environments and data filtering. Separately, OpenAI's pricing page now shows GPT-6 Rosalind at $10 per million input and $50 output, a promotional rate through at least December 31, down from the $15 / $75 we tracked at launch; it also confirms cached input at $0.40 for GPT-6.2 Astra and $0.10 for GPT-6.2 Sol.",
    "why": {
@@ -161,6 +166,7 @@
   },
   {
    "title": "OpenAI's MedChemBench scores GPT-6.2 Astra at 84.5% on 99 medicinal-chemistry problems, 95% on rebuilding structures but about half credit on picking compounds; Novartis CEO Vas Narasimhan says AI will not cure cancer in five to ten years",
+   "hed": "GPT-6.2 Astra scores 84.5% on OpenAI's MedChemBench",
    "stat": "84.5%",
    "summary": "The benchmark, published Friday, draws 99 problems from 117 papers and patents covering 761 molecules and grades structure reconstruction, evidence-based reasoning, compound selection and numerical prediction in a single tool-free attempt; OpenAI says the scores do not show a model can find a drug. Narasimhan, who also sits on Anthropic's board, told an interviewer over the weekend that biology is understood far less well than code, and that the realistic prize is shortening a twelve-year development cycle toward eight. Ant Group's health unit released a 560-billion-parameter open-weight medical reasoning model on Sunday.",
    "why": {
@@ -193,6 +199,7 @@
   },
   {
    "title": "Tesla begins rolling out FSD v15 claiming '25x better handling of safety-critical cases' with no baseline or mileage published; Waymo pulls robotaxis off freeways in every market after a California order over construction-zone incidents",
+   "hed": "Tesla rolls out FSD v15; Waymo pulls robotaxis off freeways",
    "stat": "25x",
    "summary": "Tesla's Saturday release to early-access owners introduces a vision encoder shared with the Robotaxi fleet and the Optimus humanoid, a generative overhead view and learned trip start and end handling, with wide release promised for December; Musk confirmed on Sunday that 25x means twenty-five times, but neither he nor Tesla has said what it is being compared to. Waymo, meanwhile, suspended freeway driving nationwide after California regulators acted on incidents in closed lanes and construction zones, saying no collisions or injuries resulted and a recall remedy is pending. Tesla now has 1,507 robotaxis registered in Texas to Waymo's 1,345.",
    "why": {
@@ -220,6 +227,7 @@
   },
   {
    "title": "Dell, HPE, Lenovo and Supermicro reportedly seek 25–45% above signed contract prices on AI servers at delivery as memory passes half the bill of materials; XTX sues Dell over a $549 million order; HPE reports tonight, Dell tomorrow",
+   "hed": "Server makers reportedly seek 25–45% over signed AI prices",
    "stat": "25–45%",
    "summary": "The Financial Times reported over the weekend that the four largest server makers are asking customers to accept large increases on orders already signed, citing memory and circuit-board shortages. HPE chief executive Antonio Neri has said the company rewrote its quoting terms to allow repricing for component cost changes and expects memory prices to stay high well into 2027. Hedge fund XTX, which paid about $5 million for price certainty on a $549 million Dell order, is suing in Ireland after Dell reportedly sought a further $62–70 million. HPE reports after the close today and Dell, HP Inc, Workday and Autodesk on Tuesday.",
    "why": {
@@ -249,6 +257,7 @@
   },
   {
    "title": "Bessent says Trump and Xi agreed a human must be involved in any major military decision made by AI; the NYT reports the woman at the centre of the Nvidia scandal was in contact with China's spy agency; Jensen Huang faces three House committees on December 1",
+   "hed": "Trump and Xi agree humans stay in military AI decisions, Bessent says",
    "stat": "Dec 1",
    "summary": "Treasury Secretary Scott Bessent told CNBC after the Shenzhen summit that the two leaders agreed no major military operation should be launched by AI without a human, with further safeguards unspecified, and Trump said on Friday the US would work with China on joint guardrails. The New York Times reported on Sunday that US intelligence tracked Alice Huang, former head of Singapore-based Megaspeed, in contact with a Ministry of State Security officer from spring 2025 to autumn 2026, overlapping both her relationship with Nvidia's then chief executive and Megaspeed's purchases of advanced Nvidia chips; Megaspeed denies wrongdoing. Jensen Huang, who resigned this month, is due for a closed-door transcribed interview with three House committees on December 1 and general counsel Tim Teter on December 2.",
    "why": {
@@ -281,6 +290,7 @@
   },
   {
    "title": "Signal blocks AI assistants from reading chats via screenshots on iOS 27 and Android, names Meta's Muse as an agent abusing accessibility settings; the European Commission confirms an AI-generated cyber campaign disrupted HR, medical-claims and translation systems for over ten days",
+   "hed": "Signal blocks AI assistants from reading chats via screenshots",
    "stat": "10+ days",
    "summary": "Signal president Meredith Whittaker said on Thursday the app now blocks in-app screenshots on iOS 27 to defeat Siri's on-screen awareness and automatically enables screen security on Android when it detects an assistant reading the display; there is no equivalent for macOS, where users must exclude Signal manually, and the protections can be turned off. The post follows Reuters reporting that Meta's Muse agent surfaced staff members' private Signal messages in internal tests. Separately, a Commission spokesperson confirmed an AI-generated attack detected October 22 disrupted the Sysper HR system, MyPMO medical reimbursements and translation services, with no evidence of a staff data breach; Politico's sources attribute it to the ARTEX framework, which the Commission has not confirmed.",
    "why": {

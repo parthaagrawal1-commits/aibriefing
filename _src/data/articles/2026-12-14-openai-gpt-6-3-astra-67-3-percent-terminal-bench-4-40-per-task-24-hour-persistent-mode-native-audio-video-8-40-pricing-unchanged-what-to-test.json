@@ -2,6 +2,7 @@
  "slug": "openai-gpt-6-3-astra-67-3-percent-terminal-bench-4-40-per-task-24-hour-persistent-mode-native-audio-video-8-40-pricing-unchanged-what-to-test",
  "section": "models",
  "title": "OpenAI's GPT-6.3 Astra: 67.3% on Terminal-Bench 4.1 at $4.40 a task, a 24-hour persistent mode, native audio and video, and the same $8 / $40 price; what to test before you switch",
+ "hed": "OpenAI's GPT-6.3 Astra adds a 24-hour persistent mode",
  "dek": "The headline is not the score but the column next to it: OpenAI now publishes cost per task on every benchmark and claims a tenfold advantage over Claude Fable 5.2 on agentic coding, while adding a mode in which the model decides to keep working for a day.",
  "stat": "$4.40/task",
  "tags": [

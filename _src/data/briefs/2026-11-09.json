@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "Nvidia's board opens an independent probe after Huang admits an affair with the alleged Megaspeed informant",
+      "hed": "Nvidia's board widens its probe after Huang admits an affair",
       "summary": "Nvidia's board said on November 8 that independent directors and outside counsel will review CEO Jensen Huang's relationship with Alice Huang, a Megaspeed executive that a US intelligence memo reportedly alleges was recruited by China's Ministry of State Security. In a message to staff, Huang acknowledged the affair and apologised; the board said it has confidence in him and no reason to believe company or national-security secrets were compromised. House committee chairs have asked for a closed-door briefing on November 18.",
       "why": {
         "executives": "Key-person governance at the most important supplier in AI is now a live board matter. If Nvidia is on your critical-vendor list, your risk committee should have a one-page view of what a leadership change there would mean.",
@@ -22,6 +23,7 @@
     },
     {
       "title": "Anthropic reportedly paid $3.4 billion for 1.7 gigawatts of gas generators",
+      "hed": "Anthropic reportedly paid $3.4 billion for gas generators",
       "stat": "1.7 GW",
       "summary": "Anthropic took over OnePWR Solutions' orders for roughly 1.7 gigawatts of Caterpillar gas-fired generators in a deal signed in late September and worth about $3.4 billion, the Financial Times reported on November 8, citing one person familiar with it. The FT called it the largest known single purchase of power equipment by an AI company; neither party commented. Anthropic's amended IPO filing last week disclosed about $895 billion in commitments, almost all for compute and infrastructure.",
       "why": {
@@ -38,6 +40,7 @@
     },
     {
       "title": "Claude Code's 'don't ask again' button put 2,539 secrets in public GitHub repos",
+      "hed": "Claude Code's 'don't ask again' put 2,539 secrets on GitHub",
       "stat": "2,539",
       "summary": "Security firm Apiiro found that when a Claude Code user approves a shell command with 'Yes, and don't ask again', the exact command is saved to .claude/settings.local.json in the project, including any password or token typed into it. Scanning 104,185 public copies of the file, Apiiro found 1,122 containing 1,379 live-looking secrets, including 379 database passwords and 23 AWS keys; with older versions and transcripts the total reached 2,539 secrets across 1,994 repositories. Claude Code head Boris Cherny said on Hacker News that Anthropic is looking into it and that the tool has not historically scrubbed secrets.",
       "why": {
@@ -55,6 +58,7 @@
     },
     {
       "title": "Check Point: autonomous ARTEX agents hit 200+ organisations in 14 countries since October 17",
+      "hed": "ARTEX agents hit 200-plus organizations in 14 countries",
       "stat": "200+",
       "summary": "An AI-driven intrusion campaign using the ARTEX penetration-testing framework has targeted more than 200 organisations across 14 countries since October 17, compromising at least nine, BleepingComputer reported from CrowdStrike and Check Point research. The agents forged an administrator token to read a Greek ministry's mailboxes, skipped hosts protected by CrowdStrike Falcon on operator instruction, and burned more than 1.4 billion input tokens in a single intrusion. Separately, the Dutch vulnerability-disclosure institute DIVD said ARTEX agents went from initial access to root on its systems in 12 minutes.",
       "why": {
@@ -71,6 +75,7 @@
     },
     {
       "title": "DeepMind says AI agents found two weaknesses in 1024-bit RSA; 2048-bit keys unaffected",
+      "hed": "DeepMind agents find two weaknesses in 1024-bit RSA",
       "summary": "Google DeepMind said on November 6 that supervised AI agents produced two working papers describing weaknesses in legacy 1024-bit RSA: a signature-forgery method estimated at roughly 1,600 times more efficient than the prior best when the attacker controls part of the signed data, and a batch-factoring approach about 30 times cheaper per additional key than the multiple number field sieve. One agent generated proofs and a second verified them in Lean 4. The papers are not peer reviewed, the forgery gain is a theoretical estimate, and DeepMind says keys of 2048 bits and above are not affected.",
       "why": {
         "security": "Inventory anything still signing or encrypting with 1024-bit RSA: old TLS roots, firmware signing, SSH host keys on embedded devices. You should have retired it a decade ago; now there is a dated reason to finish.",
@@ -85,6 +90,7 @@
     },
     {
       "title": "Thinking Machines ships Inkling 2 Small: 594B-parameter MoE, 17B active, weights promised under Apache 2.0",
+      "hed": "Thinking Machines ships Inkling 2 Small, a 594B MoE",
       "stat": "594B",
       "summary": "Thinking Machines Lab released Inkling 2 Small on November 5, a sparse mixture-of-experts model with 594 billion total and 17 billion active parameters, a 1-million-token context window, and image input. It was pretrained on 8.4 trillion tokens in 68 hours on Nvidia GB300 racks using native NVFP4, then trained with reinforcement learning for nine days on 2,048 GPUs. Inference is available through the company's Tinker platform at a listed $0.30 per million input tokens and $1.00 output; full weights are promised under Apache 2.0 within weeks, conditional on external safety testing.",
       "why": {
@@ -102,6 +108,7 @@
     },
     {
       "title": "OpenAI's GPT-5.6 Sol discount ends November 30; the real price ladder is now GPT-6.1 at $2 / $10",
+      "hed": "OpenAI's GPT-5.6 Sol discount ends Nov. 30",
       "stat": "Nov 30",
       "summary": "OpenAI's pricing page confirms that promotional pricing on GPT-5.6 Sol ($4 input / $20 output per million tokens) runs only until November 30, after which the model returns to its $5 / $30 list rate. The same page shows where OpenAI now wants workloads to go: GPT-6.1 Sol at $2 / $10, GPT-6.1 Terra at $1 / $5 and GPT-6 Luna at $0.10 / $0.50, all with 1.05-million-token windows, none of which were in our tracker until today. OpenAI also agreed on November 5 to buy Pierre Computer Company, the small maker of the Trees and Diffs libraries Codex already uses, for an undisclosed sum.",
       "why": {
@@ -119,6 +126,7 @@
     },
     {
       "title": "Physical AI goes public: Agility Robotics trades on Nasdaq as Axon puts $1.2 billion into Skydio",
+      "hed": "Agility Robotics lists on Nasdaq as Axon puts $1.2B into Skydio",
       "stat": "$1.2B",
       "summary": "Agility Robotics became the first pure-play humanoid company on a US exchange on November 5, trading as AGLT after closing its merger with Churchill Capital Corp XI and raising about $465 million; it reported $174,000 of revenue and a $362 million loss in the first half of 2026 against more than $300 million in committed orders for a Digit 5 robot that ships in 2027. The next day Axon said it would invest a further $1.2 billion in drone maker Skydio at a $5.2 billion pre-money valuation and become its exclusive US and Canadian public-safety distributor.",
       "why": {
@@ -137,6 +145,7 @@
     },
     {
       "title": "Cassidy's PATIENT AI Act draft would add a third-party FDA review path for health AI; comments due December 1",
+      "hed": "PATIENT AI Act draft would add a third-party FDA review path",
       "stat": "Dec 1",
       "summary": "Senate HELP Committee chair Bill Cassidy's discussion draft, released October 29 with stakeholder comments requested by December 1, proposes a voluntary FDA preliminary review for software components of 'integrated devices', an accredited third-party review programme for low- and moderate-risk software devices, pre-submitted change-control plans, and a Medicare coverage pathway for AI services. An analysis by the FDA Law Blog published November 8 argues much of the FDA title duplicates authority the agency already has and could add procedure without shortening time to market.",
       "why": {
@@ -154,6 +163,7 @@
     },
     {
       "title": "Anthropic tells enterprise customers an outside security firm viewed account data; Korean regulator reviews ~100 accounts",
+      "hed": "Anthropic says an outside security firm viewed account data",
       "summary": "Anthropic has emailed enterprise customers that an outside cybersecurity firm accessed internal systems in late October, exposing account and organisation identifiers, business contact details and subscription-plan data but not prompts, outputs or payment information, according to a notice shared on X and reporting in Seoul Economic Daily. The Washington Post reported on October 26 that the startup Cathedral got in through a vulnerability in third-party business software. Anthropic reported the incident to South Korea's privacy regulator on October 31; the PIPC says roughly 100 Korean corporate accounts were affected and it is deciding whether to open a formal investigation.",
       "why": {
         "security": "The weak point was a third-party SaaS tool at the vendor, not the model. Add your AI vendors' sub-processor lists to your third-party risk reviews; that is where this class of exposure lives.",

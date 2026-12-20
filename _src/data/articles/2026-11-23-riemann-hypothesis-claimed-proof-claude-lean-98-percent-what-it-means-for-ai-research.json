@@ -4,6 +4,7 @@
  "published": "2026-11-23",
  "updated": "2026-11-23",
  "title": "An Anthropic mathematician says he and Claude proved the Riemann hypothesis, released only as Lean code; James Maynard puts it at '98 or 99 percent'. What has been checked, what has not, and why labs are now talking about limits",
+ "hed": "An Anthropic mathematician says he and Claude proved Riemann",
  "dek": "A four-page note, a machine-checked proof nobody has yet read as prose, and a Navier–Stokes claim on the same day have pushed 'superintelligence' from marketing into the mouths of chief scientists.",
  "stat": "98–99%",
  "tags": ["models", "research", "Anthropic", "OpenAI", "Meta"],

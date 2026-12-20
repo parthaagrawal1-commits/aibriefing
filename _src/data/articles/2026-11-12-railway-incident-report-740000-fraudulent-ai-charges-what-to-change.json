@@ -4,6 +4,7 @@
   "published": "2026-11-12",
   "updated": "2026-11-12",
   "title": "Railway's post-mortem: a build-sandbox escape, one over-trusted credential and $740,000 of fraudulent AI charges",
+  "hed": "Railway sandbox escape led to $740,000 in fraudulent AI charges",
   "dek": "The clearest public account yet of how a platform breach becomes LLMjacking, with the exact controls that limited the damage and the ones that did not exist.",
   "stat": "$740K",
   "tags": ["security", "infrastructure", "data", "agents"],

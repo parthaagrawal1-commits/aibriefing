@@ -2,6 +2,7 @@
  "slug": "physical-intelligence-pi1-seven-minute-task-horizon-8b-backbone-zero-shot-fanuc-arm-anthropic-model-hardware-standard-device-connect-what-the-robot-stack-looks-like",
  "section": "robotics",
  "title": "Physical Intelligence's π1 reaches a seven-minute task horizon, ten times its last model, and transfers zero-shot to FANUC and Dexmate arms; the same day Arm joins Anthropic's Model Hardware Standard with AWS, Oracle, Infineon and Universal Robots. What the robot stack looks like",
+ "hed": "Physical Intelligence's π1 reaches a seven-minute task horizon",
  "dek": "A robot model that works for minutes rather than seconds, and a standard for what it is allowed to ask a machine to do: the two layers of a general-purpose robot stack appeared on the same morning.",
  "stat": "7 min",
  "tags": [

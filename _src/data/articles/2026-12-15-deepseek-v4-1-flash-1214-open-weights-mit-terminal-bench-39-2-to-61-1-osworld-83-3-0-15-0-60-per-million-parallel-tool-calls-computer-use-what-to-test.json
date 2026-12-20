@@ -4,6 +4,7 @@
  "published": "2026-12-15",
  "updated": "2026-12-15",
  "title": "DeepSeek V4.1-Flash-1214 ships as open weights under MIT: Terminal-Bench 4.1 jumps from 39.2% to 61.1%, OSWorld 2.1 to 83.3%, with parallel tool calls and computer use at $0.15 / $0.60 per million tokens; what to test and where it still trails",
+ "hed": "DeepSeek V4.1-Flash ships as open weights at $0.15 / $0.60",
  "dek": "The cheapest capable agent model just got a lot more capable at the same price, and it was trained partly on Huawei chips using Claude Code as the harness; the gap to the frontier remains, but the gap to last month's open models closed in one release.",
  "tags": [
   "models",

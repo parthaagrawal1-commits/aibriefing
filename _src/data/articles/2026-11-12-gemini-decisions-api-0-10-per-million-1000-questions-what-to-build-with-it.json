@@ -4,6 +4,7 @@
   "published": "2026-11-12",
   "updated": "2026-11-12",
   "title": "Gemini Decision 1: 1,000 questions per call, 150 ms, $0.10 per million input tokens and no output bill",
+  "hed": "Gemini Decision 1: 1,000 questions per call at $0.10 per million",
   "dek": "Google and OpenAI now both sell decisions as a product separate from text; here is what the new API does, where it beats a Flash model, and the three places in an agent loop to try it first.",
   "stat": "$0.10",
   "tags": ["pricing", "models", "agents", "Google", "OpenAI"],

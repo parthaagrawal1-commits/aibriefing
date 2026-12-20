@@ -4,6 +4,7 @@
   "published": "2026-11-13",
   "updated": "2026-11-13",
   "title": "Inkling 2 Small's weights are out: 394 GB, Apache 2.0, 500 GB of VRAM to run, and no released serving stack supports it yet",
+  "hed": "Inkling 2 Small's weights are out: 394 GB, Apache 2.0",
   "dek": "Thinking Machines kept its promise three days after the hosted launch, and the gap between 'open' and 'runnable' is where the next week goes.",
   "stat": "394 GB",
   "tags": [

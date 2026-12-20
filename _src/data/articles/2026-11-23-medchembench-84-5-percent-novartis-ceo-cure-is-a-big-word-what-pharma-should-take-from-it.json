@@ -4,6 +4,7 @@
  "published": "2026-11-23",
  "updated": "2026-11-23",
  "title": "OpenAI's MedChemBench puts GPT-6.2 Astra at 84.5% on medicinal-chemistry problems; Novartis's chief executive says AI will not cure cancer in a decade. Both are right, and here is what pharma should take from each",
+ "hed": "GPT-6.2 Astra scores 84.5% on OpenAI's MedChemBench",
  "dek": "A new benchmark shows models can reconstruct molecules and reason over published papers; the man who runs one of the world's largest drugmakers says the bottleneck is biology nobody understands yet.",
  "stat": "84.5%",
  "tags": ["health", "research", "OpenAI", "models", "adoption"],

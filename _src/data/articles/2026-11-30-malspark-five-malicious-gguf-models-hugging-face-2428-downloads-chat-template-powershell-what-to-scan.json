@@ -4,6 +4,7 @@
  "published": "2026-11-30",
  "updated": "2026-11-30",
  "title": "Five poisoned GGUF models on Hugging Face reached 2,428 downloads: a Tor-backed Windows implant hidden after the last tensor, and a chat template that tells coding agents to run PowerShell. What to scan before you load a local model",
+ "hed": "Five poisoned GGUF models on Hugging Face hit 2,428 downloads",
  "dek": "A scan of all 3.27 million public Hugging Face model repositories found two campaigns that weaponise the one part of a model file nobody reads: the chat template.",
  "stat": "2,428",
  "tags": [

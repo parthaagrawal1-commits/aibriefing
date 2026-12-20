@@ -4,6 +4,7 @@
   "published": "2026-11-14",
   "updated": "2026-11-14",
   "title": "OpenAI disbands its standalone robotics team for the second time, betting GPT-6 Astra's 74.8% simulation score makes a separate robot brain unnecessary",
+  "hed": "OpenAI disbands its robotics team for the second time",
   "dek": "The researchers move under Mark Chen, the hardware staff under Greg Brockman, and the empty booth at CoRL tells robot makers what OpenAI thinks the moat is: the general model, not the robot.",
   "stat": "74.8%",
   "tags": ["robotics", "models", "agents", "OpenAI"],

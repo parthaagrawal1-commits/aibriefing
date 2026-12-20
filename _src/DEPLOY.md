@@ -25,7 +25,7 @@
 - Never invent prices, dates or figures. Trackers cite the page the number came from.
 
 ## v2 (visual edition) notes
-- Graphics are generated automatically by `art.py` at build time: one 16:9 WebP per story (`/img/stories/<id>.webp`), one OG PNG per brief, covers for explainers and hubs. Never add photos. Existing images are kept; delete a file to regenerate it.
+- Graphics are generated automatically by `art.py` at build time (see v4 below). Never add photos. Existing images are kept; delete a file to regenerate it.
 - Each item may set `"stat": "$11B"` to control the big figure on its graphic; otherwise it is extracted from the title/summary.
 - Tags drive /topics/ threads, so use the canonical vocabulary: funding, IPO, M&A, models, pricing, security, policy, regulation, infrastructure, adoption, data, agents, consumer, geopolitics, research, plus vendor names exactly as: OpenAI, Anthropic, Google, Nvidia, Meta, Microsoft, Amazon, Apple, xAI, Mistral, DeepSeek. First non-vendor tag sets the graphic's colour.
 - Client features live in build.py (CSS/JS strings): lens selector, Listen (speech synthesis), reading progress, share, theme toggle, search (/search.json), sticky subscribe, PWA (sw.js, manifest).
@@ -37,5 +37,12 @@
      "sources": [{"name","url"}], "why": {audience: line} (optional), "body": markdown }`
   Body 300–700 words, own words, with ## sections; always cite 1–3 sources. URL becomes `/<section>/<slug>/`. Cover graphic is generated.
 - A brief item may carry `"article": "<slug>"` to link "Full story →" to a dedicated article. Do this whenever an article exists for the item.
-- Graphic variants are chosen automatically: M&A → split panel; pricing/funding/adoption/data/markets with a stat → chart; stat → big number; otherwise headline-led.
-- Lens: first-visit prompt; stored in localStorage; `[data-forlens]` blocks on the home page show for the chosen lens.
+- Lens: chosen inline (home "Read as" buttons, or the "Read as" menu on briefs and articles); stored in localStorage; `[data-forlens]` blocks on the home page show for the chosen lens.
+
+## v4: redesign (December 2026)
+- **Every brief item and every article must have a `hed`.** It is the display headline used everywhere (cards, lists, `<title>`, feeds, JSON-LD `headline`): at most 70 characters, sentence case, AP style, one key fact (a name or a number), no chains of clauses. Example: `"hed": "Databricks raises $4 billion at $236 billion"`. Put it on the line after `title`.
+- `title` stays the full one-sentence summary. On brief pages it is shown under the headline as the standfirst, and it is the JSON-LD `alternativeHeadline`. If `hed` is missing the build cuts the title automatically, which reads worse: always write one.
+- Graphics (`art.py`): section-coded abstract covers in the site's own fonts (`_src/fonts`), with the section label and the item's `stat` only; no headline text on covers. Social cards with the headline: `/img/og/<article-slug>.jpg` per article and `/img/briefs/<date>.jpg` per brief. The section of a brief item's cover comes from its first section tag.
+- No pop-ups or interstitials. Newsletter prompts appear only when `newsletter_form_html` is set in config; until then pages show a follow box (RSS and feeds).
+- Analytics: the Cloudflare Web Analytics beacon lives in `config.json` `analytics_html`; keep it.
+- Design system: colours, type and components are the CSS custom properties at the top of the `CSS` string in build.py. Keep one `<h1>` per page and keep page titles short (the headline plus " | AI Briefing").

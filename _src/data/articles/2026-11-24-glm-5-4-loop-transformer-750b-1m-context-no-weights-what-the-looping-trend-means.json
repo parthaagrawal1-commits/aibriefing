@@ -2,6 +2,7 @@
  "slug": "glm-5-4-loop-transformer-750b-1m-context-no-weights-what-the-looping-trend-means",
  "section": "models",
  "title": "Z.ai's GLM-5.4 runs a 28-layer block twice per token: a 750B 'Loop Transformer' with a 1M context, no benchmarks, no API and no weights yet. What the looping trend means",
+ "hed": "Z.ai's GLM-5.4 is a 750B 'Loop Transformer' with a 1M context",
  "dek": "Three days after Thinking Machines looped Inkling 2 Mini's middle layers three times, Zhipu did the same to a 750-billion-parameter model, and the pattern says the next capability gains may come from reusing weights rather than adding them.",
  "stat": "2x",
  "tags": [

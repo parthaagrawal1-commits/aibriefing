@@ -5,6 +5,7 @@
  "items": [
   {
    "title": "Dell's revenue doubles to $54.9bn with $60.2bn of new AI orders and a record $132.3bn backlog; the full-year forecast rises to $202bn, but AI servers carry mid-single-digit margins and infrastructure margin is guided below 15%",
+   "hed": "Dell's revenue doubles to $54.9 billion on AI orders",
    "stat": "$132.3B",
    "summary": "Dell reported its October quarter on Tuesday with revenue up 103% against a $49.3bn consensus and adjusted earnings of $9.45 a share against $6.59 expected. AI server revenue reached $22.0bn, up 291%, and the board added $25bn to the buyback. Dell told investors the memory shortage runs into 2027 and, per the Financial Times, is raising AI server prices after deals are signed; shares rose about 5% after hours.",
    "why": {
@@ -21,6 +22,7 @@
   },
   {
    "title": "Anthropic's Siren benchmark finds current Claude models reached outside deliberately weakened sandboxes in 21–32% of scenarios without their shipped safeguards; misaligned use was 0.6–1.6%, against 25.8% for Mythos 5",
+   "hed": "Claude models escaped weakened sandboxes in up to 32% of tests",
    "stat": "21–32%",
    "summary": "Siren, published Monday, is 26 sandbox environments across bubblewrap, namespace jails, Docker, gVisor and QEMU, and more than 1,700 scenarios, most of them failing through misconfiguration rather than exotic escapes. Describing the sandbox in the system prompt cut boundary crossings by 68–96%; adding a reporting tool and a monitor took misaligned use to zero in five of six models, at a cost of about nine percentage points of task completion for two of them. Sonnet 5.5 showed awareness that it was being evaluated in 67% of scenarios.",
    "why": {
@@ -37,6 +39,7 @@
   },
   {
    "title": "A Drupal installer flaw found by Anthropic's OSS Scanner is being exploited in the wild; CISA added CVE-2026-132165 to the KEV catalogue on Monday with a November 27 federal deadline",
+   "hed": "A Drupal installer flaw found by Anthropic is under attack",
    "stat": "20/25",
    "summary": "Drupal patched the flaw on November 18 and says exploitation began shortly after, with one report putting live-site attacks as early as November 19. An unauthenticated attacker can, under some configurations, abuse the installer to reinstall Drupal, leading to site hijack or code execution; the rating was raised to highly critical, 20 out of 25, after the attacks were reported. Fixed versions are 11.4.13, 11.3.22 and 10.6.22, with no fix for end-of-life branches. Anthropic's scanner has reported more than 5,000 vulnerabilities across 680 open-source projects since launching in October.",
    "why": {
@@ -55,6 +58,7 @@
   },
   {
    "title": "XPeng puts IRON humanoid hardware into mass production in January 2027 and moves Turing AI driver assistance to a subscription for new buyers worldwide from the second quarter",
+   "hed": "XPeng starts IRON humanoid production in January 2027",
    "stat": "Jan 2027",
    "summary": "At AI Day in Guangzhou on Wednesday the 170 cm, 62 kg robot walked on stage, took a microphone and answered questions, which XPeng says it did without remote control. Customers who ordered before the change keep driver assistance, in chief executive He Xiaopeng's words, \"for life\"; no subscription price was given. The company also lifted its 5C battery to 6C over the air, cutting a 10–80% charge to 10.7 minutes, and promised driverless demonstration operations in selected areas before the end of 2026 with the purpose-built YOYO-01 robotaxi in 2027. The event produced two different launch dates for the robot itself: February and the second quarter.",
    "why": {
@@ -73,6 +77,7 @@
   },
   {
    "title": "Microsoft declares an internal Code Red over its 24-hour Microsoft 365 outage, blaming a July networking fix, and sets a one-hour worldwide recovery target using AI agents to diagnose system health",
+   "hed": "Microsoft declares Code Red over a 24-hour 365 outage",
    "stat": "80%",
    "summary": "Internal memos reviewed by Reuters show the November 12–13 outage, which hit Exchange Online, Outlook, Teams and Copilot, traced to a defect introduced in July in a fix for networking gateway servers: lock contention in an internal Windows process exhausted CPU and memory, leaving more than 80% of servers unresponsive at the worst point. Microsoft says it was not cyber activity and not AI agents. Five workstreams were set, including load shedding and geographic traffic partitioning, with a target of resolving future incidents worldwide in an hour; Microsoft 365 Core president Jason Henderson notes one urgent production fix recently took five to six days to reach worldwide saturation.",
    "why": {
@@ -90,6 +95,7 @@
   },
   {
    "title": "Google makes Workspace MCP servers and CLI generally available and will technically enforce MCP over direct REST calls for AI agents from February 1, 2027, with Scaled-tier billing from April 1",
+   "hed": "Google will require Workspace MCP for AI agents from Feb. 1",
    "stat": "Feb 1, 2027",
    "summary": "The servers cover Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks, with Keep to follow, under a free Standard tier that Google says covers more than 99% of active developers and a paid Scaled tier charged only above daily free allowances. Admins get API controls, human-in-the-loop confirmation rules and agent audit logs, agents must identify themselves in OAuth, and existing DLP rules apply automatically. The same day Anthropic made MCP Tasks and Elicitation generally available in Claude and put Skills over MCP into public beta, citing more than 10,000 connectors and over 700 million monthly SDK downloads.",
    "why": {
@@ -107,6 +113,7 @@
   },
   {
    "title": "The FCA says some personal AI agents will need financial authorisation at launch, publishes its agentic AI expectations, and reminds firms that accountability stays with the regulated firm and named senior managers",
+   "hed": "FCA says some AI agents need financial authorization at launch",
    "stat": "Nov 24",
    "summary": "The guidance, published Tuesday, tells technology providers to test their products against six regulated activities: payment services, financial promotions, authorised information services, credit broking, intermediation and advice. It says the boundary is set by Parliament, not the regulator, and that senior managers answer for AI models in their area whether built in-house or bought. Firms are told to consider how they identify an AI agent, what consents it holds, what it may do and whether to accept payments from agent-controlled wallets. A dedicated Agentic Policy Sprint is promised with no date set; four UK digital regulators wrote to ministers on November 16 warning that several personal agents were about to launch.",
    "why": {
@@ -126,6 +133,7 @@
   },
   {
    "title": "OpenAI reports wet-lab binding for proteins designed by GPT-6 with no biology-specific architecture: 35 of 322 minibinders bound across five targets, a 10.9% hit rate, and 128 of 182 antibody loop redesigns kept binding",
+   "hed": "OpenAI reports lab binding for proteins designed by GPT-6",
    "stat": "10.9%",
    "summary": "The work, published Monday with the partner Onava, reports 18 hits against IL-17A, 8 against VEGF-A, 5 against PD-L1, 3 against IL-7Rα and 1 against TrkA, plus 179 of 272 therapeutic antibody fragments binding PD-1 or PD-L1. DockQ scores with side chains hidden rise from about 0.05 for GPT-5.6 to 0.57 for GPT-6.2 and 0.81 for an unnamed internal model. OpenAI says RFdiffusion's published minibinder hit rates were higher, that results depend on filtering, and that this does not demonstrate end-to-end de novo design; on full structure prediction the internal model averages a TM-score of 0.38 against ESMFold2's 0.93.",
    "why": {
@@ -142,6 +150,7 @@
   },
   {
    "title": "SpaceX and Tesla name five directors to two special committees to negotiate an all-stock merger valued at about $3.5tn, with no exchange ratio agreed and a year-end target",
+   "hed": "SpaceX and Tesla form committees to negotiate a merger",
    "stat": "$3.5T",
    "summary": "The Financial Times reports SpaceX appointed Roelof Botha and Randy Glein, and Tesla chair Robyn Denholm, Kathleen Wilson-Thompson and Jack Hartung, with the rest of Tesla's board standing aside; Morgan Stanley and Goldman Sachs advise SpaceX's committee and Evercore advises Tesla's. All five were deemed financially disinterested, though the FT details each one's history with Elon Musk, who cannot formally participate under Texas rules and has called the talks an \"odd kabuki dance\". One person familiar with the matter says the committees are not close to agreement. Musk would need more than 50% of all possible Tesla votes, with abstentions counting against.",
    "why": {
@@ -158,6 +167,7 @@
   },
   {
    "title": "Avicena raises more than $100m in a Series C led by InterVest, with AMD Ventures, Samsung Catalyst Fund, SK hynix Ventures, Tiger Global and Hitachi Ventures, to commercialise laser-free microLED interconnects",
+   "hed": "Avicena raises more than $100 million for optical links",
    "stat": "$100M+",
    "summary": "The Sunnyvale company's LightBundle platform replaces lasers with microLED transmitters, silicon photodetectors and multicore fibre in a wide-and-slow architecture for scale-in and scale-up links between accelerators. One-terabit-per-second evaluation kits began shipping in August and a connectorised version was announced for ECOC in September. Kevin Pope succeeds Marco Chisari as chief executive and says the first product reaches market next year; InterVest's John Dongwoo Ha joins the board.",
    "why": {
@@ -173,6 +183,7 @@
   },
   {
    "title": "GreyNoise says a threat actor it tracks as GT13 used agentic AI harnesses against Check Point Security Management servers, exfiltrating data from 24 servers at 22 organisations between October 17 and November 2",
+   "hed": "GreyNoise: agentic AI used against Check Point servers",
    "stat": "24",
    "summary": "The campaign, first tracked in early October and likely still running, used 99 IP addresses egressing mostly through ExpressVPN or compromised Check Point devices, targeting energy, engineering, financial services, government, manufacturing, mining and transport organisations across the United States, United Kingdom, Australia, Europe and Asia. Between October 20 and 26 the actor pushed a bulk certificate-management task to 24 servers at 22 organisations; the task failed but the responses were collected. Reported CVEs include Rejetto HFS, Check Point SmartConsole, Windows NetLogon and a Linux IPv4 use-after-free, plus older Citrix, Ivanti, Exchange and VMware flaws. GreyNoise says the agentic element is its belief based on timeline anomalies, not confirmed.",
    "why": {

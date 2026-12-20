@@ -4,6 +4,7 @@
   "published": "2026-11-28",
   "updated": "2026-11-28",
   "title": "SAP's GitHub breach: stolen employee tokens, altered source code, replaced signing keys, and the five checks every SAP customer should run this week",
+  "hed": "SAP's GitHub breach: five checks for every SAP customer",
   "dek": "SAP says no customer business data was accessed; the reported mechanism, authentication tokens replayed against GitHub, is the one most enterprises are least prepared to detect, and the possibility of AI-assisted tooling is unconfirmed but plausible.",
   "stat": "tokens",
   "tags": ["security", "business", "agents", "data"],

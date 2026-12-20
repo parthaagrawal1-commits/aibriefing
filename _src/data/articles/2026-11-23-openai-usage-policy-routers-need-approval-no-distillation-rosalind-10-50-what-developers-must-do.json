@@ -4,6 +4,7 @@
  "published": "2026-11-23",
  "updated": "2026-11-23",
  "title": "OpenAI's new usage policy took effect Friday: routers and gateways need approval, outputs cannot train substitute models, 'protected reasoning' is off limits. What it means for anyone reselling or wrapping OpenAI models",
+ "hed": "OpenAI's new usage policy: routers need approval, no distillation",
  "dek": "Written in October and live from November 20, the rules arrive in the same week that the router ecosystem it targets suffered its biggest data-exposure scandal.",
  "stat": "Nov 20",
  "tags": ["policy", "OpenAI", "tools", "pricing", "agents"],

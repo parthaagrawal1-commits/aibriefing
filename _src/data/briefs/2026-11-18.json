@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "Nvidia posts $115.8 billion and guides to $130 billion with no China compute revenue assumed; data centre up 110% to $107.6 billion, margins to fall to 71–72%, $390 billion of purchase commitments",
+      "hed": "Nvidia posts $115.8 billion and guides to $130 billion",
       "stat": "$130B",
       "summary": "Nvidia's third quarter, the first reported by interim chief executive Colette Kress, came in at $115.8 billion of revenue, up 103% on the year and about $7 billion above consensus, with non-GAAP earnings of $2.68 a share against $2.47 expected and a 74.9% gross margin. The fourth-quarter guide of $130 billion plus or minus 3% includes an extra week, carries a gross-margin outlook of 71% to 72% as memory costs rise, and explicitly assumes no data-centre compute revenue from China. Purchase commitments rose to $390 billion, neocloud commitments to $32 billion, and the company returned $28.1 billion to shareholders in the quarter with $227 billion of buyback authorisation left. Chair Harvey Jones said the board does not intend to bring Jensen Huang back and will not rush a permanent appointment; the shares rose about 4% after hours from their lowest close since June 2025.",
       "why": {
@@ -32,6 +33,7 @@
     },
     {
       "title": "Anthropic prices tonight: 825 million shares at $70 to $78, orders reportedly six times the book, $26 billion placement from chip suppliers; Salesforce falls 9% on the eve as investors sell software",
+      "hed": "Anthropic prices its IPO tonight",
       "stat": "$64B",
       "summary": "Anthropic is due to price its Nasdaq listing after the close today and begin trading as ANT on Thursday, offering 825 million Class A shares at $70 to $78 for up to $64.4 billion, with seven compute suppliers including Google and Nvidia buying another $26 billion of non-voting stock at the IPO price. CNBC and others have reported the book is covered six to seven times, and the Motley Fool wrote this morning that a price above the range is likely; the company's own filings show $33.2 billion of revenue in the first nine months of 2026 and roughly $900 billion of committed spending. Salesforce fell about 9% on Tuesday with no company news as investors sold enterprise software on the argument that Claude automates what the sector sells; Microsoft lost 2.3% and the S&P 500 fell for a fourth day. Pricing and the first-day open will be covered in Thursday's brief.",
       "why": {
@@ -63,6 +65,7 @@
     },
     {
       "title": "OpenAI releases GPT-6.2 Astra at $8 / $40 and GPT-6.2 Sol at $2 / $10: Astra is 20% cheaper than GPT-6 Astra and the first OpenAI model rated High for AI self-improvement",
+      "hed": "OpenAI releases GPT-6.2 Astra at $8 / $40",
       "stat": "$8 / $40",
       "summary": "OpenAI put GPT-6.2 Astra and GPT-6.2 Sol into the API, Codex and ChatGPT Work on Monday, with Astra priced at $8 per million input tokens and $40 output, down from $10 and $50 for GPT-6 Astra, and Sol unchanged at $2 and $10. Both carry a 1.05 million-token context window and 128,000-token output limit, and both are available in the Ultrafast tier. The system card classifies both models as Critical for cybersecurity and High for biology and chemistry, and makes Astra the first externally deployed OpenAI model rated High on the company's AI self-improvement threshold, which the preparedness framework ties to added safeguards rather than a block. OpenAI's launch page could not be reached; the price and context figures come from the developer model index.",
       "why": {
@@ -96,6 +99,7 @@
     },
     {
       "title": "Microsoft's agent-framework package on PyPI poisoned for 45 minutes: versions 1.26.1 and 1.26.2 ran a credential stealer at every Python start-up, harvesting Azure, AWS, GitHub and npm secrets",
+      "hed": "Microsoft's agent-framework package was poisoned on PyPI",
       "stat": "45 min",
       "summary": "Two malicious releases of Microsoft's agent-framework Python package, the entry point for the Microsoft Agent Framework with roughly 190,000 downloads a month, were uploaded to PyPI at 20:35 and 21:08 UTC on Monday and removed by about 21:30. The wheels kept the legitimate code and added a .pth file to site-packages so a stealer executed whenever any Python interpreter started, collecting environment variables matching TOKEN, SECRET, KEY, AZURE, AWS, GITHUB and NPM, dozens of credential files, Azure managed-identity and DevOps tokens, and in the second version GitHub Actions OIDC tokens, then posting one compressed blob to a webhook.site address. Wiz, which published the full analysis, says the free-tier webhook capped collection at 100 requests, so at most about 50 victims' data was captured. No malicious code appears in Microsoft's GitHub repository and no source distribution was published, which points to the packages being built outside the normal release process; Microsoft says it is investigating.",
       "why": {
@@ -127,6 +131,7 @@
     },
     {
       "title": "Isomorphic Labs raises $5 billion Series C, the largest private biotech round on record, six months after a $2.1 billion B; Greenoaks and Sequoia lead, a16z joins, no drug yet in a human",
+      "hed": "Isomorphic Labs raises a record $5 billion Series C",
       "stat": "$5B",
       "summary": "Alphabet's drug-discovery spinout, led by Demis Hassabis, announced an oversubscribed $5 billion Series C on Tuesday co-led by Greenoaks and Sequoia Capital, with Andreessen Horowitz new to the table, Alphabet continuing with a 'significant' cheque, and Thrive, MGX, GV, CapitalG, Temasek and the UK Sovereign AI Fund returning. External funding now totals about $7.7 billion after the $600 million first round in March 2025 and the $2.1 billion Series B in May. The company disclosed no valuation; Bloomberg had reported talks at around $50 billion earlier this month. Proceeds go to the IsoDDE design engine and to building clinical-development infrastructure for oncology and immunology candidates that the release says have positive preclinical results, with no trial, indication or date named.",
       "why": {
@@ -155,6 +160,7 @@
     },
     {
       "title": "Genesis AI raises $500 million Series A at $3.5 billion for a robot trained on glove data from 100 human workers; Boston Dynamics' Atlas gets its first non-automotive trial at GlobalFoundries",
+      "hed": "Genesis AI raises $500 million at $3.5 billion",
       "stat": "$3.5B",
       "summary": "Genesis AI, founded in 2024 by Carnegie Mellon alumni Zhou Xian and Théophile Gervet with offices in Paris and San Carlos, announced a $500 million Series A at a $3.5 billion post-money valuation co-led by Premji Invest, Khosla Ventures and Eclipse, with Nvidia, AMD Ventures, T. Rowe Price, Bpifrance and Samsung Next among the participants. The company trains its GENE manipulation model partly on data from a roughly $300 sensor glove worn by more than 100 workers, has built 30 to 40 units of its Eno robot, and has chosen a US contract manufacturer for 2027; TechCrunch's reporter watched a demo in which a robot dropped a box and was told that dexterous hands wear out in weeks. Separately, GlobalFoundries will become the first non-automotive customer in Boston Dynamics' Atlas early-adopter programme, with humanoid testing in its fabs from early 2027, extending a Spot relationship that has logged more than 90,000 sub-fab inspections in Singapore at a 99% mission success rate.",
       "why": {
@@ -187,6 +193,7 @@
     },
     {
       "title": "Microsoft launches MAI Code 2 inside GitHub Copilot at Ignite, claiming 98% of GPT-6.1 Sol at 40% of the cost and 96% of Claude Opus 5.5 at 5%; no per-token price published",
+      "hed": "Microsoft launches MAI Code 2 inside GitHub Copilot",
       "stat": "98%",
       "summary": "Microsoft AI released MAI Code 2 and MAI Code 2 Flash on Tuesday as the first day of Ignite opened in San Francisco, making both generally available in GitHub Copilot across VS Code, Visual Studio, JetBrains, Xcode, Eclipse, the CLI and the cloud agent, with Flash also on the Free and Student plans and in limited preview on Microsoft Foundry. Microsoft says Code 2 averages 98% of GPT-6.1 Sol's score at 40% of its cost and 96% of Claude Opus 5.5 at 5% of its cost across DeepSWE 1.1, Terminal Bench 2.1, SWE-Atlas and FrontierCode, but publishes no raw scores and bases the cost ratios on a 50% promotional price with no end date. The same keynote brought MAI Cyber 2 Flash for defenders, Decision 1.1 to general availability with a claimed 4,000 customers, a Copilot harness preview in Foundry Agent Service with runtime billing from December 1, and GPT-6.2 'coming to Foundry'. The GitHub changelog also retired Claude Opus 4.8, Opus 5 and GPT-5.6 Terra from the Copilot picker on Sunday.",
       "why": {
@@ -219,6 +226,7 @@
     },
     {
       "title": "Beijing vows 'countermeasures' to the BIS remote-access rule as Malaysia tells data centres to comply and Singapore seeks 'trusted access'; Trump and Xi meet Thursday in Shenzhen with AI safety talks on the agenda",
+      "hed": "Beijing vows 'countermeasures' to the remote-access rule",
       "stat": "Thu",
       "summary": "China's Commerce Ministry said on Tuesday it is 'strongly dissatisfied with and firmly opposes' Monday's US interim final rule on remote access to advanced chips, and that it will take countermeasures if Washington 'insists on going its own way'; the foreign ministry called the rule economic coercion. Neither specified measures. Malaysia's trade minister said data-centre operators must comply and that Kuala Lumpur has no plans to negotiate; Singapore said it is studying the rule and seeking trusted access; Thailand promised closer scrutiny of importers. Trump arrived in Shenzhen on Wednesday local time for a Thursday bilateral with Xi on the APEC sidelines, and Reuters reports that officials plan further talks on AI misuse safeguards, including the incident-notification channel agreed in September that is not yet operating. Separately, New York's attorney general created an AI enforcement unit ahead of the RAISE Act taking effect on January 1, and San Francisco and Oakland extended their data-centre moratoria by ten and a half months.",
       "why": {
@@ -252,6 +260,7 @@
     },
     {
       "title": "The FDA stops saying 'AI': from November 16 new agency documents use 'Super Intelligence' and 'SI' under Executive Order 14434, with no new obligations for sponsors",
+      "hed": "The FDA stops saying 'AI' and starts saying 'Super Intelligence'",
       "stat": "SI",
       "summary": "The Food and Drug Administration posted a notice that, from November 16, it will use 'Super Intelligence' and 'SI' in place of 'artificial intelligence' and 'AI' in newly issued public documents and communications to the extent the law allows, implementing the September 29 executive order 'Inaugurating the Era of Super Intelligence'. Existing guidances and regulations stay as written, statutory uses of 'AI' will be quoted unchanged, and forms, templates and databases will be conformed on normal maintenance cycles. The agency says the order creates no new requirement for sponsors, manufacturers or labelling, and defines SI by reference to the existing statutory AI definition. Duke-Margolis's Christina Silcox told RAPS the change is semantic but could encourage over-reliance on tool outputs by clinicians and patients.",
       "why": {
@@ -277,6 +286,7 @@
     },
     {
       "title": "Tencent's Hy4 flash lists at $0.07 input / $0.28 output per million tokens with a 1M context and 12 billion active parameters; half price on TokenHub until November 30",
+      "hed": "Tencent's Hy4 flash lists at $0.07 / $0.28 per million tokens",
       "stat": "$0.07",
       "summary": "Twelve days after Hy4, Tencent released Hy4 flash, a 224-billion-parameter mixture-of-experts model with 12 billion active parameters and 64 billion in its 'Engram' memory layer, a multimodal context window of up to one million tokens, and list prices of $0.070 per million input tokens, $0.281 output and $0.003 for cached input. Tencent says the model slightly beats the larger Hy4 Preview on its internal WorkIndex benchmark at a thirteenth of the cost per task, decodes at more than 150 tokens a second, and scored close to Claude Haiku 5.5 on satisfaction in a blind test of 85 internal users across 259 tasks. Every benchmark claim is Tencent's own; public scores appear only in a chart. Tencent Cloud TokenHub is charging half the list price through November 30 and an open-weights release is promised without a date.",
       "why": {

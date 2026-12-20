@@ -4,6 +4,7 @@
  "published": "2026-11-25",
  "updated": "2026-11-25",
  "title": "Google puts a date on it: AI agents must use Workspace MCP instead of REST from February 1, 2027",
+ "hed": "Google: AI agents must move to Workspace MCP by Feb. 1",
  "dek": "Workspace MCP servers and the CLI went generally available on November 24 with free and paid tiers, the same day Anthropic made MCP Tasks GA and put Skills over MCP into beta.",
  "stat": "Feb 1, 2027",
  "tags": ["tools", "Google", "Anthropic", "agents", "pricing", "adoption"],

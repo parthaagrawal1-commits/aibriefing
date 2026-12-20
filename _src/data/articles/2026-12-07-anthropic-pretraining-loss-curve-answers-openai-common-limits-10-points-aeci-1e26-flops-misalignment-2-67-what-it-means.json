@@ -4,6 +4,7 @@
   "published": "2026-12-07",
   "updated": "2026-12-07",
   "title": "Anthropic publishes its pretraining loss curve to answer OpenAI's 'common limits' proposal: both labs' best models within 10 points on its capability index, most 2026 Claude models under 1e26 FLOPs, and bigger models scoring lower on misalignment. What the pacing debate is really about",
+  "hed": "Anthropic publishes its pretraining loss curve",
   "dek": "Two labs are negotiating in public over which number should tell them when to stop; the disagreement is less about safety than about whose training recipe the number flatters.",
   "stat": "10 pts",
   "tags": ["models", "research", "policy", "Anthropic", "OpenAI"],

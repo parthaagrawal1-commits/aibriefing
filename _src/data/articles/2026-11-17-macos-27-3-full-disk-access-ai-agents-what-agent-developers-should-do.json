@@ -4,6 +4,7 @@
   "published": "2026-11-17",
   "updated": "2026-11-17",
   "title": "macOS 27.3 tightens Full Disk Access because of AI agents: silent denials, no one-click toggle, and a 'Private Folders' permission in the code. What agent developers should do before December",
+  "hed": "macOS 27.3 tightens Full Disk Access for AI agents",
   "dek": "Apple is removing the shortcut that let an assistant app earn blanket access to Mail, Messages and backups with a single switch, and the scoped alternative is not ready; onboarding flows that depend on the old path break next month.",
   "stat": "27.3",
   "tags": [

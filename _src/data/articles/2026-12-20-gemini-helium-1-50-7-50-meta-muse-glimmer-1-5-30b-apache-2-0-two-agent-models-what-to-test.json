@@ -4,6 +4,7 @@
  "published": "2026-12-20",
  "updated": "2026-12-20",
  "title": "Gemini Helium keeps Hydrogen's $1.50 / $7.50 price while Meta's 30B Muse Glimmer 1.5 ships as open weights at $0.30 / $1.20: two agent models to test before January",
+ "hed": "Gemini Helium and Muse Glimmer 1.5: two agent models to test",
  "dek": "Google and Meta both released agent-oriented models on December 18, one by holding price and claiming fewer tokens per task, the other by shrinking a capable model onto a single consumer GPU.",
  "tags": [
   "models",

@@ -4,6 +4,7 @@
  "published": "2026-12-16",
  "updated": "2026-12-16",
  "title": "Anthropic runs 43,000 agents at once for 5,300 employees, with 72% of them in teams of ten or more and a published team-scaling factor of 0.38–0.91; OpenAI says agentic products are 76% of enterprise output tokens. What the two reports mean for your organisation",
+ "hed": "Anthropic runs 43,000 agents for 5,300 employees",
  "dek": "The most-automated company on record has published how its agent teams scale and what they cost in checking; OpenAI's enterprise data says the gap between the top 10% of firms and the middle widened to 8.1x. Both are self-reported, and both are the best numbers available.",
  "stat": "43,000",
  "tags": [

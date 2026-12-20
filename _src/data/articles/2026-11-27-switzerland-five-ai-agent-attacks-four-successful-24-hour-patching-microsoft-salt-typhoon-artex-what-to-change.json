@@ -4,6 +4,7 @@
  "published": "2026-11-27",
  "updated": "2026-11-27",
  "title": "Switzerland says AI agents breached four of five targets, and Microsoft says Salt Typhoon now runs ARTEX: the two reports read as one",
+ "hed": "AI agents breached four of five Swiss targets",
  "dek": "A national cyber office has told operators to patch internet-facing systems within 24 hours because agent attacks succeed against weak passwords and known flaws by default; Microsoft's list of ARTEX users explains why.",
  "stat": "4 of 5",
  "tags": ["security", "agents", "policy", "Microsoft", "geopolitics"],

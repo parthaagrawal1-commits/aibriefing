@@ -4,6 +4,7 @@
  "published": "2026-12-11",
  "updated": "2026-12-11",
  "title": "OpenAI's inference study: a median query uses 0.33 Wh and 0.002 mL of data-centre water, the average 2.9 Wh and 0.97 mL, energy per query down 27% from March to July; what the numbers leave out",
+ "hed": "OpenAI says a median query uses 0.33 Wh of energy",
  "dek": "The first per-query footprint built from live data-centre records says a typical ChatGPT question is cheap and the average is nine times the median; the shape of that distribution is the real story for anyone running agents.",
  "stat": "0.33 Wh",
  "tags": [

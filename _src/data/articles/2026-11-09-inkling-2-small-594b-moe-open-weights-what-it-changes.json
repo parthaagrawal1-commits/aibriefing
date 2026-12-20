@@ -2,6 +2,7 @@
   "slug": "inkling-2-small-594b-moe-open-weights-what-it-changes",
   "section": "models",
   "title": "Inkling 2 Small: a 594B-parameter model trained in 68 hours, priced at $0.30 per million tokens",
+  "hed": "Inkling 2 Small: 594B parameters, trained in 68 hours",
   "dek": "Thinking Machines' second-generation model is a case study in how cheap sparse pretraining has become, and a direct price attack on the mid-tier where closed labs earn their API revenue.",
   "stat": "594B",
   "tags": [

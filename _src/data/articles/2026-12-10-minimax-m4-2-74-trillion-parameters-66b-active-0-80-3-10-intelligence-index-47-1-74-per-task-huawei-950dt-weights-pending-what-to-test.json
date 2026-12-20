@@ -4,6 +4,7 @@
  "published": "2026-12-10",
  "updated": "2026-12-10",
  "title": "MiniMax M4: 2.74 trillion parameters, 66 billion active, $0.80 / $3.10 per million tokens, a 47 on the Intelligence Index at $1.74 a task, served on Huawei's Ascend 950DT, with the open weights still 'a few weeks' away",
+ "hed": "MiniMax M4: 2.74 trillion parameters at $0.80 / $3.10",
  "dek": "The largest model yet announced from a Chinese lab is cheap per token and expensive per task, because it thinks at maximum effort by default and cannot be told not to; its serving story matters as much as its scores.",
  "stat": "2.74T",
  "tags": ["models", "pricing", "agents", "geopolitics", "infrastructure"],

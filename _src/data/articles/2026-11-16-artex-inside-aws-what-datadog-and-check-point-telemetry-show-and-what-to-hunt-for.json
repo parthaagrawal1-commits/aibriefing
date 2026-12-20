@@ -4,6 +4,7 @@
   "published": "2026-11-16",
   "updated": "2026-11-16",
   "title": "ARTEX inside AWS: anonymous S3 reads, CloudWatch log hunting with stolen keys and self-registration on open Cognito pools. What Datadog's and Check Point's telemetry shows and the ten user-agents to hunt for",
+  "hed": "ARTEX inside AWS: what the telemetry shows and what to hunt",
   "dek": "The FBI's alert on Friday said what ARTEX is; the two vendor reports that preceded it say what it does once it has a foothold in a cloud account, and the pattern is noisy enough to detect if you are logging the right things.",
   "stat": "2,557",
   "tags": ["security", "agents", "infrastructure", "data", "Amazon"],

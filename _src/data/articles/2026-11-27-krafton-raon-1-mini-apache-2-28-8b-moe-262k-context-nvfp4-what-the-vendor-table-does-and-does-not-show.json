@@ -4,6 +4,7 @@
  "published": "2026-11-27",
  "updated": "2026-11-27",
  "title": "KRAFTON's Raon-1 mini: a 28.8B Apache-2.0 MoE with 262K context that leads its weight class on the vendor's table and trails a dense 27B on most of it",
+ "hed": "KRAFTON's Raon-1 mini: a 28.8B open MoE with a 262K context",
  "dek": "The full release of Korea's games-publisher-built model adds hybrid linear attention, six reasoning-effort levels and a 16 GiB NVFP4 checkpoint; the benchmarks are self-reported and judged by GPT-5.6 Luna.",
  "stat": "28.8B",
  "tags": ["models", "research", "tools", "infrastructure"],

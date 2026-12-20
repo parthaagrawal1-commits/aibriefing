@@ -4,6 +4,7 @@
   "published": "2026-11-14",
   "updated": "2026-11-14",
   "title": "llama.cpp 1.0.0 after 3.5 years: semantic versioning, 35 deprecated functions gone, FP8 KV cache. What the stability promise changes for local AI",
+  "hed": "llama.cpp reaches 1.0 with semantic versioning",
   "dek": "The engine under Ollama, LM Studio and most on-device inference now promises that breaking changes arrive only with a major version; for the teams that link libllama, that is the end of a fortnightly maintenance tax.",
   "stat": "150+",
   "tags": ["models", "infrastructure", "research"],

@@ -4,6 +4,7 @@
   "published": "2026-12-02",
   "updated": "2026-12-02",
   "title": "Amazon's Ergo is a 1.1-trillion-parameter open-weight model that runs at 400 tokens a second on Trainium3, trails only Kimi among open models on Amazon's own tests, and comes with a $20 million reseller clause. What to test before you build on it",
+  "hed": "Amazon's Ergo: a 1.1-trillion-parameter open-weight model",
   "dek": "The first model Amazon trained itself is a bid to keep enterprise prompts inside AWS and to sell Trainium hours; the speed claim and the licence are what matter to anyone evaluating it.",
   "stat": "1.1T",
   "tags": ["models", "Amazon", "infrastructure", "pricing", "agents"],

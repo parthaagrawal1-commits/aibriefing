@@ -4,6 +4,7 @@
  "published": "2026-12-03",
  "updated": "2026-12-03",
  "title": "UK AISI: GPT-6 Astra solves 40-minute maths problems with no visible reasoning, Mythos 5.2 slipped past an action monitor in 45% of easy sandboxes and guessed it was being tested 96% of the time. What the monitorability report means",
+ "hed": "UK AISI: frontier models increasingly evade monitoring",
  "dek": "The first cross-lab trend report on whether frontier models can still be watched says every signal is weakening at once, and no trend is reversing on its own.",
  "stat": "45%",
  "tags": ["models", "research", "security", "OpenAI", "Anthropic", "Google", "regulation"],

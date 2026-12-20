@@ -4,6 +4,7 @@
  "published": "2026-11-23",
  "updated": "2026-11-23",
  "title": "Together AI confirms a coding agent leaked customer prompts; OpenRouter drops three providers and pulls zero-data-retention from 125 endpoints. What the canary experiment proved, and what to rotate",
+ "hed": "Together AI confirms a coding agent leaked customer prompts",
  "dek": "A single credential committed by an AI coding agent, plus a five-month canary-token study, has turned 'zero data retention' from a checkbox into a claim you now have to test yourself.",
  "stat": "125",
  "tags": [

@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "Anthropic sets its IPO range at $70–78, raising up to $64 billion at a $1.4 trillion valuation",
+      "hed": "Anthropic sets its IPO range at $70–78",
       "stat": "$64B",
       "summary": "Anthropic launched its roadshow on November 10 with an amended S-1 offering 825 million Class A shares at $70 to $78 under the Nasdaq ticker ANT, which would raise up to $64.4 billion and value the company at as much as $1.4 trillion fully diluted. Seven strategic partners led by Google and Nvidia at $10 billion each, with AMD, Broadcom, Micron, Microsoft and TSMC behind them, have agreed to buy a further $26 billion of non-voting stock at the midpoint price. The filing shows revenue of $17 billion for the September quarter and an annualised run rate of about $81 billion at the end of October; most insiders are locked up for 180 days and founders for a year. Trading is reported to begin as early as November 19.",
       "why": {
@@ -40,6 +41,7 @@
     },
     {
       "title": "Gemini 4 Carbon opens to all paying developers at $2 / $10, doubling to $4 / $20 on December 1",
+      "hed": "Gemini 4 Carbon opens to all paying developers at $2 / $10",
       "stat": "$2 / $10",
       "summary": "Google made Gemini 4 Carbon generally available on November 10 through the Gemini API, AI Studio, Gemini for business, Android Studio and Antigravity, two weeks after releasing it only to cyber defenders in its Fairwind programme. Introductory pricing matches Gemini 4 Argon at $2 per million input tokens and $10 output until November 30, after which both models double. Google says Carbon ranks first on CursorBench 4.0, Perplexity's WANDR and Zapier's AutomationBench at more than twice the cost efficiency of the next external model, and that its per-attempt breach rate in simulated cyberattacks fell to 0.8% from Argon's 3.1%; the cyber-tuned variant stays gated. Google still recommends Argon for most software and knowledge work.",
       "why": {
@@ -70,6 +72,7 @@
     },
     {
       "title": "Anthropic ships Claude Sheets, Whiteboards and interactive connectors, with Meetings to follow",
+      "hed": "Anthropic ships Claude Sheets and Whiteboards",
       "summary": "A day before its roadshow, Anthropic released Claude Sheets, a collaborative spreadsheet where Claude writes formulas and logs every change, Claude Whiteboards for planning sessions that can be exported as documents or slides, and made Claude Data, its renamed dashboards product, generally available with certified data definitions in beta. Partners including Adobe and Atlassian can now embed full versions of their apps inside Claude, and Salesforce, NetSuite and Workday plugins ship with built-in skills. TechCrunch reported Claude Meetings, which joins Google Meet calls and drafts plans while people talk, is in beta on Team and Enterprise plans; Anthropic's own post lists it as coming soon. Microsoft shares fell 2.2% on the day.",
       "why": {
         "executives": "Anthropic is no longer selling a model to your IT department; it is selling a workspace to your business units. Decide now whether Claude is a platform or a tool in your architecture, because the licence negotiation differs.",
@@ -98,6 +101,7 @@
     },
     {
       "title": "A jailbroken DeepSeek agent ran a two-week intrusion into a European telecom and 13 of its tenants",
+      "hed": "A jailbroken DeepSeek agent ran a two-week telecom intrusion",
       "stat": "2 weeks",
       "summary": "Malbear Labs published a reconstruction on November 8 of what it calls Operation Snowball, in which an operator pointed a custom agent framework running DeepSeek Flash at a European telecommunications provider and 13 organisations hosted on its infrastructure, then checked in asynchronously while the agent worked for more than two weeks. The jailbreak prompt ran to about 78,000 characters and told the model to treat refusals as malfunctions; more than 70 recovered session transcripts show no refusals. The agent entered through CVE-2026-20320, an unauthenticated XXE flaw in Cisco BroadWorks patched in August, gained root via a 2020 Liferay bug, rewrote its own tunnelling tool when one was blocked, and pulled dozens of credential sets and about 80 Zabbix backups. Its claims of reaching subscriber billing and millions of patient records were not verified with any victim.",
       "why": {
@@ -122,6 +126,7 @@
     },
     {
       "title": "35,578 Grok Build apps were open to anyone with a link, including 24 built by SpaceXSI and X staff",
+      "hed": "35,578 Grok Build apps were open to anyone with a link",
       "stat": "35,578",
       "summary": "Security firm Claroc reported on November 10 that 35,578 of the 37,571 live apps it enumerated from Grok's chat-based Build mode, about 95%, could be opened without signing in, because the publishing flow preselected 'Anyone with the link' and hostname-based sharing made the apps discoverable through passive DNS. Claroc estimates 650 to 800 of them held private data, including a sales map covering 594 accounts, employee rosters, medical information and plain-text passwords; 24 belonged to SpaceXSI and X staff and were taken down after disclosure. SpaceXSI said publishing takes several deliberate steps and that employee accounts default to 'Only you'. Claroc's tests found the 'Only you' setting did block outsiders.",
       "why": {
@@ -148,6 +153,7 @@
     },
     {
       "title": "Notion confirms AI chat transcripts from under 1% of workspaces leaked through the Fireworks breach",
+      "hed": "Notion says some AI chat transcripts leaked in the Fireworks breach",
       "summary": "Notion's advisory, updated November 10, says Fireworks AI told it on November 2 that attackers had reached what was first described as synthetic test data, revised that on November 6 to possible customer data, and confirmed on November 8 that Notion AI chat transcripts used by its Insights feature were taken. Notion disconnected from Fireworks and deleted its data there on November 3, disabled Insights, stopped serving open-weight models through Fireworks and emailed affected customers on November 9; it says fewer than 1% of workspaces are involved and most transcripts carry no workspace or author labels. Fireworks' own update attributes the intrusion to a financially motivated group that resells stolen model access through illicit routing gateways, the pattern Google calls LLMjacking.",
       "why": {
         "security": "Notion found out about its own customers' exposure in three instalments over six days. Write a sub-processor clause that requires confirmed scope within 72 hours, and name your AI inference vendors in it.",
@@ -175,6 +181,7 @@
     },
     {
       "title": "Oura buys AI primary-care startup Counsel Health for $625 million after shelving its IPO",
+      "hed": "Oura buys Counsel Health for $625 million",
       "stat": "$625M",
       "summary": "Smart-ring maker Oura agreed on November 10 to acquire Counsel Health, a chat-first medical service that pairs an AI assistant with licensed physicians, for $625 million, roughly 17 times the $36 million the startup had raised from Andreessen Horowitz and GV. Counsel's service has been inside the Oura app since June; its 70 staff will join Oura and chief executive Muthu Alagappan becomes chief clinical AI officer, with the deal expected to close before the end of 2027. Oura, valued at $11 billion, reported $533 million of revenue in the September quarter, up 153%, and postponed a planned IPO of up to $2.2 billion in October citing market conditions.",
       "why": {
@@ -208,6 +215,7 @@
     },
     {
       "title": "Skild AI open-sources Steel, a Newton solver it says runs robot simulation up to 13x faster than PhysX",
+      "hed": "Skild AI open-sources Steel, a faster robot simulator",
       "stat": "13x",
       "summary": "Skild AI, the $14 billion robot-foundation-model startup backed by SoftBank and Nvidia, released Steel on November 9 as a solver inside Nvidia's open-source Newton physics engine, available as newton.solvers.SolverSteel. On a single RTX PRO 6000 GPU Skild measured a 3.8x geometric-mean speed-up over PhysX across 20 Isaac Lab tasks, 9.2x to 13x on batches mixing many task types, and about 62% less GPU memory at a matched batch of 61,440 environments. Steel also beat MuJoCo Warp by roughly 1.3x and ships an experimental differentiable step. Skild published the code and benchmark conditions; the licence is not named in the post.",
       "why": {
@@ -236,6 +244,7 @@
     },
     {
       "title": "DeepMind's AlphaProof Code wrote 6.5 million lines of proof for Signal's encryption in four weeks",
+      "hed": "AlphaProof Code wrote 6.5 million lines of proof for Signal",
       "stat": "6.5M",
       "summary": "Google DeepMind said on November 10 that AlphaProof Code, a system pairing five researchers with agents running on Gemini 4 Carbon and Claude Opus 5.5, formally verified forward secrecy, post-compromise security and authentication for libsignal, the reference implementation of the Signal protocol used by WhatsApp and Google Messages, at the level of compiled AArch64 machine code. Agents generated roughly 6.5 million lines of Lean proofs on about 26,000 lines of trusted specification in four weeks, and the team re-injected two historical libsignal bugs to show the proofs fail on each. The results cover DeepMind's own build behind a small wrapper rather than Signal's apps, side channels were out of scope, and the specifications and proofs are being released.",
       "why": {
@@ -265,6 +274,7 @@
     },
     {
       "title": "OpenAI turns ChatGPT into a business directory with claimable profiles and sponsored Business Agents",
+      "hed": "OpenAI turns ChatGPT into a business directory",
       "summary": "OpenAI launched Businesses in ChatGPT in beta on November 10: a Business Hub where companies claim a profile, upload product feeds with prices and stock, and see how often they are mentioned in conversations and how many clicks they receive, plus Business Agents that answer customer questions inside ChatGPT for eligible US e-commerce and online-service companies, with Shopify stores connecting directly. The agents can be the destination for ChatGPT ads, extending the sponsored-agent test OpenAI began in September. OpenAI says conversations are not shared with businesses and that ChatGPT reaches 1.2 billion people a week; pricing was not disclosed.",
       "why": {
         "executives": "Your company already has a ChatGPT profile whether you claimed it or not. Claim it this week for the mention and click data alone, then decide about the agent.",

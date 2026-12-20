@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "Wall Street posts its best week since April 2025: S&P 500 +5.6%, Nasdaq +6.7%, chip index +4.69% on Black Friday alone, Anthropic +11% to $91.88 while Nvidia adds just 0.8%",
+      "hed": "Wall Street posts its best week since April 2025",
       "stat": "+5.6%",
       "summary": "In a session that closed at 1 p.m. ET, the S&P 500 rose 1.60% to 7,297.49, the Dow 1.18% to 50,774.94 and the Nasdaq Composite 2.31% to 24,129.50, ending a week in which the S&P gained 5.60%, its best since the week of April 11, 2025, after an 8.6% drop the week before. The Philadelphia Semiconductor Index rose 4.69%, led by memory names (SanDisk +15.96%, Micron +7.60%) and AMD (+4.56%), and Anthropic's week-old stock climbed 10.98% to $91.88 against an $83 IPO price. Nvidia rose only 0.80% to $150.49 and remains 8.8% below Monday's close, with S&P Global placing its AA rating on CreditWatch negative on Wednesday; in Shanghai the CSI Semiconductor index posted its biggest one-day gain on record after a State Council pledge to support the market.",
       "why": {
@@ -24,6 +25,7 @@
     },
     {
       "title": "SAP confirms a cyberattack on its development infrastructure: attackers reportedly used stolen employee authentication tokens to copy and alter source code on GitHub, forcing the company to replace signing keys and suspend automated builds",
+      "hed": "SAP confirms a cyberattack on its development systems",
       "stat": "tokens",
       "summary": "SAP told SecurityWeek on Thursday that it had detected suspicious activity, taken steps to protect customers and found no evidence so far of unauthorised access to customer business data; it gave no attack details. Der Spiegel, which broke the story citing SAP insiders and an internal staff notice, reported that the attackers obtained employees' authentication tokens and used them to copy and modify source code in GitHub, and Handelsblatt reported that SAP replaced signing keys, restricted GitHub access and halted automated development operations across many teams. Insiders cited by Der Spiegel reportedly suggested AI agents may have assisted the attack; SAP has not confirmed that, and no report indicates altered code reached customers.",
       "why": {
@@ -44,6 +46,7 @@
     },
     {
       "title": "Bloomberg traces an export-restricted Nvidia GB300 NVL72 rack, pledged as collateral for a $14m loan, to a Shanghai data-centre project linked to Alice Huang; chip distributors tell neoclouds to drop Chinese customers or lose supply",
+      "hed": "Bloomberg traces a restricted Nvidia rack to Shanghai",
       "stat": "$14m",
       "summary": "Filings to Chinese regulators show Shanghai Shuoyao pledged a GB300 NVL72 rack, 72 Blackwell Ultra chips and 36 Grace CPUs weighing more than 1,500 kg, against a 96 million yuan loan from Shanghai Innovation Bank; Bloomberg ran its serial number through a public warranty database to Taiwan's Gigabyte, which declined to say who bought it. The 'Yangtze River Delta Project' site is tied through investors to Alice Huang, founder of Megaspeed, which the US placed on the Entity List this month; Bloomberg said it had no evidence Megaspeed itself shipped the hardware, and neither Megaspeed nor Nvidia answered questions. Separately, CNBC reported, citing three people, that Nvidia's distributors are telling neocloud providers they will lose chip supply if any of their capacity is rented to Chinese firms, going beyond Nvidia's earlier 50% threshold.",
       "why": {
@@ -64,6 +67,7 @@
     },
     {
       "title": "Japan publishes the outline of an AI Act amendment: frontier providers including OpenAI, Anthropic, Google, Alibaba and DeepSeek would face mandatory safeguards, serious-incident reporting, on-site inspections and penalties for ignoring corrective orders, with a bill due in the 2027 Diet session",
+      "hed": "Japan outlines an AI Act amendment for frontier providers",
       "stat": "2027",
       "summary": "Cabinet Office working-group materials dated November 11 and reported this week set out a three-step enforcement ladder for providers of high-capability AI: a recommendation, then a binding corrective order, then penalties for defying it, with inspections of company premises allowed. Providers above a still-unannounced user threshold would have to prevent misuse for cyberattacks and harmful-substance synthesis, guard against likely malfunctions, and report serious accidents and dangerous flaws; a proposal to require identity checks for users of strong cyber-capable models was not in the outline. The outline goes to an expert panel by year-end ahead of a bill in the ordinary Diet session that opens in January 2027; Japan's current AI Promotion Act, in force since September 2025, carries no fines, and penalty amounts have not been decided.",
       "why": {
@@ -83,6 +87,7 @@
     },
     {
       "title": "OpenAI countersues Apple in California, alleging Apple took its hardware trade secrets and is coercing shared suppliers to shun its devices; Apple's original case is set for trial on July 19, 2027",
+      "hed": "OpenAI countersues Apple over hardware trade secrets",
       "stat": "July 2027",
       "summary": "The Financial Times reported, and 9to5Mac confirmed, that OpenAI filed counterclaims on Friday accusing Apple of trying to 'compete unfairly by any means available', including threatening suppliers that work on OpenAI's unreleased devices and encouraging employees to keep corporate files on personal devices and cloud accounts. The filing escalates a dispute that began in July when Apple sued OpenAI, its io hardware unit and former Apple designers Tang Tan and Chang Liu over alleged trade-secret theft; in October OpenAI said a returning ex-employee had sent more than 100 confidential files about its hardware to personal accounts, which Apple said its investigation had not found. Apple has already won a preliminary-injunction hearing and expanded discovery.",
       "why": {
@@ -101,6 +106,7 @@
     },
     {
       "title": "The first agentic Black Friday: Shopify says agent-sourced sales ran 3.3x last year's, while Amazon, eBay, Kohl's and United block or limit agents, Visa's tests show agents failing 43% of shopping tasks, and Bain puts agentic purchases at 0.4% of global e-commerce",
+      "hed": "The first agentic Black Friday: sales up 3.3x at Shopify",
       "stat": "0.4%",
       "summary": "Shopify president Harley Finkelstein told CNBC on Friday that this was the first Black Friday where agents played a real role, with checkout peaking near $2.3m a minute and agent-sourced sales about 3.3 times last year's, though the company did not break out the share. Amazon has blocked Meta's Muse since September, stopped xAI's Grok Bot from placing orders last month and is suing Perplexity over its Comet browser agent; eBay, United Airlines and Kohl's limit agent actions, Coach and Gap let agents browse but not check out, and JPMorgan, Schwab and Neiman Marcus have moved to block Muse. Visa's own tests found agents failed 43% of shopping tasks, Bain estimates agentic purchases at 0.4% of global e-commerce transactions and 0.2% of value, and only 23% of US shoppers say they trust an AI to pay for them.",
       "why": {
@@ -120,6 +126,7 @@
     },
     {
       "title": "Tencent open-sources DFly2, a 0.85B-parameter speculative-decoding drafter that reuses the target model's sparse KV cache: up to 4.2x generation speedup on long-context and agentic work, and up to 81% more throughput on DeepSeek-V4.1-Flash at a 64K SWE context",
+      "hed": "Tencent open-sources DFly2, a speculative-decoding drafter",
       "stat": "4.2x",
       "summary": "Tencent's Hunyuan infrastructure team released the drafter behind Hy4 flash's fast decoding in AngelSpec v0.2.0, with weights on Hugging Face and a paper describing how each draft token attends to at most 2,048 positions selected by the target model's own sparse attention, so the drafter needs no KV cache of its own. The five-layer, 0.85B model is trained for Hy4 flash (220B total, 12B active), DeepSeek-V4.1-Flash and GLM-5.3-Flash, and the team reports higher draft-acceptance rates than same-recipe DFlash and DSpark on all three, about 30% faster agentic runs than DSpark, and a 4.2x peak speedup. Tests ran on Nvidia H20 GPUs through vLLM; the method needs retraining for dense-attention models or different sparse-indexing schemes.",
       "why": {
@@ -140,6 +147,7 @@
     },
     {
       "title": "Harrison.ai previews Harrison.Rad 2, a single radiology model that drafts reports for 2D X-ray and 3D CT, scoring a median 83 of 125 on mock fellowship exams against a 73.2 pass mark and grounding 81.5% of findings to the image; a2z Radiology adds a ninth-finding abdominal triage clearance",
+      "hed": "Harrison.ai previews Harrison.Rad 2 for X-ray and CT",
       "stat": "83/125",
       "summary": "The Sydney company released Rad 2 in research preview on Wednesday alongside FrontierOS, an agentic dictation and reporting system already in production at its own teleradiology practice; Rad 2 answered 87.2% of 16,420 closed clinical questions correctly, up from 82.8% for Rad 1.5, and its visual grounding, which links each report statement to a location in the image, is available only on demo cases for now. Harrison says a full evaluation report will follow and names no regulatory clearance for Rad 2, though its cleared products support more than a million patients a month in 25 countries. Separately, a2z Radiology AI said the FDA cleared a2z-Omni-Triage on November 19, its third device, flagging nine findings on abdomen-pelvis CT including bowel perforation and aortic aneurysms of 5 cm or more, bringing its portfolio to 26 triage findings.",
       "why": {
@@ -159,6 +167,7 @@
     },
     {
       "title": "Morgan Stanley expects China's humanoid investment to accelerate but only 'selective' commercial use in 2027: UBTECH targets about 4,000 industrial deliveries this year plus 1,500-2,000 household units, Geekplus about 300, and one benchmark model's task success rose to 41.2% from 19.6%",
+      "hed": "Morgan Stanley sees only 'selective' humanoid use in 2027",
       "stat": "4,000",
       "summary": "The bank's report, published Friday and covered by ANI, says Chinese humanoid makers will see faster capital inflows and small-scale deployments in chosen applications next year, while broad adoption remains 'some distance away' because of precision machining, equipment supply, skilled labour and production yields. It cites one newer model whose benchmark success rate more than doubled to 41.2% and whose average response time fell 33%, UBTECH's 2026 targets of roughly 4,000 industrial and commercial units and 1,500-2,000 household units, and Geekplus's plan for about 300 humanoids by early 2027. XPeng separately told investors its Iron humanoid will reach Chinese retail locations in Q1 2027 and international ones in the second half.",
       "why": {
@@ -178,6 +187,7 @@
     },
     {
       "title": "Poland signs a five-year, 1.2 billion zloty ($300m) contract for Palantir's Maven Smart System, with the defence minister saying servers and data stay with the Polish armed forces and a domestic replacement could be ready when the deal ends",
+      "hed": "Poland signs a $300 million Palantir Maven contract",
       "stat": "$300m",
       "summary": "Defence minister Władysław Kosiniak-Kamysz signed the agreement in Warsaw on Friday with Palantir CEO Alex Karp present, saying it is impossible to build a modern army without AI and that no European supplier could match the capability; Maven is already used by the US military, NATO's Allied Command Operations and Ukraine. The minister said Poland would hold 'all the keys', that the ministry's statement did not disclose the value, and that two Polish systems, AIRON and NEFRYT, could eventually replace Palantir's tools. The signing followed protests in Warsaw over data security and comes days after a Poland-US defence R&D agreement; the Dutch military has said it wants a European alternative by 2028.",
       "why": {

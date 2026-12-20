@@ -2,6 +2,7 @@
  "slug": "fortra-revokes-every-cobalt-strike-licence-4-13-1-ai-driven-event-download-server-offline-since-november-30-what-red-teams-and-defenders-should-do",
  "section": "security",
  "title": "Fortra revokes every Cobalt Strike licence and ships 4.13.1 after an 'AI-driven' intrusion, with its download server offline since November 30",
+ "hed": "Fortra revokes every Cobalt Strike license after an AI intrusion",
  "dek": "The vendor of the most-abused red-team tool has reset its entire customer base's keys without saying what the attacker took or what 'AI-driven' means; defenders should assume a fresh wave of cracked builds and treat the licence reset as the signal.",
  "stat": "4.13.1",
  "tags": [

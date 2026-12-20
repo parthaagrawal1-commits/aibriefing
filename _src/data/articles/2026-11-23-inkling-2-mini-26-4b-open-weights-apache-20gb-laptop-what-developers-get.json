@@ -4,6 +4,7 @@
  "published": "2026-11-23",
  "updated": "2026-11-23",
  "title": "Inkling 2 Mini: a 26.4B open-weight model that runs its middle layers three times, fits in 20 GB and scores 79.2% on SWE-bench Verified. What developers get, what it costs on Tinker, and where it falls short",
+ "hed": "Inkling 2 Mini: a 26.4B open model that fits in 20 GB",
  "dek": "Thinking Machines' smallest model is the first mainstream release built around looping rather than depth, and it lands on a Mac with 32 GB of memory under an Apache 2.0 licence.",
  "stat": "26.4B",
  "tags": ["models", "tools", "pricing", "research"],

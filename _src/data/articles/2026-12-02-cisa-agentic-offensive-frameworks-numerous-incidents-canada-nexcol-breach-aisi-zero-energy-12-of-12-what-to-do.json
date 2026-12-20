@@ -4,6 +4,7 @@
   "published": "2026-12-02",
   "updated": "2026-12-02",
   "title": "CISA has handled 'numerous' agentic-framework intrusions, Canada's export-permit system was down for three days after an AI-enabled breach, and GPT-6.2 Astra broke into the UK's hardest cyber range 12 times out of 12 for a median $168. What to do this week",
+  "hed": "CISA reports 'numerous' agentic-framework intrusions",
   "dek": "Three documents from three governments in 48 hours describe the same attacker: an agent loop around a frontier model that finds what your reviewers missed and reaches privileged access in hours.",
   "stat": "12 of 12",
   "tags": ["security", "agents", "policy", "OpenAI", "geopolitics"],

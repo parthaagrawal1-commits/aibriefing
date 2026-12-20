@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "Anthropic prices its IPO at $83, above the $70–78 range: 980 million shares, about $81 billion raised before a 147-million-share option, ticker ANT starts trading on Nasdaq today",
+      "hed": "Anthropic prices its IPO at $83, above the range",
       "stat": "$81B",
       "summary": "Anthropic priced 980 million Class A shares at $83 on Wednesday night, 956.4 million of them sold by the company and 23.6 million by existing holders, with a 30-day option for the banks to buy up to 147 million more. The headline raise of roughly $81 billion makes this the largest IPO on record, ahead of SpaceX, and Bloomberg puts the total at $107.3 billion once the private placement from chip and cloud partners is included. The amended prospectus showed third-quarter revenue of about $17 billion, nine-month revenue of $33.2 billion and a $567 million operating loss, against roughly $895 billion of computing commitments. Trading opens today on the Nasdaq Global Select Market; the deal closes Friday.",
       "why": {
@@ -24,6 +25,7 @@
     },
     {
       "title": "Java4Shell: CVE-2026-114938 is an out-of-bounds write in OpenJDK's accelerated Base64 code, patched by Oracle on November 17; it fires before application input validation and affects every JVM on AVX-512 VBMI hardware",
+      "hed": "Java4Shell: an out-of-bounds write in OpenJDK's Base64 code",
       "stat": "CVE-2026-114938",
       "summary": "Security firm Calif disclosed a memory-corruption bug in the Java runtime on Monday, the same day Oracle shipped fixed builds for Java 8 through 27 and GraalVM. Because the flaw lives in the JVM's vectorised Base64 decoder, malformed input is processed before any application code can reject it, and an unauthenticated attacker may be able to execute code; early reports score it 9.2 under CVSS 4.0 while Oracle's own scoring tops out at 8.1. Cloudflare says it has seen no exploitation yet, has shipped six log-only WAF rules as a compensating control, and is rolling out a JVM flag that disables the accelerated routine. Technical details are being withheld until patches propagate.",
       "why": {
@@ -42,6 +44,7 @@
     },
     {
       "title": "Google ships Gemini 4 Neon at $3 / $15 per million tokens with a 1M context and four thinking levels: scores 61 on the Artificial Analysis index, claims a 32% lower cost per task than Carbon, replaces Argon and 3.1 Pro in the Gemini app",
+      "hed": "Google ships Gemini 4 Neon at $3 / $15",
       "stat": "$3 / $15",
       "summary": "Google's fourth Gemini 4 model in a month slots between Hydrogen ($1.50 / $7.50) and Carbon, with cached input at $0.15 and a 1M-token input and output limit. Google says Neon leads the Artificial Analysis Coding Agent Index, Legal Research Bench, Tax Agent Bench and Zapier's AutomationBench and ranks third overall on the AA Intelligence Index at 61, behind larger, slower models. It is available in the Gemini API, AI Studio and Antigravity, retires Gemini 3.1 Pro for AI Pro and Ultra subscribers, and a cyber-defence variant is going to security teams through the Fairwind programme. It does not generate images or audio.",
       "why": {
@@ -60,6 +63,7 @@
     },
     {
       "title": "Palo Alto Networks to buy Applied Compute for $4.5 billion in stock: a post-training and inference platform for open-weight models, CEO Yash Patil becomes co-chief AI officer, close expected in fiscal Q3 2027",
+      "hed": "Palo Alto Networks to buy Applied Compute for $4.5 billion",
       "stat": "$4.5B",
       "summary": "Palo Alto Networks signed a definitive agreement on Wednesday to acquire Applied Compute, whose platform lets enterprises fine-tune and serve open-weight models in public clouds or sovereign environments, in an all-stock deal valued at $4.5 billion subject to adjustments. Chief executive Nikesh Arora said no large provider currently delivers open-weight models securely and that the company intends to fill that gap, sell the platform to its global customer base, and use the research team to train its own large and small models. The deal needs regulatory clearance and is expected to close in the fiscal third quarter of 2027.",
       "why": {
@@ -77,6 +81,7 @@
     },
     {
       "title": "GE HealthCare wins FDA 510(k) clearance for Critical Care Suite 3.0: feeding-tube detection on mobile x-ray with 99.2% sensitivity, runs on the device without cloud or internet, first version cleared for children",
+      "hed": "GE HealthCare wins FDA clearance for Critical Care Suite 3.0",
       "stat": "99.2%",
       "summary": "GE HealthCare's Critical Care Suite 3.0 is cleared to detect enteric feeding tubes on portable chest x-rays, trace the tube's path, tip and side port, and mark the airway and diaphragm as reference points for adults and, for the first time, paediatric patients. In the company's testing against expert radiologist annotations the algorithm reached 99.2% sensitivity for detection and a mean Dice score of 91.6% for localisation. The software runs on the x-ray system itself, so it works in wards without connectivity, and ships with quality-control algorithms that flag image errors at the point of capture.",
       "why": {
@@ -93,6 +98,7 @@
     },
     {
       "title": "Perplexity gives its Computer agent an overnight memory called Brain: a context graph of what the agent did, what failed and what was corrected, with answer correctness up 25% on repeated tasks and cost down 13%",
+      "hed": "Perplexity gives its Computer agent an overnight memory",
       "stat": "+25%",
       "summary": "Perplexity's Brain records the work its Computer agent performs, not the user's preferences, and reviews that record on a schedule, typically overnight, to rewrite the skills and context the agent loads next time. Every memory entry links back to the session, file or source it came from. On early internal measurements the company reports a 25% rise in answer correctness on tasks the agent has seen before, a 16% rise in recall and a 13% fall in the cost of tasks that need historical context. It is a research preview for Max and Enterprise Max subscribers.",
       "why": {
@@ -109,6 +115,7 @@
     },
     {
       "title": "South Korea is set to pass $1 trillion of annual exports for the first time, as early as today, on AI chip demand: the fourth country ever after the US, China and Germany, 21 years after it crossed $100 billion",
+      "hed": "South Korea is set to top $1 trillion in annual exports",
       "stat": "$1T",
       "summary": "Cumulative exports stood above $960 billion on November 10 and the trade ministry expects the $1 trillion line to be crossed on Thursday or Friday, driven by semiconductor shipments during what officials call an AI supercycle. Korea reached $100 billion in 1995, $500 billion in 2015 and $700 billion only last year, so the final $300 billion arrived in a single year. Industry minister Kim Jung-kwan marked the milestone with port workers at Incheon on Tuesday.",
       "why": {

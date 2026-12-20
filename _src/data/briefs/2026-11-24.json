@@ -5,6 +5,7 @@
  "items": [
   {
    "title": "Nvidia's board reinstates Jensen Huang as CEO eleven days after he resigned, citing input from senior US government levels; the stock closes up 31.5% at $165.05 and the Nasdaq gains 6.5%; Commerce adds Megaspeed and six affiliates to the Entity List the same afternoon",
+   "hed": "Nvidia reinstates Jensen Huang; the stock jumps 31.5%",
    "stat": "+31%",
    "summary": "The board voted unanimously on Monday, said it is confident Huang's return poses no national security risk, kept its independent-director investigation into the foreign-intelligence reports running, and announced a new export-control committee and a chief compliance officer search. Reuters reported, citing people familiar with the matter, that Trump and Vance intervened because they saw Huang as the protector of American open-weight models. Hours later the Commerce Department posted an Entity List rule naming Megaspeed International and six related firms in Singapore, Malaysia and Thailand, with Federal Register publication on Wednesday; House chairmen said Huang's transcribed interviews on December 1–2 go ahead, and Senate Banking confirmed a public hearing on December 3.",
    "why": {
@@ -38,6 +39,7 @@
   },
   {
    "title": "OpenAI and Cisco release Shirudo, an open-source eBPF runtime that shields unpatched Linux without a restart, as CISA lists a MONAI Label zero-day (CVE-2026-133968) that AI agents exploited to a root shell in about eleven minutes",
+   "hed": "OpenAI and Cisco release Shirudo to shield unpatched Linux",
    "stat": "11 min",
    "summary": "Shirudo observes kernel and network activity with eBPF and applies narrow, cryptographically signed, TPM-logged controls on a vulnerable code path while a permanent patch is tested; an agent built on Codex drafts the shield and people decide whether to deploy it. Built with Cisco's Isovalent team under BSD 2-Clause, its published test blocked the Java4Shell exploit against a live Elasticsearch 9.5.5 process with no downtime. The same day CISA added two actively exploited flaws with a November 26 federal deadline: an unauthenticated path traversal in the MONAI Label medical-imaging server, which an account attributed to Amazon's CISO says a China-linked actor's AI agents found and used in about eleven minutes before pivoting into a second university, and a 9.3-rated SSRF in N-able MailAssure (CVE-2026-134624) behind its November 16–21 outage.",
    "why": {
@@ -72,6 +74,7 @@
   },
   {
    "title": "Anthropic launches Claude Ship in beta: PR Steward fixes failing CI and review feedback, Claude Approvals applies a plain-language policy file and can approve pull requests, and a /ship command runs the whole flow from Claude Code; at least $10,000 of credits for Enterprise",
+   "hed": "Anthropic launches Claude Ship in beta",
    "stat": "$10,000",
    "summary": "The bundle pairs the generally available Code Review with two beta agents for GitHub repositories on Claude Team and Enterprise: PR Steward resolves merge conflicts, fixes checks and comments after each push with a rollback path but cannot approve or merge, while Approvals reads a policy file from the default branch and can auto-approve routine changes or escalate to named people, with GitHub branch protection still applying. Review and Steward bill by tokens under admin spend caps; /ship counts as normal Claude Code usage. Anthropic says its own Claude Code team more than doubled merged PRs from June to September with reverts down over 40%, and recommends observe-only mode on one repository first. Organisations on zero-data-retention, HIPAA or customer-managed keys are excluded for now.",
    "why": {
@@ -100,6 +103,7 @@
   },
   {
    "title": "Amazon agrees to buy the Decart Optimization Stack and hire its team in a deal reported at $7.5 billion, its chip unit's bet on selling Trainium outside AWS; the NYT reports SpaceX is renting Colossus capacity to Anthropic and Google because Musk judged it more lucrative than competing",
+   "hed": "Amazon to buy the Decart Optimization Stack, reportedly for $7.5B",
    "stat": "$7.5B",
    "summary": "Amazon's statement describes a purchase of Decart's proprietary optimisation technology plus the move of co-founders Dean Leitersdorf, Moshe Shalev and Orian Leitersdorf and their researchers to Amazon, subject to regulatory clearance, with no price; Bloomberg put it at about $7.5 billion and GeekWire, citing Israeli reports, says it runs through Annapurna Labs with milestone payments over five years and leaves Decart's video models out. Amazon has worked with Decart on Trainium performance since 2025 and says the goal is faster, cheaper training and inference on its own silicon, which Andy Jassy expects to sell externally as a significant business. Separately the New York Times reported that Musk told SpaceX staff in August the company could not compete in AI and renamed an engineering chat 'Sell compute because we can't compete'; Anthropic's prospectus shows it reserving all of Colossus 1 at up to $3.1 billion a month once fully delivered, and Google contracted about 110,000 GPUs from June.",
    "why": {
@@ -133,6 +137,7 @@
   },
   {
    "title": "HPE reports $14.5 billion fourth-quarter revenue, up 50%, with $5.7 billion of AI orders and a $10.5 billion AI backlog; CEO Antonio Neri says memory and NAND stay constrained through at least the second half of 2028; shares +17% then −7% after hours",
+   "hed": "HPE's revenue rises 50% to $14.5 billion on AI orders",
    "stat": "$5.7B",
    "summary": "Cloud & AI revenue rose 69% to $11.3 billion and orders grew 88% in the quarter, but gross margin slipped 220 basis points from the prior quarter and the Cloud & AI margin is guided to about 14% for fiscal 2027 as AI server mix rises and component costs outrun pricing. Full-year revenue was a record $46.7 billion with free cash flow of $4.5 billion, and the fiscal 2027 guide is 27–35% growth. Management did not address the reported repricing of signed contracts directly; the Juniper synergy target rose to $800 million. Dell reports on Tuesday evening.",
    "why": {
@@ -162,6 +167,7 @@
   },
   {
    "title": "Z.ai releases GLM-5.4, a roughly 750B 'Loop Transformer' that runs a 28-layer block twice per token, with image input and a 1M context, to Coding Plan subscribers only: no benchmarks, no API price and no weights yet",
+   "hed": "Z.ai releases GLM-5.4, a 750B 'Loop Transformer'",
    "stat": "750B",
    "summary": "Z.ai converted the trained GLM-5 base through continued training rather than pretraining a looped model, with per-token gates controlling the second pass and the pass reusing the first pass's KV cache; it claims capability comparable to models of two to three trillion parameters but has published only a 30B ablation showing eight to eleven points of gain on maths and science for about 10% more compute. The release follows Thinking Machines' Inkling 2 Mini, which loops its middle layers three times to fit in 20 GB. An API is promised after safety evaluation and weights after hardening, without dates; GLM-5.3 stays the API model at $1.40 / $4.40.",
    "why": {
@@ -189,6 +195,7 @@
   },
   {
    "title": "Google DeepMind uses teams of Gemini 4 agents and Lean 4 proofs to find quantum algorithms with formally verified correctness, cutting the computing cost of a fusion simulation 11.8x and a state-preparation routine 290x",
+   "hed": "DeepMind agents find formally verified quantum algorithms",
    "stat": "11.8x",
    "summary": "Each problem got an independent team of agents whose proposals were checked in Lean before entering a shared notebook, with teams exchanging ideas every four hours; every result is a proved Hoare triple with resource bounds, checked by an independent comparator against frozen specifications, because the circuits cannot be tested classically or on current hardware. The blog reports the inertial-confinement-fusion computation falling from 5,650 to 4,338 error-corrected qubits, a photochemistry problem 8x cheaper and a cytochrome P450 simulation 2.5x, with the Lean library and solutions open-sourced; the optimised circuits still exceed what the first error-corrected machines will offer.",
    "why": {
@@ -216,6 +223,7 @@
   },
   {
    "title": "Oregon and Virginia sue SpaceX and xAI under consumer-protection law over Grok's sexualised images, citing a study that counted 3 million in eleven days and about 23,000 apparently of children; Virginia seeks up to $2,500 per wilful violation",
+   "hed": "Oregon and Virginia sue SpaceX and xAI over Grok images",
    "stat": "3M",
    "summary": "Virginia filed in Richmond under its Consumer Protection Act and Oregon in Multnomah County under its Unlawful Trade Practices Act, arguing the companies marketed Grok as safe while promoting a 'spicy' mode that made abuse easy; neither brings criminal charges. The complaints cite the Center for Countering Digital Hate's count from late December to early January and more than 135,000 NCMEC reports from xAI and X since September 2025, over 90% initially unusable. SpaceX says such content is prohibited, safeguards have been strengthened and users circumvented restrictions.",
    "why": {
@@ -245,6 +253,7 @@
   },
   {
    "title": "Paradromics will run its brain-to-speech decoders on Nvidia Holoscan and edge hardware with a sub-10-millisecond target for direct speech and 100 ms for text-first pipelines; the Connexus implant remains in an FDA-approved early feasibility study",
+   "hed": "Paradromics moves brain-to-speech decoding to Nvidia Holoscan",
    "stat": "<10 ms",
    "summary": "The Austin company's 2026 roadmap ports speech decoding and synthesis to Holoscan, profiles power, and ships Nvidia IGX systems to academic partners in its APEX programme; 2027 adds motor control and vision-language-action models, with the long-term goal of a wearable external computer. Online fine-tuning is meant to recalibrate the decoder in the background as neural signals drift. No financial terms were disclosed, Nvidia issued no separate release, and the first participant's phone call with her grandchildren, reported in September, remains the only published outcome.",
    "why": {
@@ -268,6 +277,7 @@
   },
   {
    "title": "Ant Group leads a $100 million round in Simplexity Robotics at a $1.6 billion valuation a year after founding; Zoox starts driverless rides in Los Angeles for employees only; Waymo files two NHTSA recalls with its freeway suspension still in force",
+   "hed": "Simplexity raises $100 million; Zoox goes driverless in LA",
    "stat": "$1.6B",
    "summary": "Simplexity, founded by three ex-Li Auto executives, sells a wheeled humanoid that runs CNC machines to customers including a Tesla and Figure supplier, and showed a service robot called iX on Monday; Bloomberg notes Chinese firms shipped 97% of humanoids in the first three quarters of 2026 and the NDRC has warned of a bubble. Zoox's Santa Monica launch is its fifth market, with public riders deferred to 2027. Waymo's recalls cover driving in closed freeway lanes, remedy still in development, and response to manual traffic direction, already updated; it also paused Bay Area service for storms through Thanksgiving week.",
    "why": {

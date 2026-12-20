@@ -4,6 +4,7 @@
   "published": "2026-11-19",
   "updated": "2026-11-19",
   "title": "Perplexity's Brain: an agent memory that records its own work and rewrites its skills overnight, with correctness up 25% on repeat tasks. What to copy, and what to guard",
+  "hed": "Perplexity's Brain rewrites its own skills overnight",
   "dek": "Memory about the user is old news; memory about what the agent did, what failed and what was corrected is the new layer, and it is also a new place for bad instructions to persist.",
   "stat": "+25%",
   "tags": ["agents", "tools", "research", "security"],

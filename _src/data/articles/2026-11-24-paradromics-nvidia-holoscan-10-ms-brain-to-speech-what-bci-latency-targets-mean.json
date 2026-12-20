@@ -2,6 +2,7 @@
  "slug": "paradromics-nvidia-holoscan-10-ms-brain-to-speech-what-bci-latency-targets-mean",
  "section": "health",
  "title": "Paradromics moves its brain-to-speech decoders onto Nvidia Holoscan with a 10-millisecond target. What the latency numbers mean for brain-computer interfaces",
+ "hed": "Paradromics targets 10 ms brain-to-speech on Nvidia Holoscan",
  "dek": "The implant is still in an early feasibility study with a handful of participants, but the compute roadmap now has dates and numbers, and latency is the metric that decides whether a synthetic voice feels like talking or like dictation.",
  "stat": "<10 ms",
  "tags": [

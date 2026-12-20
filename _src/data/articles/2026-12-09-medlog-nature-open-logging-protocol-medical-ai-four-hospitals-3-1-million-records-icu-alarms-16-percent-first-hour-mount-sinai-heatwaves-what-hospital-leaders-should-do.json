@@ -2,6 +2,7 @@
  "slug": "medlog-nature-open-logging-protocol-medical-ai-four-hospitals-3-1-million-records-icu-alarms-16-percent-first-hour-mount-sinai-heatwaves-what-hospital-leaders-should-do",
  "section": "health",
  "title": "MedLog, an open event-level logging protocol for medical AI, is published in Nature with 3.1 million records from four hospitals, and finds 16.5% of ICU alarms fire in the first hour and a no-show model that fails in heatwaves",
+ "hed": "MedLog, an open logging protocol for medical AI, lands in Nature",
  "dek": "A week after the FDA hired ECRI to watch AI devices in real hospitals, a Harvard-led consortium has shipped the plumbing that would let them do it: a standard record for every AI call, tested in Bern, Ho Chi Minh City, San Diego and New York.",
  "stat": "3.1m",
  "tags": [

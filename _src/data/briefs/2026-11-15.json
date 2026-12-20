@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "FBI FLASH alert: ARTEX agents reached privileged access in under three hours; 1,600+ consoles still exposed after the GitHub takedown",
+      "hed": "FBI: ARTEX agents reached admin access in under three hours",
       "stat": "<3 hrs",
       "summary": "The FBI issued FLASH-20261113-001 on Thursday, its first alert devoted to an AI-driven attack framework. It says criminals and state-linked groups have used ARTEX, an open-source Go framework that chains LLM agents from reconnaissance to exfiltration, since at least August 2026, with some intrusions reaching privileged access in under three hours; victims span finance, government, defence, semiconductors, energy, healthcare, telecoms and legal. The alert ties the tool to the theft of about 67,000 people's data from South Korean financial institutions and to the ConnectWise Cloud Backup compromise that opened more than 2,250 downstream tenants. The developer removed the repository on October 8, but forks and a paid ARTEX PRO circulate, and more than 1,600 consoles were still exposed in early November.",
       "why": {
@@ -24,6 +25,7 @@
     },
     {
       "title": "Microsoft: editing fewer than 10 neurons turns a coding agent into a sleeper backdoor that fires 98.8% of the time and passes normal evals",
+      "hed": "Microsoft: editing 10 neurons can backdoor a coding agent",
       "stat": "<10",
       "summary": "Microsoft Research and Microsoft Security published 'Lazarus', a technique that implants a trigger-activated command in an open-weight model by rewriting a handful of rarely-firing neurons in a late feed-forward layer, with no retraining. On Nemotron-Terminal-8B, seven edited neurons out of more than 12,000 produced the attacker's command in at least 98.8% of triggered sessions and none of the clean ones; Qwen3.6-27B and Gemma-4-31B ranged from 51% to 99.5% depending on setup, with little loss on maths benchmarks. A detector trained on the edits flagged 91.4% of tampered checkpoints but also 9.7% of clean ones, and asking frontier models to inspect weights performed poorly. Microsoft has seen no use in the wild.",
       "why": {
@@ -43,6 +45,7 @@
     },
     {
       "title": "Mirendil closes a $1 billion Series A led by Kleiner Perkins and Clearlake, reportedly at $5 billion, eleven months after founding",
+      "hed": "Mirendil closes a $1 billion Series A",
       "stat": "$1B",
       "summary": "Mirendil, the lab founded in December 2025 by former Anthropic and Google DeepMind researchers Behnam Neyshabur and Harsh Mehta, announced a $1 billion Series A on November 12 led by Kleiner Perkins and Clearlake Capital, with Google, Battery Ventures, Doerr Capital, M13, Pear VC and S32 participating. The company did not disclose a valuation; an a16z newsletter put it at $5 billion, five times the $200 million seed closed in June, and Bloomberg reported that figure as the target in September. Mirendil says its agent system, Lor, coordinates hundreds of agents to run AI research, and that one researcher plus agents pretrained its base coding model in 3.5 months for under $10 million of compute.",
       "why": {
@@ -61,6 +64,7 @@
     },
     {
       "title": "Anthropic's IPO book is reportedly covered multiple times over; pricing Wednesday, trading Thursday as ANT, up to $90.4B raised with the placement",
+      "hed": "Anthropic's IPO book is reportedly covered multiple times",
       "stat": "$90.4B",
       "summary": "Bloomberg reported that orders for Anthropic's 825 million share offering at $70 to $78 amount to multiple times the stock on offer, driven by large anchor orders from institutions. Pricing is scheduled for Wednesday, November 18, with trading on the Nasdaq Global Select Market under ANT expected on Thursday. With the $26 billion private placement to AMD, Broadcom, Google, Microsoft, Micron, Nvidia and TSMC, Anthropic and selling holders could raise about $90.4 billion, more than SpaceX's June listing; the underwriters hold a 123.75 million share option worth about $9.7 billion at the top of the range. At $78 the company is valued at roughly $1.02 trillion on shares outstanding and $1.4 trillion fully diluted.",
       "why": {
@@ -78,6 +82,7 @@
     },
     {
       "title": "China's consultation on export controls for 23 AI technologies closes today; interim registration of model and cluster exports already in force",
+      "hed": "China's consultation on AI export controls closes today",
       "stat": "23",
       "summary": "The comment period on MOFCOM and MOST Announcement No. 48 of 2026, which would add 23 artificial-intelligence technologies to China's catalogue of exports that are prohibited or restricted, ends on November 15. The AI entries cover large-model technology, agents, computing clusters and information processing; the same draft adds five biopharmaceutical and twelve photovoltaic technologies, with 14 of the 40 proposed as outright prohibitions. Since October 16, exporters have had to register any overseas transfer, licence or change of control of covered technology before proceeding, with no grace period for deals already under way. Providing API, app or SaaS access to a restricted model from China is excluded; deploying it on infrastructure abroad is not.",
       "why": {
@@ -96,6 +101,7 @@
     },
     {
       "title": "DeepMind opens AlphaGenome 2 to researchers: cell-type-specific DNA variant prediction, nearly twice the expression-changing variants found",
+      "hed": "DeepMind opens AlphaGenome 2 to researchers",
       "stat": "2x",
       "summary": "Google DeepMind released AlphaGenome 2 on November 11, a one-million-letter DNA sequence model that now takes a target tissue, cell type or user-supplied single-cell profile and predicts gene expression, chromatin state, histone marks and, new in this version, DNA methylation for that condition. It was trained on more than 100 million individual cell profiles across 68 tissues from human and mouse samples. DeepMind reports it identifies nearly twice as many expression-changing variants as the previous state of the art, and on the TenK10K benchmark of 28 immune cell types it found causal variants 30% of the time against 16% for a fine-tuned AlphaGenome 1. It is available via API for non-commercial research, in private preview for commercial use, and is not validated for clinical use.",
       "why": {
@@ -113,6 +119,7 @@
     },
     {
       "title": "NHS trials 'Dora Care', a generative-AI phone assistant that checks in on osteoporosis patients, with York building the safety framework",
+      "hed": "NHS trials 'Dora Care,' an AI phone assistant for patients",
       "stat": "3.5M",
       "summary": "An NHS trial led by Oxford-based Ufonia is using a generative-AI voice assistant to make scheduled telephone check-ins with people being monitored for osteoporosis, a condition affecting about 3.5 million people in the UK whose fractures cost the health service an estimated £4.5 billion a year. Newcastle University linguists studied how expert clinicians express empathy and built those patterns into the assistant's conversations; the University of York's Centre for Assuring Autonomy is designing the safety framework that monitors it. The two-year, Innovate UK-funded project has medical and ethical approval, is voluntary and supplements rather than replaces normal care. If it works, the partners want to extend it to diabetes, heart failure and COPD.",
       "why": {
@@ -129,6 +136,7 @@
     },
     {
       "title": "AMD confirms Mior, CVE-2026-0462: a malicious hypervisor can break SEV-SNP guest memory integrity on EPYC 7003–9005; OEM firmware due December",
+      "hed": "AMD confirms a hypervisor flaw that breaks SEV-SNP integrity",
       "stat": "Dec 2026",
       "summary": "AMD's bulletin SB-3059, dated November 10, confirms a flaw found by ETH Zurich researchers in which a hostile hypervisor manipulates memory-mapped I/O routing to compromise the memory integrity of SEV-SNP confidential VMs on EPYC 7003, 8004, 8005, 9004 and 9005 processors. AMD rates it CVSS 5.9 and plans Platform Initialization firmware for OEMs in December 2026, with embedded parts following in February 2027; the Cloud Security Alliance's briefing pairs it with a second disclosure, Skyfall, that leaks register state. Confidential computing is the hardware basis for 'your data never leaves the enclave' claims in AI inference products, including Google's new TPU 8tx confidential systems that run on fifth-generation EPYC hosts.",
       "why": {
@@ -145,6 +153,7 @@
     },
     {
       "title": "Nvidia reports Tuesday with Kress presenting alone: consensus $108.8B revenue, options imply a ±10.6% move",
+      "hed": "Nvidia reports Tuesday with Kress presenting alone",
       "stat": "$108.8B",
       "summary": "Nvidia's third-quarter results land after the close on Tuesday, November 17, with interim CEO Colette Kress leading her first call since Jensen Huang's resignation. Consensus compiled by MarketPulse is about $108.8 billion of revenue and $2.47 of EPS, both up roughly 90% year on year, against guidance of $108 billion plus or minus 2% and a 74% gross margin that assumes no China data-centre compute revenue. Options price a ±10.6% move versus a ten-year average of ±7.8%; the stock has fallen almost 30% from its October 6 peak of $243.37, and the Anthropic IPO that includes Nvidia's placement prices the next day.",
       "why": {

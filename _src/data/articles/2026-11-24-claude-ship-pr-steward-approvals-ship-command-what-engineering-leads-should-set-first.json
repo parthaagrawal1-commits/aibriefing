@@ -2,6 +2,7 @@
  "slug": "claude-ship-pr-steward-approvals-ship-command-what-engineering-leads-should-set-first",
  "section": "tools",
  "title": "Anthropic's Claude Ship puts an agent on the whole pull request: PR Steward fixes CI, Approvals can merge-approve, and /ship opens the PR. What engineering leads should configure first",
+ "hed": "Anthropic's Claude Ship puts an agent on the whole pull request",
  "dek": "Code Review was the easy part; the new beta lets an agent act on the findings and, under a policy file you write, approve routine changes without a human, which makes the policy file the most important code in your repo.",
  "stat": "$10,000",
  "tags": [

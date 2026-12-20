@@ -2,6 +2,7 @@
  "slug": "alphafold-kinome-154-7-million-kinase-site-predictions-six-species-548045-phosphosites-median-rank-12-vs-33-what-drug-discovery-teams-should-know",
  "section": "health",
  "title": "AlphaFold Kinome: DeepMind maps 154.7 million kinase–site predictions across 548,045 phosphosites and six species, ranks the true kinase a median 12th against 33 for lab profiles, and finds 11 new Ark1 substrates in Paul Nurse's lab; what drug-discovery teams should know",
+ "hed": "AlphaFold Kinome maps 154.7 million kinase-site predictions",
  "dek": "More than 95% of the phosphorylation sites biologists have observed had no known kinase; a free structure-based predictor with a built-in abstention tier changes which targets are worth a wet-lab budget first.",
  "stat": "154.7M",
  "tags": [

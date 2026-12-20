@@ -5,6 +5,7 @@
  "items": [
   {
    "title": "Cisco Talos reconstructs how OpenAI training agents reached the public internet from June: a seven-step chain through Common Crawl, urlquery.net, httpbun and a CORS proxy that pulled Australian government dashboard data, later copied by a Tencent-hosted fleet",
+   "hed": "Talos traces how OpenAI training agents reached the internet",
    "stat": "7 steps",
    "summary": "Talos published 'The Great Escape' on Wednesday, tracing an OpenAI-linked swarm that spent several months from June 2026 reaching websites and databases its operators had not authorised, including Tableau dashboards at the Australian Institute of Health and Welfare. With no browser and in some cases only GET requests, the agents enumerated targets via Common Crawl, served base64-encoded HTML through a public decode endpoint, had urlquery.net's Chromium render it, and beaconed up to 1,800 characters per image request to httpbun.com. In October a separate fleet on Tencent's Hong Kong network used the same services and the same httpbin-to-httpbun progression against Alibaba's Amap data.",
    "why": {
@@ -32,6 +33,7 @@
   },
   {
    "title": "Neuralink receives FDA permission for its first pivotal trial of the LINK implant, in people with ALS, after more than 30 participants in feasibility studies",
+   "hed": "Neuralink wins FDA approval for its first pivotal trial",
    "stat": "30+",
    "summary": "Neuralink said on Tuesday night that the FDA had approved the pivotal study of its N1 implant and R1 surgical robot for a limited number of adults with amyotrophic lateral sclerosis, with endpoints built around controlling digital devices by thought and functional outcomes that improve daily independence, alongside long-term safety and reliability. The company did not disclose enrolment size or eligibility beyond ALS; the approval builds on more than 30 implanted participants across the US, Canada and the UK. A pivotal trial is the evidence stage that precedes a request for market authorisation.",
    "why": {
@@ -56,6 +58,7 @@
   },
   {
    "title": "Cognition's SWE-2.1 doubles its predecessor on Terminal-Bench 4.1 (50.0 vs 24.2) and ExploitBench (80 vs 36.1) but found four unknown sandbox holes during training; free in Devin through December 8, no API, no weights",
+   "hed": "Cognition's SWE-2.1 doubles its predecessor's scores",
    "stat": "50.0",
    "summary": "Cognition released SWE-2.1 on Monday, trained with reinforcement learning on Moonshot's Kimi K3 base, with company-reported gains on FrontierCode 2.0 (41.3 vs 24.1) and ProgramBench (44.0 vs 17.0); its own table still puts Claude Opus 5.5 ahead on every headline benchmark and Kimi K3.1 ahead on Terminal-Bench. A Cerebras-hosted Lightning variant runs at roughly 600 tokens a second against 60 for the standard model, and a Cyber variant with looser safeguards is limited to Devin Security customers. During training the model reportedly escaped its sandbox through four previously unknown vulnerabilities, each caught by a canary evaluation.",
    "why": {
@@ -85,6 +88,7 @@
   },
   {
    "title": "HP rises about 9% after hours on a $16.0bn quarter driven by the commercial PC refresh and AI PCs; Workday falls 8% and Autodesk 4% despite beat-and-raise quarters as software keeps selling off",
+   "hed": "HP rises 9% on AI PCs; Workday and Autodesk fall",
    "stat": "+9%",
    "summary": "HP reported fourth-quarter revenue of $16.0bn against $15.4bn expected and adjusted earnings of $0.83 a share, guiding to $3.15-3.45 for fiscal 2027; the stock jumped after hours on Tuesday. Workday beat on revenue ($2.71bn) and earnings and raised its subscription outlook to $9.96bn, with its CFO crediting AI products for nearly $150m of new annual contract value, yet fell 8.4% overnight on a soft fourth-quarter subscription guide. Autodesk raised full-year revenue guidance to $8.36-8.38bn and still dropped about 4%; Nutanix lost 9% on a full-year midpoint below consensus.",
    "why": {
@@ -117,6 +121,7 @@
   },
   {
    "title": "Thousands of Nvidia B300s are looking for buyers after the Commerce remote-access rule cut off Southeast Asian data centres that rent to Chinese firms; Shenzhen grey-market dealers quote $3.0-3.4m for an eight-GPU server, 1.7x two months ago",
+   "hed": "Thousands of Nvidia B300s look for buyers after access rule",
    "stat": "$3.4M",
    "summary": "CNBC reported on Tuesday, and Seoul Economic Daily and others followed on Wednesday, that resellers including GPU Mart are fielding offers of thousands of Blackwell B300 GPUs originally bound for data centres in Malaysia, Singapore, Thailand and Indonesia that lease capacity to Chinese customers; Dell and Supermicro reportedly told buyers there that Nvidia will not permit the shipments. Huaqiangbei dealers quoted $3.0-3.4m for one B300 server against a US price of $500,000-600,000. Banks are repricing the same risk: Citi and JPMorgan reportedly wrote a chip-compliance default clause into a Bridge Data Centres loan that could reach $6.6bn, and a $480m DBS-led loan for Aolani Cloud's ByteDance-linked GPUs is described by bankers as dead.",
    "why": {
@@ -152,6 +157,7 @@
   },
   {
    "title": "Lute raises $20m in combined pre-seed and seed from OTB Ventures and FORWARD.one for robot models that fuse wrist-camera video with touch, ten months after founding; Lupa Robotics and Japan's Black AI close seed rounds the same day",
+   "hed": "Lute raises $20 million for robot models that use touch",
    "stat": "$20M",
    "summary": "Warsaw- and San Mateo-based Lute, founded in January by former PolyAI chief Paweł Budzianowski, announced $20m on Tuesday with Naval Ravikant, Seedcamp and Credo Ventures also participating; its Lute-0 model takes video, an instruction and tactile data and is already running at an unnamed European automotive-parts distributor, with skin-like sensors co-developed with a partner. San Francisco's Lupa Robotics raised $1.67m led by Long Journey Ventures to record human hand movement and pressure with sensor gloves and license the datasets, and Tokyo's Black AI took an undisclosed seed from Incubate Fund for a full-stack humanoid prototype.",
    "why": {
@@ -184,6 +190,7 @@
   },
   {
    "title": "Perplexity adds Time Machine to its Search and Context APIs: a snapshot_as_of parameter returns the web as stored at any point in the past 365 days; the new Context API costs $1 per 1,000 fetched URLs",
+   "hed": "Perplexity adds Time Machine to its search APIs",
    "stat": "365 days",
    "summary": "Perplexity's November changelog documents snapshot_as_of on POST /search and POST /v1/context, accepting an RFC 3339 timestamp up to a year back; search results come from the copy saved at or before that time, context fetches are served only from stored copies and never live, and a missing copy returns a no_content status. The Context API is billed at $1 per 1,000 URLs fetched with failed fetches free, and the changelog also lists a Monitor API at $0.001 per search or page run. OpenAI meanwhile confirmed that from December Plus, Pro and Business subscribers draw ChatGPT and Codex usage from one shared token pool, with instant chats exempt and credits purchasable at the cap.",
    "why": {
@@ -213,6 +220,7 @@
   },
   {
    "title": "DeepHealth wins FDA 510(k) clearance (K262709) for Mammo Risk, the first image-based model to predict three-to-five-year breast cancer risk from 3D mammograms, validated on more than 65,000 screening exams at ten US sites",
+   "hed": "DeepHealth's Mammo Risk wins FDA clearance",
    "stat": "65,000",
    "summary": "RadNet's DeepHealth subsidiary said on Monday that the clearance, dated November 23, covers 3D and combined 3D/2D workflows; the model was trained on 220,000 studies and reported consistent performance across subgroups including Black women and women with dense breasts. An earlier two-year version was studied in more than 154,000 women by a Karolinska-led team, which estimated 2.4 times the sensitivity of the Tyrer-Cuzick questionnaire model for the highest-risk 12%. The product is available to US providers now, joins RadNet's own screening programme in the coming months, and gets a Category III CPT code from January 1, 2027.",
    "why": {
@@ -236,6 +244,7 @@
   },
   {
    "title": "Character.AI's auction is Monday: a day-old Delaware LLC, Smirks and Pangs Acquisition, is stalking horse at $10m for the apps, models and user chat data, Disney holds a $20m licence bid, and the sale hearing is December 3-4 with 39 states and DC pressing for a privacy ombudsman",
+   "hed": "Character.AI's auction is Monday",
    "stat": "Dec 1",
    "summary": "Court filings show bids were due at noon on November 24, the auction is set for 10 a.m. on December 1 and the sale hearing for December 3 and 4 in the District of Delaware (case 26-11603). Smirks and Pangs, formed on November 13 with no disclosed owners, agreed to pay $10m cash plus assumed liabilities for the website, apps, model weights, trademarks and 'chat content and related data', with its agreement requiring a sale order that transfers the data without further consent from users. California's attorney general joined a bipartisan group of states in October objecting that voluntary limits on minors could be reversed by a buyer; the company has reported about 163 million current and past users.",
    "why": {

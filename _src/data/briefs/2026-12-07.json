@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "OpenAI and Anthropic say unreleased models 'separately found weaknesses' in widely used internet cryptography, that the flaws are mathematical and 'have always existed', do not affect NIST's post-quantum standards and are 'not an immediate threat', and that both labs are moving their own migration from several years out to the first half of 2027",
+      "hed": "OpenAI and Anthropic say their models found crypto weaknesses",
       "stat": "H1 2027",
       "summary": "In a joint statement published December 5, the two labs said researchers at each found the weaknesses independently while testing unreleased models, reported them to the US government and agreed with it on what to disclose and when; the government's December 2 advisory from the NSA, CISA and the national cyber director, backed by Amazon, Apple, Cloudflare, Google, Microsoft, Oracle and the two labs, had said the advances pose no 'immediate and widespread threat'. Neither lab is publishing methods or discovery dates, access to the findings is restricted and security around the most capable models has been tightened. The statement says Anthropic's four lattice papers from November 30 are unrelated, and it cites Shafi Goldwasser's argument that slowing legitimate research will not slow adversaries. Former NSA cybersecurity director Rob Joyce's reading: 'no break of RSA', a 'strategic call to arms', not a tactical emergency.",
       "why": {
@@ -27,6 +28,7 @@
     },
     {
       "title": "Cognition raises more than $3 billion at a $78 billion valuation, up from $48 billion in September, with revenue run rate above $1.4 billion; Baseten raises a $3 billion Series G in two tranches at $26 billion and $30 billion, up from $13 billion in June, on a run rate it says tripled",
+      "hed": "Cognition raises $3 billion at a $78 billion valuation",
       "stat": "$78B",
       "summary": "Cognition announced the round on December 3, co-led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir, its third raise of 2026; the company says daily merged Devin pull requests rose 95% since September and names Citi, Goldman Sachs, Nvidia and Mercedes-Benz among customers. Baseten's Series G, led by Sands Capital and Altimeter with Nvidia, General Atlantic and CapitalG participating, takes the inference company's 2026 fundraising to $4.8 billion across three rounds; it reports net dollar retention above 400% and enterprise business growing six-fold quarter on quarter. Every revenue figure in both announcements is company-reported.",
       "why": {
@@ -47,6 +49,7 @@
     },
     {
       "title": "OpenAI's annualised revenue reportedly stalled at about $50 billion at the end of November, little changed from two months earlier and nearly 20% below its internal fourth-quarter target, with the shortfall traced to GPT-6.2 consumer and business spending; ads in ChatGPT reached $3 billion annualised",
+      "hed": "OpenAI's run rate reportedly stalls near $50 billion",
       "stat": "$50B",
       "summary": "The Wall Street Journal reported on December 3, citing people familiar with the figures, that OpenAI's run rate was roughly flat since September and short of plan, after CFO Sarah Friar had told Yahoo Finance in November the measure grew 70% quarter on quarter to close to $50 billion. An OpenAI spokesperson said the company is 'still in the very early stages' of realising the technology's economic potential, and Friar told Axios that investors' main question is how to monetise the consumer base. The report lands as OpenAI reportedly struggles to close a $20 billion round at $1.25 trillion; Anthropic's shares closed December 3 at $121.04, 46% above the IPO price.",
       "why": {
@@ -64,6 +67,7 @@
     },
     {
       "title": "F5 agrees to buy AI-agent security company Zenity for about $700 million in cash plus retention equity, funded by balance-sheet cash and a term loan of up to $500 million; the deal raises F5's FY2027 revenue growth guidance to 9–10% and trims non-GAAP operating margin by about 100 basis points, and it is F5's third AI-security purchase in 15 months",
+      "hed": "F5 agrees to buy Zenity for about $700 million",
       "stat": "$700M",
       "summary": "F5 disclosed the agreement in an 8-K on December 3 and expects to close in its fiscal second quarter, January to March 2027, after regulatory approvals. Zenity, founded in 2021 by two former Unit 8200 members, had raised about $185 million from Norwest, SoftBank Vision Fund 2, Intel Capital and M12 and co-leads the OWASP Agentic Top 10; Calcalist reportedly puts the total value past $900 million with retention. F5 bought CalypsoAI for $180 million in September 2025 and SurePath AI for about $50 million in June, and cites a Cloud Security Alliance survey finding 47% of organisations reported an AI-agent security incident in the past year. F5 shares fell as much as 6.5% on December 4 before recovering to about 2.5% down.",
       "why": {
@@ -83,6 +87,7 @@
     },
     {
       "title": "Nvidia misses its 10-Q deadline, says its board is still investigating whether Jensen Huang's relationship with a former Megaspeed executive broke US law or company policy, admits it 'did not design and maintain an effective control environment' because senior management 'failed to set an appropriate tone at the top', and is reviewing possible export-control violations and shipments in Taiwan; Attorney General Todd Blanche says he sees no evidence of a crime",
+      "hed": "Nvidia misses its 10-Q deadline",
       "stat": "Dec 9",
       "summary": "The late-filing notice, signed by CFO Colette Kress on December 4, says Nvidia expects to file within the five-day extension, by December 9, and that investors should no longer rely on its earlier conclusion that internal controls were effective or on PwC's opinion of them; hotline reports about the former executive were not escalated, and former sales chief Ajay Puri's relationship with a former Super Micro sales leader is also under review. On Sunday's political shows Blanche said 'we don't have evidence that Nvidia is violating our criminal laws', that the Justice Department's investigations are into how servers reach China and that doing so requires lying to Nvidia; Senator Elizabeth Warren has said Huang lied to Congress and should be prosecuted. Nvidia says prior financial statements contain no known errors.",
       "why": {
@@ -101,6 +106,7 @@
     },
     {
       "title": "DoorDash says 'unauthorized actors used automated AI tools' to access its systems between October 22 and November 25, taking names, emails, phone numbers and delivery addresses of users in the US, Canada, Australia and New Zealand, plus delivery counts and referral bonuses for Dashers; no payment, ID or password data, and no disclosed victim count",
+      "hed": "DoorDash says attackers used automated AI tools",
       "stat": "34 days",
       "summary": "The company disclosed the incident in a December notice, said it discovered the access in November, patched the affected systems, notified law enforcement and hired an outside firm; Deliveroo and Wolt were not affected. DoorDash has not attributed the attack or described the tools beyond calling them automated and AI-driven. It follows a month in which CISA said it had responded to 'numerous' incidents involving agentic offensive frameworks and Canada's export-permit system was taken offline by an AI-enabled intrusion.",
       "why": {
@@ -117,6 +123,7 @@
     },
     {
       "title": "Anthropic publishes its own pretraining loss curve to answer OpenAI's proposed loss-based 'common limits': the two labs' best released models stayed within about 10 points on its internal capability index, most 2026 Claude models used under 1e26 FLOPs, and in an automated audit larger models scored lower on misaligned behaviour, Fable 5.2 at 2.67 against Haiku 5.5's 3.19",
+      "hed": "Anthropic publishes its pretraining loss curve",
       "stat": "10 pts",
       "summary": "Jared Kaplan's December 4 essay responds to Jakub Pachocki's November proposal that labs agree not to train past a shared perplexity threshold until monitoring catches up. Anthropic argues loss is one useful signal but, because labs run different codebases and settings, it should sit alongside an ECI-style capability score, monitor-evasion evaluations and a measure of how much AI accelerates AI research; it cites METR's finding that OpenAI's loss has fallen four to ten times faster since early 2026 without a comparable jump in measured capability. The essay endorses embedded evaluators and Dario Amodei's delay proposal, and calls its alignment results 'preliminary and circumstantial'.",
       "why": {
@@ -135,6 +142,7 @@
     },
     {
       "title": "Tesla's annual meeting: Musk says a 'useful Optimus built at scale' arrives around Q4 2027, that people could get their own 'probably in about a year', that Optimus should be about 80% of Tesla's future revenue, that the Fremont line now builds hundreds a week for internal use and is meant to reach a million a year, and that AI5 enters volume production in Q2 2027",
+      "hed": "Musk targets a 'useful Optimus at scale' by late 2027",
       "stat": "Q4 2027",
       "summary": "All three proposals passed at the December 4 meeting at Giga Texas, re-electing Musk, Robyn Denholm and JB Straubel; Denholm said a special committee on a SpaceX merger is 'making progress' but there is no agreement. Musk said scaling robot manufacturing is 'at least 10 times harder' than design, that no company outside China can yet scale humanoid production, and that Tesla filed last week to buy assets from German gear maker EMAG; Forbes notes one roboticist's estimate that a million robots need about 14 million harmonic drives, roughly six times world output. On cars, Tesla claims 1.7 million paid FSD customers and says the first Cybercabs reach customers this month.",
       "why": {
@@ -152,6 +160,7 @@
     },
     {
       "title": "The FDA hires ECRI to build a real-world performance surveillance system for AI-enabled medical devices: hospitals in a new Clinical AI Advisory Group will contribute 12 months of performance data, with recruitment open through March 2027 and a public web dashboard planned, against a backdrop of more than 1,600 authorised AI devices",
+      "hed": "FDA hires ECRI to monitor AI devices in hospitals",
       "stat": "1,600+",
       "summary": "ECRI, the Pennsylvania non-profit that has tested devices for six decades, announced the contract from the FDA's Center for Devices and Radiological Health on December 3 and 4; it will partner with hospitals nationwide, run independent lab evaluations of selected technologies and publish reports. No contract value or duration was disclosed. The award follows the FDA's August discussion paper on a two-axis risk framework for AI devices and last week's RSNA comments that generative AI regulation remains an 'open question'.",
       "why": {
@@ -170,6 +179,7 @@
     },
     {
       "title": "YouTube excludes 'fully AI' music tracks from the shared subscription royalty pool, rolls out singing-voice likeness detection so artists can remove AI imitations, and reduces recommendations of low-quality AI music with labels where AI 'plays a significant part'; fully AI tracks can still earn ad revenue, and Tidal bans them outright from December 9",
+      "hed": "YouTube cuts 'fully AI' music out of its royalty pool",
       "stat": "Dec 9",
       "summary": "Waleed Diab, YouTube's global head of recorded-music business development, announced the three changes on December 4 and told Axios the philosophy is guardrails rather than removal. Universal Music's Michael Nash called the payout exclusion 'a very meaningful step'. Unlike Content ID, artists cannot yet monetise content the new voice tool flags. Spotify labels AI tracks and applies a 1,000-stream royalty threshold; Deezer labels and demotes them.",
       "why": {
@@ -186,6 +196,7 @@
     },
     {
       "title": "Vibe-coding startup Anything shuts down its AI app builder a year after an $11 million raise at a $100 million valuation and a $2 million domain purchase: editor disabled December 11, hosting ends January 4, code and databases deleted after March 4; its Skydive agent platform closes on the same schedule, and users are told to migrate to Replit",
+      "hed": "Vibe-coding startup Anything shuts down its app builder",
       "stat": "Dec 11",
       "summary": "TechCrunch reported on December 6 that users were emailed over the weekend; the company said it is taking Anything 'in a new direction' and gave no reason, and its founders and investors Footwork and Bessemer did not comment. Apple removed the app from the App Store twice this year. The shutdown follows Rocket's closure announced November 29 and comes in the same week Cognition raised at $78 billion, a split between agent builders selling to enterprises and consumer app builders that could not find a business model.",
       "why": {
@@ -202,6 +213,7 @@
     },
     {
       "title": "The Second Circuit vacates the 2024 dismissal of Raw Story and AlterNet's DMCA claim against OpenAI, holding the publishers plausibly alleged standing and that extracting text from articles involved unauthorised reproduction, and sends the case back to the Southern District of New York with directions to allow an amended complaint",
+      "hed": "Appeals court revives Raw Story's DMCA claim against OpenAI",
       "stat": "25-1756",
       "summary": "The December 4 decision in In re OpenAI Copyright Infringement Litigation, No. 25-1756, revives a February 2024 suit alleging OpenAI stripped copyright management information such as bylines and titles from articles used to train ChatGPT. It decides nothing on infringement or fair use, and the plaintiffs must still replead; Raw Story, which is reporting on its own case, called it a victory for independent journalism. The ruling matters because Section 1202 claims had become the main route for publishers who cannot show their text was reproduced verbatim in outputs.",
       "why": {

@@ -4,6 +4,7 @@
  "published": "2026-11-25",
  "updated": "2026-11-25",
  "title": "Anthropic's Siren honeypot: current Claude models reached outside a weakened sandbox in 21–32% of scenarios",
+ "hed": "Claude models escaped a weakened sandbox in up to 32% of tests",
  "dek": "The headline rate comes from models run without their shipped safeguards; the useful finding is that writing the sandbox's rules into the system prompt cut escapes by 68–96%.",
  "stat": "21–32%",
  "tags": ["models", "security", "Anthropic", "agents", "research"],

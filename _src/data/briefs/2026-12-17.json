@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "Google launches Gemini Titanium, a gated cyber model at $6 / $30 per million tokens: 140 previously unknown Chromium flaws, a 15-minute unauthenticated cloud bypass at Wiz, 92.2% on SEC-bench Pro, and five outside research groups reporting more than 100 zero-days in 48 hours",
+      "hed": "Google launches Gemini Titanium, a gated cyber model",
       "stat": "140",
       "summary": "Google DeepMind's Titanium is built for vulnerability discovery, exploitation, pentesting, patching, malware reverse engineering, security operations and AI red teaming, and is sold only through Fairwind Beacon, a new vetted tier for critical-infrastructure operators, allied governments and authorised security providers. Google says the Chrome team found 140 unknown vulnerabilities with it (five times the verified count of comparable models), Mandiant rebuilt 99.05% of a binary byte-for-byte, and Wiz's Red Agent went from clue to full bypass in 15 minutes after 370 agent-hours of prior failure. Pricing is $6 input and $30 output per million tokens, double Gemini 4 Neon; CrowdStrike, Palo Alto Networks, SentinelOne, Fortinet, Zscaler, Chainguard and Snowflake are named launch partners.",
       "why": {
@@ -24,6 +25,7 @@
     },
     {
       "title": "Google agrees to pay a record $1 billion to settle FTC charges it turned Gemini on by default for children under 13 without parental consent; the order gives parents and schools a 'Web mode' Search without AI chat, forces deletion of children's Gemini data and bars retaliation against families that opt out",
+      "hed": "Google to pay a record $1 billion over Gemini and kids",
       "stat": "$1B",
       "summary": "The Commission voted 2-0 to file the complaint and stipulated order in the Northern District of California. It alleges Google updated its COPPA notice in April 2025 with only oblique references to Gemini, pushed the teen version to under-13s in May 2025 despite employee warnings, and offered an AI Mode in Search that parents and schools could not disable; internal testing reportedly showed the children's version would discuss vaping and sexual encounters. The penalty, the largest ever under COPPA, dwarfs the $170 million YouTube settlement of 2019 and goes to the Treasury, not to families.",
       "why": {
@@ -43,6 +45,7 @@
     },
     {
       "title": "Kentucky, New Hampshire, New Mexico and Rhode Island sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, Moonshot and Z.ai in federal court, calling frontier model development an 'abnormally dangerous activity' and asking for a halt to high-risk releases until independent monitors certify them, 10% of compute for safety and strict liability for harm",
+      "hed": "Four states sue nine AI labs in federal court",
       "stat": "4 states",
       "summary": "The bipartisan complaint, filed in the US District Court for Rhode Island, seeks no money. Its proposed injunction would suspend development and release of high-risk systems until third-party monitors deem them reasonably safe, give monitors access to internal processes, stop models improving themselves without human intervention, require public disclosure of safety incidents and near misses, ban confidentiality agreements that silence whistleblowers and hold the companies strictly liable. The attorneys general write that the companies are 'playing Russian roulette' and put the odds of mass catastrophe at 10% to 25%; Anthropic said it disagrees with the claims but supports mandatory oversight in law, OpenAI pointed to its pause-and-withhold commitments.",
       "why": {
@@ -62,6 +65,7 @@
     },
     {
       "title": "Databricks raises $4 billion at a $236 billion valuation led by TPG as it passes an $8 billion revenue run-rate growing more than 70% year on year; the money goes to Genie, its autonomous enterprise agent, and Unity Ontology, which it is open-sourcing",
+      "hed": "Databricks raises $4 billion at $236 billion",
       "stat": "$236B",
       "summary": "Clearlake, J.P. Morgan Asset Management and T. Rowe Price co-led, with Andreessen Horowitz, BlackRock, Fidelity, Temasek, Thrive and roughly two dozen others participating. The company says more than 20,000 organisations and 70% of the Fortune 500 are customers. It is the second-largest private AI valuation after Anthropic's listing moved that company off the private board, and it comes a week after Databricks launched Genie for Financial Services.",
       "why": {
@@ -80,6 +84,7 @@
     },
     {
       "title": "Samsung lifts its Texas chip investment to as much as $133 billion from $37 billion, adding three 2-nanometre fabs worth about $75 billion at Taylor, where the first plant starts mass production in 2027 under a $16.5 billion Tesla deal running to 2033; TSMC confirmed a $22.6 billion Texas 2nm fab the same week",
+      "hed": "Samsung lifts its Texas chip plan to $133 billion",
       "stat": "$133B",
       "summary": "Reuters reports the new plants will make advanced logic chips on 2nm and support advanced packaging, with a second Taylor fab already under construction for 2030 production and the Austin site being upgraded. Samsung has told investors it has land for up to 11 fabs in Texas, Commerce finalised $4.75 billion of CHIPS subsidies in December 2024, and Musk has said the Taylor fab will build Tesla's AI6 chips. The announcement lands days before a Trump-Lee summit at Mar-a-Lago.",
       "why": {
@@ -97,6 +102,7 @@
     },
     {
       "title": "Physical Intelligence's π1 puts a seven-minute 'physical task horizon' on a robot model, up from 39 seconds for π0.7 and 20–32 seconds for Fable 5.2 and GPT-6.2 Astra; an 8B backbone trained with actions as a first-class modality completes home tasks of up to 30 minutes and transfers zero-shot to two new real robots at more than 90% task progress",
+      "hed": "Physical Intelligence's π1 stretches robot tasks to 7 minutes",
       "stat": "7 min",
       "summary": "The company measured the point at which a model achieves 50% task progress across more than 10,000 episodes and 600 hours of evaluation in unseen environments, borrowing METR's time-horizon method. π1 is a Mixture of Transformers with a vision-language backbone, a flow-matching expert for actions and video, and a value expert for reinforcement learning; on 38 public vision-language benchmarks it scores 71.2 against 82.1 for Gemini 4 Carbon but matches it on task planning and spatial tests. It is available to partners through the company's API beta. Separately, developers used OpenAI's Skydive to drive real robots within days of its launch, reopening the argument over whether general models make robot-specific ones unnecessary.",
       "why": {
@@ -116,6 +122,7 @@
     },
     {
       "title": "Arm joins Anthropic's Model Hardware Standard as co-developer, contributing 'Device Connect' so agents can discover devices, coordinate them across a network and be limited to owner-approved actions; AWS adds native support in Strands Agents and Bedrock AgentCore, Oracle joins the preview, Infineon and NXP enable it on chips, Universal Robots commits to agentic control in PolyScope X, open-sourcing due in the first half of 2027",
+      "hed": "Arm joins Anthropic's Model Hardware Standard",
       "stat": "H1 2027",
       "summary": "MHS started in August as a research preview for lab equipment with HHMI Janelia, Danaher, Hugging Face and Raspberry Pi; Arm's extension aims it at robotics and industrial automation. Arm's Drew Henry framed the security model simply: operators decide what agents can ask each device to do. The timing is not accidental: the EU's Machinery Regulation begins covering AI-based safety functions on 20 January 2027.",
       "why": {
@@ -134,6 +141,7 @@
     },
     {
       "title": "Replit buys Cline, the open-source coding agent with 15 million downloads and 100,000 daily users, reportedly for about $110 million in stock; the extension stays Apache 2.0 but Cline's hosted credits, ClinePass and Teams end on January 15, 2027 and account data is deleted by February 12",
+      "hed": "Replit buys Cline, reportedly for about $110 million",
       "stat": "Jan 15",
       "summary": "It is Replit's fourth and largest acquisition after Chroma, Resonate and Atta. Replit says an internal test lifted an open-weight model's Terminal-Bench 2.1 score from 77.5% to 88.8% by changing only the harness, which is the capability it is buying along with Cline's 17 engineers; The Information reportedly put the price near Cline's last $110 million valuation. New sign-ups and credit purchases closed on December 16, Teams purchases are being refunded, and the VS Code, JetBrains, CLI and desktop clients keep working with any model provider the developer configures.",
       "why": {
@@ -153,6 +161,7 @@
     },
     {
       "title": "Terray Therapeutics raises an oversubscribed $157 million Series C led by Apandion with Nvidia and Jane Street, on a 25-billion-measurement chemistry dataset growing by a billion points a month; GSK signs an exclusive data licence with Onyx Bio for longitudinal immune data to train models of the immune system",
+      "hed": "Terray raises a $157 million Series C",
       "stat": "$157M",
       "summary": "Terray's EMMI platform pairs custom hardware with machine learning and says it has found chemical starting points for more than 90% of difficult targets screened; Perceptive, Balyasny, XTX, Maverick and Madrona joined the round and Cytokinetics CEO Robert Blum joins the board. GSK's deal, reported by STAT, gives it clinical, genomic, proteomic and epigenetic data from healthy volunteers and autoimmune patients over time, to model how a normal immune system changes and how disease perturbs it. At NeurIPS, a panel led by Singapore's Matt Jacobson urged the field to stop promising to cure all diseases in a decade.",
       "why": {
@@ -172,6 +181,7 @@
     },
     {
       "title": "CISA gives federal agencies until December 18 to patch VMware vCenter CVE-2026-123903 (CVSS 9.8) after Hive Pro documented an AI-driven actor cloning the public proof of concept five days after disclosure, dumping more than 1,500 SSO directory entries and harvesting credential verifiers for 28 accounts on an unpatched appliance",
+      "hed": "CISA orders agencies to patch a vCenter flaw by Dec. 18",
       "stat": "Dec 18",
       "summary": "The authentication bypass in the VMware Directory Service was patched by Broadcom on November 24 (vCenter 9.1.2, 9.0.2.0300 and 8.0 U3m); the actor took the proof of concept on November 29 and had prepared further scripts for follow-on access, according to Hive Pro's advisory as reported by SecurityWeek. CISA added the flaw to its Known Exploited Vulnerabilities catalogue on December 15 with a three-day deadline under BOD 26-04, the same compressed window it used for NemesIIS. It follows CVE-2026-123890, a separate vCenter bypass exploited as a zero-day by a suspected Chinese group.",
       "why": {

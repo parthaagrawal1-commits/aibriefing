@@ -4,6 +4,7 @@
   "published": "2026-12-08",
   "updated": "2026-12-08",
   "title": "Amazon's Chronos-3: five Apache 2.0 forecasting models up to 1.5B parameters, a 32k context and 'text steering' that Amazon says cuts error about 30%, with a Bedrock-shaped catch",
+  "hed": "Amazon releases Chronos-3, five open forecasting models",
   "dek": "The open time-series family now accepts a sentence of context about a series; the reference path runs that sentence through Claude on Bedrock, so fully local use means bringing your own LLM.",
   "stat": "1.5B",
   "tags": ["tools", "models", "data", "Amazon"],

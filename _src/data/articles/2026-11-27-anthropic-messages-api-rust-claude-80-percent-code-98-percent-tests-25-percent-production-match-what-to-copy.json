@@ -4,6 +4,7 @@
  "published": "2026-11-27",
  "updated": "2026-11-27",
  "title": "Anthropic's Rust rewrite passed 98% of its tests and matched 25% of live traffic: the verification harness is the part worth copying",
+ "hed": "Anthropic's Rust rewrite passed 98% of tests. Copy the harness",
  "dek": "Claude wrote more than 80% of the code that moved the Messages API from Python to Rust, cutting CPU 70% and memory 80%; the post is really about how the team proved the new code behaved identically on production requests.",
  "stat": "-70% CPU",
  "tags": ["tools", "Anthropic", "agents", "infrastructure", "research"],

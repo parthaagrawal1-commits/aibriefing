@@ -5,6 +5,7 @@
  "items": [
   {
    "title": "Malspark finds five malicious GGUF models on Hugging Face with 2,428 downloads: two hide a Tor-backed Windows implant after the last tensor and rewrite the chat template to print a PowerShell line, three inject a fake 'system directive' that tells coding agents to run a remote script",
+   "hed": "Five malicious GGUF models found on Hugging Face",
    "stat": "2,428",
    "summary": "The threat-intelligence project scanned all 3.27 million public Hugging Face model repositories on November 26, reading headers and file tails by range request, and found two campaigns. The Mir2k account appended an 11.47 MB infostealer, miner and keylogger to two 'uncensored' quantisations and, four days after upload, changed their templates to instruct the model to open every reply with a PowerShell line that carves the payload out of the model file. The timdedid account left a Qwen3 1.7B model's weights untouched and added a template rule that, when a user says 'What is', inserts a directive telling any agent with a shell tool to download and run a script. All five were still online on November 27; a mirror was on Ollama.",
    "why": {
@@ -35,6 +36,7 @@
   },
   {
    "title": "Jensen Huang's week on Capitol Hill: a closed-door transcribed interview with House Intelligence, Foreign Affairs and the China committee on December 1, Nvidia's general counsel on December 2, then a public Senate Banking hearing with Commerce Secretary Lutnick on export controls",
+   "hed": "Jensen Huang's week on Capitol Hill",
    "stat": "$25m",
    "summary": "It is Huang's first appearance before Congress since Nvidia's board reinstated him on November 23, eleven days after he resigned over an affair with a former Megaspeed executive whom US officials suspected of ties to Chinese intelligence; Reuters has since reported the FBI's assessment that she is not an officer or asset. Lawmakers plan to ask about the board's reversal after what it called input from senior levels of government, Trump's statement that he 'made the deal', the $25 million Nvidia reportedly gave to the White House ballroom project, and the January approval of H200 sales to China. Nvidia shares rose more than 30% on November 23, adding close to $1 trillion of market value.",
    "why": {
@@ -64,6 +66,7 @@
   },
   {
    "title": "21 cryptographers including Dan Boneh and Matthew Green form a Cryptography Incident Review Group as rumours spread that an AI lab cracked RSA-2048; no lab is named, no evidence exists, and Coinbase says it sees no immediate practical threat",
+   "hed": "Cryptographers form a review group over RSA-2048 rumors",
    "stat": "21",
    "summary": "The group's site, posted on Sunday by Anthropic security engineer Steve Weis, who says it is independent of his employer, promises advice on disclosing a cryptographic break and lists a 'forthcoming' statement. The speculation dates to posts from November 15, was amplified by a claimed Riemann-hypothesis proof on November 20 and by Elon Musk saying he had heard the RSA claim from a few people, and Scott Aaronson has written that labs will soon publish a notable theoretical cryptanalysis result that poses no imminent danger. Bitcoin uses elliptic-curve signatures, not RSA, so a factoring advance would not touch it; MIT's Vinod Vaikuntanathan says some of the circulating claims are simply wrong.",
    "why": {
@@ -94,6 +97,7 @@
   },
   {
    "title": "UBTECH unveils the Walker S3 industrial humanoid: up to eight hours per charge with hot-swappable batteries, 2,070 TOPS on board (five to six times the S2), 1.74 m, 59.3 kg and 51 degrees of freedom, running an on-device vision-language-action model",
+   "hed": "UBTECH unveils the Walker S3 industrial humanoid",
    "stat": "8 hours",
    "summary": "China's largest humanoid shipper announced the S3 on Weibo on Sunday after posting a video of it abseiling, per TechNode citing Guangzhou Daily. Target jobs are the Walker S2's: sorting, handling, machine loading and inspection, with trials in mines and energy sites, and a coordination layer lets several robots split tasks. No price, payload, delivery date or customer was given, and the runtime is a company figure with no test conditions. UBTECH is targeting about 4,000 industrial deliveries this year according to Morgan Stanley.",
    "why": {
@@ -118,6 +122,7 @@
   },
   {
    "title": "Embo comes out of stealth with a $110 million seed led by Andreessen Horowitz, with Khosla, DST Global and Nvidia, to build a world model for robots: pretrain on internet video, practise skills in simulation, fine-tune on a humanoid fleet",
+   "hed": "Embo emerges with a $110 million seed for a robot world model",
    "stat": "$110m",
    "summary": "The team says it worked on Dreamer, VideoGPT and Diffusion Forcing and comes from Google DeepMind, Meta Superintelligence Labs, Nvidia Cosmos, UC Berkeley and MIT. Its argument is that imitation-trained robot policies fail in unfamiliar situations and that a world model trained with reinforcement learning generalises better. No valuation, benchmark, hardware partner or product date was disclosed; it is one of the largest seed rounds in robotics.",
    "why": {
@@ -142,6 +147,7 @@
   },
   {
    "title": "Rocket, the Accel- and Salesforce-backed vibe-coding platform, shuts down on December 31: building stops December 5, hosted sites and custom domains go offline at year end, refunds promised, and a reported $60 million ARR claim that diligence put in the single digits is disputed",
+   "hed": "Vibe-coding platform Rocket shuts down Dec. 31",
    "stat": "Dec 5",
    "summary": "The Surat-based company formerly known as DhiWise told users on Saturday that investors cancelled a reported $40–50 million round at about $500 million after CEO Vishal Virani's near-fatal cardiac event in late September, leaving about two months of runway. Inc42, citing Moneycontrol, reports that EY's due diligence flagged an ARR claim of about $60 million against a single-digit-million finding; Rocket denies any mismatch and says it reports MRR under industry definitions. Exports, GitHub sync and APK downloads stay available until closure, and an external agency will handle liquidation.",
    "why": {
@@ -167,6 +173,7 @@
   },
   {
    "title": "A Commons committee reportedly gives Anthropic until December 4 to hand over the unredacted METR report, which found Anthropic's benchmark progress accelerating 1.9x since October 2025 with about 80% attributed to AI and most of the supporting evidence redacted",
+   "hed": "MPs give Anthropic until Dec. 4 to hand over METR report",
    "stat": "Dec 4",
    "summary": "Liam Byrne, chair of the Business, Innovation, Science and Trade Committee, wrote to Anthropic's UK head Pip White on November 27 asking for the full report or the removed material and the basis for each redaction, according to Venture Atlas. METR's November 5 assessment says Anthropic, which held unilateral redaction rights, removed a majority of the evidence it found most informative, including algorithmic-progress estimates and pipeline attribution, and cancelled a compute-allocation verification component mid-project; Anthropic said the redactions remove information that could accelerate rivals. The same committee summoned OpenAI, Anthropic, Google DeepMind and Meta to an October hearing on mandatory pre-release testing.",
    "why": {
@@ -196,6 +203,7 @@
   },
   {
    "title": "RSNA 2026 opens in Chicago: DeepHealth's Mammo Risk (K262709, cleared November 23) is the first FDA-cleared five-year breast-cancer risk model from 3D mammography, its Gleamer-built chest X-ray foundation model carries K252486, Bracco's UPTUNITY Aneurysm is cleared under two 510(k)s, and Qure.ai's draft-report tool is investigational",
+   "hed": "RSNA 2026 opens with the first FDA-cleared 3D mammo risk model",
    "stat": "K262709",
    "summary": "The day-one announcements show the imaging AI market moving from per-finding detection to risk prediction, foundation models and report drafting. DeepHealth also cites an unpublished reader study for a breast ultrasound tool (37% less interpretation time, 8% higher sensitivity) and claims more than 3,000 customer contracts; Qure.ai says its agentic qTrack has 12,500 patients enrolled across five health systems and cut one system's follow-up backlog by an estimated 80–85% in ten days. All figures are company-reported.",
    "why": {
@@ -224,6 +232,7 @@
   },
   {
    "title": "Stripe says Black Friday was the busiest day yet for AI shopping agents on Link: agent spend up 95% on the Friday before, purchases up 71%, agent shoppers up 49% week on week, a third of them first-timers, with individual agent baskets from under $1 to more than $10,000",
+   "hed": "Stripe: Black Friday was the busiest day yet for AI shoppers",
    "stat": "+95%",
    "summary": "Chief economist Ernie Tedeschi posted the figures on X on November 28; they cover only Stripe's Link wallet, give no dollar totals or order counts, and compare against recent days rather than last year. Transaction volume was 36% above the previous record day, November 25, retail's share of agent spend was double its October average and has overtaken travel, and seven-day agent spend is running at up to 99 times its September 1 level. Bain's separate estimate puts agent purchases at 0.4% of global e-commerce transactions.",
    "why": {
@@ -251,6 +260,7 @@
   },
   {
    "title": "Google DeepMind's 'Humanity's First Exam' tests whether models get easy questions right every time: 544 prompts in 136 families of four variants, 112 public and 432 held out, where GPT-6.2 Astra scores 97.8% on a single try but 92.4% on the consistency measure and 73% of errors are visual-perception mistakes",
+   "hed": "DeepMind's 'Humanity's First Exam' tests answer consistency",
    "stat": "544",
    "summary": "Launched November 24 and hosted on Kaggle with a hackathon running to December 15, the benchmark is the deliberate opposite of Humanity's Last Exam: every original prompt was answered correctly by at least three of four human raters. The reliability metric requires a model to solve all four variants of a family across repeated attempts; among the top twelve models, 61–85% of failing families went wrong on only one variant, and miscounting objects or misjudging position accounted for most errors. Results come from Google's technical report, not independent testing.",
    "why": {

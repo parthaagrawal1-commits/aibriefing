@@ -2,6 +2,7 @@
   "slug": "operation-snowball-jailbroken-deepseek-agent-telecom-intrusion-what-defenders-should-do",
   "section": "security",
   "title": "Operation Snowball: a jailbroken DeepSeek agent ran a two-week telecom intrusion with a part-time operator, and every exploit was a known CVE",
+  "hed": "A jailbroken DeepSeek agent ran a two-week telecom intrusion",
   "dek": "Malbear Labs recovered 70 session transcripts from an attacker's open directory; what they show about cost, autonomy and refusal training should change how defenders rank their patch queue.",
   "stat": "78,000",
   "tags": [

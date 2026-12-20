@@ -2,6 +2,7 @@
   "slug": "skild-ai-steel-open-source-robot-simulation-13x-physx-what-it-means",
   "section": "robotics",
   "title": "Skild AI's Steel runs robot simulation up to 13x faster than PhysX on mixed batches and uses 62% less memory; here is what the numbers cover",
+  "hed": "Skild AI's Steel runs robot simulation up to 13x faster",
   "dek": "A $14 billion startup contributed its rigid-body solver to Nvidia's open-source Newton engine a week after Nvidia shipped Isaac Lab 3.0; the benchmark is real, the headline multiple needs context, and the licence is not stated.",
   "stat": "3.8x",
   "tags": [

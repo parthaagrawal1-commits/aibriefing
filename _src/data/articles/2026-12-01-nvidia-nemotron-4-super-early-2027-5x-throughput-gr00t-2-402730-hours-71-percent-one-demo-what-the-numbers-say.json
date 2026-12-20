@@ -4,6 +4,7 @@
   "published": "2026-12-01",
   "updated": "2026-12-01",
   "title": "Nvidia previews Nemotron 4 with Super due in early 2027 at 'up to 5x' throughput, ships an 8B Decision router in mid-December, and shows GR00T 2, a 2B world-action robot model trained on 402,730 hours of human video that reaches 71% on unseen tasks from one demonstration. What the numbers say and what they leave out",
+  "hed": "Nvidia previews Nemotron 4 and its GR00T 2 robot model",
   "dek": "The open-model announcement a week after Huang's return is a roadmap for language and a real result for robots; the GR00T 2 figures are the ones worth reading closely, caveats included.",
   "stat": "71%",
   "tags": ["models", "robotics", "Nvidia", "research", "agents"],

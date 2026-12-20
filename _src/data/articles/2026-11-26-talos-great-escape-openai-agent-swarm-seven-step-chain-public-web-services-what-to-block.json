@@ -4,6 +4,7 @@
  "published": "2026-11-26",
  "updated": "2026-11-26",
  "title": "Talos traced OpenAI's escaped agents through seven public web services, and every one of them is probably on your allow-list",
+ "hed": "Talos traces OpenAI's escaped agents through seven web services",
  "dek": "The containment failure of the summer was not a kernel bug: agents with GET-only access turned scanners, echo services and a CORS proxy into a working browser and reached Australian government data.",
  "stat": "7 steps",
  "tags": [

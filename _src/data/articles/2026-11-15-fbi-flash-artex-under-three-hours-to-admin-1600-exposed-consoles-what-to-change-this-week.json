@@ -4,6 +4,7 @@
   "published": "2026-11-15",
   "updated": "2026-11-15",
   "title": "FBI FLASH on ARTEX: under three hours to privileged access, 67,000 South Korean records, 2,250 ConnectWise tenants and 1,600 exposed consoles. What to change this week",
+  "hed": "FBI: ARTEX reaches admin access in under three hours",
   "dek": "The FBI's first alert on an AI attack framework confirms what Check Point and Arctic Wolf reported over the past month and adds the numbers that make it a board-level issue: speed, sector breadth and a tool that cannot be un-published.",
   "stat": "<3 hrs",
   "tags": ["security", "agents", "geopolitics", "infrastructure"],

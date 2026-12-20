@@ -4,6 +4,7 @@
  "published": "2026-12-20",
  "updated": "2026-12-20",
  "title": "OpenAI measured it: Codex made 16 times as many research decisions in November as in April, and researchers named the most important ones only 51% of the time. Anthropic's answer is a 14-day rule",
+ "hed": "Codex made 16x more research decisions; people caught half",
  "dek": "Two frontier labs published their first hard numbers on how much AI research the AI is doing unsupervised, and the gap between what agents decide and what people notice is the finding.",
  "tags": [
   "research",

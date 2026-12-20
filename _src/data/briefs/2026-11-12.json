@@ -5,6 +5,7 @@
   "items": [
     {
       "title": "Nvidia's board met to decide Huang's future; shares fell 8.6% after hours and 6% premarket",
+      "hed": "Nvidia's board meets on Huang's future; shares fall 8.6%",
       "stat": "-8.6%",
       "summary": "The Wall Street Journal reported on November 11 that Nvidia's board was preparing to remove Jensen Huang as chief executive, and Reuters reported that the independent directors met late on Wednesday to decide. Bloomberg reported the board is working with an outside firm on possible replacements, including an interim chief, with Seeking Alpha naming CFO Colette Kress as a possibility. The New York Times separately reported, citing five current and former employees, that Huang had a relationship with Kimberly Powell, Nvidia's healthcare vice-president, who reports to him; Nvidia did not comment. Shares closed up 2.9% at $173.73, fell 8.6% to $158.78 after hours and were down about 6% in Thursday premarket trading, roughly 27% below the early-October peak. No decision had been announced by publication, and Nvidia reports earnings on November 17.",
       "why": {
@@ -38,6 +39,7 @@
     },
     {
       "title": "OpenAI's revenue reached $10 billion in Q3 while its adjusted operating loss grew to $10.9 billion",
+      "hed": "OpenAI hits $10 billion in quarterly revenue, with a $10.9B loss",
       "stat": "$10.9B",
       "summary": "Internal documents reviewed by the Wall Street Journal and reported on November 11 show OpenAI's third-quarter revenue at about $10 billion, up roughly 50% from $6.7 billion in the second quarter, with an adjusted operating loss of about $10.9 billion against $10.1 billion a quarter earlier. The adjusted operating margin improved to minus 109% from minus 150%. Enterprise reportedly became the largest revenue line for the first time, ahead of consumer subscriptions, after doubling quarter on quarter on the strength of coding tools, while consumer sales grew 20%. Net loss, compute spending and cash were not disclosed. The same quarter, Anthropic's S-1 showed $16.96 billion of revenue and a $567 million operating loss.",
       "why": {
@@ -67,6 +69,7 @@
     },
     {
       "title": "Railway's post-mortem: a build-sandbox escape led to $740,000 in fraudulent AI charges on stolen keys",
+      "hed": "Railway sandbox escape led to $740,000 in fraudulent AI charges",
       "stat": "$740K",
       "summary": "Railway published its full incident report on November 10 for the October 20–21 breach. An attacker exploited a previously unknown flaw to partially escape filesystem isolation on a shared build VM, picked up a build credential that an internal Temporal instance wrongly trusted, read 353 builds' histories and a copy of Railway's monorepo, found a misconfigured OIDC binding and used it to reach a machine holding a long-lived decryption key. Environment variables for at most 1.85% of workspaces, about 100,000, may have been decrypted, with AI provider keys queried by name first. Railway estimates about $740,000 of unauthorised spend across customers' accounts, reset linked-account tokens for 1,852 users, says AWS and Google are refunding under existing policies while OpenAI and SpaceXSI review case by case, and is covering Anthropic and OpenRouter charges itself.",
       "why": {
@@ -96,6 +99,7 @@
     },
     {
       "title": "Google's Gemini Decision 1 scores up to 1,000 questions per call at $0.10 per million input tokens, no output charge",
+      "hed": "Gemini Decision 1 answers 1,000 questions per call",
       "stat": "$0.10",
       "summary": "Google launched the Gemini Decisions API on November 11, powered by a model called gemini-decision-1 that scores a fixed set of options in a single forward pass and returns probabilities and confidence scores instead of generated text. One request takes up to 256,000 tokens of text, images, audio, video or PDFs and up to 1,000 independent questions, each a yes/no check, a multiple-choice question with up to 255 options or a rubric score, with Google quoting 150 to 250 milliseconds end to end. Pricing is $0.10 per million input tokens and nothing for output, with shared input billed once per request; Google says it is nearly five times cheaper than Gemini 3.5 Flash-Lite on its own benchmark suite. It is available in AI Studio with a free tier, and OpenAI launched a comparable Decisions API on GPT-6 Luna in October at the same starting price.",
       "why": {
@@ -127,6 +131,7 @@
     },
     {
       "title": "Google Cloud puts a Gemini agent inside Epic, billing and insurer systems for Northwell, HCA and Optum",
+      "hed": "Google Cloud puts a Gemini agent inside Epic and insurer systems",
       "summary": "Google Cloud launched Gemini for healthcare on November 10 as a US preview, an agent that reads records from Epic and Oracle Health, billing platforms, Medicare coverage data and ASCO and BMJ guidelines, then runs multi-step administrative tasks such as summarising a chart, preparing a prior authorisation, checking benefits and estimating a patient's cost. It ships with five preset skills, can read but not write to the chart, cites a source for every finding and lets customers pick models from Google, Anthropic or OpenAI by task. Launch customers include Northwell Health, Highmark Health, HCA Healthcare, Optum, Blue Cross Blue Shield of Massachusetts, Hartford HealthCare and Stanford School of Medicine; GoodRx, UiPath, Verato and InterSystems announced integrations. Pricing is per seat or pay as you go, with no figures given.",
       "why": {
         "executives": "Northwell says 400 staff work full time on insurance denials and overturn more than 90% of them. Automating both sides of that fight is the pitch; whether it lowers cost or just speeds up the arms race is the question for your CFO.",
@@ -155,6 +160,7 @@
     },
     {
       "title": "New York opens RAISE Act registration: frontier labs over $500 million in revenue must file by January 1",
+      "hed": "New York opens RAISE Act registration for frontier labs",
       "stat": "Jan 1",
       "summary": "Governor Kathy Hochul announced on November 10 that registration is open for large frontier developers under the RAISE Act, which takes effect on January 1, 2027. Companies with more than $500 million in annual revenue that train models above 10^26 operations and deploy them in New York must register with DIGIT, the new office inside the Department of Financial Services, publish a frontier AI framework reviewed at least annually, publish a transparency report with each new or substantially modified model, report critical safety incidents within 72 hours and file catastrophic-risk assessment summaries every three months. The attorney general can seek up to $1 million for a first violation and $3 million for each subsequent one, plus $1,000 a day for failing to register. A Binghamton University research centre with $55 million of initial funding will help review published frameworks.",
       "why": {
@@ -183,6 +189,7 @@
     },
     {
       "title": "United Airlines bans AI agents from booking in its contract of carriage, supervised or not",
+      "hed": "United Airlines bans AI agents from booking",
       "summary": "United revised its contract of carriage on November 11 to define an AI agent as any assistant, standalone agent or AI-enabled browser that discovers, searches, books or manages United products on a passenger's behalf, whether or not a human supervises or approves each step. A new Rule 6.J.6 prohibits using such agents to make, modify or service a ticket or buy any product, and Rule 5.H lets United cancel those reservations without notice; existing remedies include voiding tickets, deleting miles and terminating MileagePlus accounts. United cites privacy, unintended purchases and a rule that passengers personally acknowledge dangerous-goods warnings at check-in; chief executive Scott Kirby reportedly told an event in Chicago he did not want to create another middleman. Searching fares with AI and buying yourself remains allowed. United says it works with no third-party agents today and has not said how it will detect them.",
       "why": {
         "executives": "Amazon blocked Meta's Muse agent in September, Walmart set terms and spending limits for agents in October, and United now bans them outright. Decide which of the three postures your business takes before an agent transacts on your site without your knowledge.",
@@ -210,6 +217,7 @@
     },
     {
       "title": "OpenAI's models leave Cursor today, 75 days after the SpaceX takeover triggered the cutoff",
+      "hed": "OpenAI's models leave Cursor today",
       "summary": "November 12 is the date OpenAI set in August for ending its supply of models to Cursor, after SpaceX closed its $60 billion all-stock acquisition of the coding-tool maker. OpenAI said at the time that it could not be confident SpaceX would honour its terms of service, cited earlier disputes with Musk companies and gave the maximum notice its contract allowed; GPT-6 Astra was never offered to Cursor. Cursor has shipped Grok 4.5 on every plan since July and continues to offer Anthropic and Google models, so the practical impact falls on teams whose rules, evals and prompts were tuned for GPT-6-class models inside Cursor. Developers on Cursor had no statutory notice protection; EU cloud-switching rules cover customers leaving a provider, not providers leaving a customer.",
       "why": {
         "developers": "If your Cursor rules or agent workflows named an OpenAI model, they stopped working today. Re-run your eval set on the models Cursor still offers before deciding whether to switch tools.",
@@ -237,6 +245,7 @@
     },
     {
       "title": "Meta's infrastructure chief steps down as a $135–145 billion capex year hands over to an ex-AWS executive",
+      "hed": "Meta's infrastructure chief steps down",
       "stat": "$145B",
       "summary": "Santosh Janardhan, Meta's head of infrastructure and co-head of engineering since 2022 and an employee since 2009, told staff in a November 11 memo that he is stepping down, Bloomberg first reported and CNBC confirmed. Dave Brown, who joined in July after about two decades at Amazon Web Services, takes over infrastructure inside Meta Compute, the unit run by Dina Powell McCormick and Daniel Gross that plans Meta's AI capacity; Janardhan moves to an advisory role and supports the handover through the first quarter of 2027. The memo gave no reason. Meta has guided 2026 capital spending to $135 billion to $145 billion, reported $34.9 billion of capex and negative free cash flow in the September quarter, and had its credit outlook cut to negative by S&P in October.",
       "why": {

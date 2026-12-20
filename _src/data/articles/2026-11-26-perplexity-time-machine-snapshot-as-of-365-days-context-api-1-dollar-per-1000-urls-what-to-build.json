@@ -4,6 +4,7 @@
  "published": "2026-11-26",
  "updated": "2026-11-26",
  "title": "Perplexity's Time Machine returns the web as it was on any day in the past year, and the Context API that serves it costs $1 per 1,000 URLs",
+ "hed": "Perplexity's Time Machine shows the web on any day of the past year",
  "dek": "A snapshot_as_of parameter on the Search and Context APIs makes retrieval reproducible; with OpenAI's shared ChatGPT-and-Codex meter arriving in December, it is a week for re-reading the usage pages.",
  "stat": "365 days",
  "tags": [

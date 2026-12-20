@@ -4,6 +4,7 @@
   "published": "2026-11-16",
   "updated": "2026-11-16",
   "title": "Project Zero's 'Full X' policy: 90 days now, 60 from February, 30 from January 2028, fixed or not. What LLM-speed exploitation means for your patch SLAs",
+  "hed": "Project Zero will cut its disclosure deadline to 30 days by 2028",
   "dek": "Google's bug-hunting team has scrapped the 30-day soak period it added in 2021 and will publish vulnerability details on a fixed clock because, it says, language models have collapsed the time between patch and exploit; by 2028 a bug may be public before your vendor ships a fix.",
   "stat": "30 days",
   "tags": [

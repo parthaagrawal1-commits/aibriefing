@@ -5,6 +5,7 @@
  "items": [
   {
    "title": "Allstate tells the SEC its November outage was caused by AI-driven cyberattacks: suspicious activity from November 18, applications taken offline deliberately, agents unable to quote or access records for over a week, no material financial impact expected; Defused Cyber says a single AI pentesting agent rotating through three IPs exploited Citrix NetScaler SVM CVE-2026-141110 (CVSS 9.4, patched December 10) and spent six hours on recon, config theft and bind shells",
+   "hed": "Allstate says AI-driven attacks caused its November outage",
    "stat": "Nov 18",
    "summary": "The insurer's Form 8-K, filed under Item 8.01 rather than the cybersecurity Item 1.05, says it now believes the periods of suspicious activity it found were artificial-intelligence-driven cyberattacks, that it engaged outside forensic experts, notified law enforcement and is answering regulators, and that the full scope is not yet known. The outage began November 23 and most systems were back by November 30; agencies were given assistance averaging about $2,000. On the same day, The Hacker News reported Defused Cyber's observation of an apparently autonomous agent running the public proof of concept for the NetScaler management-plane bypass from rotating addresses, then working methodically for six hours.",
    "why": {
@@ -26,6 +27,7 @@
   },
   {
    "title": "Nvidia reportedly halts shipments to China of four chips that comply with US export rules (L20, RTX Pro 5000, RTX Pro 6000D and, per SCMP, RTX Pro 5500) and cancels small December deliveries of RTX Pro 5500 servers that ByteDance, Alibaba and Tencent had lined up at more than $35 billion of list price; China and Hong Kong revenue was $11.05 billion last quarter, up from $2.97 billion",
+   "hed": "Nvidia reportedly halts China shipments of four chips",
    "stat": "$35B",
    "summary": "Reuters first reported the freeze, citing two people familiar with the matter; no reason, duration or scope was given and Nvidia did not comment. TechCrunch says the RTX Pro 5500 cancellation was partly because the 256-GPU server's computing power would have exceeded export limits, and links the pause to the federal investigations into Jensen Huang over alleged chip diversion. The three Chinese buyers had reportedly ordered more than three million cards for commercial delivery in the first quarter of 2027.",
    "why": {
@@ -46,6 +48,7 @@
   },
   {
    "title": "FT: Nvidia gave Amazon 364 days to pay for tens of billions of dollars of its most advanced GPUs and Meta 90 days, while still booking both as 2026 revenue; Nvidia's 10-Q shows receivables at $81.0 billion on October 25, up from $38.5 billion in January, days sales outstanding up from 51 to 64, and $42.6 billion of operating cash absorbed by receivables in nine months; shares closed below $124, the lowest since May 2025",
+   "hed": "FT: Nvidia gave Amazon 364 days to pay for GPUs",
    "stat": "$81B",
    "summary": "The payment terms are the FT's reporting from people familiar with the contracts; Nvidia's own filing says it has provided, and may provide, terms of 90 days to a year to investment-grade customers on large data-centre builds, without naming them. Amazon's 10-Q separately discloses extended supplier terms of up to a year and a supplier-financing facility of up to about $80 billion. The accounting is permitted; the question for investors is how much of this year's growth is financed by Nvidia itself.",
    "why": {
@@ -66,6 +69,7 @@
   },
   {
    "title": "The Anthropic Institute reports about 43,000 Claude agents running at any one time on its main internal platform in October against about 5,300 employees, a roughly 500-fold increase in agent-hours since autumn 2025, 72% of agents in teams of ten or more (1% in March), agents authoring over 90% of merged code changes, and team-scaling tests in which a 100-agent team reached 95% of its final score about 10x faster than a 10-agent team for 1.14x the output tokens",
+   "hed": "Anthropic runs about 43,000 agents for 5,300 employees",
    "stat": "43,000",
    "summary": "The December 15 report by Zhengdong Wang, with direction from Marina Favaro and Jack Clark, extends the August figures (30,000 agents, Claude leading 26% of AI R&D) and adds the first published measurements of how agent teams scale: a factor between 0.38 and 0.91 across 14 internal tests on Claude Fable 5.2, an antibody-design run in which 100 agents matched 10 agents' score in about half the time, and the cost side, with about a third of agent tokens spent checking other agents' work and one team asking permission 61,435 times in a day. The institute says it cannot prove how much acceleration the agents cause and that message and code volume overstate productivity.",
    "why": {
@@ -85,6 +89,7 @@
   },
   {
    "title": "Decision models go mainstream: Google's Gemini Decision 2 scores 79 on the Artificial Analysis Decision Index (up 13 points, tied for first), takes text, image, video, audio and PDF, answers up to 1,000 yes/no, multiple-choice or rubric questions per call in 120–170 ms at $0.10 per million input tokens with no output charge; Nvidia's Nemotron 3.5 Decision is an 8B open-weight, post-trainable model answering in about 18 ms on one RTX Pro 6000, with CrowdStrike, SAP, ServiceNow, Docusign and Harvey as named users",
+   "hed": "Decision models go mainstream with Gemini Decision 2",
    "stat": "$0.10",
    "summary": "Both landed December 15 and both return calibrated probabilities instead of text, which makes them cheap routers, guardrails and classifiers for agent loops. Google's is API-only in AI Studio and Gemini for business preview with a 262,144-token input limit and no caching, batch or function calling; Nvidia's ships on Hugging Face, NIM and the usual GPU clouds, scores 66 on the same index and comes with post-training recipes. Nvidia is at least the seventh vendor into a category TypeSafe AI's Jev defined in September, four days after Cloudflare's Clef 2; decision models were about a quarter of requests on Vercel's AI gateway in November.",
    "why": {
@@ -105,6 +110,7 @@
   },
   {
    "title": "OpenAI takes a federal AI agency proposal to Washington: Sam Altman and Greg Brockman pitched Congress and the Trump administration on a regulator that would set capability limits on the most powerful systems with safety checkpoints, inspect development directly or through independent experts, and require companies that miss its standards to fix the risks before proceeding, alongside a companion international body for common standards; no thresholds, penalties or draft text yet",
+   "hed": "OpenAI pitches Washington on a federal AI agency",
    "stat": "2027",
    "summary": "Axios broke the story and OpenAI's Chris Lehane framed it as AI advancing only as fast as people can control it; Altman had floated the idea to G20 leaders in Florida the day before, and the company says it will pursue bipartisan legislation with the new Congress in 2027 while working with California in the meantime. It joins Microsoft's call last week for binding law by mid-2027, the Banks–Kim Frontier Model Visibility Act and the SAFE and TRACE bills, so the live question in Washington is no longer whether to regulate but which design wins. Reactions from lawmakers were not reported.",
    "why": {
@@ -123,6 +129,7 @@
   },
   {
    "title": "Two AI safety labs raise $400 million in a day: Irregular, which builds the cyber test environments OpenAI, Anthropic, Google DeepMind and Meta use, closes a $200 million Series B led by Greenoaks at $1.5 billion, more than triple its last valuation; Goodfire, the interpretability company whose researchers embed inside OpenAI, raises a $200 million Series C led by NEA, reportedly at $2.1 billion, up from $1.25 billion in February",
+   "hed": "AI safety labs Irregular and Goodfire raise $400 million",
    "stat": "$400M",
    "summary": "Irregular's round brings Thrive, Sequoia, Redpoint and Swish along with Greenoaks and will fund hiring, compute and secure environments; it raised $80 million about a year ago. Goodfire's blog puts the money toward reverse-engineering an entire large language model and names NVIDIA and Microsoft alongside OpenAI as partners; the valuation comes from TechCrunch and FourWeekMBA, not the company. Both companies sell to the labs the proposed federal regulator would inspect, which is the thesis.",
    "why": {
@@ -143,6 +150,7 @@
   },
   {
    "title": "ARPA-H funds an AI to supervise AI in heart-failure care: Harvard Medical School's Arjun Manrai with Anthropic and UC San Diego Health gets up to $5.4 million over 39 months under the ADVOCATE programme (up to $62.7 million over four years in all) to build a constitutional-AI supervisor that checks a clinical agent's recommendations against guidelines and records, with the FDA engaged from the start; Canada's CMA and Women's College Hospital open a five-year, $10 million lab to evaluate primary-care AI tools, starting with 24 clinical decision-support products",
+   "hed": "ARPA-H funds an AI to supervise AI in heart-failure care",
    "stat": "$5.4M",
    "summary": "ADVOCATE's stated aim is the first reliable, FDA-authorised clinical agentic AI programme, and the Harvard team's piece is the safety layer: a 'clinical constitution' the supervisor enforces before a clinician sees the output. The CMA Health AI Evaluation Lab, funded by the CMA Foundation, starts in Ontario and then Quebec and British Columbia, and will assess clinical, economic and environmental impact; its scan found 24 decision-support tools and 22 AI scribes on Ontario's vendor list, in a country where more than five million people have no regular primary care.",
    "why": {
@@ -162,6 +170,7 @@
   },
   {
    "title": "Agility Robotics goes into CES with more than $300 million of multiyear Digit 5 orders from GXO, Schaeffler, Toyota Motor Manufacturing Canada, AGCO and Asylon with the US Air Force, early access in H1 2027 and general availability by end-2027; NN Inc. wins actuator and dexterous-hand gear work for an unnamed leading humanoid maker and targets a $50 million market; Anduril picks Path Robotics' Obsidian welding AI (17x faster, 97% first-pass yield) for its $6.6 billion Arsenal-2 submarine yard; Seres launches the AIROB robot brand with a consumer quadruped due December 17",
+   "hed": "Agility heads to CES with $300 million in Digit 5 orders",
    "stat": "$300M",
    "summary": "Agility's December 15 release is the first time the Nasdaq-listed company has put a dollar figure on its Digit 5 book, with the robot's world premiere set for January 6 in Las Vegas; the orders are subject to milestones and no unit count or spec was given. The supply chain is now reporting too: NN says production on new five-axis mills ramps from this quarter into 2027. Path's deal puts physical AI into a Navy-funded shipyard due to open in 2030, and Seres, the Chinese automaker, is turning the humanoids and quadrupeds it already runs in its own plant into a product line.",
    "why": {
@@ -182,6 +191,7 @@
   },
   {
    "title": "Claude Enterprise gets an automatic model router in beta: 'Auto' reads the first message of each chat, picks Haiku 5.5, Sonnet 5.5 or Opus 5.5 plus an effort level, then stays on that model to keep the prompt cache warm; Anthropic calls it roughly cost-neutral overall, with orgs that defaulted to small models paying slightly more, no extra charge, and no availability yet for zero-data-retention, HIPAA or customer-key deployments. OpenAI's pricing page now says fine-tuning is closed to new users from December 15",
+   "hed": "Claude Enterprise gets an automatic model router",
    "stat": "3 models",
    "summary": "The router is opt-in per organisation or role and overrides any model and effort limits an admin had set on the three models, which is the governance detail to read before switching it on; Efficient-mode members are excluded. Anthropic's own data point is that Perplexity found a strong model delegating to a cheap one beat automatic routers on agent tasks, so the right test is your own workload. OpenAI's quiet change closes the legacy fine-tuning products (GPT-4.1 and 4o families) to newcomers on the same day Google and Nvidia shipped post-trainable decision models.",
    "why": {

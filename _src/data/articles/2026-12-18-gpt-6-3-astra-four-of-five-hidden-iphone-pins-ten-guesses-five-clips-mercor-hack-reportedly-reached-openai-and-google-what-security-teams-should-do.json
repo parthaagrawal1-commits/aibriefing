@@ -4,6 +4,7 @@
  "published": "2026-12-18",
  "updated": "2026-12-18",
  "title": "GPT-6.3 Astra guessed four of five hidden iPhone PINs from webcam video of thumb movements in 10 tries, and Mercor's November hack reportedly reached OpenAI and Google: two ways AI-era data leaks. What security teams should do",
+ "hed": "GPT-6.3 Astra guessed iPhone PINs from webcam video",
  "dek": "One unverified demo and one reported breach point at the same gap: the data that trains and tests AI models now leaks through places security reviews rarely look.",
  "stat": "4 of 5",
  "tags": [

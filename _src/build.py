@@ -67,6 +67,28 @@ def start_here(key, explainers):
     return html_, ld
 
 # ---------- helpers ----------
+LATEST = {"date": ""}
+ICON = {
+    "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    "theme": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>',
+    "menu": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    "close": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    "play": '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>',
+    "rss": '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="6" cy="18" r="2"/><path d="M4 10a10 10 0 0 1 10 10h-2.5A7.5 7.5 0 0 0 4 12.5zM4 4a16 16 0 0 1 16 16h-2.5A13.5 13.5 0 0 0 4 6.5z"/></svg>',
+}
+def short_hed(t, limit=90):
+    """Fallback display headline when an item or article has no 'hed': the first clause of the long title, kept under `limit` characters."""
+    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", re.sub(r"[*`]", "", t)).strip()
+    if len(t) <= limit: return t
+    cut = [t.find(sep) for sep in ("; ", ": ", ". ", " — ", " – ") if 28 <= t.find(sep) <= limit]
+    if cut: return t[:min(cut)].rstrip(".,")
+    cands = [m.start() for m in re.finditer(r", | while | as | with | after ", t) if 35 <= m.start() <= limit]
+    if cands: return t[:max(cands)].rstrip(".,")
+    return t[:limit].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+def clip(t, n=155):
+    t = re.sub(r"\s+", " ", strip_md(str(t))).strip()
+    return t if len(t) <= n else t[:n - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+def latest_brief_url(): return f"/brief/{LATEST['date']}/" if LATEST["date"] else "/brief/"
 def esc(s): return html.escape(str(s), quote=True)
 def money(v):
     if v is None: return "—"
@@ -92,8 +114,8 @@ def md_block(text):
             flush()
             if lst: out.append(f"</{lst}>"); lst = None
             continue
-        if l.startswith("### "): flush(); out.append(f"<h3>{md_inline(l[4:])}</h3>"); continue
-        if l.startswith("## "): flush(); out.append(f"<h2>{md_inline(l[3:])}</h2>"); continue
+        if l.startswith("### "): flush(); out.append(f'<h3 id="{slugify(strip_md(l[4:]))}">{md_inline(l[4:])}</h3>'); continue
+        if l.startswith("## "): flush(); out.append(f'<h2 id="{slugify(strip_md(l[3:]))}">{md_inline(l[3:])}</h2>'); continue
         if l.startswith("- "):
             flush()
             if lst != "ul":
@@ -131,6 +153,7 @@ def load_briefs():
             it["stat"] = it.get("stat") or art.key_stat(it["title"]) or art.key_stat(it["summary"])
             it["img"] = f"/img/stories/{it['id']}.webp"
             it["words"] = len((it["title"] + " " + it["summary"] + " " + " ".join(it.get("why", {}).values())).split())
+            it["title_long"] = it["title"]; it["title"] = it.get("hed") or short_hed(it["title"])
         b["words"] = sum(it["words"] for it in b["items"]) + len(b.get("intro", "").split()) + len(b.get("one_thing", "").split())
         briefs.append(b)
     briefs.sort(key=lambda b: b["date"], reverse=True)
@@ -142,7 +165,8 @@ def load_articles():
         a.setdefault("slug", os.path.basename(p)[:-5][11:]); a.setdefault("updated", a["published"])
         a.setdefault("tags", []); a["sources"] = a.get("sources") or []
         a["stat"] = a.get("stat") or art.key_stat(a["title"]) or art.key_stat(a.get("dek", ""))
-        a["img"] = f"/img/articles/{a['slug']}.webp"; a["words"] = len(a["body"].split()); a["url"] = f"/{a['section']}/{a['slug']}/"
+        a["img"] = f"/img/articles/{a['slug']}.webp"; a["og"] = f"/img/og/{a['slug']}.jpg"; a["words"] = len(a["body"].split()); a["url"] = f"/{a['section']}/{a['slug']}/"
+        a["title_long"] = a["title"]; a["title"] = a.get("hed") or short_hed(a["title"])
         arts.append(a)
     arts.sort(key=lambda a: (a["published"], a["slug"]), reverse=True)
     return arts
@@ -160,114 +184,300 @@ CALENDAR = json.load(open(CAL_PATH, encoding="utf-8")) if os.path.exists(CAL_PAT
 
 # ---------- assets ----------
 CSS = r"""
-/* Self-hosted variable fonts (SIL OFL 1.1; files in /assets/fonts/, licences alongside) */
+/* AI Briefing v4 design system. Self-hosted variable fonts (SIL OFL 1.1; files in /assets/fonts/, licences alongside) */
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Newsreader;font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/newsreader-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Newsreader;font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/newsreader-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Newsreader;font-style:italic;font-weight:200 800;font-display:swap;src:url(/assets/fonts/newsreader-latin-wght-italic.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Newsreader;font-style:italic;font-weight:200 800;font-display:swap;src:url(/assets/fonts/newsreader-latin-ext-wght-italic.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-.story.tile.sh{display:block}.story.tile.sh .b{padding:16px}.story.tile.sh .kicker{margin-bottom:4px}
-:root{--paper:#faf8f4;--paper2:#f1ede6;--paper3:#e9e4da;--ink:#141311;--ink2:#4a463f;--mute:#857f74;--line:#e2dcd1;--acc:#1f4bff;--acc2:#e8edff;--ok:#1d7a4a;--warn:#b7791f;--max:1180px;--r:14px}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#111110;--paper2:#1a1917;--paper3:#242220;--ink:#f1ede6;--ink2:#c9c2b5;--mute:#8d8678;--line:#2b2825;--acc:#7a93ff;--acc2:#1b2240}}
-:root[data-theme=dark]{--paper:#111110;--paper2:#1a1917;--paper3:#242220;--ink:#f1ede6;--ink2:#c9c2b5;--mute:#8d8678;--line:#2b2825;--acc:#7a93ff;--acc2:#1b2240}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}img{max-width:100%;height:auto;display:block}
-h1,h2,h3,h4,.serif{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em;line-height:1.12}
-h1{font-size:clamp(30px,5vw,50px);margin:.2em 0 .4em}h2{font-size:clamp(23px,3.2vw,30px);margin:1.5em 0 .5em}h3{font-size:21px;margin:1em 0 .4em}
-p{margin:0 0 1em}code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--paper2);padding:1px 5px;border-radius:5px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:50;transition:width .15s linear}
-header.top{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px}
-.logo{font-family:Newsreader,Georgia,serif;font-weight:700;font-size:26px;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}.logo b{color:var(--acc)}
-nav.main{display:flex;gap:0;flex-wrap:nowrap;overflow:hidden}nav.main a{color:var(--ink2);padding:6px 8px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap}nav.main a:hover,nav.main a.on{background:var(--paper2);color:var(--ink);text-decoration:none}
-.skipnav{position:absolute;left:-9999px;top:8px;z-index:1000;background:var(--acc);color:#fff;padding:10px 14px;border-radius:8px;font-weight:600}.skipnav:focus{left:8px;outline:3px solid var(--ink)}main:focus{outline:none}.tools{display:flex;gap:6px;align-items:center;flex:0 0 auto}#lensBtn{white-space:nowrap}.ibtn{border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:9px;padding:7px 10px;font-size:14px;cursor:pointer;font-weight:500;line-height:1}.ibtn:hover{border-color:var(--acc);text-decoration:none}
-@media(max-width:1060px){nav.main{display:none}}@media(max-width:860px){header.top .wrap{min-height:56px}.logo{font-size:23px}}@media(max-width:1060px){#menuBtn{display:inline-block}}
-.sub{border-bottom:1px solid var(--line);background:var(--paper2)}.sub .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 20px;scrollbar-width:none;align-items:center}.sub a{white-space:nowrap;font-size:14px;color:var(--ink2);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}.sub a.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.ticker{background:var(--ink);color:var(--paper);font-size:14px;overflow:hidden;white-space:nowrap}.ticker .wrap{display:flex;gap:28px;padding:7px 20px;overflow-x:auto;scrollbar-width:none}.ticker a{color:var(--paper);opacity:.92}.ticker b{color:var(--acc)}.ticker .dot{opacity:.4}
-main{padding:22px 0 60px}
-.kicker{color:var(--acc);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.lede{font-size:20px;color:var(--ink2);max-width:760px}
-.grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.card{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}.card h3{margin:0 0 6px}.card p{margin:0;color:var(--ink2);font-size:15px}
-.tile{display:block;color:inherit;transition:transform .15s,border-color .15s}.tile:hover{text-decoration:none;border-color:var(--acc);transform:translateY(-2px)}
-.story{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;color:inherit}.story img{aspect-ratio:16/9;object-fit:cover;width:100%}.story .b{padding:14px 16px 16px}.story h3{font-size:20px;margin:0 0 6px}.story p{color:var(--ink2);font-size:15px;margin:0}.story .m{font-size:12px;color:var(--mute);margin-top:10px;display:flex;gap:8px;align-items:center}
-.lead{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;margin:8px 0 10px}.lead img{border-radius:var(--r);border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%}.lead h1{margin:.1em 0 .3em}
-@media(max-width:860px){.lead{grid-template-columns:1fr}}
-.band{margin:34px 0 0}.band .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);margin-bottom:16px}.band .hd h2{margin:0 0 8px}.band .hd a{font-size:14px;white-space:nowrap}
-.item{border-top:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:300px 1fr;gap:22px}.item:first-of-type{border-top:0}.item img{border-radius:12px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%}
-@media(max-width:760px){.item{grid-template-columns:1fr;gap:12px}}
-.item h3{margin:0 0 8px;font-size:25px}.item .sum{max-width:760px;font-size:17px}
-.why{display:grid;gap:8px;margin:12px 0 10px}.why div{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink2)}.why div.me{background:var(--acc2);border-radius:10px;padding:8px 10px;color:var(--ink)}
-.chip{flex:0 0 auto;display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--acc2);color:var(--acc);margin-top:2px}
-.src{font-size:14px;color:var(--mute)}.src a{color:var(--mute);text-decoration:underline}
-.btn{display:inline-block;background:var(--acc);color:#fff;padding:11px 18px;border-radius:10px;font-weight:600;border:0;cursor:pointer;font-size:16px}.btn:hover{text-decoration:none;filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 8px}.toolbar select{padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);font-size:14px}
-.nl{background:var(--ink);color:var(--paper);border-radius:16px;padding:26px 24px;margin:36px 0}.nl h2{margin:0 0 6px;color:var(--paper)}.nl p{color:#cfc9bd;margin:0 0 14px}
-.nl form{display:flex;gap:8px;flex-wrap:wrap}.nl input[type=email]{flex:1 1 220px;padding:12px 14px;border-radius:10px;border:1px solid #555;background:#fff;color:#111;font-size:16px}.nl button{padding:12px 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;font-size:16px;cursor:pointer}.nl small{color:#9b958a}
-#stick{position:fixed;left:0;right:0;bottom:-140px;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:30;transition:bottom .3s;box-shadow:0 -6px 24px rgba(0,0,0,.25)}#stick.on{bottom:0}#stick .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}#stick form{display:flex;gap:6px;flex:1 1 300px}#stick input{flex:1;padding:10px 12px;border-radius:9px;border:0;font-size:15px}#stick button{padding:10px 14px;border-radius:9px;border:0;background:var(--acc);color:#fff;font-weight:600}#stick .x{background:none;border:0;color:#aaa;font-size:22px;cursor:pointer}
-table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.meta{color:var(--mute);font-size:14px}
-footer{border-top:1px solid var(--line);padding:28px 0 60px;color:var(--mute);font-size:14px}footer a{color:var(--ink2)}footer .cols{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:12px}
-.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin:0 6px 6px 0}a.pill:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
-.faq details{border-top:1px solid var(--line);padding:10px 0}.faq summary{cursor:pointer;font-weight:600}
-.article{max-width:760px}.article p,.article li{font-size:18px}.article a.gl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--accent,#7a93ff)}.article a.gl:hover{text-decoration-style:solid}.cover{border-radius:var(--r);border:1px solid var(--line);margin:0 0 22px;max-width:900px}
-.conf-primary{color:var(--ok)}.conf-secondary{color:var(--warn)}
-.hero{padding:10px 0 16px}.hero h1{max-width:900px}.dateline{font-size:15px;color:var(--mute)}
-.list a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:inherit}.list a:hover{text-decoration:none;color:var(--acc)}.list small{display:block;color:var(--mute)}
-.chart{width:100%;height:auto;margin:6px 0 18px}.chart text{font-family:Inter,system-ui,sans-serif}
-.tl{border-left:2px solid var(--line);margin:10px 0 0 8px;padding-left:22px}.tl .ev{position:relative;padding:0 0 22px}.tl .ev:before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--paper)}.tl .d{font-size:13px;color:var(--mute)}
-.badge{background:var(--acc);color:#fff;border-radius:999px;font-size:11px;padding:2px 7px;margin-left:6px;font-weight:700;display:none}
-#q{width:100%;padding:14px 16px;font-size:18px;border-radius:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink)}
-.share{display:flex;gap:6px;flex-wrap:wrap}.share button,.share a{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer}
-.statbig{font-family:Newsreader,Georgia,serif;font-size:44px;font-weight:700;color:var(--acc);line-height:1}
-.front{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin:8px 0 0}.front .hero-s{display:block;color:inherit}.front .hero-s img{border-radius:var(--r);border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%}.front .hero-s h1{font-size:clamp(28px,3.6vw,42px);margin:.4em 0 .3em}.front .hero-s p{color:var(--ink2);font-size:17px}
-.front .side{display:grid;gap:14px;align-content:start}.sec2{display:grid;grid-template-columns:120px 1fr;gap:12px;color:inherit;align-items:start}.sec2 img{border-radius:10px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover}.sec2 h3{font-size:18px;margin:0 0 4px}.sec2 p{font-size:14px;color:var(--mute);margin:0}
-.hl{border-top:1px solid var(--line);margin-top:6px}.hl a{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);color:inherit;font-family:Newsreader,Georgia,serif;font-size:18px;font-weight:600;line-height:1.25}.hl a:hover{color:var(--acc);text-decoration:none}.hl .k{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);flex:0 0 auto;min-width:72px}
-@media(max-width:900px){.front{grid-template-columns:1fr}}
-.secband{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.secband .col h3{margin:0 0 8px;font-size:17px;letter-spacing:.02em}.secband .col h3 a{color:var(--ink)}.secband .col .t{display:block;color:inherit;padding:8px 0;border-top:1px solid var(--line);font-family:Newsreader,Georgia,serif;font-weight:600;font-size:17px;line-height:1.25}.secband .col .t:hover{color:var(--acc);text-decoration:none}.secband .col .t small{display:block;font:13px Inter,system-ui,sans-serif;color:var(--mute);margin-top:3px}.secband .col img{border-radius:10px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;margin-bottom:8px}
-.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.next a{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}.next a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}.next a b{color:var(--acc)}
-.dev{display:inline-block;background:#c62828;color:#fff;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-right:8px;vertical-align:middle}
-.trust{border-top:1px solid var(--line);margin-top:22px;padding-top:12px;font-size:13px;color:var(--mute)}
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:18px 0 6px}.pn a{display:block;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}.pn a:hover{border-color:var(--ink)}.pn .k{display:block;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}.pn .t{font-size:14px;line-height:1.35}.pn .next{text-align:right}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
-#lensWrap{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;align-items:flex-end;justify-content:center}#lensWrap.on{display:flex}@media(min-width:700px){#lensWrap{align-items:center}}
-#lensBox{background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;padding:22px 20px 26px;max-width:620px;width:100%}@media(min-width:700px){#lensBox{border-radius:18px}}#lensBox h2{margin:0 0 4px}#lensBox p{color:var(--ink2);margin:0 0 14px}#lensBox .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}#lensBox button{padding:14px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;text-align:left}#lensBox button small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}#lensBox button:hover{border-color:var(--acc)}#lensBox .skip{background:none;border:0;color:var(--mute);text-align:center;margin-top:10px;width:100%;font-weight:400}
-#lensBtn{display:none}#lensBtn.on{display:inline-block}
+
+:root{--paper:#fbfaf8;--paper2:#f3f1ec;--paper3:#e9e6df;--ink:#121212;--ink2:#3d3b37;--mute:#75716a;--line:#e5e1d9;--line2:#d4cfc5;--acc:#2445d6;--acc-h:#1a33a6;--acc2:#edf0fd;--red:#c0271f;--ok:#1d7a4a;--warn:#9a5f0c;
+--serif:Newsreader,Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--max:1240px;--r:6px;--head:64px;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0f1012;--paper2:#16171a;--paper3:#1f2125;--ink:#f1efea;--ink2:#c9c5bd;--mute:#8d8981;--line:#25272b;--line2:#33363b;--acc:#93a6ff;--acc-h:#b6c3ff;--acc2:#1a2042;--red:#ff6f63;--ok:#5bd394;--warn:#f0b35a;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#0f1012;--paper2:#16171a;--paper3:#1f2125;--ink:#f1efea;--ink2:#c9c5bd;--mute:#8d8981;--line:#25272b;--line2:#33363b;--acc:#93a6ff;--acc-h:#b6c3ff;--acc2:#1a2042;--red:#ff6f63;--ok:#5bd394;--warn:#f0b35a;color-scheme:dark}
+
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss01"}
+a{color:var(--acc);text-decoration:none}a:hover{color:var(--acc-h);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
+h1,h2,h3,h4,.serif{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;line-height:1.12;font-optical-sizing:auto;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,50px);line-height:1.06;margin:.15em 0 .35em;letter-spacing:-.02em}
+h2{font-size:clamp(24px,2.6vw,30px);margin:1.6em 0 .5em}h3{font-size:21px;margin:1em 0 .4em}
+p{margin:0 0 1em;text-wrap:pretty}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--paper2);padding:1px 5px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 18px}body{font-size:16.5px}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- masthead ---------- */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--acc);z-index:60;transition:width .12s linear}
+.skipnav{position:absolute;left:-9999px;top:8px;z-index:1000;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:6px;font-weight:600}.skipnav:focus{left:8px}main:focus{outline:none}
+header.mast{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+header.mast .bar{display:flex;align-items:center;gap:28px;height:var(--head)}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);white-space:nowrap;flex:0 0 auto}.logo:hover{text-decoration:none;color:var(--ink)}
+.logo .mk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--ink);color:var(--paper);font:640 20px/1 var(--serif);position:relative}
+.logo .mk:after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:2px;border-radius:2px;background:var(--acc)}
+.logo .wm{font:620 23px/1 var(--serif);letter-spacing:-.02em}
+nav.main{display:flex;gap:2px;flex:1 1 auto;min-width:0;overflow:hidden}
+nav.main a{color:var(--ink2);padding:8px 10px;font-size:14.5px;font-weight:500;white-space:nowrap;border-radius:6px;position:relative}
+nav.main a:hover{color:var(--ink);text-decoration:none;background:var(--paper2)}
+nav.main a.on{color:var(--ink)}nav.main a.on:after{content:"";position:absolute;left:10px;right:10px;bottom:-12px;height:2px;background:var(--ink)}
+.tools{display:flex;gap:4px;align-items:center;margin-left:auto;flex:0 0 auto}
+.ibtn{display:inline-grid;place-items:center;width:38px;height:38px;border:0;background:transparent;color:var(--ink);border-radius:8px;cursor:pointer;padding:0}
+.ibtn:hover{background:var(--paper2);text-decoration:none;color:var(--ink)}.ibtn svg{width:19px;height:19px}
 #menuBtn{display:none}
-#menu{display:none;position:fixed;inset:0;background:var(--paper);z-index:55;overflow:auto;padding:16px 20px 40px}#menu.on{display:block}#menu .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#menu h4{margin:18px 0 6px;color:var(--mute);font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}#menu a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:18px;font-weight:500}
-.srcbox{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:18px 0}.srcbox h4{margin:0 0 6px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.srcbox a{display:block;padding:3px 0}.sofar ol{margin:0;padding-left:18px}.sofar li{padding:3px 0;font-size:14px}.sofar li a{display:inline;padding:0}.sofar .d{color:var(--mute);font:500 12px Inter,system-ui,sans-serif;margin-right:6px;white-space:nowrap}.kterms ul{margin:0;padding-left:18px}.kterms li{padding:3px 0;font-size:14px}.kterms li a{display:inline;padding:0;font-weight:600}.kterms .kd,.sofar .kd{color:var(--mute);font-size:12px}.kterms>a{margin-top:6px;font-size:13px}
-.toc ol{margin:0;padding-left:22px}.toc li{margin:7px 0;line-height:1.45}.toc li a:first-child{font-weight:500}.toc li .pill{margin-left:8px;vertical-align:middle}.toc li .dev{margin-left:8px;margin-right:0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.tile:hover{transform:none}}
-@media print{@page{margin:16mm}html,body{background:#fff!important;color:#000!important}header.top,.ticker,#menu,#stick,#prog,.skipnav,.skip,.toolbar,.share,.nl,#subscribe,footer .cols,.sub,.lens,.ibtn,button,.next,.pn,.secband,.tscroll,[data-forlens]{display:none!important}body{font-size:11pt}main,.wrap{max-width:none!important;padding:0!important}.item,.tile,.card,.band{break-inside:avoid;page-break-inside:avoid;border:0!important;box-shadow:none!important}.item{display:block!important}.item img,.story img,.cover img,.hero img{display:none!important}a{color:#000!important;text-decoration:none!important}.src a[href^="http"]::after,.srcbox a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#444;word-break:break-all}.why div{page-break-inside:avoid}h1,h2,h3{page-break-after:avoid}.trust{border-top:1px solid #000;padding-top:6pt;font-size:9pt}}
+@media(max-width:1100px){nav.main{display:none}#menuBtn{display:inline-grid}}
+@media(max-width:560px){.logo .wm{font-size:21px}.tools .btn{display:none}}
+
+/* ---------- buttons, pills, labels ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font:600 15px/1.2 var(--sans);border:1px solid var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{text-decoration:none;color:var(--paper);background:var(--ink2);border-color:var(--ink2)}
+.btn.sm{padding:8px 14px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}.btn.acc:hover{background:var(--acc-h);border-color:var(--acc-h)}
+.kicker{color:var(--acc);font:650 12px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase}
+.kicker a{color:inherit}.kicker .sep{color:var(--mute);margin:0 6px}
+.pill{display:inline-block;font:500 12.5px/1.5 var(--sans);padding:3px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);margin:0 6px 6px 0;background:transparent}
+a.pill:hover{border-color:var(--ink);color:var(--ink);text-decoration:none}
+.chip{flex:0 0 auto;display:inline-block;font:650 11px/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);min-width:108px;padding-top:2px}
+.dev{display:inline-flex;align-items:center;gap:6px;color:var(--red);font:650 11px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;margin-right:10px;vertical-align:.18em;white-space:nowrap}
+.dev:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}
+.badge{background:var(--acc);color:#fff;border-radius:999px;font-size:11px;padding:2px 8px;margin-left:8px;font-weight:700;display:none;letter-spacing:.04em}
+.meta{color:var(--mute);font-size:14px}
+.lede{font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:var(--ink2);max-width:780px}
+
+/* ---------- layout primitives ---------- */
+main{padding:28px 0 72px}
+.grid{display:grid;gap:32px 26px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g1{grid-template-columns:minmax(0,1fr)}
+@media(max-width:980px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.band{margin:56px 0 0}
+.band .hd{display:flex;align-items:baseline;justify-content:flex-start;gap:8px 18px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:12px;margin-bottom:22px}
+.band .hd h2{margin:0 auto 0 0;font:700 13px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.band .hd a{font-size:14px;font-weight:500;white-space:nowrap;color:var(--ink2)}.band .hd a:hover{color:var(--acc)}
+.band .hd .meta{font-size:13px}
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:20px 22px;color:inherit;display:block}.card h3{margin:4px 0 6px}.card p{margin:0;color:var(--ink2);font-size:15px}
+a.card:hover{text-decoration:none;border-color:var(--line2);background:var(--paper3)}
+.tile{display:block;color:inherit}.tile:hover{text-decoration:none;color:inherit}.tile:hover h3{color:var(--acc)}
+.hero{padding:8px 0 10px;max-width:900px}.hero h1{max-width:900px}.dateline{font-size:15px;color:var(--mute)}
+
+/* ---------- story cards ---------- */
+.story{display:flex;flex-direction:column;color:inherit;min-width:0}
+.story img{aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:var(--r);background:var(--paper3)}
+.story .b{padding:14px 0 0}.story .kicker{margin-bottom:6px}
+.story h3{font-size:21px;line-height:1.2;margin:0 0 8px;transition:color .15s}
+.story p{color:var(--ink2);font-size:15px;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.story .m{font-size:13px;color:var(--mute);margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.story.tile.sh{display:block}.story.tile.sh .b{padding:18px;background:var(--paper2);border:1px solid var(--line);border-radius:10px;height:100%}.story.tile.sh .kicker{margin-bottom:4px}
+.statbig{font:600 46px/1 var(--serif);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+
+/* ---------- home front ---------- */
+.dayline{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;border-bottom:1px solid var(--line);padding:0 0 14px;margin:0 0 26px}
+.dayline .d{font:650 13px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.dayline .m{font-size:14px;color:var(--mute)}.dayline .m a{color:var(--ink2);font-weight:500}
+.front{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:44px;align-items:start}
+.front .hero-s{display:block;color:inherit}.front .hero-s:hover{text-decoration:none}
+.front .hero-s img{aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:var(--r);margin-bottom:18px}
+.front .hero-s h1{font-size:clamp(30px,3.5vw,46px);margin:.25em 0 .35em;transition:color .15s}.front .hero-s:hover h1{color:var(--acc)}
+.front .hero-s p{color:var(--ink2);font-size:18px;line-height:1.55;max-width:720px}
+.front .hero-s .m{font-size:14px;color:var(--mute)}
+.front .side{display:flex;flex-direction:column;gap:0;border-left:1px solid var(--line);padding-left:32px}
+.side .lbl{font:700 13px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin:0 0 6px}
+.topl{list-style:none;margin:0 0 18px;padding:0;counter-reset:t}
+.topl li{counter-increment:t;border-bottom:1px solid var(--line)}.topl li:last-child{border-bottom:0}
+.topl a{display:grid;grid-template-columns:30px 1fr;gap:4px 10px;padding:15px 0;color:inherit}
+.topl a:before{content:counter(t);grid-row:1/3;font:600 26px/1 var(--serif);color:var(--line2);padding-top:2px}
+.topl a:hover{text-decoration:none}.topl a:hover .t{color:var(--acc)}
+.topl .k{font:650 11px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.topl .t{font:600 19px/1.25 var(--serif);letter-spacing:-.01em;transition:color .15s}
+.one{margin:48px 0 0;display:grid;grid-template-columns:180px 1fr;gap:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.one .kicker{padding-top:6px}
+.one p{font:500 clamp(21px,2.2vw,27px)/1.38 var(--serif);letter-spacing:-.01em;margin:0;color:var(--ink);font-style:italic}
+@media(max-width:700px){.one{grid-template-columns:1fr;gap:8px}}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.nums a{display:block;color:inherit;border-top:1px solid var(--line2);padding-top:14px}.nums a:hover{text-decoration:none}.nums a:hover .statbig{color:var(--acc)}
+.nums p{font-size:14.5px;line-height:1.45;color:var(--ink2);margin:10px 0 0}
+@media(max-width:960px){.front{grid-template-columns:1fr;gap:28px}.front .side{border-left:0;padding-left:0;border-top:2px solid var(--ink);padding-top:12px}}
+
+/* lens strip */
+.lensbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
+.lensbar .l{font:650 12px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-right:6px}
+.lensbar button{font:500 14px/1 var(--sans);padding:9px 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer}
+.lensbar button:hover{border-color:var(--ink);color:var(--ink)}.lensbar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.lensout{margin-top:18px}
+
+/* headline lists */
+.hl{border-top:0}
+.hl a{display:grid;grid-template-columns:190px 1fr;gap:6px 18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;font:600 19px/1.3 var(--serif);letter-spacing:-.005em}
+.hl a:first-child{padding-top:4px}.hl a:hover{text-decoration:none;color:var(--acc)}
+.hl .k{font:600 11.5px/1.5 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:700px){.hl a{grid-template-columns:1fr;gap:4px}}
+
+/* section columns */
+.secband{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 26px}
+@media(max-width:1100px){.secband{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.secband{grid-template-columns:1fr}}
+.secband .col h3{margin:0 0 12px;font:700 12.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:10px}
+.secband .col h3 a{color:var(--ink)}
+.secband .col .t{display:block;color:inherit;padding:12px 0;border-top:1px solid var(--line);font:600 17.5px/1.28 var(--serif)}
+.secband .col .t:first-of-type{border-top:0;padding-top:0}
+.secband .col .t:hover{color:var(--acc);text-decoration:none}
+.secband .col .t small{display:block;font:400 13px/1.45 var(--sans);color:var(--mute);margin-top:6px}
+.secband .col img{aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);margin-bottom:12px;width:100%}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.roles a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:10px;color:inherit;background:var(--paper)}
+.roles a:hover{border-color:var(--ink);text-decoration:none}.roles b{display:block;font:600 19px/1.2 var(--serif);margin-bottom:4px}.roles span{font-size:13.5px;color:var(--mute);line-height:1.4;display:block}
+
+/* ---------- section page front ---------- */
+.sec2{display:grid;grid-template-columns:132px 1fr;gap:14px;color:inherit;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.sec2:first-child{padding-top:0}.sec2:last-child{border-bottom:0}
+.sec2 img{border-radius:4px;aspect-ratio:16/9;object-fit:cover}.sec2 h3{font-size:18px;line-height:1.25;margin:0 0 6px;transition:color .15s}.sec2 p{font-size:13px;color:var(--mute);margin:0}
+.sec2:hover{text-decoration:none}.sec2:hover h3{color:var(--acc)}
+.lead{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;margin:4px 0 10px}.lead img{border-radius:var(--r);aspect-ratio:16/9;object-fit:cover;width:100%}.lead h1{margin:.1em 0 .3em}
+@media(max-width:860px){.lead{grid-template-columns:1fr}}
+
+/* ---------- brief items ---------- */
+.item{border-top:1px solid var(--line);padding:34px 0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}
+.item:first-of-type{border-top:0}
+.item>a{order:2}.item>div{order:1;min-width:0}
+.item img{border-radius:var(--r);aspect-ratio:16/9;object-fit:cover;width:100%}
+@media(max-width:860px){.item{grid-template-columns:1fr;gap:16px}.item>a{order:0}}
+.item h3{margin:0 0 10px;font-size:clamp(23px,2.3vw,28px);line-height:1.16}
+.item .standfirst{font:500 18px/1.5 var(--serif);color:var(--ink);margin:0 0 10px}
+.item .sum{max-width:760px;font-size:16.5px;color:var(--ink2)}
+.why{display:grid;gap:0;margin:16px 0 12px;border-top:1px solid var(--line)}
+.why div{display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--ink2);padding:9px 10px;border-bottom:1px solid var(--line)}
+.why div.me{background:var(--acc2);color:var(--ink)}
+.src{font-size:13.5px;color:var(--mute)}.src a{color:var(--mute);text-decoration:underline;text-underline-offset:2px}
+.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.next a{font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2)}
+.next a:hover{border-color:var(--ink);color:var(--ink);text-decoration:none}.next a b{color:var(--ink);font-weight:600}
+.share{display:flex;gap:6px;flex-wrap:wrap}
+.share button,.share a{font:500 13px/1 var(--sans);padding:8px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer}
+.share button:hover,.share a:hover{border-color:var(--ink);color:var(--ink);text-decoration:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 8px}
+.toolbar .btn{padding:8px 14px;font-size:14px}
+.toolbar select,select.lens{padding:8px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:500 14px var(--sans)}
+.toc{border:1px solid var(--line);border-radius:10px;padding:20px 24px;background:var(--paper2);margin:8px 0 26px}
+.toc ol{margin:8px 0 0;padding-left:22px}.toc li{margin:8px 0;line-height:1.45}.toc li a:first-child{font-weight:500;color:var(--ink)}
+.toc li .pill{margin:0 0 0 8px;vertical-align:.08em;font-size:11.5px;padding:1px 8px}.toc li .dev{margin:0 0 0 8px}
+.trust{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;font-size:13px;color:var(--mute)}
+
+/* ---------- article ---------- */
+.art-head{max-width:860px;padding-top:6px}
+.art-head h1{font-size:clamp(34px,4.6vw,54px);margin:.18em 0 .3em}
+.art-head .lede{font:400 clamp(19px,1.9vw,22px)/1.5 var(--serif);color:var(--ink2)}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:22px 0 26px}
+.byline .who{font-size:14px;color:var(--ink2)}.byline .who b{color:var(--ink);font-weight:600}.byline .who span{color:var(--mute)}
+.byline .toolbar{margin:0}
+figure.cover{margin:0 0 30px;max-width:1040px}figure.cover img{width:100%;border-radius:var(--r);aspect-ratio:16/9;object-fit:cover}
+figure.cover figcaption{font-size:12.5px;color:var(--mute);margin-top:8px}
+.cover{border-radius:var(--r);margin:0 0 22px;max-width:1040px}
+.art-body{display:grid;grid-template-columns:minmax(0,700px) minmax(0,300px);gap:56px;align-items:start}
+@media(max-width:1060px){.art-body{grid-template-columns:1fr;gap:8px}}
+
+.article{max-width:700px}
+.article p,.article li{font:400 19.5px/1.68 var(--serif);color:var(--ink)}
+.article h2{font-size:27px;margin:1.6em 0 .5em}.article h3{font-size:22px}
+.article ul,.article ol{padding-left:1.2em}.article li{margin:.3em 0}
+.article a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1.5px}.article a:hover{color:var(--acc)}
+.article a.gl{text-decoration-style:dotted;text-decoration-color:var(--mute)}.article a.gl:hover{text-decoration-style:solid}
+.whybox{border:1px solid var(--line);border-radius:10px;padding:18px 20px 8px;margin:0 0 26px;background:var(--paper2)}
+.whybox .why{margin:10px 0 4px;border-top:0}.whybox .why div{padding:9px 0;flex-direction:column;gap:2px}.whybox .why div:last-child{border-bottom:0}
+.whybox .why div.me{background:transparent;color:var(--ink)}.whybox .why div.me .chip{color:var(--ink)}
+.whybox .more{display:none;margin:4px 0 12px;font:600 13.5px var(--sans);color:var(--acc);background:none;border:0;padding:0;cursor:pointer}
+@media(max-width:760px){.whybox:not(.open) .why div:nth-child(n+3){display:none}.whybox:not(.open) .more{display:inline-block}}
+.srcbox{border-top:2px solid var(--ink);padding:12px 0 6px;margin:28px 0;max-width:700px}
+aside .srcbox{margin-top:0}
+.srcbox h4{margin:0 0 8px;font:700 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.srcbox a{display:block;padding:5px 0;font-size:14.5px;line-height:1.4}
+.sofar ol{margin:0;padding-left:18px}.sofar li{padding:4px 0;font-size:14.5px}.sofar li a{display:inline;padding:0}
+.sofar .d{color:var(--mute);font:500 12px var(--sans);margin-right:6px;white-space:nowrap}
+.kterms ul{margin:0;padding-left:0;list-style:none}.kterms li{padding:6px 0;font-size:14px;line-height:1.45;border-bottom:1px solid var(--line)}
+.kterms li a{display:inline;padding:0;font-weight:600}.kterms .kd,.sofar .kd{color:var(--mute);font-size:13px;display:block}.kterms>a{margin-top:8px;font-size:13.5px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1040px;margin:30px 0 6px}
+.pn a{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit}.pn a:hover{border-color:var(--ink);text-decoration:none}
+.pn .k{display:block;font:650 11px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.pn .t{font:600 17px/1.3 var(--serif)}.pn .next{text-align:right;display:block;margin:0}
+@media(max-width:640px){.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
+
+/* ---------- data, misc ---------- */
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:650 11.5px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--ink)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}tbody tr:hover td{background:var(--paper2)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.conf-primary{color:var(--ok)}.conf-secondary{color:var(--warn)}
+.list a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;font:600 18px/1.3 var(--serif)}.list a:hover{text-decoration:none;color:var(--acc)}
+.list small{display:block;color:var(--mute);font:400 13.5px/1.5 var(--sans);margin-top:4px}
+.chart{width:100%;height:auto;margin:6px 0 18px}.chart text{font-family:var(--sans)}
+.tl{border-left:1px solid var(--line2);margin:10px 0 0 6px;padding-left:22px}.tl .ev{position:relative;padding:0 0 20px}
+.tl .ev:before{content:"";position:absolute;left:-27px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--paper)}.tl .d{font-size:13px;color:var(--mute)}
+#q{width:100%;padding:16px 18px;font:400 19px var(--sans);border-radius:12px;border:1px solid var(--line2);background:var(--paper);color:var(--ink)}#q:focus{outline:2px solid var(--acc);border-color:transparent}
+.faq{max-width:760px}.faq details{border-top:1px solid var(--line);padding:14px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font:600 18px/1.35 var(--serif);list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";float:right;color:var(--mute);font-family:var(--sans)}.faq details[open] summary:after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--ink2)}
+
+/* follow box (newsletter box when a provider is configured) */
+.nl{border-top:2px solid var(--ink);margin:64px 0 0;padding:22px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.nl h2{margin:0 0 6px;font-size:28px}.nl p{color:var(--ink2);margin:0}.nl small{color:var(--mute);display:block;margin-top:8px;font-size:13px}
+.nl form{display:flex;gap:8px;flex-wrap:wrap}.nl input[type=email]{flex:1 1 220px;padding:12px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font-size:16px}
+.nl button{padding:12px 20px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;cursor:pointer}
+.nl .follow{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.nl{grid-template-columns:1fr;gap:14px}}
+
+/* ---------- footer ---------- */
+footer.foot{margin-top:24px;border-top:1px solid var(--line);background:var(--paper2);padding:44px 0 56px;font-size:14px;color:var(--mute)}
+footer.foot .cols{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+footer.foot h4{margin:0 0 12px;font:700 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+footer.foot a{color:var(--ink2);display:block;padding:3px 0}footer.foot a:hover{color:var(--ink)}
+footer.foot .about p{margin:12px 0 0;max-width:340px;line-height:1.55}
+footer.foot .legal{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
+footer.foot .legal a{display:inline;padding:0;margin-left:14px}
+@media(max-width:860px){footer.foot .cols{grid-template-columns:1fr 1fr}footer.foot .about{grid-column:1/-1}}
+
+/* ---------- menu ---------- */
+#menu{display:none;position:fixed;inset:0;background:var(--paper);z-index:80;overflow:auto;padding:0 0 48px}#menu.on{display:block}
+#menu .top{display:flex;justify-content:space-between;align-items:center;height:var(--head);border-bottom:1px solid var(--line);margin-bottom:8px}
+#menu h4{margin:24px 0 6px;color:var(--mute);font:650 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+#menu a.i{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);font:600 20px/1.25 var(--serif)}#menu a.i:hover{text-decoration:none;color:var(--acc)}
+#menu .meta{font:400 13px var(--sans)}
+
+#stick{position:fixed;left:0;right:0;bottom:-160px;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:30;transition:bottom .3s}#stick.on{bottom:0}
+#stick .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}#stick form{display:flex;gap:6px;flex:1 1 300px}#stick input{flex:1;padding:10px 12px;border-radius:999px;border:0;font-size:15px}#stick button{padding:10px 16px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:600}#stick .x{background:none;border:0;color:#aaa;font-size:22px;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{@page{margin:16mm}html,body{background:#fff!important;color:#000!important}header.mast,#menu,#stick,#prog,.skipnav,.toolbar,.share,.nl,footer.foot,.lensbar,.ibtn,button,.next,.pn,.secband,[data-forlens],aside{display:none!important}body{font-size:11pt}main,.wrap{max-width:none!important;padding:0!important}.art-body{display:block}.item,.tile,.card,.band{break-inside:avoid;page-break-inside:avoid;box-shadow:none!important}.item{display:block!important}.item img,.story img,figure.cover,.cover img{display:none!important}a{color:#000!important;text-decoration:none!important}.src a[href^="http"]::after,.srcbox a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#444;word-break:break-all}h1,h2,h3{page-break-after:avoid}}
 """
 
 JS = r"""
 (function(){
 var d=document,ls=window.localStorage,root=d.documentElement;function g(k){try{return ls.getItem(k)}catch(e){return null}}function s(k,v){try{ls.setItem(k,v)}catch(e){}}
-var t=g('theme');if(t)root.setAttribute('data-theme',t);var tb=d.getElementById('themeBtn');if(tb){tb.onclick=function(){var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=cur==='dark'?'light':'dark';root.setAttribute('data-theme',n);s('theme',n)}}
-var pr=d.getElementById('prog');if(pr){addEventListener('scroll',function(){var h=d.documentElement.scrollHeight-innerHeight;pr.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%'},{passive:true})}
+var tb=d.getElementById('themeBtn');if(tb){tb.onclick=function(){var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=cur==='dark'?'light':'dark';root.setAttribute('data-theme',n);s('theme',n)}}
+var pr=d.getElementById('prog');if(pr&&d.querySelector('.article,.item')){addEventListener('scroll',function(){var h=d.documentElement.scrollHeight-innerHeight;pr.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%'},{passive:true})}
 var AUD={executives:'Executives',finance:'Finance',security:'Security',ml:'ML engineers',developers:'Developers',beginners:'Beginners'};
-function applyLens(k){d.querySelectorAll('.why').forEach(function(w){var rows=[].slice.call(w.children);rows.forEach(function(r){r.classList.toggle('me',!!k&&r.getAttribute('data-aud')===k)});if(k){rows.filter(function(r){return r.getAttribute('data-aud')===k}).forEach(function(r){w.insertBefore(r,w.firstChild)})}});d.querySelectorAll('.lensName').forEach(function(e){e.textContent=k?AUD[k]:'everyone'})}
-var lw=d.getElementById('lensWrap'),lbn=d.getElementById('lensBtn');function setLens(k){s('lens',k||'');s('lens_seen','1');applyLens(k);d.querySelectorAll('select.lens').forEach(function(o){o.value=k||''});if(lbn){lbn.textContent=k?('Reading as '+AUD[k]+' ▾'):'Choose your lens';lbn.classList.add('on')}d.querySelectorAll('[data-forlens]').forEach(function(e){e.style.display=(k&&e.getAttribute('data-forlens')===k)?'':'none'});if(lw)lw.classList.remove('on')}
-if(lw){lw.querySelectorAll('button[data-lens]').forEach(function(b){b.onclick=function(){setLens(b.getAttribute('data-lens'))}});var sk=lw.querySelector('.skip');if(sk)sk.onclick=function(){s('lens_seen','1');lw.classList.remove('on')};lw.onclick=function(e){if(e.target===lw){s('lens_seen','1');lw.classList.remove('on')}};if(!g('lens_seen')&&!g('lens')){setTimeout(function(){lw.classList.add('on')},1800)}}
-if(lbn){lbn.onclick=function(){if(lw)lw.classList.add('on')}}
-var mb=d.getElementById('menuBtn'),mn=d.getElementById('menu');if(mb&&mn){mb.onclick=function(){mn.classList.add('on')};var mc=mn.querySelector('.close');if(mc)mc.onclick=function(){mn.classList.remove('on')}}
-var lens=g('lens');d.querySelectorAll('select.lens').forEach(function(sel){if(lens)sel.value=lens;sel.onchange=function(){s('lens',sel.value);applyLens(sel.value);d.querySelectorAll('select.lens').forEach(function(o){o.value=sel.value})}});if(lens){setLens(lens)}else if(lbn){lbn.textContent='Choose your lens';lbn.classList.add('on');d.querySelectorAll('[data-forlens]').forEach(function(e){e.style.display='none'})}
-var lb=d.getElementById('listenBtn');if(lb){if(!('speechSynthesis' in window)){lb.style.display='none'}else{var speaking=false;lb.onclick=function(){if(speaking){speechSynthesis.cancel();speaking=false;lb.textContent='▶ Listen';return}var txt=[].map.call(d.querySelectorAll('[data-speak]'),function(e){return e.textContent}).join('. ');var u=new SpeechSynthesisUtterance(txt);u.rate=1.02;u.onend=function(){speaking=false;lb.textContent='▶ Listen'};speechSynthesis.cancel();speechSynthesis.speak(u);speaking=true;lb.textContent='■ Stop'}}}
+function applyLens(k){d.querySelectorAll('.why').forEach(function(w){var rows=[].slice.call(w.children);rows.forEach(function(r){r.classList.toggle('me',!!k&&r.getAttribute('data-aud')===k)});if(k){rows.filter(function(r){return r.getAttribute('data-aud')===k}).forEach(function(r){w.insertBefore(r,w.firstChild)})}});
+d.querySelectorAll('[data-forlens]').forEach(function(e){e.style.display=(k&&e.getAttribute('data-forlens')===k)?'':'none'});
+d.querySelectorAll('[data-setlens]').forEach(function(b){b.setAttribute('aria-pressed',String((b.getAttribute('data-setlens')||'')===(k||'')))});
+d.querySelectorAll('select.lens').forEach(function(o){o.value=k||''})}
+function setLens(k){s('lens',k||'');applyLens(k)}
+d.querySelectorAll('[data-setlens]').forEach(function(b){b.onclick=function(){setLens(b.getAttribute('data-setlens'))}});
+d.querySelectorAll('select.lens').forEach(function(sel){sel.onchange=function(){setLens(sel.value)}});
+applyLens(g('lens')||'');
+d.querySelectorAll('.whybox .more').forEach(function(b){b.onclick=function(){b.parentNode.classList.add('open')}});
+var mb=d.getElementById('menuBtn'),mn=d.getElementById('menu');if(mb&&mn){mb.onclick=function(){mn.classList.add('on');mb.setAttribute('aria-expanded','true');var c=mn.querySelector('.close');if(c)c.focus()};var mc=mn.querySelector('.close');if(mc)mc.onclick=function(){mn.classList.remove('on');mb.setAttribute('aria-expanded','false');mb.focus()};addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('on')&&mc)mc.click()})}
+var lb=d.getElementById('listenBtn');if(lb){if(!('speechSynthesis' in window)){lb.style.display='none'}else{var speaking=false,lbl=lb.innerHTML;lb.onclick=function(){if(speaking){speechSynthesis.cancel();speaking=false;lb.innerHTML=lbl;return}var txt=[].map.call(d.querySelectorAll('[data-speak]'),function(e){return e.textContent}).join('. ');var u=new SpeechSynthesisUtterance(txt);u.rate=1.02;u.onend=function(){speaking=false;lb.innerHTML=lbl};speechSynthesis.cancel();speechSynthesis.speak(u);speaking=true;lb.textContent='Stop'}}}
 d.querySelectorAll('[data-share]').forEach(function(b){b.onclick=function(){var url=b.getAttribute('data-share'),ti=b.getAttribute('data-title')||d.title;if(navigator.share){navigator.share({title:ti,url:url}).catch(function(){})}else{if(navigator.clipboard)navigator.clipboard.writeText(url);b.textContent='Link copied'}}});
 var last=g('lastSeen'),cur=d.body.getAttribute('data-latest');if(cur){if(last&&last<cur){d.querySelectorAll('.badge').forEach(function(b){b.style.display='inline-block';b.textContent='New'})}s('lastSeen',cur)}
-var st=d.getElementById('stick');if(st&&!g('nl_dismissed')&&!g('nl_pending')){var shown=false;addEventListener('scroll',function(){if(!shown){var h=d.documentElement.scrollHeight-innerHeight;if(h>0&&scrollY/h>0.45){st.classList.add('on');shown=true}}},{passive:true});var x=st.querySelector('.x');if(x)x.onclick=function(){st.classList.remove('on');s('nl_dismissed','1')}}
+var st=d.getElementById('stick');if(st&&!g('nl_dismissed')&&!g('nl_pending')){var shown=false;addEventListener('scroll',function(){if(!shown){var h=d.documentElement.scrollHeight-innerHeight;if(h>0&&scrollY/h>0.6){st.classList.add('on');shown=true}}},{passive:true});var x=st.querySelector('.x');if(x)x.onclick=function(){st.classList.remove('on');s('nl_dismissed','1')}}
 d.querySelectorAll('form.nlf').forEach(function(f){f.addEventListener('submit',function(){var e=f.querySelector('input[type=email]');if(e)s('nl_pending',e.value)})});
-var q=d.getElementById('q');if(q){var idx=null,res=d.getElementById('res');var run=function(){var v=q.value.trim().toLowerCase();if(!idx||v.length<2){res.innerHTML='';return}var terms=v.split(/\s+/);var hits=idx.map(function(it){var h=(it.t+' '+it.s).toLowerCase(),sc=0;terms.forEach(function(w){if(it.t.toLowerCase().indexOf(w)>=0)sc+=3;if(h.indexOf(w)>=0)sc+=1});return[sc,it]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,30);res.innerHTML=hits.map(function(x){var it=x[1];return'<a href="'+it.u+'"><strong>'+it.t+'</strong><small>'+it.k+' · '+it.s.slice(0,140)+'</small></a>'}).join('')||'<p class="meta">No matches.</p>'};q.oninput=run;var qs=new URLSearchParams(location.search).get('q');if(qs)q.value=qs;fetch('/search.json').then(function(r){return r.json()}).then(function(j){idx=j;run()});q.focus()}
+var q=d.getElementById('q');if(q){var idx=null,res=d.getElementById('res');var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};var run=function(){var v=q.value.trim().toLowerCase();if(!idx||v.length<2){res.innerHTML='';return}var terms=v.split(/\s+/);var hits=idx.map(function(it){var h=(it.t+' '+it.s).toLowerCase(),sc=0;terms.forEach(function(w){if(it.t.toLowerCase().indexOf(w)>=0)sc+=3;if(h.indexOf(w)>=0)sc+=1});return[sc,it]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,30);res.innerHTML=hits.map(function(x){var it=x[1];return'<a href="'+esc(it.u)+'">'+esc(it.t)+'<small>'+esc(it.k)+' · '+esc(it.s.slice(0,150))+'</small></a>'}).join('')||'<p class="meta">No matches.</p>'};q.oninput=run;var qs=new URLSearchParams(location.search).get('q');if(qs)q.value=qs;fetch('/search.json').then(function(r){return r.json()}).then(function(j){idx=j;run()});q.focus()}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}
 })();
 """
 
 SW = r"""
-const C='aib-v2';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/brief/','/assets/site.css','/assets/site.js'])).then(()=>self.skipWaiting()))});
+const C='aib-v4';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/brief/','/assets/site.css','/assets/site.js'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.location.origin))return;e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('/'))))});
 """
@@ -275,7 +485,7 @@ ASSET_V = hashlib.md5((CSS + JS).encode()).hexdigest()[:8]
 HEAD_FONTS = '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-latin-wght-normal.woff2" crossorigin>'
 
 def nav_html(section=""):
-    links = [("/brief/", "brief", "Brief"), ("/security/", "security", "Security"), ("/health/", "health", "Health"), ("/markets/", "markets", "Markets"), ("/robotics/", "robotics", "Robotics"), ("/models/", "models", "Models"), ("/policy/", "policy", "Policy"), ("/business/", "business", "Business"), ("/tools/", "tools", "Tools")]
+    links = [("/brief/", "brief", "Daily brief"), ("/security/", "security", "Security"), ("/health/", "health", "Health"), ("/markets/", "markets", "Markets"), ("/robotics/", "robotics", "Robotics"), ("/models/", "models", "Models"), ("/policy/", "policy", "Policy"), ("/business/", "business", "Business"), ("/tools/", "tools", "Dev tools"), ("/trackers/", "trackers", "Trackers")]
     return "".join(f'<a href="{h}"{" class=on aria-current=page" if k == section else ""}>{t}</a>' for h, k, t in links)
 def sub_html(section=""):
     links = [("/", "home", "Home"), ("/brief/", "brief", "Brief"), ("/for/", "for", "For you"), ("/trackers/", "trackers", "Trackers"), ("/topics/", "topics", "Topics"), ("/companies/", "companies", "Companies"), ("/glossary/", "glossary", "Glossary"), ("/newsletter/", "newsletter", "Newsletter")] + [(f"/{k}/", k, n) for k, n, _, _ in SECTIONS]
@@ -285,46 +495,56 @@ def nl_form(cls="nlf"):
     form = CFG.get("newsletter_form_html", "").strip()
     if form: return form
     return f'<form class="{cls}" action="/newsletter/thanks/" method="get"><input type="email" name="email" placeholder="you@company.com" required aria-label="Email address"><button type="submit">Subscribe free</button></form>'
+def newsletter_live(): return bool(CFG.get("newsletter_form_html", "").strip())
 def newsletter_box():
-    return (f'<section class="nl" id="subscribe"><h2>Get the brief in your inbox</h2>'
-            f'<p>One email every morning: the stories that mattered in AI, each with a one-line "why it matters" for your role. Free, no ads, unsubscribe any time.</p>{nl_form()}'
-            f'<small>Published daily by {BRAND}. We never share your address.</small></section>')
+    if newsletter_live():
+        return (f'<section class="nl" id="subscribe"><div><h2>Get the brief in your inbox</h2>'
+                f'<p>One email every morning: the stories that mattered in AI, each with a one-line "why it matters" for your role.</p></div><div>{nl_form()}'
+                f'<small>Free, no ads, unsubscribe any time. We never share your address.</small></div></section>')
+    return (f'<section class="nl" id="follow"><div><h2>Follow AI Briefing</h2><p>A new brief every morning, plus dedicated coverage of eight beats. Follow the whole site or just the parts you need.</p></div>'
+            f'<div class="follow"><a class="btn" href="/feed.xml">{ICON["rss"]} Daily brief RSS</a><a class="btn ghost" href="/for/">Feeds by role</a><a class="btn ghost" href="/topics/">Feeds by topic</a></div></section>')
 def lens_prompt():
     opts = "".join(f'<button data-lens="{k}">{esc(n)}<small>{esc(who)}</small></button>' for k, n, who, _ in AUDIENCES)
     return f'<div id="lensWrap" role="dialog" aria-modal="true" aria-label="Choose your lens"><div id="lensBox"><div class="kicker">Make it yours</div><h2>Who are you reading as?</h2><p>Every story gets a one-line "why it matters" written for you. Pick once; change any time from the header.</p><div class="opts">{opts}</div><button class="skip">Just show me everything</button></div></div>'
 def menu_html():
-    secs = "".join(f'<a href="/{k}/">{esc(n)}</a>' for k, n, _, _ in SECTIONS)
-    lenses = "".join(f'<a href="/for/{k}/">{esc(n)} <span class="meta">— {esc(who)}</span></a>' for k, n, who, _ in AUDIENCES)
-    return (f'<div id="menu"><div class="top"><a class="logo" href="/">AI<b>Briefing</b></a><button class="ibtn close" aria-label="Close menu">✕</button></div>'
-            f'<a href="/brief/">Today\'s brief</a><a href="/search/">Search</a><a href="/newsletter/">Newsletter</a><h4>Sections</h4>{secs}<h4>Read as</h4>{lenses}<h4>Reference</h4><a href="/trackers/">Trackers</a><a href="/calendar/">Dates to watch</a><a href="/topics/">Topics</a><a href="/companies/">Companies</a><a href="/learn/">Learn</a><a href="/glossary/">Glossary</a><a href="/about/">About</a></div>')
+    secs = "".join(f'<a class="i" href="/{k}/">{esc(n)}</a>' for k, n, _, _ in SECTIONS)
+    lenses = "".join(f'<a class="i" href="/for/{k}/">{esc(n)} <span class="meta">{esc(who)}</span></a>' for k, n, who, _ in AUDIENCES)
+    return (f'<div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="wrap"><div class="top">{LOGO}<button class="ibtn close" aria-label="Close menu">{ICON["close"]}</button></div>'
+            f'<a class="i" href="{latest_brief_url()}">Today\'s brief</a><a class="i" href="/search/">Search</a><h4>Sections</h4>{secs}<h4>Read as</h4>{lenses}<h4>Reference</h4><a class="i" href="/trackers/">Trackers</a><a class="i" href="/calendar/">Dates to watch</a><a class="i" href="/topics/">Topics</a><a class="i" href="/companies/">Companies</a><a class="i" href="/learn/">Learn</a><a class="i" href="/glossary/">Glossary</a><a class="i" href="/about/">About</a></div></div>')
 def sticky_bar():
+    if not newsletter_live(): return ""
     return f'<div id="stick"><div class="wrap"><strong>Like this? Get tomorrow\'s brief by email, free.</strong>{nl_form("nlf")}<button class="x" aria-label="Dismiss">×</button></div></div>'
+LOGO = '<a class="logo" href="/" aria-label="AI Briefing home"><span class="mk" aria-hidden="true">A</span><span class="wm">AI Briefing</span></a>'
 def ticker_html(briefs):
     b = briefs[0]
     items = "".join(f'<a href="/brief/{b["date"]}/#{esc(it["id"])}">{esc(strip_md(it["title"]))}</a><span class="dot">•</span>' for it in b["items"][:8])
     return f'<div class="ticker"><div class="wrap"><b>Latest</b>{items}</div></div>'
 
 def layout(*, title, desc, path, body, section="", jsonld=None, og_type="website", og_image=None, published=None, modified=None, noindex=False, latest=None, ticker="", preload=None):
-    url = ROOT + path; og_image = og_image or (ROOT + "/og.png")
+    url = ROOT + path; og_image = og_image or (ROOT + "/og.png"); desc = clip(desc, 158)
     preload_tag = f'<link rel="preload" as="image" href="{preload}" fetchpriority="high">' if preload else ""
-    ld = [{"@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": BRAND, "url": ROOT + "/", "logo": ROOT + "/og.png"},
+    ld = [{"@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": BRAND, "url": ROOT + "/", "logo": {"@type": "ImageObject", "url": ROOT + "/icon-512.png", "width": 512, "height": 512},
+           "publishingPrinciples": ROOT + "/about/", "correctionsPolicy": ROOT + "/about/#corrections"},
           {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": ROOT + "/", "potentialAction": {"@type": "SearchAction", "target": ROOT + "/search/?q={search_term_string}", "query-input": "required name=search_term_string"}}]
     if jsonld: ld += jsonld if isinstance(jsonld, list) else [jsonld]
     ldtags = "".join(f'<script type="application/ld+json">{jd(x)}</script>' for x in ld)
     meta_dates = (f'<meta property="article:published_time" content="{published}">' if published else "") + (f'<meta property="article:modified_time" content="{modified}">' if modified else "")
     section_feed = next((f'<link rel="alternate" type="application/rss+xml" title="{BRAND}: {x[1]}" href="{ROOT}/{x[0]}/feed.xml">' for x in SECTIONS if x[0] == section), "")
-    robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'
+    robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">'
+    og_w, og_h = ("1200", "675") if og_image.endswith(".webp") else ("1200", "630")
+    foot_secs = "".join(f'<a href="/{k}/">{esc(n)}</a>' for k, n, _, _ in SECTIONS)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 {robots}
-<meta name="theme-color" content="#141311">
-<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
+<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
+<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:locale" content="en_US"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{og_image}"><meta property="og:image:width" content="{og_w}"><meta property="og:image:height" content="{og_h}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{og_image}">
 {meta_dates}
 <link rel="alternate" type="application/rss+xml" title="{BRAND} daily" href="{ROOT}/feed.xml">
@@ -335,25 +555,25 @@ def layout(*, title, desc, path, body, section="", jsonld=None, og_type="website
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 {preload_tag}
 {ldtags}
-{CFG.get("analytics_html", "")}
 </head>
 <body{(' data-latest="' + latest + '"') if latest else ''}>
 <a class="skipnav" href="#main">Skip to content</a>
 <div id="prog" aria-hidden="true"></div>
-<header class="top"><div class="wrap"><a class="logo" href="/">AI<b>Briefing</b></a><nav class="main" aria-label="Main">{nav_html(section)}</nav><div class="tools"><button class="ibtn" id="lensBtn" aria-label="Choose your reading lens" aria-haspopup="dialog"></button><a class="ibtn" href="/search/" aria-label="Search">⌕</a><button class="ibtn" id="menuBtn" aria-label="Menu">☰</button><button class="ibtn" id="themeBtn" aria-label="Toggle dark mode">◐</button><a class="btn" href="/newsletter/" style="padding:8px 14px;font-size:14px">Subscribe</a></div></div></header>
-<div class="sub" role="navigation" aria-label="Site sections"><div class="wrap">{sub_html(section)}</div></div>
-{ticker}
+<header class="mast"><div class="wrap bar">{LOGO}<nav class="main" aria-label="Sections">{nav_html(section)}</nav><div class="tools"><a class="ibtn" href="/search/" aria-label="Search">{ICON["search"]}</a><button class="ibtn" id="themeBtn" type="button" aria-label="Switch light or dark theme">{ICON["theme"]}</button><a class="btn sm" href="{latest_brief_url()}">Today&#39;s brief</a><button class="ibtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">{ICON["menu"]}</button></div></div></header>
 <main id="main" tabindex="-1"><div class="wrap">
 {body}
 </div></main>
-<footer><div class="wrap">
-<div class="cols"><a href="/brief/">Daily brief</a><a href="/for/">By role</a><a href="/trackers/">Trackers</a><a href="/topics/">Topics</a><a href="/companies/">Companies</a><a href="/learn/">Learn</a><a href="/glossary/">Glossary</a><a href="/newsletter/">Newsletter</a><a href="/search/">Search</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/feed.xml">RSS</a><a href="/feed.json">JSON feed</a></div>
-<div>{BRAND} is an independent publication. Every item links to its original source; summaries are written in our own words. Graphics are generated in-house. Not affiliated with the companies covered. &copy; {datetime.date.today().year} aibriefing.io</div>
+<footer class="foot"><div class="wrap">
+<div class="cols"><div class="about">{LOGO}<p>{esc(TAGLINE)} Every story links to its original source; summaries are written in our own words.</p></div>
+<div><h4>Sections</h4>{foot_secs}</div>
+<div><h4>Reference</h4><a href="/brief/">Brief archive</a><a href="/week/">Weekly roundups</a><a href="/trackers/">Trackers</a><a href="/calendar/">Dates to watch</a><a href="/companies/">Companies</a><a href="/topics/">Topics</a><a href="/learn/">Explainers</a><a href="/glossary/">Glossary</a></div>
+<div><h4>Follow</h4><a href="/feed.xml">RSS feed</a><a href="/feed.json">JSON feed</a><a href="/for/">Feeds by role</a>{'<a href="/newsletter/">Newsletter</a>' if newsletter_live() else ''}<a href="/search/">Search</a></div></div>
+<div class="legal"><span>&copy; {datetime.date.today().year} {BRAND}. Independent; not affiliated with the companies we cover. Graphics are generated in-house.</span><span><a href="/about/">About</a><a href="/about/#corrections">Corrections</a><a href="/privacy/">Privacy</a></span></div>
 </div></footer>
 {sticky_bar()}
-{lens_prompt()}
 {menu_html()}
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
+{CFG.get("analytics_html", "")}
 </body>
 </html>"""
 
@@ -375,22 +595,26 @@ def faq_html(faqs):
     return '<section class="faq"><h2>Common questions</h2>' + "".join(f'<details><summary>{esc(q)}</summary><p>{md_inline(a)}</p></details>' for q, a in faqs) + "</section>"
 def faq_ld(faqs):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_md(a)}} for q, a in faqs]}
+def beat_name(it):
+    b = item_beat(it)
+    return SEC[b][1] if b in SEC else next((t for t in it.get("tags", []) if t not in VENDOR_TAGS), "News")
 def story_tile(it, date, href=None):
-    href = href or f"/brief/{date}/#{it['id']}"
+    href = href or it.get("article_url") or f"/brief/{date}/#{it['id']}"
     return (f'<a class="story tile" href="{href}"><img src="{it["img"]}" alt="" width="1200" height="675" loading="lazy">'
-            f'<div class="b"><h3>{md_inline(it["title"])}</h3><p>{md_inline(it["summary"][:150])}…</p><div class="m"><span>{short_date(date)}</span><span>·</span><span>{esc(it["sources"][0]["name"]) if it["sources"] else ""}</span></div></div></a>')
+            f'<div class="b"><div class="kicker">{esc(beat_name(it))}</div><h3>{md_inline(it["title"])}</h3><p>{esc(clip(it["title_long"], 170))}</p><div class="m"><span>{short_date(date)}</span></div></div></a>')
 def item_html(it, date, aud_filter=None, with_date=False):
     why = it.get("why", {})
     keys = [aud_filter] if aud_filter and aud_filter in why else [k for k in why if k in AUD]
     whys = "".join(f'<div data-aud="{k}"><span class="chip">{esc(AUD[k][1])}</span><span>{md_inline(why[k])}</span></div>' for k in keys)
     srcl = " · ".join(f'<a href="{esc(s["url"])}" rel="noopener">{esc(s["name"])}</a>' for s in it["sources"] if s.get("url"))
-    dl = f'<span class="meta">{short_date(date)} · </span>' if with_date else ""
+    dl = f'{short_date(date)}<span class="sep">·</span>' if with_date else ""
     tags = "".join(f'<a class="pill" href="/topics/{slugify(t)}/">{esc(t)}</a>' for t in it.get("tags", []))
     url = f"{ROOT}/brief/{date}/#{it['id']}"
     dev = '<span class="dev">Developing</span>' if it.get("developing") else ""
-    return (f'<article class="item" id="{esc(it["id"])}"><a href="{it.get("article_url") or ("/brief/" + date + "/#" + it["id"])}"><img src="{it["img"]}" alt="" width="1200" height="675" loading="lazy"></a><div>'
-            f'<h3 data-speak>{dl}{dev}{md_inline(it["title"])}</h3><p class="sum" data-speak>{md_inline(it["summary"])}</p><div class="why">{whys}</div>'
-            f'<div class="src">Source: {srcl}</div>{next_actions(it)}<div style="margin-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div>{tags}</div><div class="share"><button data-share="{url}" data-title="{esc(strip_md(it["title"]))}">Share</button></div></div></div></article>')
+    stand = f'<p class="standfirst" data-speak>{md_inline(it["title_long"])}</p>' if it.get("title_long") and it["title_long"] != it["title"] else ""
+    return (f'<article class="item" id="{esc(it["id"])}"><a href="{it.get("article_url") or ("/brief/" + date + "/#" + it["id"])}" tabindex="-1" aria-hidden="true"><img src="{it["img"]}" alt="" width="1200" height="675" loading="lazy"></a><div>'
+            f'<div class="kicker" style="margin-bottom:8px">{dl}{esc(beat_name(it))}</div><h3 data-speak>{dev}{md_inline(it["title"])}</h3>{stand}<p class="sum" data-speak>{md_inline(it["summary"])}</p><div class="why">{whys}</div>'
+            f'<div class="src">Source: {srcl}</div>{next_actions(it)}<div style="margin-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div>{tags}</div><div class="share"><button type="button" data-share="{url}" data-title="{esc(strip_md(it["title"]))}">Share</button></div></div></div></article>')
 def next_actions(it, explainers=None):
     out = []
     if it.get("article_url"): out.append(f'<a href="{it["article_url"]}"><b>Full story</b> →</a>')
@@ -403,7 +627,7 @@ def next_actions(it, explainers=None):
 EXPLAINER_TITLES = {}
 def lens_select():
     opts = '<option value="">Everyone</option>' + "".join(f'<option value="{k}">{esc(n)}</option>' for k, n, _, _ in AUDIENCES)
-    return f'<label class="meta">Read as&nbsp;<select class="lens" aria-label="Choose your lens">{opts}</select></label>'
+    return f'<label class="meta">Read as&nbsp;<select class="lens" aria-label="Choose your reading lens">{opts}</select></label>'
 
 # ---------- pages ----------
 TAG_TO_SECTION = {"security": "security", "health": "health", "markets": "markets", "funding": "markets", "IPO": "markets", "M&A": "markets",
@@ -421,32 +645,32 @@ def brief_contents(b):
     for i, it in enumerate(b["items"], 1):
         beat = item_beat(it)
         chip = f'<a class="pill" href="/{beat}/">{esc(SEC[beat][1])}</a>' if beat in SEC else ""
-        short = strip_md(it["title"]); short = short.split(": ")[0] if len(short) > 120 and ": " in short[:120] else short
+        short = strip_md(it["title"])
         if len(short) > 110: short = short[:107].rsplit(" ", 1)[0] + "…"
         dev = ' <span class="dev">Developing</span>' if it.get("developing") else ""
         rows.append(f'<li><a href="#{esc(it["id"])}">{esc(short)}</a>{dev}{chip}</li>')
     beats = sorted({item_beat(it) for it in b["items"] if item_beat(it) in SEC}, key=lambda k: [s[0] for s in SECTIONS].index(k))
     counts = " · ".join(f'<a href="/{k}/">{esc(SEC[k][1])}</a> {sum(1 for it in b["items"] if item_beat(it) == k)}' for k in beats)
-    return (f'<nav class="card toc" aria-label="In this brief" style="margin:0 0 22px"><div class="kicker">In this brief</div>'
+    return (f'<nav class="toc" aria-label="In this brief"><div class="kicker">In this brief</div>'
             f'<p class="meta" style="margin:0 0 8px">{counts}</p><ol>{"".join(rows)}</ol></nav>')
 def brief_page(b, prev_b=None, next_b=None):
     date = b["date"]; title = b.get("headline") or f"AI news for {short_date(date)}"; path = f"/brief/{date}/"
     items = "".join(item_html(it, date) for it in b["items"])
-    one = f'<div class="card" style="margin:14px 0 22px"><div class="kicker">The one thing to know</div><p style="font-size:18px;color:var(--ink)" data-speak>{md_inline(b["one_thing"])}</p></div>' if b.get("one_thing") else ""
+    one = f'<div class="one" style="margin:18px 0 26px"><div class="kicker">The one thing to know</div><p data-speak>{md_inline(b["one_thing"])}</p></div>' if b.get("one_thing") else ""
     navl = (f'<a href="/brief/{prev_b["date"]}/">&larr; {short_date(prev_b["date"])}</a>' if prev_b else "") + (f' &nbsp;·&nbsp; <a href="/brief/{next_b["date"]}/">{short_date(next_b["date"])} &rarr;</a>' if next_b else "")
     one += brief_contents(b)
-    og = f"{ROOT}/img/briefs/{date}.png"
+    og = f"{ROOT}/img/briefs/{date}.jpg"
     body = (f'<div class="hero"><div class="kicker">Daily brief</div><h1 data-speak>{esc(title)}</h1>'
             f'<div class="dateline">{fmt_date(date)} · {len(b["items"])} stories · {read_time(b["words"])} min read</div>'
             f'<p class="lede" style="margin-top:10px" data-speak>{md_inline(b.get("intro", ""))}</p>'
-            f'<div class="toolbar">{lens_select()}<button class="btn ghost" id="listenBtn">▶ Listen</button><a class="btn ghost" href="{path}email/" title="A self-contained version of this brief for pasting into email">✉ Email version</a><div class="share"><button data-share="{ROOT}{path}" data-title="{esc(title)}">Share</button></div></div></div>'
-            f'{one}<section>{items}</section><div class="trust">{len(b["items"])} stories · {len({s["url"] for it in b["items"] for s in it["sources"]})} sources linked · summaries written in our own words and checked against the linked reporting · corrections: corrections@aibriefing.io</div><p class="meta" style="margin-top:18px">{navl}</p>{newsletter_box()}')
+            f'<div class="toolbar">{lens_select()}<button class="btn ghost" id="listenBtn" type="button">{ICON["play"]} Listen</button><a class="btn ghost" href="{path}email/" title="A self-contained version of this brief for pasting into email">Email version</a><div class="share"><button type="button" data-share="{ROOT}{path}" data-title="{esc(title)}">Share</button></div></div></div>'
+            f'{one}<section>{items}</section><div class="trust">{len(b["items"])} stories · {len({s["url"] for it in b["items"] for s in it["sources"]})} sources linked · summaries written in our own words and checked against the linked reporting · <a href="/about/#corrections">corrections policy</a></div><p class="meta" style="margin-top:18px">{navl}</p>{newsletter_box()}')
     desc = (b.get("intro", "")[:155]) or f"The {len(b['items'])} AI stories that mattered on {short_date(date)}."
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": title, "datePublished": date + "T11:00:00Z", "dateModified": (b.get("updated", date)) + "T11:00:00Z",
           "author": {"@type": "Organization", "name": BRAND, "url": ROOT + "/about/"}, "publisher": {"@type": "Organization", "name": BRAND, "logo": {"@type": "ImageObject", "url": ROOT + "/og.png"}},
           "mainEntityOfPage": ROOT + path, "image": [og], "description": desc, "wordCount": b["words"],
           "citation": [s["url"] for it in b["items"] for s in it["sources"] if s.get("url")]}
-    return layout(title=f"{title} — AI Briefing, {short_date(date)}", desc=desc, path=path, body=body, section="brief", jsonld=[ld, breadcrumbs([("Brief", "/brief/"), (short_date(date), path)])], og_type="article", og_image=og, published=date, modified=b.get("updated", date))
+    return layout(title=f"{title} | AI Briefing", desc=desc, path=path, body=body, section="brief", jsonld=[ld, breadcrumbs([("Brief", "/brief/"), (short_date(date), path)])], og_type="article", og_image=og, published=date, modified=b.get("updated", date))
 
 def brief_email_page(b):
     """Email-optimised edition: one self-contained, table-based HTML document with inline CSS, no site chrome,
@@ -515,7 +739,7 @@ def week_pages(briefs, articles):
                 f'{artband}{relband}{dayblocks}{newsletter_box()}')
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"The week in AI, {span}", "url": ROOT + path, "description": f"Every AI story we covered in the week of {span}, grouped by day and section.",
               "hasPart": [{"@type": "NewsArticle", "headline": b.get("headline", ""), "url": f"{ROOT}/brief/{b['date']}/", "datePublished": b["date"]} for b in days], "isPartOf": {"@type": "WebSite", "url": ROOT + "/", "name": BRAND}}
-        pages[path] = layout(title=f"The week in AI, {span} — weekly roundup | AI Briefing", desc=f"Weekly AI news roundup for {span}: {nitems} stories from {len(days)} daily briefs plus {len(w['articles'])} dedicated articles, every source linked.", path=path, body=body, section="brief", jsonld=[ld, breadcrumbs([("Brief", "/brief/"), ("Weeks", "/week/"), (wk, path)])], og_image=f"{ROOT}/img/briefs/{last}.png", published=first, modified=last)
+        pages[path] = layout(title=f"The week in AI, {span} — weekly roundup | AI Briefing", desc=f"Weekly AI news roundup for {span}: {nitems} stories from {len(days)} daily briefs plus {len(w['articles'])} dedicated articles, every source linked.", path=path, body=body, section="brief", jsonld=[ld, breadcrumbs([("Brief", "/brief/"), ("Weeks", "/week/"), (wk, path)])], og_image=f"{ROOT}/img/briefs/{last}.jpg", published=first, modified=last)
         index_rows += f'<a class="card tile" href="{path}"><div class="kicker">{esc(wk)}</div><h3>{esc(span)}</h3><p class="meta">{len(days)} briefs · {nitems} stories · {len(w["articles"])} articles</p><p>{esc(days[-1].get("headline", ""))}</p></a>'
     pages["/week/"] = layout(title="Weekly AI news roundups | AI Briefing", desc="One page per week: every daily brief, story and dedicated article, grouped by day and section.", path="/week/", body=f'<div class="hero"><div class="kicker">Archive</div><h1>The week in AI</h1><p class="lede">Missed a few days? Each roundup collects the week&#39;s briefs, stories and dedicated articles on one page; the <a href="/brief/">brief archive</a> also has one page per month.</p></div><div class="grid g2">{index_rows}</div>{newsletter_box()}', section="brief", jsonld=breadcrumbs([("Brief", "/brief/"), ("Weeks", "/week/")]))
     return pages
@@ -551,7 +775,7 @@ def month_pages(briefs, articles):
                 f'{artband}{relband}{newsletter_box()}')
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"AI news in {label}", "url": ROOT + path, "description": f"Every AI story we covered in {label}: {nitems} stories from {len(days)} daily briefs and {len(m['articles'])} dedicated articles.",
               "hasPart": [{"@type": "NewsArticle", "headline": b.get("headline", ""), "url": f"{ROOT}/brief/{b['date']}/", "datePublished": b["date"]} for b in days], "isPartOf": {"@type": "WebSite", "url": ROOT + "/", "name": BRAND}}
-        pages[path] = layout(title=f"AI news in {label} — monthly archive | AI Briefing", desc=f"Monthly AI news archive for {label}: {nitems} stories from {len(days)} daily briefs plus {len(m['articles'])} dedicated articles by section, with model releases.", path=path, body=body, section="brief", jsonld=[ld, breadcrumbs([("Brief", "/brief/"), (label, path)])], og_image=f"{ROOT}/img/briefs/{last}.png", published=first, modified=last)
+        pages[path] = layout(title=f"AI news in {label} — monthly archive | AI Briefing", desc=f"Monthly AI news archive for {label}: {nitems} stories from {len(days)} daily briefs plus {len(m['articles'])} dedicated articles by section, with model releases.", path=path, body=body, section="brief", jsonld=[ld, breadcrumbs([("Brief", "/brief/"), (label, path)])], og_image=f"{ROOT}/img/briefs/{last}.jpg", published=first, modified=last)
     return pages
 
 def latest_alias(b, email=False):
@@ -564,7 +788,7 @@ def latest_alias(b, email=False):
             f'<body style="font-family:system-ui,sans-serif;padding:24px"><p>Today\'s brief is <a href="{target}">{esc(title)}</a> ({fmt_date(b["date"])}). Redirecting…</p></body></html>')
 
 def brief_index(briefs):
-    rows = "".join(f'<a class="story tile" href="/brief/{b["date"]}/"><img src="/img/briefs/{b["date"]}.png" alt="" width="1200" height="630" loading="lazy"><div class="b"><h3>{esc(b.get("headline") or short_date(b["date"]))}</h3><p>{esc(strip_md(b.get("intro", ""))[:140])}…</p><div class="m">{fmt_date(b["date"])} · {len(b["items"])} stories</div></div></a>' for b in briefs)
+    rows = "".join(f'<a class="story tile" href="/brief/{b["date"]}/"><img src="/img/briefs/{b["date"]}.jpg" alt="" width="1200" height="630" loading="lazy"><div class="b"><h3>{esc(b.get("headline") or short_date(b["date"]))}</h3><p>{esc(strip_md(b.get("intro", ""))[:140])}…</p><div class="m">{fmt_date(b["date"])} · {len(b["items"])} stories</div></div></a>' for b in briefs)
     months = sorted({month_key(b["date"]) for b in briefs}, reverse=True)
     mlinks = " · ".join(f'<a href="/brief/{mk}/">{datetime.date.fromisoformat(mk + "-01").strftime("%B %Y")}</a>' for mk in months)
     body = f'<div class="hero"><div class="kicker">Archive</div><h1>Every daily brief</h1><p class="lede">One page per day, <a href="/week/">one page per week</a>, or one page per month: {mlinks}. Bookmark <a href="/brief/latest/">/brief/latest/</a> (or <a href="/brief/latest/email/">/brief/latest/email/</a>) for whichever edition is current. Each story is summarised in our own words with a why-it-matters line for your role, and links to the original reporting.</p></div><div class="grid g3">{rows}</div>{newsletter_box()}'
@@ -614,7 +838,7 @@ def audience_feed(key, briefs, articles):
 def for_index():
     tiles = "".join(f'<a class="story tile" href="/for/{k}/"><img src="/img/for/{k}.webp" alt="" width="1200" height="675" loading="lazy"><div class="b"><div class="kicker">{esc(who)}</div><h3>{esc(name)}</h3><p>{esc(blurb)}</p></div></a>' for k, name, who, blurb in AUDIENCES)
     body = f'<div class="hero"><div class="kicker">Pick your lens</div><h1>The same news, explained for your job</h1><p class="lede">Every story in the daily brief carries a one-line "why it matters" written for each of these readers. Choose yours; the site remembers.</p></div><div class="grid g3">{tiles}</div>{newsletter_box()}'
-    return layout(title="AI news by role: executives, finance, security, ML, developers, beginners | AI Briefing", desc="Choose your lens: daily AI news explained for executives, finance professionals, security teams, ML engineers, developers and beginners.", path="/for/", body=body, section="for", jsonld=breadcrumbs([("For you", "/for/")]))
+    return layout(title="AI news explained for your role | AI Briefing", desc="Choose your lens: daily AI news explained for executives, finance professionals, security teams, ML engineers, developers and beginners.", path="/for/", body=body, section="for", jsonld=breadcrumbs([("For you", "/for/")]))
 
 def conf_badge(c): return '<span class="conf-primary">● primary source</span>' if c == "primary" else '<span class="conf-secondary">● secondary, pending re-check</span>'
 
@@ -891,7 +1115,7 @@ def explainer_page(e, explainers):
     ld = [enrich_ld({"@context": "https://schema.org", "@type": "Article", "headline": e["title"], "description": e["summary"], "datePublished": e.get("published", e.get("updated")), "dateModified": e.get("updated"), "author": {"@type": "Organization", "name": BRAND}, "publisher": {"@type": "Organization", "name": BRAND, "logo": {"@type": "ImageObject", "url": ROOT + "/og.png"}}, "mainEntityOfPage": ROOT + path, "image": ROOT + e["img"], "wordCount": e["words"]}, tags=e.get("tags"), audiences=e.get("audiences")), breadcrumbs([("Learn", "/learn/"), (e["title"], path)])]
     if newsld: ld.append(newsld)
     if e.get("faqs"): ld.append(faq_ld(e["faqs"]))
-    return layout(title=f'{e["title"]} | AI Briefing', desc=e["summary"][:155], path=path, body=body, section="learn", jsonld=ld, og_type="article", og_image=ROOT + e["img"], published=e.get("published"), modified=e.get("updated"), preload=e.get("img"))
+    return layout(title=f'{short_hed(e["title"], 62)} | AI Briefing', desc=e["summary"], path=path, body=body, section="learn", jsonld=ld, og_type="article", og_image=ROOT + e["img"], published=e.get("published"), modified=e.get("updated"), preload=e.get("img"))
 
 def learn_index(explainers):
     by = defaultdict(list)
@@ -911,7 +1135,7 @@ def glossary_pages():
     idx = "".join(f'<h2 id="{L}">{L}</h2><div class="list">' + "".join(f'<a href="/glossary/{slugify(t["term"])}/"><strong>{esc(t["term"])}</strong><small>{esc(t["short"])}</small></a>' for t in ts) + "</div>" for L, ts in sorted(letters.items()))
     body = f'<div class="hero"><div class="kicker">Glossary</div><h1>AI terms, defined in one breath</h1><p class="lede">{len(terms)} terms. Each definition is short enough to read in a meeting and precise enough to use in one.</p></div>{idx}{newsletter_box()}'
     ld = {"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "AI Briefing glossary", "url": ROOT + "/glossary/", "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t["term"], "description": t["short"], "url": ROOT + f"/glossary/{slugify(t['term'])}/"} for t in terms]}
-    out["/glossary/"] = layout(title="AI glossary: plain-English definitions of every term that matters | AI Briefing", desc=f"{len(terms)} AI terms defined in plain English: tokens, context window, RAG, agents, prompt injection, fine-tuning and more.", path="/glossary/", body=body, section="glossary", jsonld=[ld, breadcrumbs([("Glossary", "/glossary/")])])
+    out["/glossary/"] = layout(title="AI glossary: plain-English definitions | AI Briefing", desc=f"{len(terms)} AI terms defined in plain English: tokens, context window, RAG, agents, prompt injection, fine-tuning and more.", path="/glossary/", body=body, section="glossary", jsonld=[ld, breadcrumbs([("Glossary", "/glossary/")])])
     mentions = term_mentions()
     for t in terms:
         path = f"/glossary/{slugify(t['term'])}/"
@@ -926,7 +1150,7 @@ def glossary_pages():
                 f'{newsh}{("<h2>Related terms</h2><p>" + relh + "</p>") if relh else ""}<p><a href="/glossary/">&larr; All terms</a></p>{newsletter_box()}')
         ld = {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t["term"], "description": t["short"], "url": ROOT + path, "inDefinedTermSet": ROOT + "/glossary/"}
         if news: ld["subjectOf"] = [{"@type": "NewsArticle", "headline": a["title"], "url": ROOT + a["url"], "datePublished": a["published"]} for a in news]
-        out[path] = layout(title=f'What is {t["term"]}? Definition in plain English | AI Briefing', desc=t["short"][:155], path=path, body=body, section="glossary", jsonld=[ld, breadcrumbs([("Glossary", "/glossary/"), (t["term"], path)])])
+        out[path] = layout(title=f'What is {t["term"]}? Plain-English definition | AI Briefing' if len(t["term"]) < 22 else f'What is {t["term"]}? | AI Briefing', desc=t["short"][:155], path=path, body=body, section="glossary", jsonld=[ld, breadcrumbs([("Glossary", "/glossary/"), (t["term"], path)])])
     return out
 
 _MENTIONS = None
@@ -989,7 +1213,8 @@ def autolink_glossary(html_, exclude_slug=None, limit=12):
     return "".join(out)
 
 def article_card(a, big=False):
-    return (f'<a class="story tile" href="{a["url"]}"><img src="{a["img"]}" alt="" width="1200" height="675" loading="lazy"><div class="b"><div class="kicker">{esc(SEC[a["section"]][1])}</div><h3>{esc(a["title"])}</h3><p>{esc(a["dek"][:150])}…</p><div class="m"><span>{short_date(a["published"])}</span><span>·</span><span>{read_time(a["words"])} min</span></div></div></a>')
+    dev = '<span class="dev">Developing</span>' if a.get("developing") else ""
+    return (f'<a class="story tile" href="{a["url"]}"><img src="{a["img"]}" alt="" width="1200" height="675" loading="lazy"><div class="b"><div class="kicker">{dev}{esc(SEC[a["section"]][1])}</div><h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p><div class="m"><span>{short_date(a["published"])}</span><span>·</span><span>{read_time(a["words"])} min read</span></div></div></a>')
 
 def story_so_far(a, articles, limit=4):
     """'Story so far' module: earlier articles that share at least two tags (one of them a vendor or a topic),
@@ -1053,16 +1278,24 @@ def article_page(a, articles, explainers):
     raw_html = md_block(a["body"]); body_html = autolink_glossary(raw_html)
     kth, ktld = key_terms(raw_html)
     dev = '<span class="dev">Developing</span>' if a.get("developing") else ""
-    body = (f'<div class="hero"><div class="kicker"><a href="/{a["section"]}/">{esc(sec[1])}</a> · {short_date(a["published"])} · {read_time(a["words"])} min read</div><h1 data-speak>{dev}{esc(a["title"])}</h1><p class="lede" data-speak>{esc(a["dek"])}</p>'
-            f'<div class="toolbar">{lens_select()}<button class="btn ghost" id="listenBtn">▶ Listen</button><div class="share"><button data-share="{ROOT}{path}" data-title="{esc(a["title"])}">Share</button></div></div></div>'
-            f'<img class="cover" src="{a["img"]}" alt="" width="1200" height="675" fetchpriority="high">'
-            + (f'<div class="card" style="max-width:900px;margin:0 0 18px"><div class="kicker">Why it matters</div><div class="why">{whys}</div></div>' if whys else "")
+    upd = f' · Updated {short_date(a["updated"])}' if a["updated"] != a["published"] else ""
+    body = (f'<div class="art-head"><div class="kicker"><a href="/{a["section"]}/">{esc(sec[1])}</a></div><h1 data-speak>{dev}{esc(a["title"])}</h1><p class="lede" data-speak>{esc(a["dek"])}</p></div>'
+            f'<div class="byline"><div class="who">By <b>{BRAND}</b> <span>· {fmt_date(a["published"])}{upd} · {read_time(a["words"])} min read</span></div>'
+            f'<div class="toolbar">{lens_select()}<button class="btn ghost" id="listenBtn" type="button">{ICON["play"]} Listen</button><div class="share"><button type="button" data-share="{ROOT}{path}" data-title="{esc(a["title"])}">Share</button></div></div></div>'
+            f'<figure class="cover"><img src="{a["img"]}" alt="" width="1200" height="675" fetchpriority="high"><figcaption>Illustration: {BRAND}</figcaption></figure>'
+            f'<div class="art-body"><div>'
+            + (f'<div class="whybox"><div class="kicker">Why it matters</div><div class="why">{whys}</div>' + (f'<button type="button" class="more">Show all {len(why)} roles</button>' if len(why) > 2 else "") + '</div>' if whys else "")
             + f'<div class="article" data-speak>{body_html}</div>'
-            f'<div class="srcbox" style="max-width:760px"><h4>Sources</h4>{srcs}</div>{sofar}{kth}<div>{tags}</div>{nx}'
-            f'<div class="trust">Written in our own words from the linked sources · updated {esc(a["updated"])} · corrections: corrections@aibriefing.io</div>{article_nav(a, articles)}'
-            + (f'<div class="band"><div class="hd"><h2>More in {esc(sec[1])}</h2><a href="/{a["section"]}/">All →</a></div><div class="grid g3">{rel}</div></div>' if rel else "") + newsletter_box())
-    ld = [enrich_ld({"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"], "description": a["dek"], "datePublished": a["published"] + "T11:00:00Z", "dateModified": a["updated"] + "T11:00:00Z", "articleSection": sec[1], "author": {"@type": "Organization", "name": BRAND, "url": ROOT + "/about/"}, "publisher": {"@type": "Organization", "name": BRAND, "logo": {"@type": "ImageObject", "url": ROOT + "/og.png"}}, "mainEntityOfPage": ROOT + path, "image": [ROOT + a["img"]], "wordCount": a["words"], "citation": [s["url"] for s in a["sources"] if s.get("url")], "keywords": ", ".join(a["tags"]), **({"mentions": ktld} if ktld else {})}, tags=a["tags"], audiences=list(why.keys())), breadcrumbs([(sec[1], f"/{a['section']}/"), (a["title"], path)])]
-    return layout(title=f'{a["title"]} | AI Briefing', desc=a["dek"][:155], path=path, body=body, section=a["section"], jsonld=ld, og_type="article", og_image=ROOT + a["img"], published=a["published"], modified=a["updated"], preload=a["img"])
+            f'<div style="max-width:700px;margin-top:22px">{tags}</div>{nx}'
+            f'<div class="trust" style="max-width:700px">Written in our own words from the linked sources. Last checked {short_date(a["updated"])}. Spotted an error? <a href="/about/#corrections">How we handle corrections</a>.</div></div>'
+            f'<aside><div class="srcbox"><h4>Sources</h4>{srcs}</div>{sofar}{kth}</aside></div>'
+            f'{article_nav(a, articles)}'
+            + (f'<div class="band"><div class="hd"><h2>More in {esc(sec[1])}</h2><a href="/{a["section"]}/">All {esc(sec[1].lower())} →</a></div><div class="grid g3">{rel}</div></div>' if rel else "") + newsletter_box())
+    ld = [enrich_ld({"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"], "alternativeHeadline": a["title_long"], "description": a["dek"], "datePublished": a["published"] + "T11:00:00Z", "dateModified": a["updated"] + "T11:00:00Z", "articleSection": sec[1],
+                      "author": {"@type": "Organization", "name": BRAND, "url": ROOT + "/about/"}, "publisher": {"@type": "NewsMediaOrganization", "name": BRAND, "logo": {"@type": "ImageObject", "url": ROOT + "/icon-512.png"}},
+                      "mainEntityOfPage": ROOT + path, "image": [ROOT + a["img"], ROOT + a["og"]], "thumbnailUrl": ROOT + a["img"], "wordCount": a["words"], "citation": [s["url"] for s in a["sources"] if s.get("url")], "keywords": ", ".join(a["tags"]), **({"mentions": ktld} if ktld else {})}, tags=a["tags"], audiences=list(why.keys())),
+          breadcrumbs([(sec[1], f"/{a['section']}/"), (a["title"], path)])]
+    return layout(title=f'{a["title"]} | AI Briefing', desc=a["dek"], path=path, body=body, section=a["section"], jsonld=ld, og_type="article", og_image=ROOT + a["og"], published=a["published"], modified=a["updated"], preload=a["img"])
 
 def key_numbers(key, articles):
     """Section 'Key numbers' module: tracker-derived figures for models/tools, article stats elsewhere."""
@@ -1091,8 +1324,8 @@ def key_numbers(key, articles):
     for a in [x for x in articles if x["section"] == key and x.get("stat")][:4 - len(cards)]:
         cards.append((a["stat"], a["title"], a["url"]))
     if not cards: return ""
-    html_ = "".join(f'<a class="card" href="{esc(h)}"><div class="statbig">{esc(v)}</div><p>{esc(t[:110])}</p></a>' for v, t, h in cards[:4])
-    return f'<div class="band"><div class="hd"><h2>Key numbers</h2><a href="/trackers/">All trackers →</a></div><div class="grid g{min(4, len(cards[:4]))}">{html_}</div></div>'
+    html_ = "".join(f'<a href="{esc(h)}"><div class="statbig">{esc(v)}</div><p>{esc(clip(t, 110))}</p></a>' for v, t, h in cards[:4])
+    return f'<div class="band"><div class="hd"><h2>Key numbers</h2><a href="/trackers/">All trackers →</a></div><div class="nums">{html_}</div></div>'
 
 def section_page(key, articles, briefs, explainers):
     k, name, blurb, pal = SEC[key]
@@ -1102,14 +1335,14 @@ def section_page(key, articles, briefs, explainers):
     front = ""
     if lead:
         side = "".join(f'<a class="sec2" href="{x["url"]}"><img src="{x["img"]}" alt="" width="1200" height="675" loading="lazy"><div><h3>{esc(x["title"])}</h3><p>{short_date(x["published"])} · {read_time(x["words"])} min</p></div></a>' for x in arts[1:4])
-        front = (f'<div class="front"><a class="hero-s" href="{lead["url"]}"><img src="{lead["img"]}" alt="" width="1200" height="675" fetchpriority="high"><h1>{esc(lead["title"])}</h1><p>{esc(lead["dek"])}</p></a><div class="side">{side}</div></div>')
+        front = (f'<div class="front"><a class="hero-s" href="{lead["url"]}"><img src="{lead["img"]}" alt="" width="1200" height="675" fetchpriority="high"><div class="kicker">{short_date(lead["published"])} · {read_time(lead["words"])} min read</div><h2 style="font-size:clamp(28px,3.2vw,40px);margin:.25em 0 .35em">{esc(lead["title"])}</h2><p>{esc(lead["dek"])}</p></a><div class="side"><div class="lbl">Latest</div>{side}</div></div>')
     more = "".join(article_card(a) for a in arts[4:16])
     briefl = "".join(f'<a href="/brief/{d}/#{it["id"]}"><span class="k">{short_date(d)}</span>{md_inline(it["title"])}</a>' for d, it in items)
     shh, shld = start_here(key, explainers)
     shs = set(START_HERE.get(key, ([], []))[0])
     ex = [e for e in explainers if e["slug"] not in shs and any(t in e.get("tags", []) or t in e.get("audiences", []) for t in [key])][:3] or [e for e in explainers if e["slug"] not in shs][:3]
     exh = "".join(f'<a class="story tile" href="/learn/{e["slug"]}/"><img src="{e["img"]}" alt="" width="1200" height="675" loading="lazy"><div class="b"><h3>{esc(e["title"])}</h3><p>{esc(e["summary"][:120])}…</p></div></a>' for e in ex)
-    body = (f'<div class="hero" style="padding-bottom:4px"><div class="kicker">Section</div><h1 style="margin:.1em 0 .2em">{esc(name)}</h1><p class="lede">{esc(blurb)} <a href="/{key}/feed.xml">RSS</a></p></div>{front}'
+    body = (f'<div class="hero" style="padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--line);max-width:none"><div class="kicker">Section</div><h1 style="margin:.1em 0 .2em">AI {esc(name.lower())}</h1><p class="lede" style="margin:0">{esc(blurb)} <a href="/{key}/feed.xml">RSS feed</a></p></div>{front}'
             + (f'<div class="band"><div class="hd"><h2>More {esc(name.lower())}</h2></div><div class="grid g3">{more}</div></div>' if more else "")
             + key_numbers(key, articles) + shh
             + (f'<div class="band"><div class="hd"><h2>From the daily brief</h2><a href="/brief/">All briefs →</a></div><div class="hl">{briefl}</div></div>' if briefl else "")
@@ -1141,7 +1374,7 @@ def developing_band(briefs, articles, days=7, limit=6):
             rows.append((b["date"], b["date"], next((t for t in it["tags"] if t not in VENDOR_TAGS), "news"), strip_md(it["title"]), f'/brief/{b["date"]}/#{it["id"]}'))
     rows.sort(key=lambda r: (r[1], r[0]), reverse=True)
     if not rows: return ""
-    html_ = "".join(f'<a href="{esc(h)}"><span class="k">{short_date(u)} · {esc(sec)}</span><span class="dev">Developing</span> {esc(t)}</a>' for p, u, sec, t, h in rows[:limit])
+    html_ = "".join(f'<a href="{esc(h)}"><span class="k">{short_date(u)} · {esc(sec)}</span><span><span class="dev">Developing</span>{esc(t)}</span></a>' for p, u, sec, t, h in rows[:limit])
     return f'<div class="band" id="developing"><div class="hd"><h2>Developing stories</h2><a href="/week/{week_key(briefs[0]["date"])}/">This week&#39;s roundup →</a></div><div class="hl">{html_}</div></div>'
 
 def by_the_numbers(b, limit=4):
@@ -1150,54 +1383,67 @@ def by_the_numbers(b, limit=4):
     for it in b["items"]:
         s = it.get("stat")
         if not s or not re.search(r"\d", s): continue
-        label = strip_md(it["title"]).split(":")[0]
-        if len(label) > 120: label = label[:117].rsplit(" ", 1)[0] + "…"
+        label = strip_md(it["title"])
         cards.append((s, label, it.get("article_url") or f"/brief/{b['date']}/#{it['id']}"))
         if len(cards) == limit: break
     if len(cards) < 2: return ""
-    html_ = "".join(f'<a class="card" href="{esc(h)}"><div class="statbig">{esc(v)}</div><p>{esc(t)}</p></a>' for v, t, h in cards)
-    return f'<div class="band"><div class="hd"><h2>By the numbers</h2><a href="/brief/{b["date"]}/">Today\'s brief →</a></div><div class="grid g{len(cards)}">{html_}</div></div>'
+    html_ = "".join(f'<a href="{esc(h)}"><div class="statbig">{esc(v)}</div><p>{esc(t)}</p></a>' for v, t, h in cards)
+    return f'<div class="band"><div class="hd"><h2>By the numbers</h2><a href="/brief/{b["date"]}/">Today\'s brief →</a></div><div class="nums">{html_}</div></div>'
 
 def home(briefs, explainers, articles):
-    b = briefs[0]; lead = b["items"][0]
-    side = "".join(f'<a class="sec2" href="/brief/{b["date"]}/#{it["id"]}"><img src="{it["img"]}" alt="" width="1200" height="675" loading="lazy"><div><h3>{md_inline(it["title"])}</h3><p>{esc(it["sources"][0]["name"]) if it["sources"] else ""}</p></div></a>' for it in b["items"][1:3])
-    hl = "".join(f'<a href="/brief/{b["date"]}/#{it["id"]}"><span class="k">{esc(next((t for t in it["tags"] if t not in art.VENDOR_TAGS), "news"))}</span>{md_inline(it["title"])}</a>' for it in b["items"][3:])
+    b = briefs[0]; lead = b["items"][0]; burl = f"/brief/{b['date']}/"
+    def ihref(it): return it.get("article_url") or f"{burl}#{it['id']}"
+    tops = "".join(f'<li><a href="{ihref(it)}"><span class="k">{esc(beat_name(it))}</span><span class="t">{md_inline(it["title"])}</span></a></li>' for it in b["items"][1:7])
+    rest = len(b["items"]) - 7
+    lens_btns = '<button type="button" data-setlens="" aria-pressed="true">Everyone</button>' + "".join(f'<button type="button" data-setlens="{k}" aria-pressed="false">{esc(name)}</button>' for k, name, who, _ in AUDIENCES)
     lens_lists = ""
     for k, name, who, _ in AUDIENCES:
-        rows = "".join([f'<div class="why"><div data-aud="{k}" class="me"><span class="chip">{esc(name)}</span><span><a href="/brief/{b["date"]}/#{it["id"]}" style="color:inherit;font-weight:600">{md_inline(it["title"])}</a> — {md_inline(it["why"][k])}</span></div></div>' for it in b["items"] if k in it.get("why", {})][:6])
-        lens_lists += f'<div class="band" data-forlens="{k}" style="display:none"><div class="hd"><h2>Today, for {esc(name.lower())}</h2><a href="/for/{k}/">Your full feed →</a></div>{rows}</div>'
+        rows = "".join([f'<div data-aud="{k}"><span class="chip">{esc(beat_name(it))}</span><span><a href="{ihref(it)}" style="color:inherit;font-weight:600">{md_inline(it["title"])}</a> — {md_inline(it["why"][k])}</span></div>' for it in b["items"] if k in it.get("why", {})][:6])
+        lens_lists += f'<div class="lensout" data-forlens="{k}" style="display:none"><div class="why">{rows}</div><p class="meta" style="margin-top:10px"><a href="/for/{k}/">Everything for {esc(who.lower())} →</a></p></div>'
     secband = ""
     for k, name, blurb, _ in SECTIONS:
         arts = [a for a in articles if a["section"] == k][:3]
         if not arts: continue
         first = arts[0]
-        secband += (f'<div class="col"><h3><a href="/{k}/">{esc(name)} →</a></h3><a class="t" href="{first["url"]}"><img src="{first["img"]}" alt="" width="1200" height="675" loading="lazy">{esc(first["title"])}<small>{esc(first["dek"][:110])}…</small></a>'
+        secband += (f'<div class="col"><h3><a href="/{k}/">{esc(name)}</a></h3><a class="t" href="{first["url"]}"><img src="{first["img"]}" alt="" width="1200" height="675" loading="lazy">{esc(first["title"])}<small>{esc(clip(first["dek"], 120))}</small></a>'
                     + "".join(f'<a class="t" href="{a["url"]}">{esc(a["title"])}<small>{short_date(a["published"])}</small></a>' for a in arts[1:]) + '</div>')
-    tiles = "".join(f'<a class="story tile" href="/for/{k}/"><img src="/img/for/{k}.webp" alt="" width="1200" height="675" loading="lazy"><div class="b"><h3>{esc(name)}</h3><p>{esc(blurb)}</p></div></a>' for k, name, who, blurb in AUDIENCES)
+    roles = "".join(f'<a href="/for/{k}/"><b>{esc(name)}</b><span>{esc(who)}</span></a>' for k, name, who, blurb in AUDIENCES)
     pt = TRACKERS.get("api-pricing"); mt = TRACKERS.get("models", {})
     tr = (f'<div class="grid g2"><a class="card tile" href="/trackers/api-pricing/"><div class="kicker">Pricing tracker</div><h3>{esc(pt["title"]) if pt else ""}</h3>{pricing_chart(pt["rows"]) if pt else ""}<p class="meta">Checked {esc(pt["updated"]) if pt else ""} · {len(pt["rows"]) if pt else 0} models</p></a>'
           f'<a class="card tile" href="/trackers/models/"><div class="kicker">Release tracker</div><h3>{esc(mt.get("title", ""))}</h3><div class="tl">' + "".join(f'<div class="ev"><div class="d">{esc(r["released"])} · {esc(r["vendor"])}</div><strong>{esc(r["model"])}</strong></div>' for r in mt.get("rows", [])[:5]) + '</div></a></div>')
-    ex = "".join(f'<a class="story tile" href="/learn/{e["slug"]}/"><img src="{e["img"]}" alt="" width="1200" height="675" loading="lazy"><div class="b"><h3>{esc(e["title"])}</h3><p>{esc(e["summary"][:120])}…</p></div></a>' for e in explainers[:3])
+    ex = "".join(f'<a class="story tile" href="/learn/{e["slug"]}/"><img src="{e["img"]}" alt="" width="1200" height="675" loading="lazy"><div class="b"><div class="kicker">Explainer</div><h3>{esc(e["title"])}</h3><p>{esc(e["summary"])}</p></div></a>' for e in explainers[:3])
     older = "".join(story_tile(it, ob["date"]) for ob in briefs[1:3] for it in ob["items"][:3])
-    one = f'<div class="card" style="margin-top:18px"><div class="kicker">The one thing to know today</div><p style="font-size:18px;color:var(--ink);margin:0">{md_inline(b["one_thing"])}</p></div>' if b.get("one_thing") else ""
-    older_band = f'<div class="band"><div class="hd"><h2>Earlier this week</h2><a href="/week/{week_key(b["date"])}/">This week&#39;s roundup →</a> · <a href="/brief/">Archive →</a></div><div class="grid g3">{older}</div></div>' if older else ""
-    body = (f'<div class="kicker" style="margin:4px 0 2px">{fmt_date(b["date"])} · Today\'s brief · {read_time(b["words"])} min<span class="badge"></span></div>'
-            f'<div class="front"><a class="hero-s" href="/brief/{b["date"]}/#{lead["id"]}"><img src="{lead["img"]}" alt="" width="1200" height="675" fetchpriority="high"><h1>{md_inline(lead["title"])}</h1><p>{md_inline(lead["summary"])}</p></a>'
-            f'<div class="side">{side}<div class="hl">{hl}</div><a class="btn" href="/brief/{b["date"]}/" style="justify-self:start">Read the full brief →</a></div></div>{one}{by_the_numbers(b)}{lens_lists}{developing_band(briefs, articles)}{dates_band()}'
+    one = f'<div class="one"><div class="kicker">The one thing to know today</div><p>{md_inline(b["one_thing"])}</p></div>' if b.get("one_thing") else ""
+    older_band = f'<div class="band"><div class="hd"><h2>Earlier this week</h2><a href="/week/{week_key(b["date"])}/">This week&#39;s roundup →</a></div><div class="grid g3">{older}</div></div>' if older else ""
+    lead_meta = (", ".join(s["name"] for s in lead["sources"][:2]))
+    body = (f'<div class="dayline"><span class="d">{fmt_date(b["date"])}<span class="badge"></span></span><span class="m">Today&#39;s brief: {len(b["items"])} stories, {read_time(b["words"])} min read · <a href="{burl}">Read it all →</a></span></div>'
+            f'<div class="front"><a class="hero-s" href="{ihref(lead)}"><img src="{lead["img"]}" alt="" width="1200" height="675" fetchpriority="high"><div class="kicker">{esc(beat_name(lead))}</div><h1>{md_inline(lead["title"])}</h1><p>{md_inline(lead["title_long"])}</p><div class="m">Source: {esc(lead_meta)}</div></a>'
+            f'<div class="side"><div class="lbl">Top stories</div><ol class="topl">{tops}</ol><a class="btn" href="{burl}" style="align-self:flex-start">Read the full brief{(" (+" + str(rest) + " more)") if rest > 0 else ""}</a></div></div>'
+            f'{one}{by_the_numbers(b)}'
+            f'<div class="band"><div class="hd"><h2>Why it matters to you</h2><a href="/for/">About role lenses →</a></div><div class="lensbar" role="group" aria-label="Read as"><span class="l">Read as</span>{lens_btns}</div>{lens_lists}</div>'
+            f'{developing_band(briefs, articles)}'
             f'<div class="band"><div class="hd"><h2>Sections</h2><a href="/search/">Search the site →</a></div><div class="secband">{secband}</div></div>'
-            f'<div class="band"><div class="hd"><h2>Written for your job</h2><a href="/for/">All lenses →</a></div><div class="grid g3">{tiles}</div></div>'
-            f'<div class="band"><div class="hd"><h2>Trackers</h2><a href="/trackers/">All trackers →</a> · <a href="/companies/">By company →</a></div>{tr}</div>{older_band}'
+            f'{dates_band()}'
+            f'<div class="band"><div class="hd"><h2>Trackers</h2><a href="/trackers/">All trackers →</a></div>{tr}</div>{older_band}'
+            f'<div class="band"><div class="hd"><h2>Written for your job</h2><a href="/for/">All roles →</a></div><div class="roles">{roles}</div></div>'
             f'<div class="band"><div class="hd"><h2>Learn</h2><a href="/learn/">All explainers →</a></div><div class="grid g3">{ex}</div></div>{newsletter_box()}')
-    desc = "Daily AI news in 4 minutes, explained for your job, plus dedicated coverage of AI in security, health, markets, robotics, models, policy, business and developer tools."
-    return layout(title="AI Briefing — daily AI news, explained for your job", desc=desc, path="/", body=body, section="home", latest=b["date"], ticker=ticker_html(briefs), og_image=f"{ROOT}/img/briefs/{b['date']}.png", preload=lead["img"])
+    desc = "Daily AI news in five minutes, explained for your job, plus dedicated coverage of AI in security, health, markets, robotics, models, policy, business and developer tools."
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Today's AI brief: {b.get('headline', '')}", "itemListElement": [{"@type": "ListItem", "position": n, "url": ROOT + ihref(it), "name": strip_md(it["title"])} for n, it in enumerate(b["items"], 1)]}
+    return layout(title="AI Briefing: daily AI news, explained for your job", desc=desc, path="/", body=body, section="home", latest=b["date"], og_image=f"{ROOT}/og.png", preload=lead["img"], jsonld=ld)
 
 def newsletter_page():
-    body = (f'<div class="hero"><div class="kicker">Newsletter</div><h1>The AI Briefing, every morning</h1><p class="lede">The stories that mattered in AI yesterday, each in two sentences, each with a why-it-matters line for your role. Four minutes. Free.</p></div>'
-            f'{newsletter_box()}<h2>What you get</h2><ul><li>One email per day, sent around 7am US Eastern / 12pm London / 5:30pm India.</li><li>Every item links to the original reporting or announcement.</li><li>Role lenses: executives, finance, security, ML, developers, beginners.</li><li>No ads, no sponsored placements, unsubscribe in one click.</li></ul>'
-            f'<p class="meta">Prefer RSS? <a href="/feed.xml">Subscribe to the feed</a>. Prefer an app? Add this site to your home screen; it works offline.</p>')
-    return layout(title="Subscribe to the daily AI Briefing newsletter (free)", desc="A free daily email with the AI stories that mattered, each with a one-line why-it-matters for your role. Four minutes, no ads.", path="/newsletter/", body=body, section="newsletter", jsonld=breadcrumbs([("Newsletter", "/newsletter/")]))
+    if newsletter_live():
+        body = (f'<div class="hero"><div class="kicker">Newsletter</div><h1>The AI Briefing, every morning</h1><p class="lede">The stories that mattered in AI yesterday, each in two sentences, each with a why-it-matters line for your role. Five minutes. Free.</p></div>'
+                f'{newsletter_box()}<h2>What you get</h2><ul><li>One email per day.</li><li>Every item links to the original reporting or announcement.</li><li>Role lenses: executives, finance, security, ML, developers, beginners.</li><li>No ads, no sponsored placements, unsubscribe in one click.</li></ul>')
+        return layout(title="Subscribe to the daily AI Briefing newsletter (free)", desc="A free daily email with the AI stories that mattered, each with a one-line why-it-matters for your role. No ads.", path="/newsletter/", body=body, section="newsletter", jsonld=breadcrumbs([("Newsletter", "/newsletter/")]))
+    body = (f'<div class="hero"><div class="kicker">Newsletter</div><h1>The email edition is not open yet</h1><p class="lede">Until it is, the same brief is published here every morning and in our feeds. Every feed carries the full text of each story, its why-it-matters lines and its sources.</p></div>'
+            f'<div class="follow" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 30px"><a class="btn" href="/feed.xml">{ICON["rss"]} Daily brief RSS</a><a class="btn ghost" href="/feed.json">JSON feed</a><a class="btn ghost" href="/for/">Feeds by role</a><a class="btn ghost" href="/topics/">Feeds by topic</a></div>'
+            f'<p class="meta">Bookmark <a href="/brief/latest/">aibriefing.io/brief/latest/</a> to open whichever edition is current.</p>')
+    return layout(title="Newsletter | AI Briefing", desc="The AI Briefing email edition is not open yet. Follow the daily brief by RSS or JSON feed meanwhile.", path="/newsletter/", body=body, section="newsletter", jsonld=breadcrumbs([("Newsletter", "/newsletter/")]))
 def thanks_page():
-    return layout(title="Almost there | AI Briefing", desc="Confirm your subscription.", path="/newsletter/thanks/", body='<div class="hero"><h1>Thanks — one more step</h1><p class="lede">Daily email delivery is being switched on this week. We saved your request in this browser; the first email will arrive as soon as sending is live. Meanwhile, <a href="/brief/">today\'s brief is here</a>.</p></div>', noindex=True)
+    msg = ("Check your inbox to confirm your subscription." if newsletter_live() else
+           "The email edition is not open yet, so no address was stored. Follow the brief <a href=\"/feed.xml\">by RSS</a> meanwhile.")
+    return layout(title="Newsletter | AI Briefing", desc="Newsletter status.", path="/newsletter/thanks/", body=f'<div class="hero"><h1>Thanks</h1><p class="lede">{msg} <a href="{latest_brief_url()}">Today\'s brief is here</a>.</p></div>', noindex=True)
 def search_page():
     return layout(title="Search | AI Briefing", desc="Search every brief, explainer and glossary term.", path="/search/", body='<div class="hero"><h1>Search</h1></div><input id="q" type="search" placeholder="Search stories, explainers, terms…" aria-label="Search"><div id="res" class="list" style="margin-top:14px"></div>', noindex=True)
 def static_page(path, title, desc, h1, md):
@@ -1214,43 +1460,42 @@ The pipeline is operated with AI assistance and checked against primary sources 
 
 ## Graphics
 
-We do not use news photographs. Every story graphic on this site is generated in-house from the story's own facts: the key figure, the category and the headline.
+We do not use news photographs or stock images. Every graphic on this site is drawn in-house when the page is built: an abstract design coded by section, plus the story's key figure where it has one.
 
 ## What we don't do
 
 - We do not republish other outlets' articles. Summaries are short and original, and we always link out.
 - We do not run sponsored placements or affiliate links in the brief.
-- We do not collect personal data beyond an email address if you subscribe. See the [privacy policy](/privacy/).
+- We do not collect personal data. See the [privacy policy](/privacy/).
 
 ## Corrections
 
-If something is wrong, email corrections@aibriefing.io. Corrections are noted on the affected page.
+When we get something wrong, we fix it and note the correction, with its date, on the affected page.
 """
 PRIVACY = """
 AI Briefing (aibriefing.io) collects as little as possible.
 
-- **Analytics.** We use privacy-preserving, cookie-free analytics to count page views. No personal profile is built and no data is sold.
-- **Newsletter.** If you subscribe, your email address is stored with our email provider solely to send the daily brief. Every email has an unsubscribe link; unsubscribing deletes you from the list.
+- **Analytics.** We count page views with Cloudflare Web Analytics, which sets no cookies and does not fingerprint visitors. No personal profile is built and no data is sold.
+- **Newsletter.** The email edition is not open yet, and the site does not store email addresses.
 - **Preferences.** Your chosen reading lens, theme and dismissed prompts are stored in your own browser (localStorage), never sent to us.
 - **Cookies.** The site sets no tracking cookies.
-- **Third parties.** Pages load fonts from Google Fonts. Links to external sites are governed by those sites' policies.
+- **Third parties.** Fonts are served from this site. The only third-party script is Cloudflare's analytics beacon. Links to external sites are governed by those sites' policies.
 
-Questions: privacy@aibriefing.io.
 """
 
 def feed(briefs):
     items = ""
     for b in briefs[:20]:
-        url = f"{ROOT}/brief/{b['date']}/"; content = f'<p><img src="{ROOT}/img/briefs/{b["date"]}.png" alt="" width="600"></p>'
+        url = f"{ROOT}/brief/{b['date']}/"; content = f'<p><img src="{ROOT}/img/briefs/{b["date"]}.jpg" alt="" width="600"></p>'
         if b.get("one_thing"): content += f"<p><strong>The one thing to know:</strong> {md_inline(b['one_thing'])}</p>"
         for it in b["items"]:
             whys = "".join(f"<li><strong>{esc(AUD[k][1])}:</strong> {md_inline(v)}</li>" for k, v in it.get("why", {}).items() if k in AUD)
             srcl = " · ".join(f'<a href="{esc(s["url"])}">{esc(s["name"])}</a>' for s in it["sources"] if s.get("url"))
-            content += f'<h3><a href="{url}#{it["id"]}">{md_inline(it["title"])}</a></h3><p>{md_inline(it["summary"])}</p><ul>{whys}</ul><p><small>Source: {srcl}</small></p>'
+            content += f'<h3><a href="{url}#{it["id"]}">{md_inline(it["title"])}</a></h3><p><strong>{md_inline(it["title_long"])}</strong></p><p>{md_inline(it["summary"])}</p><ul>{whys}</ul><p><small>Source: {srcl}</small></p>'
         content += f'<p><a href="{url}">Read on aibriefing.io</a> · <a href="{ROOT}/for/">Pick your role</a></p>'
         pub = datetime.datetime.fromisoformat(b["date"] + "T11:00:00+00:00").strftime("%a, %d %b %Y %H:%M:%S +0000")
         items += (f'<item><title>{esc(b.get("headline") or "AI Briefing for " + short_date(b["date"]))}</title><link>{url}</link><guid isPermaLink="true">{url}</guid><pubDate>{pub}</pubDate>'
-                  f'<description>{esc(b.get("intro", ""))}</description><enclosure url="{ROOT}/img/briefs/{b["date"]}.png" type="image/png" length="0"/><content:encoded><![CDATA[{content}]]></content:encoded></item>')
+                  f'<description>{esc(b.get("intro", ""))}</description><enclosure url="{ROOT}/img/briefs/{b["date"]}.jpg" type="image/jpeg" length="0"/><content:encoded><![CDATA[{content}]]></content:encoded></item>')
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{BRAND}</title><link>{ROOT}/</link><description>{esc(TAGLINE)}</description><language>en</language><image><url>{ROOT}/og.png</url><title>{BRAND}</title><link>{ROOT}/</link></image><atom:link href="{ROOT}/feed.xml" rel="self" type="application/rss+xml"/>{items}</channel></rss>'
 
 def json_feed(briefs, articles, limit=40):
@@ -1258,9 +1503,9 @@ def json_feed(briefs, articles, limit=40):
     entries = []
     for b in briefs:
         url = f"{ROOT}/brief/{b['date']}/"
-        text = "\n\n".join(f"{strip_md(it['title'])}\n{strip_md(it['summary'])}" for it in b["items"])
+        text = "\n\n".join(f"{strip_md(it['title'])}\n{strip_md(it['title_long'])}\n{strip_md(it['summary'])}" for it in b["items"])
         entries.append({"id": url, "url": url, "title": b.get("headline") or "AI Briefing for " + short_date(b["date"]), "summary": strip_md(b.get("intro", "")),
-                        "content_text": text, "image": f"{ROOT}/img/briefs/{b['date']}.png", "date_published": b["date"] + "T11:00:00Z",
+                        "content_text": text, "image": f"{ROOT}/img/briefs/{b['date']}.jpg", "date_published": b["date"] + "T11:00:00Z",
                         "tags": sorted({t for it in b["items"] for t in it.get("tags", [])}), "_aibriefing": {"kind": "brief", "items": len(b["items"])}})
     for a in articles:
         entries.append({"id": ROOT + a["url"], "url": ROOT + a["url"], "title": a["title"], "summary": a["dek"], "content_html": md_block(a["body"]),
@@ -1301,36 +1546,29 @@ Header set Cache-Control "no-cache"
 AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/xml
 </IfModule>
 """
-FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#141311"/><text x="32" y="44" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="36" fill="#faf8f4">A<tspan fill="#7a93ff">I</tspan></text></svg>'
-MANIFEST = {"name": "AI Briefing", "short_name": "AI Briefing", "start_url": "/", "display": "standalone", "background_color": "#141311", "theme_color": "#141311", "description": TAGLINE, "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e0f12"/><text x="32" y="45" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-weight="700" font-size="40" fill="#fafafc">A</text><rect x="20" y="51" width="24" height="3.5" rx="1.75" fill="#5a78ff"/></svg>'
+MANIFEST = {"name": "AI Briefing", "short_name": "AI Briefing", "start_url": "/", "display": "standalone", "background_color": "#fbfaf8", "theme_color": "#0e0f12", "description": TAGLINE, "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
 
 def og_image():
-    from PIL import Image, ImageDraw
-    W, H = 1200, 630; img = Image.new("RGB", (W, H), (20, 19, 17)); d = ImageDraw.Draw(img)
-    serif = art.font(art.SERIF, 86); sans = art.font(art.SANS, 30)
-    d.text((80, 170), "AI", font=serif, fill=(250, 248, 244)); w = d.textlength("AI", font=serif)
-    d.text((80 + w, 170), "Briefing", font=serif, fill=(122, 147, 255))
-    d.text((82, 300), "Daily AI news, explained for your job.", font=sans, fill=(201, 194, 181))
-    d.text((82, 350), "Executives · Finance · Security · ML · Developers · Beginners", font=art.font(art.SANSR, 24), fill=(141, 134, 120))
-    d.rectangle([80, 520, 1120, 524], fill=(122, 147, 255)); d.text((82, 545), "aibriefing.io", font=sans, fill=(250, 248, 244))
-    img.save(os.path.join(OUT, "og.png"), optimize=True)
-    for s in (192, 512):
-        ic = Image.new("RGB", (s, s), (20, 19, 17)); dd = ImageDraw.Draw(ic); f = art.font(art.SERIF, int(s * 0.5))
-        dd.text((s * 0.5, s * 0.52), "AI", font=f, fill=(250, 248, 244), anchor="mm"); ic.save(os.path.join(OUT, f"icon-{s}.png"))
+    art.site_og(os.path.join(OUT, "og.png"), TAGLINE)
+    for sz in (192, 512): art.app_icon(os.path.join(OUT, f"icon-{sz}.png"), sz)
 
 def generate_images(briefs, explainers):
-    for d in ("img/stories", "img/briefs", "img/learn", "img/for"): ensure_dir(d)
+    """Draw any missing graphics. Covers are section-coded abstract art (no headline text); social cards (OG) carry the headline.
+    Existing files are kept, so a nightly build only draws today's new images. Delete a file to redraw it."""
+    for d in ("img/stories", "img/briefs", "img/learn", "img/for", "img/articles", "img/og"): ensure_dir(d)
     n = 0
     for b in briefs:
-        p = os.path.join(OUT, "img", "briefs", f"{b['date']}.png")
+        p = os.path.join(OUT, "img", "briefs", f"{b['date']}.jpg")
         if not os.path.exists(p): art.brief_og(p, b.get("headline") or f"AI Briefing for {short_date(b['date'])}", fmt_date(b["date"]), len(b["items"])); n += 1
         for it in b["items"]:
             p = os.path.join(OUT, it["img"].lstrip("/"))
-            if not os.path.exists(p): art.story_card(p, strip_md(it["title"]), it.get("tags", []), short_date(b["date"]), it["sources"][0]["name"] if it["sources"] else BRAND, it.get("stat")); n += 1
-    ensure_dir("img/articles")
+            if not os.path.exists(p): art.story_card(p, it["title_long"], it.get("tags", []), section=item_beat(it) or None, stat=it.get("stat")); n += 1
     for a in ARTICLES:
         p = os.path.join(OUT, a["img"].lstrip("/"))
-        if not os.path.exists(p): art.story_card(p, a["title"], a["tags"], short_date(a["published"]), a["sources"][0]["name"] if a["sources"] else BRAND, a.get("stat")); n += 1
+        if not os.path.exists(p): art.story_card(p, a["title_long"], a["tags"], section=a["section"], stat=a.get("stat")); n += 1
+        p = os.path.join(OUT, a["og"].lstrip("/"))
+        if not os.path.exists(p): art.og_card(p, a["title"], SEC[a["section"]][1], short_date(a["published"]), section=a["section"]); n += 1
     for e in explainers:
         p = os.path.join(OUT, e["img"].lstrip("/"))
         if not os.path.exists(p): art.explainer_cover(p, e["title"], e.get("level", "all levels")); n += 1
@@ -1376,6 +1614,7 @@ def search_reference_entries(briefs, articles):
 def main():
     global ARTICLES
     briefs = load_briefs(); explainers = load_explainers(); assert briefs
+    LATEST["date"] = briefs[0]["date"]
     ARTICLES = articles = load_articles()
     EXPLAINER_TITLES.update({e["slug"]: e["title"] for e in explainers})
     amap = {a["slug"]: a for a in articles}
@@ -1413,7 +1652,7 @@ def main():
     pages.update(glossary_pages())
     pages["/newsletter/"] = newsletter_page(); pages["/newsletter/thanks/"] = thanks_page(); pages["/search/"] = search_page()
     pages["/about/"] = static_page("/about/", "About", "What AI Briefing is, how the daily brief is produced and checked, and what we don't do.", "About AI Briefing", ABOUT)
-    pages["/privacy/"] = static_page("/privacy/", "Privacy", "AI Briefing's privacy policy: cookie-free analytics, newsletter email handling, no data sales.", "Privacy policy", PRIVACY)
+    pages["/privacy/"] = static_page("/privacy/", "Privacy", "AI Briefing's privacy policy: cookie-free analytics, no tracking cookies, no data sales.", "Privacy policy", PRIVACY)
     for path, h in pages.items():
         assert "{{" not in h, path; write(path.lstrip("/") + "index.html", h)
     write("404.html", layout(title="Page not found | AI Briefing", desc="That page does not exist.", path="/404.html", body='<div class="hero"><h1>Not found</h1><p class="lede">That page moved or never existed. Try <a href="/brief/">the daily brief</a>, <a href="/search/">search</a>, or <a href="/">the home page</a>.</p></div>', noindex=True))
@@ -1422,7 +1661,7 @@ def main():
     write("assets/site.css", CSS); write("assets/site.js", JS); write("sw.js", SW); write("manifest.webmanifest", jd(MANIFEST))
     write("feed.xml", feed(briefs))
     write("feed.json", json_feed(briefs, articles))
-    idx = [{"t": strip_md(it["title"]), "s": strip_md(it["summary"]), "u": f"/brief/{b['date']}/#{it['id']}", "k": short_date(b["date"])} for b in briefs for it in b["items"]]
+    idx = [{"t": strip_md(it["title"]), "s": strip_md(it["title_long"]) + " " + strip_md(it["summary"]), "u": it.get("article_url") or f"/brief/{b['date']}/#{it['id']}", "k": short_date(b["date"])} for b in briefs for it in b["items"]]
     idx += [{"t": a["title"], "s": a["dek"], "u": a["url"], "k": SEC[a["section"]][1] + " · " + short_date(a["published"])} for a in articles]
     idx += [{"t": e["title"], "s": e["summary"], "u": f"/learn/{e['slug']}/", "k": "Explainer"} for e in explainers]
     idx += [{"t": t["term"], "s": t["short"], "u": f"/glossary/{slugify(t['term'])}/", "k": "Glossary"} for t in GLOSSARY]
@@ -1448,7 +1687,7 @@ def main():
         return "0.6"
     def img_for(path):
         m = re.match(r"/brief/(\d{4}-\d{2}-\d{2})/", path)
-        if m: return f'<image:image><image:loc>{ROOT}/img/briefs/{m.group(1)}.png</image:loc></image:image>'
+        if m: return f'<image:image><image:loc>{ROOT}/img/briefs/{m.group(1)}.jpg</image:loc></image:image>'
         a = next((a for a in ARTICLES if a["url"] == path), None)
         return f'<image:image><image:loc>{ROOT}{a["img"]}</image:loc></image:image>' if a else ""
     urls = "".join(f"<url><loc>{ROOT}{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{prio(p)}</priority>{img_for(p)}</url>" for p in pages if p not in noindex)
