@@ -1,0 +1,34 @@
+{
+ "slug": "marsh-141-us-cyber-claims-in-one-week-13-a-week-in-may-aon-630-q3-claims-reinsurers-signal-higher-rates-what-security-leaders-should-do",
+ "section": "security",
+ "published": "2026-12-20",
+ "updated": "2026-12-20",
+ "title": "Marsh took 141 US cyber claims in one December week against 13 a week in May, and reinsurers are signalling higher rates and less cover for January 2027. What security leaders should do",
+ "dek": "Insurance data is now the clearest measure of the AI-assisted attack surge, and the renewal cycle is where it reaches your budget.",
+ "tags": [
+  "security",
+  "adoption",
+  "data"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "Insurance Business: 141 claims in one week (Dec 18)",
+   "url": "https://www.insurancebusinessmag.com/us/news/cyber/141-claims-in-one-week-ai-cyberattacks-push-us-insurance-market-to-breaking-point-601667.aspx"
+  },
+  {
+   "name": "Business Insurance / Reuters: overwhelmed cyber firms turn away hack victims (Nov 30)",
+   "url": "https://www.businessinsurance.com/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/"
+  }
+ ],
+ "why": {
+  "security": "Response retainers are now rationed: firms were turning away victims in October, so confirm your retainer guarantees capacity, not just a rate.",
+  "finance": "Reinsurance pricing fell 32% at January 2026 renewals; expect that to reverse at January 2027, with higher premiums or lower limits.",
+  "executives": "Ask your broker now what AI-related exclusions and sub-limits appear in the 2027 wording.",
+  "developers": "Patch-latency is the lever: AI-assisted attackers shorten time from disclosure to exploit.",
+  "ml": "Agentic attack tooling is the driver in most reports; log and monitor your own agents' credentials.",
+  "beginners": "Insurers that cover hacking are seeing far more claims, so insurance is getting pricier and harder to get."
+ },
+ "body": "The most concrete number in this week's security coverage is not a CVE. It is an insurance count.\n\n## The numbers\n\n[Insurance Business](https://www.insurancebusinessmag.com/us/news/cyber/141-claims-in-one-week-ai-cyberattacks-push-us-insurance-market-to-breaking-point-601667.aspx) reports that broker Marsh received 141 US cyber claims in a single week in December, compared with a weekly average of 13 in May, more than a tenfold rise. Aon logged 630 US cyber claims in the third quarter, up 50% from 421 a year earlier. Swiss Re estimates AI was a factor in a quarter of breaches in the first half of 2026 and that 40% of large firms are underinsured. Travelers says business-email-compromise claim frequency rose 57% year on year and severity is up about 30% since 2023.\n\nThe response side shows the same strain. A Reuters survey of 16 incident-response, technology and insurance firms, carried by [Business Insurance](https://www.businessinsurance.com/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/), found most reported breach increases of 30% to 100% in October. Sygnia said that on October 29 it turned away as many victims in one day as in the whole of January to June.\n\n## Why pricing is the lagging indicator\n\nUS cyber rates have fallen 9.7% since the start of 2024, per Howden Re, and reinsurance pricing fell 32% at January 2026 renewals, per Gallagher Re. Insurers priced for calm and are now facing a spike. Reinsurers are signalling higher rates and possibly less cover at the January 2027 renewal, and some insurers have already raised premiums. Projected global cyber premiums are $16.6 billion in 2026 and $18.3 billion in 2027.\n\n## The counter-argument\n\nNot every vendor agrees. Rapid7 reported October incidents up 41% but severe incidents flat, and Sophos and Huntress reported flat counts. Claim counts also rise when more victims know to file. The attribution to AI is mostly inferred by insurers and responders rather than shown with indicators in individual cases.\n\n## What to do before renewal\n\n- Request your broker's draft 2027 wording early and look for AI-related exclusions, sub-limits and \"silent cyber\" clarifications.\n- Confirm your incident-response retainer guarantees response times during a surge, in writing.\n- Evidence your controls: patch latency on internet-facing systems, MFA coverage and agent credential inventory will move underwriting terms.\n- Re-test your tabletop plan against a day when your retainer firm is at capacity.\n\n## What to watch\n\nThe January 1 reinsurance renewals and any regulatory disclosures that name AI as the attacker's tool.",
+ "stat": "141"
+}

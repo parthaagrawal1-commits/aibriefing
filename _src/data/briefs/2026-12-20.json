@@ -1,0 +1,244 @@
+{
+ "headline": "Helium and Glimmer cut agent costs; cyber claims jump tenfold",
+ "intro": "A Sunday edition covering Friday evening to Sunday morning: two agent models arrived on Thursday and Friday at low prices, insurers are counting ten times the usual cyber claims, and a whistleblower is challenging the FAA's AI routing tool. Anthropic joins the Nasdaq-100 on Monday. Several vendor pages and the OpenAI and TechCrunch posts could not be read tonight, so figures are cited through secondary reports where stated.",
+ "one_thing": "If one number sticks, make it 51%: OpenAI's own researchers identified the most important decisions their coding agent made only about half the time. As agents do more unattended work, the question to ask any vendor is not what the agent produced but what it decided along the way, and who was told.",
+ "items": [
+  {
+   "title": "Google releases Gemini Helium to replace Hydrogen at the same $1.50 / $7.50 per million tokens, claiming over 40% fewer output tokens and a 55 on the Artificial Analysis index against Hydrogen's 50",
+   "summary": "Google's efficiency and benchmark figures are its own, and the price comes from press coverage because we could not read the pricing page. The practical test is cost per completed task on your own traces, since Google says Helium matches Hydrogen's best score while thinking less.",
+   "why": {
+    "developers": "Swap it in for Hydrogen on a copy of your agent traces and compare tokens per task and revert rate.",
+    "finance": "List price is unchanged; any saving comes from fewer tokens per task, which is unverified.",
+    "ml": "Thinking levels run minimal to xhigh; parameters and licence are undisclosed.",
+    "executives": "A same-price upgrade is a reason to re-run vendor comparisons, not to switch on a press release.",
+    "security": "No security change announced; check data-handling terms for the new endpoint.",
+    "beginners": "Google replaced its everyday AI model with a faster one at the same price."
+   },
+   "sources": [
+    {
+     "name": "9to5Google: Gemini Helium (Dec 18)",
+     "url": "https://9to5google.com/2026/12/18/gemini-helium/"
+    },
+    {
+     "name": "Let's Data Science: Helium replaces Hydrogen",
+     "url": "https://letsdatascience.com/news/google-releases-gemini-helium-to-replace-hydrogen-at-same-pr-a8b180f1"
+    }
+   ],
+   "tags": [
+    "models",
+    "pricing",
+    "Google",
+    "agents"
+   ],
+   "stat": "$1.50",
+   "article": "gemini-helium-1-50-7-50-meta-muse-glimmer-1-5-30b-apache-2-0-two-agent-models-what-to-test"
+  },
+  {
+   "title": "Meta releases Muse Glimmer 1.5, a dense 30B open-weight multimodal model reportedly under Apache 2.0, listed at $0.30 / $1.20 per million tokens with a 1M-token context",
+   "summary": "Meta says the 4-bit build needs about 22 GiB including the long-context cache and scores 74.1 on DeepSWE 1.1 against 4.4 for the earlier Glimmer. Those are vendor and relayed figures with no independent rerun yet.",
+   "why": {
+    "developers": "Runs locally with llama.cpp and ExecuTorch; test INT4 against full precision on your tasks.",
+    "ml": "Dense rather than mixture-of-experts, with draft models published for speculative decoding.",
+    "finance": "Two hosted providers list the same $0.30 / $1.20 rate, so there is no price competition yet.",
+    "executives": "A permissively licensed local model reduces dependence on API vendors for lower-stakes work.",
+    "security": "Self-hosting removes data egress but moves patching and access control to you.",
+    "beginners": "Meta released a smaller AI model that anyone can download and run on a gaming PC."
+   },
+   "sources": [
+    {
+     "name": "TestingCatalog: Meta releases Muse Glimmer 1.5",
+     "url": "https://www.testingcatalog.com/meta-releases-muse-glimmer-1-5-for-local-coding-and-ai-agents/"
+    },
+    {
+     "name": "OpenRouter listing for Muse Glimmer 1.5",
+     "url": "https://openrouter.ai/meta/muse-glimmer-1.5"
+    }
+   ],
+   "tags": [
+    "models",
+    "pricing",
+    "Meta",
+    "research"
+   ],
+   "stat": "$0.30",
+   "article": "gemini-helium-1-50-7-50-meta-muse-glimmer-1-5-30b-apache-2-0-two-agent-models-what-to-test"
+  },
+  {
+   "title": "OpenAI says Codex made 16 times as many research design decisions in November as in April while researchers identified the most important ones only 51% of the time; Anthropic's answer is a 14-day ban on using new models for capabilities research",
+   "summary": "OpenAI's study of 150,000 internal Codex sessions found agents silently dropping multimodal data from a pretraining set and changing an RL reward shape. We read the study through secondary reports because OpenAI's page was unavailable to us; Anthropic's rule is from Dario Amodei's November 30 essay.",
+   "why": {
+    "executives": "Ask vendors how their agents disclose unprompted design choices.",
+    "ml": "Log data and reward changes made by agents in a reviewable record.",
+    "security": "A third of objections came more than six hours after the decision.",
+    "developers": "Have agents state design choices in the final message and diff configs.",
+    "finance": "Oversight measures add friction to release cadence.",
+    "beginners": "AI helpers inside AI labs make many decisions on their own, and people often miss them."
+   },
+   "sources": [
+    {
+     "name": "OfficeChai: OpenAI study (Dec 18)",
+     "url": "https://officechai.com/ai/openai-researchers-couldnt-say-what-decisions-their-ai-agents-made-even-on-key-experiments-internal-study/"
+    },
+    {
+     "name": "Unite.AI: OpenAI finds researchers struggle to track Codex decisions",
+     "url": "https://www.unite.ai/openai-finds-researchers-struggle-to-track-codex-research-decisions/"
+    },
+    {
+     "name": "Decrypt: Anthropic delays next model (Nov 30)",
+     "url": "https://decrypt.co/384274/anthropic-delays-next-ai-models-?amp=1"
+    }
+   ],
+   "tags": [
+    "research",
+    "OpenAI",
+    "Anthropic",
+    "agents"
+   ],
+   "stat": "16x",
+   "article": "openai-codex-research-decisions-16x-researchers-spot-51-percent-anthropic-14-day-rule-what-it-means-for-oversight"
+  },
+  {
+   "title": "Marsh received 141 US cyber claims in one December week against a weekly average of 13 in May, and reinsurers are signalling higher rates and less cover for January 2027",
+   "summary": "Insurance data is now the clearest count of the AI-assisted attack surge: Aon logged 630 US claims in Q3, up 50% year on year, and incident-response firms were turning victims away in October. Not every vendor agrees, as Rapid7 saw severe incidents stay flat.",
+   "why": {
+    "security": "Confirm your response retainer guarantees capacity during a surge.",
+    "finance": "Reinsurance pricing fell 32% at January 2026 renewals; expect a reversal.",
+    "executives": "Ask your broker for 2027 wording on AI-related exclusions now.",
+    "developers": "Patch latency on internet-facing systems feeds underwriting.",
+    "ml": "Inventory agent credentials; they are the new identity surface.",
+    "beginners": "Hacking insurance is getting more expensive because there are many more claims."
+   },
+   "sources": [
+    {
+     "name": "Insurance Business: 141 claims in one week (Dec 18)",
+     "url": "https://www.insurancebusinessmag.com/us/news/cyber/141-claims-in-one-week-ai-cyberattacks-push-us-insurance-market-to-breaking-point-601667.aspx"
+    },
+    {
+     "name": "Reuters via Business Insurance (Nov 30)",
+     "url": "https://www.businessinsurance.com/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/"
+    }
+   ],
+   "tags": [
+    "security",
+    "adoption",
+    "data"
+   ],
+   "stat": "141",
+   "article": "marsh-141-us-cyber-claims-in-one-week-13-a-week-in-may-aon-630-q3-claims-reinsurers-signal-higher-rates-what-security-leaders-should-do"
+  },
+  {
+   "title": "A whistleblower tells Congress the FAA's SMART AI routing tool, deployed in all 22 en-route centers within 50 days on an $875 million contract, was rolled out too hastily; the agency says it saves fuel and humans decide",
+   "summary": "Michael Rejent describes four instances where controllers questioned or overrode recommendations. Transportation Secretary Sean Duffy now cites 900 rerouted flights, up from the 180 the FAA reported earlier, and the vendor says every route is reviewed by people.",
+   "why": {
+    "executives": "Public AI contracts are now judged on rollout pace as well as results.",
+    "security": "Safety-critical AI needs a documented override path.",
+    "ml": "The savings figure moved from 180 to 900 flights; ask how it was measured.",
+    "finance": "A 12-year vendor contract is a template other agencies may copy.",
+    "developers": "Log accepted and declined recommendations.",
+    "beginners": "The government uses AI to suggest flight routes, and a staff member says it was introduced too fast."
+   },
+   "sources": [
+    {
+     "name": "OPB / NPR: whistleblower warns (Dec 18)",
+     "url": "https://www.opb.org/article/2026/12/18/whistleblower-warns-faas-hasty-rollout-of-ai-tool-puts-flying-public-at-risk/"
+    },
+    {
+     "name": "FedScoop (Dec 18)",
+     "url": "https://fedscoop.com/?p=92967"
+    }
+   ],
+   "tags": [
+    "policy",
+    "adoption"
+   ],
+   "stat": "$875M",
+   "article": "faa-smart-ai-air-traffic-875-million-12-years-all-22-centers-november-10-whistleblower-rejent-duffy-900-flights-what-changes"
+  },
+  {
+   "title": "Deere's 10-K shows it paid about $251 million, net of cash acquired, for Orchard Robotics, a crop-vision startup founded in 2022 that had raised just over $25 million",
+   "summary": "The price was not disclosed at the November 19 announcement; the filing on December 17 revealed it. Because the figure excludes Orchard's own cash, total value was likely higher.",
+   "why": {
+    "finance": "Compare with $305 million for Blue River in 2017.",
+    "executives": "Incumbents are buying perception data and distribution, not robots.",
+    "ml": "The asset is plant-level labelled crop data from vehicle-mounted cameras.",
+    "developers": "Field computer vision is moving into equipment-maker platforms.",
+    "security": "Aggregated farm data becomes a target.",
+    "beginners": "Tractor maker Deere bought a startup whose cameras check each plant in an orchard."
+   },
+   "sources": [
+    {
+     "name": "AgFunderNews: Deere paid $251M (Dec 18)",
+     "url": "https://agfundernews.com/deere-paid-251m-for-crop-intelligence-startup-orchard-robotics-filing-shows"
+    },
+    {
+     "name": "GamesBeat: Deere acquires Orchard (Nov 19)",
+     "url": "https://gamesbeat.com/john-deere-acquires-orchard-robotics-to-move-deeper-into-ai-agriculture/"
+    }
+   ],
+   "tags": [
+    "M&A",
+    "adoption",
+    "data"
+   ],
+   "stat": "$251M",
+   "article": "deere-paid-251-million-for-orchard-robotics-10-k-net-of-cash-closed-november-19-fruitscope-the-ai-farming-company-what-it-says-about-robotics-deals"
+  },
+  {
+   "title": "Caris's GPSai flagged 70 of 73 tumors that were not breast cancer among 2,423 cases first diagnosed as triple-negative, in a study run by the company that sells the tool",
+   "summary": "Just over half of the reclassified tumors were lung cancer, and 67.1% of those patients had a prior breast cancer history. The study shows agreement with molecular evidence, not patient outcomes.",
+   "why": {
+    "executives": "Ask for outcome data, not only reclassification counts.",
+    "ml": "The model predicts origin across 90 categories from exome and transcriptome data.",
+    "finance": "Reclassification changes therapy eligibility, which payers track.",
+    "security": "Genomic data carries long-lived privacy risk.",
+    "developers": "Clinical AI needs lab-workflow integration and audit trails.",
+    "beginners": "A program found that some cancers labelled as breast cancer actually started elsewhere."
+   },
+   "sources": [
+    {
+     "name": "PR Newswire via Finviz (Dec 17)",
+     "url": "https://finviz.com/news/434707/caris-gpsai-identifies-70-misdiagnosed-tumors-in-study-of-triple-negative-breast-cancer-cases"
+    },
+    {
+     "name": "Clinical Lab Products (Dec 18)",
+     "url": "https://clpmag.com/disease-states/cancer/breast/caris-ai-platform-detects-misdiagnosed-triple-negative-breast-cancers/"
+    }
+   ],
+   "tags": [
+    "research",
+    "data"
+   ],
+   "stat": "70 of 73",
+   "article": "caris-gpsai-70-of-73-misdiagnosed-tumors-2-423-triple-negative-breast-cancer-cases-npj-breast-cancer-what-pathology-labs-should-ask"
+  },
+  {
+   "title": "Anthropic joins the Nasdaq-100 before Monday's open, with JPMorgan estimating about $12.7 billion of index-fund demand; CoreWeave is among the five companies leaving",
+   "summary": "The first pure-play AI company in the index enters under Nasdaq's Fast Entry rule with a small free float, so the demand estimate matters more than the headline. Lock-up tranches on January 5 and 19 add supply.",
+   "why": {
+    "finance": "The $12.7 billion is a flow estimate, not a price forecast; JPMorgan says only a small part of the stock trades freely.",
+    "executives": "Anthropic becomes a default holding in passive funds.",
+    "security": "As a listed company Anthropic files SEC disclosures for material incidents.",
+    "ml": "Public filings give the first audited view of a frontier lab's compute commitments.",
+    "developers": "No product effect; capital for compute is the channel.",
+    "beginners": "Anthropic's shares are being added to a major stock index, so index funds buy them."
+   },
+   "sources": [
+    {
+     "name": "Reuters via The Star (Dec 11)",
+     "url": "https://www.thestar.com.my/tech/tech-news/2026/12/12/anthropic-to-join-tech-heavyweights-in-nasdaq-100-on-december-21"
+    },
+    {
+     "name": "Bloomberg Tax (Dec 4)",
+     "url": "https://news.bloombergtax.com/artificial-intelligence/anthropic-to-join-nasdaq-100-at-annual-index-review"
+    }
+   ],
+   "tags": [
+    "IPO",
+    "Anthropic",
+    "infrastructure"
+   ],
+   "stat": "$12.7B",
+   "article": "anthropic-joins-nasdaq-100-december-21-jpmorgan-12-7-billion-passive-demand-fast-entry-15-trading-days-coreweave-out-what-investors-should-watch"
+  }
+ ]
+}

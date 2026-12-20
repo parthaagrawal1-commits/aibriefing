@@ -1,0 +1,40 @@
+{
+ "slug": "gemini-helium-1-50-7-50-meta-muse-glimmer-1-5-30b-apache-2-0-two-agent-models-what-to-test",
+ "section": "models",
+ "published": "2026-12-20",
+ "updated": "2026-12-20",
+ "title": "Gemini Helium keeps Hydrogen's $1.50 / $7.50 price while Meta's 30B Muse Glimmer 1.5 ships as open weights at $0.30 / $1.20: two agent models to test before January",
+ "dek": "Google and Meta both released agent-oriented models on December 18, one by holding price and claiming fewer tokens per task, the other by shrinking a capable model onto a single consumer GPU.",
+ "tags": [
+  "models",
+  "pricing",
+  "Google",
+  "Meta",
+  "agents"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "9to5Google: Gemini Helium (Dec 18)",
+   "url": "https://9to5google.com/2026/12/18/gemini-helium/"
+  },
+  {
+   "name": "Let's Data Science: Helium replaces Hydrogen at the same price",
+   "url": "https://letsdatascience.com/news/google-releases-gemini-helium-to-replace-hydrogen-at-same-pr-a8b180f1"
+  },
+  {
+   "name": "TestingCatalog: Meta releases Muse Glimmer 1.5",
+   "url": "https://www.testingcatalog.com/meta-releases-muse-glimmer-1-5-for-local-coding-and-ai-agents/"
+  }
+ ],
+ "why": {
+  "developers": "Helium is a drop-in swap for Hydrogen at the same list price; Glimmer 1.5 runs locally if you have about 22 GiB of memory for the 4-bit build.",
+  "finance": "Cost per completed task, not the per-token price, is the number to model: Google claims about 40% fewer output tokens, which is unverified outside its own tests.",
+  "ml": "Glimmer 1.5 is a dense 30B model, not a mixture of experts, with weights, quantised builds and draft models for speculative decoding published.",
+  "executives": "Two credible agent models priced below $2 per million input tokens widen your options against the premium tiers.",
+  "security": "A locally run, Apache-2.0 model removes the data-egress question but adds patching and access-control work for whoever hosts it.",
+  "beginners": "Google replaced its everyday AI model with a faster one at the same price, and Meta released a smaller model anyone can download and run."
+ },
+ "body": "Two models arrived on December 18 with the same pitch: capable agents for less money. They get there in opposite ways.\n\n## Gemini Helium: same price, claimed efficiency\n\nGoogle's Gemini Helium replaces Gemini 4 Hydrogen in the Gemini API, AI Studio, Antigravity and the Gemini app. [9to5Google](https://9to5google.com/2026/12/18/gemini-helium/) reports the list price is unchanged at $1.50 input and $7.50 output per million tokens, with [Let's Data Science](https://letsdatascience.com/news/google-releases-gemini-helium-to-replace-hydrogen-at-same-pr-a8b180f1) adding a $0.075 cached rate, a 1M-token window and batch pricing at half price. We could not read Google's own pricing page tonight, so our tracker lists these figures as secondary until it can.\n\nThe performance claims all come from Google. It reports a score of 55 on the Artificial Analysis Intelligence Index at its highest thinking setting against 50 for Hydrogen, a median cost per task on the Arena agent index of $1.25 against $2.42, and coding-cost cuts of 20% to 30% at medium thinking. It also says Helium matches Hydrogen's best score with more than 40% fewer output tokens, and that developers revert its edits 40% less often. Treat the token claim as the one to test: a model that thinks less costs less at an unchanged rate card.\n\n## Muse Glimmer 1.5: the local option\n\nMeta's [Muse Glimmer 1.5](https://www.testingcatalog.com/meta-releases-muse-glimmer-1-5-for-local-coding-and-ai-agents/) is a dense 30B multimodal model, released with an Apache 2.0 licence according to TestingCatalog, with full-precision, INT4 and NVFP4 weights on Hugging Face. Meta says the INT4 build needs about 22 GiB including a 1M-token cache and that a speculative-decoding draft model reaches roughly 272 tokens per second on an RTX 5090. On OpenRouter it is listed at $0.30 input and $1.20 output per million tokens from two providers.\n\nMeta reports 74.1 on DeepSWE 1.1, up from 4.4 for the earlier Glimmer, and Artificial Analysis rates it the highest open-weights model under 50B parameters, per TestingCatalog. Those are vendor and relayed figures; no independent run has been published yet.\n\n## The counter-argument\n\nEfficiency claims measured by the vendor on its own harness rarely transfer cleanly. Helium's cost advantage depends on workloads resembling Google's tests, and Glimmer's jump from 4.4 to 74.1 on DeepSWE 1.1 is Meta's own comparison, and a gain that large deserves an independent rerun before it informs a purchase.\n\n## What to test\n\n- Replay one week of your real agent traces on Helium and Hydrogen; compare tokens per completed task and revert rate, not price.\n- Run Glimmer 1.5 on your own coding tasks at INT4 and at full precision to see how much the quantised build loses.\n- Check Google's pricing page for the Helium row and cached-input rules before committing a budget.\n- If you self-host, budget for the work around the model: serving, patching and access control.",
+ "stat": "$1.50"
+}

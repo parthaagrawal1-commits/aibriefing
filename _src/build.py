@@ -312,6 +312,7 @@ def layout(*, title, desc, path, body, section="", jsonld=None, og_type="website
     if jsonld: ld += jsonld if isinstance(jsonld, list) else [jsonld]
     ldtags = "".join(f'<script type="application/ld+json">{jd(x)}</script>' for x in ld)
     meta_dates = (f'<meta property="article:published_time" content="{published}">' if published else "") + (f'<meta property="article:modified_time" content="{modified}">' if modified else "")
+    section_feed = next((f'<link rel="alternate" type="application/rss+xml" title="{BRAND}: {x[1]}" href="{ROOT}/{x[0]}/feed.xml">' for x in SECTIONS if x[0] == section), "")
     robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -328,6 +329,7 @@ def layout(*, title, desc, path, body, section="", jsonld=None, og_type="website
 {meta_dates}
 <link rel="alternate" type="application/rss+xml" title="{BRAND} daily" href="{ROOT}/feed.xml">
 <link rel="alternate" type="application/feed+json" title="{BRAND} JSON feed" href="{ROOT}/feed.json">
+{section_feed}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest">
 {HEAD_FONTS}
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">

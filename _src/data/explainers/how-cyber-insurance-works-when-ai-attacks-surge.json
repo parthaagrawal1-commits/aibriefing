@@ -1,0 +1,35 @@
+{
+ "slug": "how-cyber-insurance-works-when-ai-attacks-surge",
+ "title": "How cyber insurance works when AI-assisted attacks surge: limits, retentions, sub-limits, silent cyber and what to ask your broker before the January 2027 renewal",
+ "summary": "Cyber insurance pays for the response to an incident, and claims data is now one of the clearest signals of the AI-assisted attack surge. Here is what a policy covers, why renewal terms are about to change, and what security and finance teams should do first.",
+ "level": "beginner",
+ "audiences": [
+  "executives",
+  "finance",
+  "security",
+  "developers",
+  "beginners"
+ ],
+ "tags": [
+  "security",
+  "data",
+  "adoption"
+ ],
+ "published": "2026-12-20",
+ "updated": "2026-12-20",
+ "body": "When an AI-assisted attack hits a company, the first call is often to the insurer. That makes insurance data one of the best available measures of how fast attacks are growing, and it makes the renewal conversation one of the main ways AI risk reaches a budget.\n\n## What cyber insurance covers\n\nA cyber policy typically pays for the costs of responding to an incident: forensic investigators, legal advice, notifying customers, restoring systems, and sometimes the income lost while systems are down. Many policies also cover ransom payments and third-party claims. What is covered depends on the wording, which varies widely.\n\nThree terms matter. The **limit** is the most the insurer will pay. The **retention** is the amount you pay first, like a deductible. A **sub-limit** caps one type of loss, such as ransomware, below the overall limit.\n\n## Why AI attacks change the picture\n\nIn mid-December 2026, broker Marsh reported 141 US cyber claims in one week against a weekly average of 13 in May, and Aon logged 630 US claims in the third quarter, up 50% from a year earlier. Insurers had been cutting rates for almost three years, so a sudden jump in claims arrives at a moment when prices are low. Reinsurers, who insure the insurers, are signalling higher rates and possibly less cover at the January 2027 renewal.\n\nAI changes the attacker's cost. Automated tools can find and exploit weaknesses faster, which shortens the time between a flaw being published and being used against you. Responders say they have been overwhelmed: some firms turned victims away in October.\n\n## What to expect at renewal\n\n- Higher premiums, higher retentions or lower limits for some buyers.\n- Questions about specific controls: multi-factor authentication, patch speed on internet-facing systems, backups that cannot be altered, and how you manage credentials used by software agents.\n- Wording on AI. Some insurers may exclude or sub-limit losses caused by AI agents, or clarify whether AI-caused events count. The ambiguity where a policy neither covers nor excludes a loss is called silent cyber, and insurers are working to remove it.\n\n## What to do now\n\n1. Ask your broker for the 2027 wording as early as possible and read the AI-related language.\n2. Check that your incident-response retainer guarantees response times during a surge.\n3. Collect evidence of your controls before the application, not during it.\n4. Run a tabletop exercise in which your retained firm is unavailable for 48 hours.\n5. Confirm who in your company can authorise a ransom decision and what the policy requires first.\n\nNot every vendor sees the same trend: Rapid7 reported severe incidents flat in October even as total incidents rose. Claim counts also rise when more victims learn to file, so treat the numbers as a direction, not a precise measure.",
+ "faqs": [
+  [
+   "Does cyber insurance cover a ransom payment?",
+   "Often, but not always. Many policies cover ransom and negotiation costs up to a sub-limit, subject to legal rules and the insurer's conditions. Read the extortion section and ask what approvals are required first."
+  ],
+  [
+   "Will insurers refuse to cover AI-driven attacks?",
+   "Some may add exclusions or sub-limits for specific AI-related losses, and many are trying to clarify wording. There is no single rule, so ask your broker how your 2027 policy treats attacks carried out by autonomous tools."
+  ],
+  [
+   "Is a higher retention a good way to cut the premium?",
+   "It can lower the price, but it raises what you pay before the insurer does. Model a realistic incident cost, including response fees, before choosing one."
+  ]
+ ]
+}

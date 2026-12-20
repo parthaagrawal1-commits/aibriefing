@@ -2048,5 +2048,47 @@
   "related": [
    "Residual value guarantee"
   ]
+ },
+ {
+  "term": "Fast Entry rule (Nasdaq-100)",
+  "short": "A Nasdaq rule, introduced in May 2026, that lets a newly listed company join the Nasdaq-100 after as few as 15 trading days instead of waiting for the annual review.",
+  "long": "Reported to have been used first for SpaceX and then for Anthropic, which joins on December 21, 2026.",
+  "related": [
+   "Free float"
+  ]
+ },
+ {
+  "term": "Free float",
+  "short": "The share of a company's stock that is available to trade publicly, excluding shares held by insiders or locked up.",
+  "long": "JPMorgan said only a small part of Anthropic's stock trades freely, which limits how much index funds must hold.",
+  "related": []
+ },
+ {
+  "term": "Net of cash acquired",
+  "short": "An acquisition price reported after subtracting the cash the target company held when it was bought.",
+  "long": "Deere's roughly $251 million for Orchard Robotics is stated this way, so the total value was likely higher.",
+  "related": []
+ },
+ {
+  "term": "Silent cyber",
+  "short": "Cyber-related losses that a non-cyber insurance policy neither clearly covers nor clearly excludes, leaving coverage ambiguous.",
+  "long": "Insurers have been rewriting wording to settle it, and AI-related exclusions are a likely focus of 2027 renewals.",
+  "related": [
+   "Retention (cyber insurance)"
+  ]
+ },
+ {
+  "term": "Tissue-of-origin prediction",
+  "short": "A test that uses a tumor's molecular profile to predict which organ the cancer started in, used when the primary site is unclear or in doubt.",
+  "long": "Caris's GPSai predicts across 90 categories and was applied to cases first labelled triple-negative breast cancer.",
+  "related": []
+ },
+ {
+  "term": "Dense model",
+  "short": "A neural network in which every parameter is used for every token, as opposed to a mixture-of-experts model that activates only a subset.",
+  "long": "Meta's Muse Glimmer 1.5 is a dense 30B model, so its memory and compute needs track its total size.",
+  "related": [
+   "Mixture of experts"
+  ]
  }
 ]

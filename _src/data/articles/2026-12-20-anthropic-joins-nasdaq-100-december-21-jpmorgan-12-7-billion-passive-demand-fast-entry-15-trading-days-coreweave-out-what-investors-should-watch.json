@@ -1,0 +1,38 @@
+{
+ "slug": "anthropic-joins-nasdaq-100-december-21-jpmorgan-12-7-billion-passive-demand-fast-entry-15-trading-days-coreweave-out-what-investors-should-watch",
+ "section": "markets",
+ "published": "2026-12-20",
+ "updated": "2026-12-20",
+ "title": "Anthropic joins the Nasdaq-100 before Monday's open, with JPMorgan estimating about $12.7 billion of index-fund demand; CoreWeave is among the five leaving",
+ "dek": "The first pure-play AI company in the index arrives under a fast-entry rule with a small free float, which is why the demand estimate matters more than the headline.",
+ "tags": [
+  "IPO",
+  "Anthropic",
+  "infrastructure"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "Reuters via The Star: Anthropic to join Nasdaq 100 on December 21 (Dec 11)",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/12/12/anthropic-to-join-tech-heavyweights-in-nasdaq-100-on-december-21"
+  },
+  {
+   "name": "Bloomberg Tax: Anthropic to join Nasdaq 100 (Dec 4)",
+   "url": "https://news.bloombergtax.com/artificial-intelligence/anthropic-to-join-nasdaq-100-at-annual-index-review"
+  },
+  {
+   "name": "AI Weekly: Anthropic joins Nasdaq-100 Dec 21; $12.7B passive bid seen",
+   "url": "https://aiweekly.co/alerts/anthropic-joins-nasdaq-100-dec-21-127b-passive-bid-seen"
+  }
+ ],
+ "why": {
+  "finance": "JPMorgan's roughly $12.7B demand estimate is a flow, not a price forecast; the small free float limits the weight funds must hold.",
+  "executives": "Index inclusion makes Anthropic a holding in passive funds and a default exposure for many pension portfolios.",
+  "security": "As a listed company Anthropic files SEC disclosures, so a material security incident there would become public through a filing.",
+  "ml": "Public reporting will give the first audited look at frontier-lab compute commitments.",
+  "developers": "No product change; the effect is on capital available for compute.",
+  "beginners": "Anthropic's stock is being added to a major stock index, which makes index funds buy it."
+ },
+ "body": "The change takes effect before the market opens on Monday, December 21.\n\n## The mechanics\n\nAccording to [Reuters](https://www.thestar.com.my/tech/tech-news/2026/12/12/anthropic-to-join-tech-heavyweights-in-nasdaq-100-on-december-21), Anthropic, General Motors, Hilton Worldwide, Kimberly-Clark and Medline join the Nasdaq-100, replacing CoreWeave, Alnylam Pharmaceuticals, DexCom, Microchip Technology and Old Dominion Freight Line. [Bloomberg Tax](https://news.bloombergtax.com/artificial-intelligence/anthropic-to-join-nasdaq-100-at-annual-index-review) quotes JPMorgan's Min Moon expecting more than $12 billion of demand for the shares. [AI Weekly](https://aiweekly.co/alerts/anthropic-joins-nasdaq-100-dec-21-127b-passive-bid-seen), summarising CNBC and JPMorgan, gives about $12.7 billion and says more than 200 investment products with over $800 billion in assets track the index.\n\nAnthropic qualifies through Nasdaq's Fast Entry rule, introduced in May 2026, which admits a new listing after as few as 15 trading days; per the same summary, SpaceX was the first beneficiary. The stock listed on November 19 at an IPO price of $111.50 and closed at $121.04 on December 3, the latest price in the pages we read.\n\n## Why the free float matters\n\nJPMorgan also says only a small part of the stock trades freely, which limits the weight index funds must hold. That cuts two ways: a modest weight means less forced buying than the headline implies, while a thin float means a given dollar of demand moves the price more. Lock-up tranches, reported earlier on the prospectus, begin on January 5 and January 19, adding supply.\n\n## The counter-argument\n\nIndex inclusion is a known event, and many funds position before the effective date, so the price effect may already be in the stock. The JPMorgan figure is an estimate that depends on free-float assumptions and fund rebalancing dates we could not verify, and the two sources differ slightly ($12 billion \"more than\" versus $12.7 billion).\n\n## What to watch\n\n- Monday's open and the first week's volume against the lock-up dates.\n- CoreWeave's move on its exit, as a read on how the market separates chip-demand and model-lab exposure.\n- Weighting in the first fund fact sheets, which will show the real float adjustment.\n- The January 5 lock-up tranche, which the earlier prospectus coverage already flagged.",
+ "stat": "$12.7B"
+}
