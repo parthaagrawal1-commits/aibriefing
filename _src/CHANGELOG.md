@@ -192,3 +192,11 @@
 - Removed the first-visit lens pop-up and the sticky email bar (an interstitial on mobile). Newsletter prompts show only once an email provider is configured; until then a follow box links the feeds.
 - Accuracy fixes: privacy page now names the actual analytics (Cloudflare Web Analytics) and self-hosted fonts; removed references to mailboxes that do not exist.
 - SEO: shorter page titles, word-boundary meta descriptions, NewsArticle alternativeHeadline and two images, publisher logo, heading anchors, home ItemList.
+
+## 2026-12-20 (v4.1 photos, speed, accessibility, search)
+- Licensed Wikimedia Commons photos on about 110 articles (credit line and licence on each); the rest keep their drawn covers.
+- Responsive WebP variants (400/800/1200) with srcset on every content image; eager, high-priority first image; inlined CSS.
+- 4:3 and 1:1 article images in NewsArticle structured data; publisher logo is the square mark.
+- Accessibility: contrast, heading order, link underlines, logo accessible name.
+- Caching and security headers (HSTS, Permissions-Policy, COOP); long cache for versioned assets and fonts.
+- IndexNow key and `_src/indexnow.py`; `/og.jpg` social card (the old 715 KB PNG is now about 115 KB).

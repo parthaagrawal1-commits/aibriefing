@@ -33,5 +33,6 @@
     "finance": "No valuation disclosed, no clinical data, partnership revenue capped at Lilly and Novartis milestones. The round prices the engine; the first IND filing is the first event that can reprice it either way.",
     "executives": "If you run a pharma partnership desk, your counterparty just stopped needing your money. Expect fewer out-licensing deals from Isomorphic and more co-development on its terms.",
     "ml": "The claim is faster design-make-test cycles. The public evidence is structure prediction; binding affinity and toxicity prediction in real programmes remain unpublished. Ask for a prospective hit rate."
-  }
+  },
+  "photo": {"file": "/img/photos/2026-11-18-isomorphic-labs-5-billion-series-c-largest-biotech-raise-no-drug-in-clinic-what-it-means.webp", "alt": "A gloved hand handling plates in an automated drug-screening lab", "caption": "Automated drug screening at a US government research lab.", "artist": "National Center for Advancing Translational Sciences", "license": "Public domain", "license_url": "", "source": "Wikimedia Commons", "source_url": "https://commons.wikimedia.org/wiki/File%3AAutomated_Screening_%2838709119951%29.jpg", "cropped": true}
 }

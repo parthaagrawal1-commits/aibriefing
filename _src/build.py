@@ -136,6 +136,7 @@ def fmt_date(iso): return datetime.date.fromisoformat(iso).strftime("%A, %B %-d,
 def short_date(iso): return datetime.date.fromisoformat(iso).strftime("%b %-d, %Y")
 def read_time(words): return max(1, round(words / 230))
 def write(path, content):
+    if path.endswith(".html"): content = optimize_html(content)
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w", encoding="utf-8") as f: f.write(content)
 def ensure_dir(path): os.makedirs(os.path.join(OUT, path), exist_ok=True)
@@ -196,7 +197,7 @@ CSS = r"""
 @font-face{font-family:Newsreader;font-style:italic;font-weight:200 800;font-display:swap;src:url(/assets/fonts/newsreader-latin-wght-italic.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Newsreader;font-style:italic;font-weight:200 800;font-display:swap;src:url(/assets/fonts/newsreader-latin-ext-wght-italic.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
-:root{--paper:#fbfaf8;--paper2:#f3f1ec;--paper3:#e9e6df;--ink:#121212;--ink2:#3d3b37;--mute:#75716a;--line:#e5e1d9;--line2:#d4cfc5;--acc:#2445d6;--acc-h:#1a33a6;--acc2:#edf0fd;--red:#c0271f;--ok:#1d7a4a;--warn:#9a5f0c;
+:root{--paper:#fbfaf8;--paper2:#f3f1ec;--paper3:#e9e6df;--ink:#121212;--ink2:#3d3b37;--mute:#6a665f;--line:#e5e1d9;--line2:#d4cfc5;--acc:#2445d6;--acc-h:#1a33a6;--acc2:#edf0fd;--red:#c0271f;--ok:#1d7a4a;--warn:#9a5f0c;
 --serif:Newsreader,Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--max:1240px;--r:6px;--head:64px;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0f1012;--paper2:#16171a;--paper3:#1f2125;--ink:#f1efea;--ink2:#c9c5bd;--mute:#8d8981;--line:#25272b;--line2:#33363b;--acc:#93a6ff;--acc-h:#b6c3ff;--acc2:#1a2042;--red:#ff6f63;--ok:#5bd394;--warn:#f0b35a;color-scheme:dark}}
 :root[data-theme=dark]{--paper:#0f1012;--paper2:#16171a;--paper3:#1f2125;--ink:#f1efea;--ink2:#c9c5bd;--mute:#8d8981;--line:#25272b;--line2:#33363b;--acc:#93a6ff;--acc-h:#b6c3ff;--acc2:#1a2042;--red:#ff6f63;--ok:#5bd394;--warn:#f0b35a;color-scheme:dark}
@@ -204,6 +205,8 @@ CSS = r"""
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px)}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss01"}
 a{color:var(--acc);text-decoration:none}a:hover{color:var(--acc-h);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+main p a:not(.btn),.lede a,.trust a,.tl .meta a,td a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+main p a:not(.btn):hover{text-decoration-color:currentColor}
 img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
 h1,h2,h3,h4,.serif{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;line-height:1.12;font-optical-sizing:auto;text-wrap:balance}
@@ -364,7 +367,7 @@ a.card:hover{text-decoration:none;border-color:var(--line2);background:var(--pap
 .toolbar select,select.lens{padding:8px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:500 14px var(--sans)}
 .toc{border:1px solid var(--line);border-radius:10px;padding:20px 24px;background:var(--paper2);margin:8px 0 26px}
 .toc ol{margin:8px 0 0;padding-left:22px}.toc li{margin:8px 0;line-height:1.45}.toc li a:first-child{font-weight:500;color:var(--ink)}
-.toc li .pill{margin:0 0 0 8px;vertical-align:.08em;font-size:11.5px;padding:1px 8px}.toc li .dev{margin:0 0 0 8px}
+.toc li .pill{margin:0 0 0 8px;vertical-align:.08em;font-size:11.5px;padding:2px 9px;min-height:24px;display:inline-flex;align-items:center}.toc li .dev{margin:0 0 0 8px}
 .trust{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;font-size:13px;color:var(--mute)}
 
 /* ---------- article ---------- */
@@ -393,7 +396,7 @@ figure.cover figcaption{font-size:13px;color:var(--ink2);margin-top:8px;line-hei
 @media(max-width:760px){.whybox:not(.open) .why div:nth-child(n+3){display:none}.whybox:not(.open) .more{display:inline-block}}
 .srcbox{border-top:2px solid var(--ink);padding:12px 0 6px;margin:28px 0;max-width:700px}
 aside .srcbox{margin-top:0}
-.srcbox h4{margin:0 0 8px;font:700 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.srcbox h2.h4{margin:0 0 8px;font:700 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .srcbox a{display:block;padding:5px 0;font-size:14.5px;line-height:1.4}
 .sofar ol{margin:0;padding-left:18px}.sofar li{padding:4px 0;font-size:14.5px}.sofar li a{display:inline;padding:0}
 .sofar .d{color:var(--mute);font:500 12px var(--sans);margin-right:6px;white-space:nowrap}
@@ -433,8 +436,9 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}tbody tr:hover td{ba
 /* ---------- footer ---------- */
 footer.foot{margin-top:24px;border-top:1px solid var(--line);background:var(--paper2);padding:44px 0 56px;font-size:14px;color:var(--mute)}
 footer.foot .cols{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
-footer.foot h4{margin:0 0 12px;font:700 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-footer.foot a{color:var(--ink2);display:block;padding:3px 0}footer.foot a:hover{color:var(--ink)}
+footer.foot h2.h4{margin:0 0 12px;font:700 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+footer.foot a{color:var(--ink2);display:block;padding:3px 0}
+footer.foot a.logo{display:inline-flex;padding:0}footer.foot a:hover{color:var(--ink)}
 footer.foot .about p{margin:12px 0 0;max-width:340px;line-height:1.55}
 footer.foot .legal{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
 footer.foot .legal a{display:inline;padding:0;margin-left:14px}
@@ -443,7 +447,7 @@ footer.foot .legal a{display:inline;padding:0;margin-left:14px}
 /* ---------- menu ---------- */
 #menu{display:none;position:fixed;inset:0;background:var(--paper);z-index:80;overflow:auto;padding:0 0 48px}#menu.on{display:block}
 #menu .top{display:flex;justify-content:space-between;align-items:center;height:var(--head);border-bottom:1px solid var(--line);margin-bottom:8px}
-#menu h4{margin:24px 0 6px;color:var(--mute);font:650 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+#menu h2.h4{margin:24px 0 6px;color:var(--mute);font:650 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 #menu a.i{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);font:600 20px/1.25 var(--serif)}#menu a.i:hover{text-decoration:none;color:var(--acc)}
 #menu .meta{font:400 13px var(--sans)}
 
@@ -481,7 +485,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catc
 """
 
 SW = r"""
-const C='aib-v4';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/brief/','/assets/site.css','/assets/site.js'])).then(()=>self.skipWaiting()))});
+const C='aib-v5';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/brief/','/assets/site.css','/assets/site.js'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.location.origin))return;e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('/'))))});
 """
@@ -514,18 +518,108 @@ def menu_html():
     secs = "".join(f'<a class="i" href="/{k}/">{esc(n)}</a>' for k, n, _, _ in SECTIONS)
     lenses = "".join(f'<a class="i" href="/for/{k}/">{esc(n)} <span class="meta">{esc(who)}</span></a>' for k, n, who, _ in AUDIENCES)
     return (f'<div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="wrap"><div class="top">{LOGO}<button class="ibtn close" aria-label="Close menu">{ICON["close"]}</button></div>'
-            f'<a class="i" href="{latest_brief_url()}">Today\'s brief</a><a class="i" href="/search/">Search</a><h4>Sections</h4>{secs}<h4>Read as</h4>{lenses}<h4>Reference</h4><a class="i" href="/trackers/">Trackers</a><a class="i" href="/calendar/">Dates to watch</a><a class="i" href="/topics/">Topics</a><a class="i" href="/companies/">Companies</a><a class="i" href="/learn/">Learn</a><a class="i" href="/glossary/">Glossary</a><a class="i" href="/about/">About</a></div></div>')
+            f'<a class="i" href="{latest_brief_url()}">Today\'s brief</a><a class="i" href="/search/">Search</a><h2 class="h4">Sections</h2>{secs}<h2 class="h4">Read as</h2>{lenses}<h2 class="h4">Reference</h2><a class="i" href="/trackers/">Trackers</a><a class="i" href="/calendar/">Dates to watch</a><a class="i" href="/topics/">Topics</a><a class="i" href="/companies/">Companies</a><a class="i" href="/learn/">Learn</a><a class="i" href="/glossary/">Glossary</a><a class="i" href="/about/">About</a></div></div>')
 def sticky_bar():
     if not newsletter_live(): return ""
     return f'<div id="stick"><div class="wrap"><strong>Like this? Get tomorrow\'s brief by email, free.</strong>{nl_form("nlf")}<button class="x" aria-label="Dismiss">×</button></div></div>'
-LOGO = '<a class="logo" href="/" aria-label="AI Briefing home"><span class="mk" aria-hidden="true">A</span><span class="wm">AI Briefing</span></a>'
+LOGO = '<a class="logo" href="/"><span class="mk" aria-hidden="true">A</span><span class="wm">AI Briefing</span></a>'
 def ticker_html(briefs):
     b = briefs[0]
     items = "".join(f'<a href="/brief/{b["date"]}/#{esc(it["id"])}">{esc(strip_md(it["title"]))}</a><span class="dot">•</span>' for it in b["items"][:8])
     return f'<div class="ticker"><div class="wrap"><b>Latest</b>{items}</div></div>'
 
+
+# ---------- performance: responsive images, LCP priority, inlined CSS ----------
+RESP_DIRS = ("stories", "articles", "photos", "learn", "for", "briefs")
+RESP_W = (400, 800, 1200)
+VARIANTS = {}   # "/img/<dir>/<file>" -> [(url, width), ...] ascending
+def _variant_url(src, w):
+    d, f = src.split("/")[2], src.split("/")[3]
+    return f"/img/r/{d}/{os.path.splitext(f)[0]}-{w}.webp"
+def make_variants(articles=()):
+    """WebP copies at 400/800/1200 px for every content image, so phones download a fraction of the desktop file.
+    Kept between builds (only missing or stale variants are encoded). Also 4:3 and 1:1 crops of article images for structured data."""
+    from PIL import Image, ImageOps
+    n = 0
+    for d in RESP_DIRS:
+        src_dir = os.path.join(OUT, "img", d)
+        if not os.path.isdir(src_dir): continue
+        os.makedirs(os.path.join(OUT, "img", "r", d), exist_ok=True)
+        for f in os.listdir(src_dir):
+            if not f.lower().endswith((".webp", ".jpg", ".jpeg", ".png")): continue
+            src = f"/img/{d}/{f}"; sp = os.path.join(src_dir, f); smt = os.path.getmtime(sp)
+            im = None; out = []
+            for w in RESP_W:
+                vu = _variant_url(src, w); vp = os.path.join(OUT, vu.lstrip("/"))
+                if not os.path.exists(vp) or os.path.getmtime(vp) < smt:
+                    if im is None: im = ImageOps.exif_transpose(Image.open(sp)).convert("RGB")
+                    if w > im.width: continue
+                    h = round(im.height * w / im.width)
+                    im.resize((w, h), Image.LANCZOS).save(vp, "WEBP", quality=72 if d == "photos" else 78, method=6); n += 1
+                out.append((vu, w))
+            VARIANTS[src] = out
+    os.makedirs(os.path.join(OUT, "img", "ld"), exist_ok=True)
+    for a in articles:
+        sp = os.path.join(OUT, a["img"].lstrip("/"))
+        if not os.path.exists(sp): continue
+        smt = os.path.getmtime(sp); im = None
+        for ratio, size in (("4x3", (1200, 900)), ("1x1", (1200, 1200))):
+            vp = os.path.join(OUT, ld_crop(a, ratio).lstrip("/"))
+            if not os.path.exists(vp) or os.path.getmtime(vp) < smt:
+                if im is None: im = ImageOps.exif_transpose(Image.open(sp)).convert("RGB")
+                ImageOps.fit(im, size, Image.LANCZOS, centering=(0.5, 0.5)).save(vp, "WEBP", quality=74, method=6); n += 1
+    return n
+def ld_crop(a, ratio): return f"/img/ld/{a['slug']}-{ratio}.webp"
+HERO_SIZES = "(max-width: 900px) 100vw, 760px"
+TILE_SIZES = "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px"
+THUMB_SIZES = "(max-width: 640px) 34vw, 180px"
+def _srcset(src):
+    v = [x for x in VARIANTS.get(src, []) if os.path.exists(os.path.join(OUT, x[0].lstrip("/")))]
+    return ", ".join(f"{u} {w}w" for u, w in v)
+_IMG = re.compile(r'<img src="(/img/(?:' + "|".join(RESP_DIRS) + r')/[^"]+)"([^>]*)>')
+def optimize_html(h):
+    """Responsive srcset on content images; the first image in <main> loads eagerly at high priority;
+    lazy images decode off the main thread; the stylesheet is inlined (one fewer render-blocking request)."""
+    main_at = h.find('<main'); state = {"first": True}
+    has_hero = 'fetchpriority="high"' in h[main_at:] if main_at >= 0 else True
+    def sub(m):
+        src, attrs = m.group(1), m.group(2)
+        hero = 'fetchpriority="high"' in attrs
+        if not has_hero and state["first"] and m.start() > main_at >= 0:
+            attrs = attrs.replace(' loading="lazy"', '') + ' fetchpriority="high"'; hero = True
+        if m.start() > main_at >= 0: state["first"] = False
+        if 'loading="lazy"' in attrs and "decoding=" not in attrs: attrs += ' decoding="async"'
+        ss = _srcset(src)
+        thumb = 'class="sec2"' in h[max(0, m.start() - 160):m.start()]
+        if ss: attrs = f' srcset="{ss}" sizes="{HERO_SIZES if hero else (THUMB_SIZES if thumb else TILE_SIZES)}"' + attrs
+        return f'<img src="{src}"{attrs}>'
+    h = _IMG.sub(sub, h)
+    h = fix_heading_order(h)
+    def pre(m):
+        ss = _srcset(m.group(1))
+        return (f'<link rel="preload" as="image" href="{m.group(1)}" imagesrcset="{ss}" imagesizes="{HERO_SIZES}" fetchpriority="high">' if ss else m.group(0))
+    h = re.sub(r'<link rel="preload" as="image" href="([^"]+)" fetchpriority="high">', pre, h)
+    h = h.replace(f'<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">', f"<style>{CSS_MIN}</style>")
+    return h
+def fix_heading_order(h):
+    """Index pages go straight from the <h1> to card <h3>s; give screen readers the missing <h2> level (visually hidden)."""
+    e = h.find("</h1>")
+    if e < 0: return h
+    h3 = h.find("<h3", e)
+    if h3 < 0 or 0 <= h.find("<h2", e) < h3: return h
+    at = h.rfind('<div class="grid', e, h3)
+    if at < 0: at = h.rfind("<a ", e, h3)
+    if at < 0: return h
+    return h[:at] + '<h2 class="vh">In this section</h2>' + h[at:]
+def minify_css(c):
+    c = re.sub(r"/\*.*?\*/", "", c, flags=re.S)
+    c = re.sub(r"\s+", " ", c)
+    c = re.sub(r"\s*([{}:;,>])\s*", r"\1", c)
+    return c.replace(";}", "}").strip()
+CSS_MIN = minify_css(CSS)
+
 def layout(*, title, desc, path, body, section="", jsonld=None, og_type="website", og_image=None, published=None, modified=None, noindex=False, latest=None, ticker="", preload=None):
-    url = ROOT + path; og_image = og_image or (ROOT + "/og.png"); desc = clip(desc, 158)
+    url = ROOT + path; og_image = og_image or (ROOT + "/og.jpg"); desc = clip(desc, 158)
     preload_tag = f'<link rel="preload" as="image" href="{preload}" fetchpriority="high">' if preload else ""
     ld = [{"@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": BRAND, "url": ROOT + "/", "logo": {"@type": "ImageObject", "url": ROOT + "/icon-512.png", "width": 512, "height": 512},
            "publishingPrinciples": ROOT + "/about/", "correctionsPolicy": ROOT + "/about/#corrections"},
@@ -569,10 +663,10 @@ def layout(*, title, desc, path, body, section="", jsonld=None, og_type="website
 </div></main>
 <footer class="foot"><div class="wrap">
 <div class="cols"><div class="about">{LOGO}<p>{esc(TAGLINE)} Every story links to its original source; summaries are written in our own words.</p></div>
-<div><h4>Sections</h4>{foot_secs}</div>
-<div><h4>Reference</h4><a href="/brief/">Brief archive</a><a href="/week/">Weekly roundups</a><a href="/trackers/">Trackers</a><a href="/calendar/">Dates to watch</a><a href="/companies/">Companies</a><a href="/topics/">Topics</a><a href="/learn/">Explainers</a><a href="/glossary/">Glossary</a></div>
-<div><h4>Follow</h4><a href="/feed.xml">RSS feed</a><a href="/feed.json">JSON feed</a><a href="/for/">Feeds by role</a>{'<a href="/newsletter/">Newsletter</a>' if newsletter_live() else ''}<a href="/search/">Search</a></div></div>
-<div class="legal"><span>&copy; {datetime.date.today().year} {BRAND}. Independent; not affiliated with the companies we cover. Graphics are generated in-house.</span><span><a href="/about/">About</a><a href="/about/#corrections">Corrections</a><a href="/privacy/">Privacy</a></span></div>
+<div><h2 class="h4">Sections</h2>{foot_secs}</div>
+<div><h2 class="h4">Reference</h2><a href="/brief/">Brief archive</a><a href="/week/">Weekly roundups</a><a href="/trackers/">Trackers</a><a href="/calendar/">Dates to watch</a><a href="/companies/">Companies</a><a href="/topics/">Topics</a><a href="/learn/">Explainers</a><a href="/glossary/">Glossary</a></div>
+<div><h2 class="h4">Follow</h2><a href="/feed.xml">RSS feed</a><a href="/feed.json">JSON feed</a><a href="/for/">Feeds by role</a>{'<a href="/newsletter/">Newsletter</a>' if newsletter_live() else ''}<a href="/search/">Search</a></div></div>
+<div class="legal"><span>&copy; {datetime.date.today().year} {BRAND}. Independent; not affiliated with the companies we cover. Illustrations are made in-house; photos are credited to their owners.</span><span><a href="/about/">About</a><a href="/about/#corrections">Corrections</a><a href="/privacy/">Privacy</a></span></div>
 </div></footer>
 {sticky_bar()}
 {menu_html()}
@@ -668,10 +762,10 @@ def brief_page(b, prev_b=None, next_b=None):
             f'<div class="dateline">{fmt_date(date)} · {len(b["items"])} stories · {read_time(b["words"])} min read</div>'
             f'<p class="lede" style="margin-top:10px" data-speak>{md_inline(b.get("intro", ""))}</p>'
             f'<div class="toolbar">{lens_select()}<button class="btn ghost" id="listenBtn" type="button">{ICON["play"]} Listen</button><a class="btn ghost" href="{path}email/" title="A self-contained version of this brief for pasting into email">Email version</a><div class="share"><button type="button" data-share="{ROOT}{path}" data-title="{esc(title)}">Share</button></div></div></div>'
-            f'{one}<section>{items}</section><div class="trust">{len(b["items"])} stories · {len({s["url"] for it in b["items"] for s in it["sources"]})} sources linked · summaries written in our own words and checked against the linked reporting · <a href="/about/#corrections">corrections policy</a></div><p class="meta" style="margin-top:18px">{navl}</p>{newsletter_box()}')
+            f'{one}<section><h2 class="vh">Stories in this brief</h2>{items}</section><div class="trust">{len(b["items"])} stories · {len({s["url"] for it in b["items"] for s in it["sources"]})} sources linked · summaries written in our own words and checked against the linked reporting · <a href="/about/#corrections">corrections policy</a></div><p class="meta" style="margin-top:18px">{navl}</p>{newsletter_box()}')
     desc = (b.get("intro", "")[:155]) or f"The {len(b['items'])} AI stories that mattered on {short_date(date)}."
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": title, "datePublished": date + "T11:00:00Z", "dateModified": (b.get("updated", date)) + "T11:00:00Z",
-          "author": {"@type": "Organization", "name": BRAND, "url": ROOT + "/about/"}, "publisher": {"@type": "Organization", "name": BRAND, "logo": {"@type": "ImageObject", "url": ROOT + "/og.png"}},
+          "author": {"@type": "Organization", "name": BRAND, "url": ROOT + "/about/"}, "publisher": {"@type": "Organization", "name": BRAND, "logo": {"@type": "ImageObject", "url": ROOT + "/icon-512.png", "width": 512, "height": 512}},
           "mainEntityOfPage": ROOT + path, "image": [og], "description": desc, "wordCount": b["words"],
           "citation": [s["url"] for it in b["items"] for s in it["sources"] if s.get("url")]}
     return layout(title=f"{title} | AI Briefing", desc=desc, path=path, body=body, section="brief", jsonld=[ld, breadcrumbs([("Brief", "/brief/"), (short_date(date), path)])], og_type="article", og_image=og, published=date, modified=b.get("updated", date))
@@ -795,7 +889,7 @@ def brief_index(briefs):
     rows = "".join(f'<a class="story tile" href="/brief/{b["date"]}/"><img src="/img/briefs/{b["date"]}.jpg" alt="" width="1200" height="630" loading="lazy"><div class="b"><h3>{esc(b.get("headline") or short_date(b["date"]))}</h3><p>{esc(strip_md(b.get("intro", ""))[:140])}…</p><div class="m">{fmt_date(b["date"])} · {len(b["items"])} stories</div></div></a>' for b in briefs)
     months = sorted({month_key(b["date"]) for b in briefs}, reverse=True)
     mlinks = " · ".join(f'<a href="/brief/{mk}/">{datetime.date.fromisoformat(mk + "-01").strftime("%B %Y")}</a>' for mk in months)
-    body = f'<div class="hero"><div class="kicker">Archive</div><h1>Every daily brief</h1><p class="lede">One page per day, <a href="/week/">one page per week</a>, or one page per month: {mlinks}. Bookmark <a href="/brief/latest/">/brief/latest/</a> (or <a href="/brief/latest/email/">/brief/latest/email/</a>) for whichever edition is current. Each story is summarised in our own words with a why-it-matters line for your role, and links to the original reporting.</p></div><div class="grid g3">{rows}</div>{newsletter_box()}'
+    body = f'<div class="hero"><div class="kicker">Archive</div><h1>Every daily brief</h1><p class="lede">One page per day, <a href="/week/">one page per week</a>, or one page per month: {mlinks}. Bookmark <a href="/brief/latest/">/brief/latest/</a> (or <a href="/brief/latest/email/">/brief/latest/email/</a>) for whichever edition is current. Each story is summarised in our own words with a why-it-matters line for your role, and links to the original reporting.</p></div><h2 class="vh">All daily briefs</h2><div class="grid g3">{rows}</div>{newsletter_box()}'
     return layout(title="Daily AI brief archive — AI Briefing", desc="Every daily AI news brief, one page per day, with role-specific why-it-matters lines and links to original sources.", path="/brief/", body=body, section="brief", jsonld=breadcrumbs([("Brief", "/brief/")]))
 
 def hub_page(key, briefs, explainers):
@@ -876,7 +970,7 @@ def price_calendar(t, today=None):
                 f'<td class="meta"><a href="{esc(c["source"])}" rel="noopener">source</a></td></tr>')
     def table(cap, items):
         if not items: return ""
-        return (f'<div class="tscroll"><table><caption class="meta" style="text-align:left;padding:4px 0">{esc(cap)}</caption><thead><tr><th>Date</th><th>Model</th><th>From</th><th>To</th><th></th></tr></thead>'
+        return (f'<div class="tscroll"><table><caption class="meta" style="text-align:left;padding:4px 0">{esc(cap)}</caption><thead><tr><th>Date</th><th>Model</th><th>From</th><th>To</th><th><span class="vh">Change</span></th></tr></thead>'
                 f'<tbody>{"".join(row(c) for c in items)}</tbody></table></div>')
     return ('<h2 id="calendar">Price calendar</h2><p class="meta">Published end dates for launch pricing and promotions, plus price changes we have observed on vendor pages. Build the scheduled ones into any cost forecast.</p>'
             + table("Scheduled changes (per vendor pages)", up) + table("Observed in the last 45 days", seen))
@@ -1102,7 +1196,7 @@ def related_news(e, articles, limit=4):
     hits.sort(key=lambda t: (t[1]["published"], t[0]), reverse=True)
     picks = [a for _, a in hits[:limit]]
     items = "".join(f'<li><span class="d">{short_date(a["published"])}</span> <a href="{a["url"]}">{esc(a["title"][:120])}{"…" if len(a["title"]) > 120 else ""}</a> <span class="kd">{esc(SEC[a["section"]][1])}</span></li>' for a in picks)
-    html_ = f'<div class="srcbox kterms" style="max-width:760px"><h4>Related news</h4><ul>{items}</ul><a href="/brief/">Today\'s brief →</a></div>'
+    html_ = f'<div class="srcbox kterms" style="max-width:760px"><h2 class="h4">Related news</h2><ul>{items}</ul><a href="/brief/">Today\'s brief →</a></div>'
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Related news: {e['title'][:80]}", "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": len(picks),
           "itemListElement": [{"@type": "ListItem", "position": n, "url": ROOT + a["url"], "name": a["title"]} for n, a in enumerate(picks, 1)]}
     return html_, ld
@@ -1116,7 +1210,7 @@ def explainer_page(e, explainers):
     newsh, newsld = related_news(e, ARTICLES)
     body = (f'<div class="hero"><div class="kicker">Explainer · {esc(e.get("level", "all levels"))} · {read_time(e["words"])} min read</div><h1 data-speak>{esc(e["title"])}</h1><p class="lede" data-speak>{esc(e["summary"])}</p><p class="meta">Updated {esc(e.get("updated", ""))} · For: {aud}</p></div>'
             f'<img class="cover" src="{e["img"]}" alt="" width="1200" height="675"><div class="article">{autolink_glossary(md_block(e["body"]))}</div>{newsh}{faq_html(e.get("faqs", []))}{relh}{newsletter_box()}')
-    ld = [enrich_ld({"@context": "https://schema.org", "@type": "Article", "headline": e["title"], "description": e["summary"], "datePublished": e.get("published", e.get("updated")), "dateModified": e.get("updated"), "author": {"@type": "Organization", "name": BRAND}, "publisher": {"@type": "Organization", "name": BRAND, "logo": {"@type": "ImageObject", "url": ROOT + "/og.png"}}, "mainEntityOfPage": ROOT + path, "image": ROOT + e["img"], "wordCount": e["words"]}, tags=e.get("tags"), audiences=e.get("audiences")), breadcrumbs([("Learn", "/learn/"), (e["title"], path)])]
+    ld = [enrich_ld({"@context": "https://schema.org", "@type": "Article", "headline": e["title"], "description": e["summary"], "datePublished": e.get("published", e.get("updated")), "dateModified": e.get("updated"), "author": {"@type": "Organization", "name": BRAND}, "publisher": {"@type": "Organization", "name": BRAND, "logo": {"@type": "ImageObject", "url": ROOT + "/icon-512.png", "width": 512, "height": 512}}, "mainEntityOfPage": ROOT + path, "image": ROOT + e["img"], "wordCount": e["words"]}, tags=e.get("tags"), audiences=e.get("audiences")), breadcrumbs([("Learn", "/learn/"), (e["title"], path)])]
     if newsld: ld.append(newsld)
     if e.get("faqs"): ld.append(faq_ld(e["faqs"]))
     return layout(title=f'{short_hed(e["title"], 62)} | AI Briefing', desc=e["summary"], path=path, body=body, section="learn", jsonld=ld, og_type="article", og_image=ROOT + e["img"], published=e.get("published"), modified=e.get("updated"), preload=e.get("img"))
@@ -1149,7 +1243,7 @@ def glossary_pages():
         newsh = ""
         if news:
             items = "".join(f'<li><span class="d">{short_date(a["published"])}</span> <a href="{a["url"]}">{esc(a["title"][:120])}{"…" if len(a["title"]) > 120 else ""}</a> <span class="kd">{esc(SEC[a["section"]][1])}</span></li>' for a in news)
-            newsh = f'<div class="srcbox sofar" style="max-width:760px"><h4>In the news</h4><ol>{items}</ol></div>'
+            newsh = f'<div class="srcbox sofar" style="max-width:760px"><h2 class="h4">In the news</h2><ol>{items}</ol></div>'
         body = (f'<div class="hero"><div class="kicker">Glossary</div><h1>{esc(t["term"])}</h1><p class="lede">{esc(t["short"])}</p></div><div class="article">{md_block(t.get("long", ""))}</div>'
                 f'{newsh}{("<h2>Related terms</h2><p>" + relh + "</p>") if relh else ""}<p><a href="/glossary/">&larr; All terms</a></p>{newsletter_box()}')
         ld = {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t["term"], "description": t["short"], "url": ROOT + path, "inDefinedTermSet": ROOT + "/glossary/"}
@@ -1240,7 +1334,7 @@ def story_so_far(a, articles, limit=4):
     if not prev: return ""
     prev.sort(key=lambda t: (t[1]["published"], t[0]), reverse=True)
     items = "".join(f'<li><span class="d">{short_date(x["published"])}</span> <a href="{x["url"]}">{esc(x["title"][:120])}{"…" if len(x["title"]) > 120 else ""}</a></li>' for _, x in prev[:limit])
-    return f'<div class="srcbox sofar" style="max-width:760px"><h4>The story so far</h4><ol>{items}</ol></div>'
+    return f'<div class="srcbox sofar" style="max-width:760px"><h2 class="h4">The story so far</h2><ol>{items}</ol></div>'
 
 def key_terms(body_html, limit=5):
     """'Key terms in this story' module: glossary terms the article body mentions (matched with the same patterns as
@@ -1259,7 +1353,7 @@ def key_terms(body_html, limit=5):
     terms = [by_slug[s] for s in found if s in by_slug]
     items = "".join(f'<li><a href="/glossary/{slugify(t["term"])}/">{esc(t["term"])}</a> <span class="kd">{esc(t["short"])}</span></li>' for t in terms)
     ld = [{"@type": "DefinedTerm", "name": t["term"], "description": t["short"], "url": ROOT + f"/glossary/{slugify(t['term'])}/", "inDefinedTermSet": ROOT + "/glossary/"} for t in terms]
-    return f'<div class="srcbox kterms" style="max-width:760px"><h4>Key terms in this story</h4><ul>{items}</ul><a href="/glossary/">All {len(GLOSSARY)} terms →</a></div>', ld
+    return f'<div class="srcbox kterms" style="max-width:760px"><h2 class="h4">Key terms in this story</h2><ul>{items}</ul><a href="/glossary/">All {len(GLOSSARY)} terms →</a></div>', ld
 
 def article_nav(a, articles):
     """Previous/next navigation inside the article's section (older story on the left, newer on the right), so a
@@ -1298,12 +1392,12 @@ def article_page(a, articles, explainers):
             + f'<div class="article" data-speak>{body_html}</div>'
             f'<div style="max-width:700px;margin-top:22px">{tags}</div>{nx}'
             f'<div class="trust" style="max-width:700px">Written in our own words from the linked sources. Last checked {short_date(a["updated"])}. Spotted an error? <a href="/about/#corrections">How we handle corrections</a>.</div></div>'
-            f'<aside><div class="srcbox"><h4>Sources</h4>{srcs}</div>{sofar}{kth}</aside></div>'
+            f'<aside><div class="srcbox"><h2 class="h4">Sources</h2>{srcs}</div>{sofar}{kth}</aside></div>'
             f'{article_nav(a, articles)}'
             + (f'<div class="band"><div class="hd"><h2>More in {esc(sec[1])}</h2><a href="/{a["section"]}/">All {esc(sec[1].lower())} →</a></div><div class="grid g3">{rel}</div></div>' if rel else "") + newsletter_box())
     ld = [enrich_ld({"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"], "alternativeHeadline": a["title_long"], "description": a["dek"], "datePublished": a["published"] + "T11:00:00Z", "dateModified": a["updated"] + "T11:00:00Z", "articleSection": sec[1],
                       "author": {"@type": "Organization", "name": BRAND, "url": ROOT + "/about/"}, "publisher": {"@type": "NewsMediaOrganization", "name": BRAND, "logo": {"@type": "ImageObject", "url": ROOT + "/icon-512.png"}},
-                      "mainEntityOfPage": ROOT + path, "image": [ROOT + a["img"], ROOT + a["og"]], "thumbnailUrl": ROOT + a["img"], "wordCount": a["words"], "citation": [s["url"] for s in a["sources"] if s.get("url")], "keywords": ", ".join(a["tags"]), **({"mentions": ktld} if ktld else {})}, tags=a["tags"], audiences=list(why.keys())),
+                      "mainEntityOfPage": ROOT + path, "image": [ROOT + a["img"], ROOT + ld_crop(a, "4x3"), ROOT + ld_crop(a, "1x1")], "thumbnailUrl": ROOT + ld_crop(a, "1x1"), "wordCount": a["words"], "citation": [s["url"] for s in a["sources"] if s.get("url")], "keywords": ", ".join(a["tags"]), **({"mentions": ktld} if ktld else {})}, tags=a["tags"], audiences=list(why.keys())),
           breadcrumbs([(sec[1], f"/{a['section']}/"), (a["title"], path)])]
     return layout(title=f'{a["title"]} | AI Briefing', desc=a["dek"], path=path, body=body, section=a["section"], jsonld=ld, og_type="article", og_image=ROOT + a["og"], published=a["published"], modified=a["updated"], preload=a["img"])
 
@@ -1439,7 +1533,7 @@ def home(briefs, explainers, articles):
             f'<div class="band"><div class="hd"><h2>Learn</h2><a href="/learn/">All explainers →</a></div><div class="grid g3">{ex}</div></div>{newsletter_box()}')
     desc = "Daily AI news in five minutes, explained for your job, plus dedicated coverage of AI in security, health, markets, robotics, models, policy, business and developer tools."
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Today's AI brief: {b.get('headline', '')}", "itemListElement": [{"@type": "ListItem", "position": n, "url": ROOT + ihref(it), "name": strip_md(it["title"])} for n, it in enumerate(b["items"], 1)]}
-    return layout(title="AI Briefing: daily AI news, explained for your job", desc=desc, path="/", body=body, section="home", latest=b["date"], og_image=f"{ROOT}/og.png", preload=lead["img"], jsonld=ld)
+    return layout(title="AI Briefing: daily AI news, explained for your job", desc=desc, path="/", body=body, section="home", latest=b["date"], og_image=f"{ROOT}/og.jpg", preload=lead["img"], jsonld=ld)
 
 def newsletter_page():
     if newsletter_live():
@@ -1468,9 +1562,9 @@ Every morning an editorial pipeline reads the day's announcements, filings, pape
 
 The pipeline is operated with AI assistance and checked against primary sources (vendor pricing pages, SEC filings, official announcements). Our trackers show, row by row, which source was used and when it was last checked.
 
-## Graphics
+## Photos and graphics
 
-We do not use news photographs or stock images. Every graphic on this site is drawn in-house when the page is built: an abstract design coded by section, plus the story's key figure where it has one.
+Where a story has a fitting real-world subject (a building, a product, a place), we use a licensed photo from Wikimedia Commons or a US government source, and credit the photographer and licence under it. We only use photos licensed for reuse (public domain, CC0, CC BY or CC BY-SA), we crop them to fit and say so, and we do not use photos in which a person can be identified. Every other graphic on this site is drawn in-house when the page is built: an abstract design coded by section, plus the story's key figure where it has one.
 
 ## What we don't do
 
@@ -1506,7 +1600,7 @@ def feed(briefs):
         pub = datetime.datetime.fromisoformat(b["date"] + "T11:00:00+00:00").strftime("%a, %d %b %Y %H:%M:%S +0000")
         items += (f'<item><title>{esc(b.get("headline") or "AI Briefing for " + short_date(b["date"]))}</title><link>{url}</link><guid isPermaLink="true">{url}</guid><pubDate>{pub}</pubDate>'
                   f'<description>{esc(b.get("intro", ""))}</description><enclosure url="{ROOT}/img/briefs/{b["date"]}.jpg" type="image/jpeg" length="0"/><content:encoded><![CDATA[{content}]]></content:encoded></item>')
-    return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{BRAND}</title><link>{ROOT}/</link><description>{esc(TAGLINE)}</description><language>en</language><image><url>{ROOT}/og.png</url><title>{BRAND}</title><link>{ROOT}/</link></image><atom:link href="{ROOT}/feed.xml" rel="self" type="application/rss+xml"/>{items}</channel></rss>'
+    return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{BRAND}</title><link>{ROOT}/</link><description>{esc(TAGLINE)}</description><language>en</language><image><url>{ROOT}/og.jpg</url><title>{BRAND}</title><link>{ROOT}/</link></image><atom:link href="{ROOT}/feed.xml" rel="self" type="application/rss+xml"/>{items}</channel></rss>'
 
 def json_feed(briefs, articles, limit=40):
     """JSON Feed 1.1 (/feed.json): briefs and dedicated articles interleaved, newest first, for readers and aggregators that prefer JSON."""
@@ -1536,24 +1630,35 @@ RedirectMatch 404 ^/README[.]md$
 ErrorDocument 404 /404.html
 AddDefaultCharset UTF-8
 AddType image/webp .webp
+AddType image/avif .avif
+AddType font/woff2 .woff2
 AddType application/manifest+json .webmanifest
 AddType text/calendar .ics
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
 Header set X-Frame-Options "SAMEORIGIN"
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+Header set Cross-Origin-Opener-Policy "same-origin"
 <FilesMatch "\.(html)$">
-Header set Cache-Control "public, max-age=600"
+Header set Cache-Control "public, max-age=300, stale-while-revalidate=3600"
 </FilesMatch>
-<FilesMatch "\.(png|webp|svg|xml|txt|css|js|json|webmanifest)$">
-Header set Cache-Control "public, max-age=86400"
+<FilesMatch "\.(xml|txt|json|webmanifest|ics)$">
+Header set Cache-Control "public, max-age=900, stale-while-revalidate=86400"
+</FilesMatch>
+<FilesMatch "\.(css|js|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(png|jpg|jpeg|webp|avif|svg|ico)$">
+Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=604800"
 </FilesMatch>
 <FilesMatch "sw\.js$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
 </IfModule>
 <IfModule mod_deflate.c>
-AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/xml
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json application/feed+json application/rss+xml image/svg+xml application/xml text/xml text/calendar application/manifest+json
 </IfModule>
 """
 FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e0f12"/><text x="32" y="45" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-weight="700" font-size="40" fill="#fafafc">A</text><rect x="20" y="51" width="24" height="3.5" rx="1.75" fill="#5a78ff"/></svg>'
@@ -1561,6 +1666,9 @@ MANIFEST = {"name": "AI Briefing", "short_name": "AI Briefing", "start_url": "/"
 
 def og_image():
     art.site_og(os.path.join(OUT, "og.png"), TAGLINE)
+    from PIL import Image
+    im = Image.open(os.path.join(OUT, "og.png")).convert("RGB"); im.save(os.path.join(OUT, "og.jpg"), quality=86, optimize=True, progressive=True)
+    im.quantize(colors=256, method=Image.Quantize.FASTOCTREE).save(os.path.join(OUT, "og.png"), optimize=True)
     for sz in (192, 512): art.app_icon(os.path.join(OUT, f"icon-{sz}.png"), sz)
 
 def generate_images(briefs, explainers):
@@ -1637,6 +1745,8 @@ def main():
         if name in ("_src", ".git", "README.md", ".gitignore", "img"): continue
         p = os.path.join(OUT, name); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     nimg = generate_images(briefs, explainers)
+    nvar = make_variants(ARTICLES)
+    print(f"responsive variants: {nvar} new")
     topics = topic_pages(briefs, articles)
     pages = {"/": home(briefs, explainers, articles), "/brief/": brief_index(briefs)}
     for k, name, blurb, _ in SECTIONS:
