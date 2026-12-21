@@ -165,7 +165,11 @@ def load_articles():
         a.setdefault("slug", os.path.basename(p)[:-5][11:]); a.setdefault("updated", a["published"])
         a.setdefault("tags", []); a["sources"] = a.get("sources") or []
         a["stat"] = a.get("stat") or art.key_stat(a["title"]) or art.key_stat(a.get("dek", ""))
-        a["img"] = f"/img/articles/{a['slug']}.webp"; a["og"] = f"/img/og/{a['slug']}.jpg"; a["words"] = len(a["body"].split()); a["url"] = f"/{a['section']}/{a['slug']}/"
+        a["art"] = f"/img/articles/{a['slug']}.webp"; a["og"] = f"/img/og/{a['slug']}.jpg"
+        ph = a.get("photo") or {}
+        a["img"] = ph["file"] if ph.get("file") and os.path.exists(os.path.join(OUT, ph["file"].lstrip("/"))) else a["art"]
+        if a["img"] == a["art"]: a.pop("photo", None)
+        a["words"] = len(a["body"].split()); a["url"] = f"/{a['section']}/{a['slug']}/"
         a["title_long"] = a["title"]; a["title"] = a.get("hed") or short_hed(a["title"])
         arts.append(a)
     arts.sort(key=lambda a: (a["published"], a["slug"]), reverse=True)
@@ -371,7 +375,7 @@ a.card:hover{text-decoration:none;border-color:var(--line2);background:var(--pap
 .byline .who{font-size:14px;color:var(--ink2)}.byline .who b{color:var(--ink);font-weight:600}.byline .who span{color:var(--mute)}
 .byline .toolbar{margin:0}
 figure.cover{margin:0 0 30px;max-width:1040px}figure.cover img{width:100%;border-radius:var(--r);aspect-ratio:16/9;object-fit:cover}
-figure.cover figcaption{font-size:12.5px;color:var(--mute);margin-top:8px}
+figure.cover figcaption{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.45;max-width:760px}figure.cover figcaption .credit{color:var(--mute);font-size:12px;margin-left:4px}figure.cover figcaption a{color:var(--mute);text-decoration:underline;text-underline-offset:2px}
 .cover{border-radius:var(--r);margin:0 0 22px;max-width:1040px}
 .art-body{display:grid;grid-template-columns:minmax(0,700px) minmax(0,300px);gap:56px;align-items:start}
 @media(max-width:1060px){.art-body{grid-template-columns:1fr;gap:8px}}
@@ -1212,6 +1216,12 @@ def autolink_glossary(html_, exclude_slug=None, limit=12):
         out.append(p)
     return "".join(out)
 
+def photo_caption(ph):
+    """Caption and licence credit for a sourced photo (Wikimedia Commons / public domain); the drawn illustration otherwise."""
+    if not ph: return f"Illustration: {BRAND}"
+    lic = esc(ph["license"]); lic_html = f'<a href="{esc(ph["license_url"])}" rel="license noopener">{lic}</a>' if ph.get("license_url") else lic
+    mod = " (cropped)" if ph.get("cropped", True) else ""
+    return (f'{esc(ph.get("caption", ""))} <span class="credit">Photo: {esc(ph["artist"])} / <a href="{esc(ph["source_url"])}" rel="noopener">{esc(ph.get("source", "Wikimedia Commons"))}</a>, {lic_html}{mod}</span>')
 def article_card(a, big=False):
     dev = '<span class="dev">Developing</span>' if a.get("developing") else ""
     return (f'<a class="story tile" href="{a["url"]}"><img src="{a["img"]}" alt="" width="1200" height="675" loading="lazy"><div class="b"><div class="kicker">{dev}{esc(SEC[a["section"]][1])}</div><h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p><div class="m"><span>{short_date(a["published"])}</span><span>·</span><span>{read_time(a["words"])} min read</span></div></div></a>')
@@ -1282,7 +1292,7 @@ def article_page(a, articles, explainers):
     body = (f'<div class="art-head"><div class="kicker"><a href="/{a["section"]}/">{esc(sec[1])}</a></div><h1 data-speak>{dev}{esc(a["title"])}</h1><p class="lede" data-speak>{esc(a["dek"])}</p></div>'
             f'<div class="byline"><div class="who">By <b>{BRAND}</b> <span>· {fmt_date(a["published"])}{upd} · {read_time(a["words"])} min read</span></div>'
             f'<div class="toolbar">{lens_select()}<button class="btn ghost" id="listenBtn" type="button">{ICON["play"]} Listen</button><div class="share"><button type="button" data-share="{ROOT}{path}" data-title="{esc(a["title"])}">Share</button></div></div></div>'
-            f'<figure class="cover"><img src="{a["img"]}" alt="" width="1200" height="675" fetchpriority="high"><figcaption>Illustration: {BRAND}</figcaption></figure>'
+            f'<figure class="cover"><img src="{a["img"]}" alt="{esc(a["photo"]["alt"]) if a.get("photo") else ""}" width="1200" height="675" fetchpriority="high"><figcaption>{photo_caption(a.get("photo"))}</figcaption></figure>'
             f'<div class="art-body"><div>'
             + (f'<div class="whybox"><div class="kicker">Why it matters</div><div class="why">{whys}</div>' + (f'<button type="button" class="more">Show all {len(why)} roles</button>' if len(why) > 2 else "") + '</div>' if whys else "")
             + f'<div class="article" data-speak>{body_html}</div>'
@@ -1565,7 +1575,7 @@ def generate_images(briefs, explainers):
             p = os.path.join(OUT, it["img"].lstrip("/"))
             if not os.path.exists(p): art.story_card(p, it["title_long"], it.get("tags", []), section=item_beat(it) or None, stat=it.get("stat")); n += 1
     for a in ARTICLES:
-        p = os.path.join(OUT, a["img"].lstrip("/"))
+        p = os.path.join(OUT, a["art"].lstrip("/"))
         if not os.path.exists(p): art.story_card(p, a["title_long"], a["tags"], section=a["section"], stat=a.get("stat")); n += 1
         p = os.path.join(OUT, a["og"].lstrip("/"))
         if not os.path.exists(p): art.og_card(p, a["title"], SEC[a["section"]][1], short_date(a["published"]), section=a["section"]); n += 1
@@ -1620,7 +1630,9 @@ def main():
     amap = {a["slug"]: a for a in articles}
     for b in briefs:
         for it in b["items"]:
-            if it.get("article") in amap: it["article_url"] = amap[it["article"]]["url"]
+            if it.get("article") in amap:
+                it["article_url"] = amap[it["article"]]["url"]
+                if amap[it["article"]].get("photo"): it["img"] = amap[it["article"]]["img"]; it["photo"] = amap[it["article"]]["photo"]
     for name in os.listdir(OUT):
         if name in ("_src", ".git", "README.md", ".gitignore", "img"): continue
         p = os.path.join(OUT, name); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)

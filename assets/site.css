@@ -186,7 +186,7 @@ a.card:hover{text-decoration:none;border-color:var(--line2);background:var(--pap
 .byline .who{font-size:14px;color:var(--ink2)}.byline .who b{color:var(--ink);font-weight:600}.byline .who span{color:var(--mute)}
 .byline .toolbar{margin:0}
 figure.cover{margin:0 0 30px;max-width:1040px}figure.cover img{width:100%;border-radius:var(--r);aspect-ratio:16/9;object-fit:cover}
-figure.cover figcaption{font-size:12.5px;color:var(--mute);margin-top:8px}
+figure.cover figcaption{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.45;max-width:760px}figure.cover figcaption .credit{color:var(--mute);font-size:12px;margin-left:4px}figure.cover figcaption a{color:var(--mute);text-decoration:underline;text-underline-offset:2px}
 .cover{border-radius:var(--r);margin:0 0 22px;max-width:1040px}
 .art-body{display:grid;grid-template-columns:minmax(0,700px) minmax(0,300px);gap:56px;align-items:start}
 @media(max-width:1060px){.art-body{grid-template-columns:1fr;gap:8px}}
