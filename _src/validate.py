@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Post-build checks for the nightly edition: python3 _src/validate.py [YYYY-MM-DD]
+Exits non-zero on failure. Checks: no unrendered '{{', JSON-LD parses, XML feeds/sitemaps parse,
+JS passes node --check, the day's brief page exists, each dated article has its page."""
+import sys, os, re, json, glob, subprocess, datetime
+import xml.etree.ElementTree as ET
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+date = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
+bad = []
+def fail(m): bad.append(m); print("FAIL", m)
+n = 0
+for f in glob.glob(ROOT + "/**/index.html", recursive=True):
+    if "/_src/" in f: continue
+    n += 1; t = open(f, encoding="utf-8").read()
+    if "{{" in t: fail(f"unrendered braces in {f}")
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', t, re.S):
+        try: json.loads(m.group(1))
+        except Exception as e: fail(f"bad JSON-LD in {f}: {e}")
+for f in glob.glob(ROOT + "/**/*.xml", recursive=True):
+    if "/_src/" in f: continue
+    try: ET.parse(f)
+    except Exception as e: fail(f"bad XML {f}: {e}")
+for f in (ROOT + "/assets/site.js", ROOT + "/sw.js"):
+    if os.path.exists(f) and subprocess.run(["node", "--check", f]).returncode: fail(f"node --check {f}")
+if not os.path.exists(f"{ROOT}/brief/{date}/index.html"): fail(f"missing brief page for {date}")
+feed = open(ROOT + "/feed.xml", encoding="utf-8").read()
+first = feed.split("<item>")[1] if "<item>" in feed else ""
+if f"/brief/{date}/" not in first: print("WARN: the day's brief is not the first feed item")
+for f in glob.glob(f"{os.path.dirname(__file__)}/data/articles/{date}-*.json"):
+    a = json.load(open(f, encoding="utf-8"))
+    if not os.path.exists(f"{ROOT}/{a['section']}/{a['slug']}/index.html"): fail(f"missing page {a['slug']}")
+print(f"checked {n} pages;", "OK" if not bad else f"{len(bad)} failures")
+sys.exit(1 if bad else 0)

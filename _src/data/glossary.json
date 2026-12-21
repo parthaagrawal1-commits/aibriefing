@@ -2090,5 +2090,41 @@
   "related": [
    "Mixture of experts"
   ]
+ },
+ {
+  "term": "Reverse acquihire",
+  "short": "A deal in which a company licenses a startup's technology and hires its key staff instead of buying the company.",
+  "long": "On December 17, 2026 the FTC and DOJ said such deals can be reportable under Hart-Scott-Rodino when they transfer both technology and key employees.",
+  "related": [
+   "HSR filing"
+  ]
+ },
+ {
+  "term": "HSR filing",
+  "short": "The premerger notification US law requires for deals above a size threshold, followed by a waiting period before closing.",
+  "long": "The Hart-Scott-Rodino Act gives the FTC and DOJ time to review a deal. The size threshold quoted for the reverse-acquihire statement was $133.9 million, with a 30-day wait.",
+  "related": [
+   "Reverse acquihire"
+  ]
+ },
+ {
+  "term": "Full-duplex",
+  "short": "A voice or video system that can listen and speak at the same time, so the user can interrupt it naturally.",
+  "long": "OpenAI's GPT-Live-1.2 is described as full-duplex with video: it processes camera or screen frames while it listens and talks.",
+  "related": []
+ },
+ {
+  "term": "Putative class action",
+  "short": "A lawsuit filed on behalf of a group that a court has not yet agreed to treat as a class.",
+  "long": "Newsweek's December 17 suit against OpenAI is proposed on behalf of publishers without licences; a judge must certify the class before it proceeds as one.",
+  "related": []
+ },
+ {
+  "term": "Unsafe reflection (CWE-470)",
+  "short": "A flaw in which software lets outside input choose which code or class to run, which can let an attacker execute their own code.",
+  "long": "CVE-2026-138442 in ServiceNow's AI Platform is classed this way and rated 9.3 on the CVSS 4.0 scale.",
+  "related": [
+   "Sandbox escape"
+  ]
  }
 ]

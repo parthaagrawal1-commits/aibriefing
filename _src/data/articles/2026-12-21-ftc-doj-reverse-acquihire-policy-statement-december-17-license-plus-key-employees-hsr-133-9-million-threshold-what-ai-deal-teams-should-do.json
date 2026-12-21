@@ -1,0 +1,39 @@
+{
+ "slug": "ftc-doj-reverse-acquihire-policy-statement-december-17-license-plus-key-employees-hsr-133-9-million-threshold-what-ai-deal-teams-should-do",
+ "section": "policy",
+ "published": "2026-12-21",
+ "updated": "2026-12-21",
+ "title": "The FTC and DOJ say AI 'reverse acquihires' that pair a technology licence with the hiring of key staff can require a premerger filing, using a $133.9 million threshold",
+ "hed": "FTC and DOJ: reverse acquihires can need merger filings",
+ "dek": "The December 17 statement turns a favourite Big Tech deal structure into a reportable asset acquisition when it moves both technology and its builders.",
+ "tags": [
+  "policy",
+  "regulation",
+  "M&A"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "Buchanan: FTC, DOJ policy statement on reverse acquihires (Dec 18)",
+   "url": "https://www.bipc.com/ftc,-doj-issue-antitrust-policy-statement-on-‘reverse-acquihires’-as-potentially-reportable-under-the-hsr-pre-merger-notification-act"
+  },
+  {
+   "name": "Foley: FTC and DOJ clarify when reverse acquihires are reportable (Dec 18)",
+   "url": "https://www.foley.com/?p=132179"
+  },
+  {
+   "name": "ITIF: Subjecting reverse acquihires to premerger notification (Dec 17)",
+   "url": "https://itif.org/publications/2026/12/17/subjecting-reverse-acquihires-to-premerger-notification-economically-unsound/"
+  }
+ ],
+ "why": {
+  "executives": "If you plan to license a startup's technology and hire its team, assume a Hart-Scott-Rodino review and budget the 30-day wait into your timeline.",
+  "finance": "The agencies count all consideration, including payments to owners and pay above the usual level, when testing the $133.9 million size threshold.",
+  "ml": "Researchers at a startup being 'licensed and hired' should expect the deal to take longer than a classic hire.",
+  "developers": "Founders weighing an exit through a licence-and-hire deal now face a filing and possible review, not just a signing.",
+  "security": "No direct security effect; diligence teams should expect more document requests on IP rights.",
+  "beginners": "Regulators say big companies cannot dodge merger review by licensing a startup's technology and hiring its team instead of buying it."
+ },
+ "body": "On December 17 the Federal Trade Commission and the Justice Department's Antitrust Division issued a joint policy statement on what they call reverse acquihires: deals in which a large company licenses a startup's technology and hires its key people rather than buying the company. According to the law-firm summaries we read, the statement says such a deal can be an acquisition of assets, and therefore may need a premerger filing under the Hart-Scott-Rodino Act. We have not read the statement itself; this account rests on Buchanan, Foley and the think tank ITIF.\n\n## The two-part test\n\nBoth elements have to be present.\n\n1. **A technology transfer.** Intellectual property rights pass to the acquirer by licence, assignment, release, waiver or covenant not to sue. The agencies say it does not matter whether the parties call the licence exclusive or non-exclusive.\n2. **A talent transfer.** Key employees who know the technology move too. The summaries define them as founders, officers, employees who own 5% or more of the target, or a majority of the technical staff working on the transferred technology.\n\nStand-alone non-exclusive licences and hiring without a technology transfer are outside the test, and related agreements can be assessed together. Foley points out that joint ventures are an open question, because a parent that contributes technology and engineers could appear to fit both elements. The statement applies to all industries, not only AI.\n\n## What counts toward the threshold\n\nBuchanan reports a size-of-transaction threshold of $133.9 million and a 30-day waiting period before closing. The agencies look at all consideration: payments for the licence and releases, payments to owners, non-contingent up-front payments, and pay above what is customary. The acquirer's and target's valuations also matter. Neither summary gave a per-day penalty for failing to file, so check the statement.\n\n## The deal behind it\n\nThe press release reportedly alludes to a transaction in which a large technology firm took a licence to the technology of a company working on \"super intelligence\"; ITIF's account says agency staff recommended blocking it. No page we read names the deal. Earlier reference points are Microsoft and Inflection AI in 2024, a licence-and-hire deal reported at $650 million, and Amazon's hiring of Adept AI's executives the same year.\n\n## The counter-argument\n\nITIF opposes the policy. It argues that it will cut labour mobility and the exit options that fund startups, and cites research suggesting acquired patents are cited more, not less, after acquisition. It also notes the statement was designated economically significant and that, per a Congressional Research Service count it cites, neither agency had sued over generative-AI conduct as of mid-November. Supporters, including three senators who wrote in February, argue that these deals strip companies of their staff and avoid the review a purchase would get.\n\n## What to do\n\n- Map any pending licence-and-hire deal against the two elements before signing.\n- Add the 30-day wait and possible second requests to the closing schedule.\n- Keep records of how consideration was valued, since the agencies will ask.\n- Founders: ask counsel whether a licence-and-hire exit is still the faster route.\n\n## What to watch\n\nThe first enforcement action under the statement, any challenge to its legal footing, and whether the agencies name the deal that prompted it.",
+ "stat": "$133.9M"
+}

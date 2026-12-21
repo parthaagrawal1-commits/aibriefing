@@ -1,0 +1,35 @@
+{
+ "slug": "openai-gpt-live-1-2-full-duplex-video-0-07-per-minute-41-voices-11-languages-what-voice-agent-teams-should-test",
+ "section": "models",
+ "published": "2026-12-21",
+ "updated": "2026-12-21",
+ "title": "OpenAI's GPT-Live-1.2 lets a voice model watch a camera or shared screen while it talks, priced at $0.07 a minute with video in the API",
+ "hed": "OpenAI's GPT-Live-1.2 adds live video at $0.07 a minute",
+ "dek": "The pricing is per minute rather than per token, which changes how a support or tutoring workload is budgeted.",
+ "tags": [
+  "models",
+  "pricing",
+  "OpenAI",
+  "agents"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "OpenAI: Introducing GPT-Live-1.2 (Dec 18)",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+  },
+  {
+   "name": "OpenAI developer docs: gpt-live-1.2",
+   "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+  }
+ ],
+ "why": {
+  "developers": "The endpoint is v1/live/sessions with streaming and function calling; test the speech-eagerness setting against your own interruption patterns.",
+  "finance": "Per-minute billing makes cost linear in call length: an hour with video is $4.20, audio-only $3.00, and standby time still bills at $0.02 a minute.",
+  "ml": "OpenAI reports leading or tying on four of five video and four of five voice benchmarks, but the tables were not in the text we read; build your own eval.",
+  "executives": "Live video support and tutoring are now a product SKU rather than a research demo; decide where a camera on the customer's side is acceptable.",
+  "security": "The model sees whatever the camera or screen share shows, including passwords and documents; set rules for when sharing is allowed.",
+  "beginners": "ChatGPT's voice mode can now look at your camera or screen and talk about what it sees."
+ },
+ "body": "OpenAI released GPT-Live-1.2 on December 18. It is a voice model that also takes in video: while it listens and speaks, it can process frames from a phone camera or a shared screen. In ChatGPT it is the default voice model for Plus, Pro, Business and Enterprise users, and it also powers voice in Codex and in the dots assistant. Free and Go users get a lighter variant, GPT-Live-1.2 Quip. Live video and screen sharing are available in the iOS and Android apps for the paid tiers. OpenAI says Advanced Voice was retired earlier this month.\n\n## What developers get\n\nThe API model sits behind a `v1/live/sessions` endpoint. Inputs are audio, text and video; outputs are audio and text. It streams, supports function calling, and has a \"speech eagerness\" setting that controls how soon the model starts replying during a pause. OpenAI lists 40 API voices and 41 voices across 11 languages in ChatGPT, with new options in Turkish, Mandarin, Korean, Spanish, Egyptian Arabic and Indian English.\n\n## The pricing is per minute\n\nOur reading of OpenAI's developer page, which we saw through a summarised copy, is $0.05 a minute for active audio, $0.07 a minute with video and $0.02 a minute on standby, with backend model and tool use billed separately. Token prices and a context window were not stated on either page we read.\n\nThe arithmetic is simple. An hour of active audio costs $3.00, an hour with video $4.20, and an hour of standby $1.20. A support team handling 10,000 video-assisted hours a month would pay about $42,000 for the voice layer alone, before any tool calls or the model's reasoning behind the scenes. Because standby is billed, an idle session left open is not free.\n\n## What OpenAI claims, and the limits it states\n\nOpenAI says GPT-Live-1.2 scored higher than or tied every other model on four of five video benchmarks, and higher than every other model on four of five voice benchmarks. The benchmark tables were not in the text we could read, so treat these as vendor claims. The company also lists limits: the model may miss quick movements, misread small text, or say a step was completed when it was skipped. That last one matters for guided repair or onboarding flows, where a confident wrong confirmation is worse than silence. The camera is only active when the user turns video on.\n\n## The counter-argument\n\nNative video-in-voice is attractive, but a model that watches a screen is a model that can see everything on it. Enterprises that already restrict screen recording will need the same discipline here, and regulated teams should ask where video frames are stored and for how long. The per-minute price also hides the cost of long sessions with a lot of silence.\n\n## What to test\n\n- Run 50 real sessions from your support or training logs and count confirmed-but-skipped steps.\n- Measure interruption handling with different speech-eagerness settings.\n- Price a month of your actual call-length distribution, including standby.\n- Write a screen-share policy before turning the feature on for staff."
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "teens-using-educational-ai-chatbots-score-8-8-points-lower-on-cognitive-tests-bmc-medicine-780-adolescents-association-not-proof-what-schools-and-parents-should-ask",
+ "section": "health",
+ "published": "2026-12-21",
+ "updated": "2026-12-21",
+ "title": "Teens who used educational AI chatbot apps scored 8.8 points lower on a cognitive composite in a BMC Medicine study of 780 adolescents, a link the authors say does not prove harm",
+ "hed": "Teens using homework AI apps scored 8.8 points lower",
+ "dek": "The result comes from 40 teenagers and a same-period snapshot, so it shows an association that could run in either direction.",
+ "tags": [
+  "research",
+  "data",
+  "adoption"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "PsyPost: Teens using homework AI trail peers by nearly 9 cognitive points (Dec 15)",
+   "url": "https://www.psypost.org/teens-using-homework-ai-trail-peers-by-nearly-9-cognitive-points-and-two-specific-thinking-skills-stand-out-researchers-find/"
+  },
+  {
+   "name": "Futurism: Teens using educational chatbots (Dec 18)",
+   "url": "https://futurism.com/artificial-intelligence/teens-educational-chatbots-performance"
+  }
+ ],
+ "why": {
+  "executives": "Education and wellbeing products should expect scrutiny of cognitive claims; avoid 'makes kids smarter' language without longitudinal evidence.",
+  "ml": "The measure was app opens by category, not conversation content, so it cannot separate tutoring from answer-copying.",
+  "developers": "Design for visible effort: hints before answers and a record of what the student attempted.",
+  "finance": "Edtech buyers should ask vendors for outcome data beyond engagement before multi-year contracts.",
+  "security": "The data came from passive phone monitoring of teens, which is itself a privacy-sensitive collection method.",
+  "beginners": "Students who used homework-helper chatbots scored lower on a thinking test, but the study cannot say the chatbots caused it."
+ },
+ "body": "A study in BMC Medicine, led by pediatrics researcher Jason Nagata of the University of California, San Francisco, found that teenagers who used educational AI chatbot apps scored lower on a battery of cognitive tests than peers who did not. The paper is titled \"Artificial intelligence chatbot use and cognitive outcomes among adolescents\" and has the DOI 10.1186/s12916-026-05464-w. We read two news accounts of it, from PsyPost and Futurism, not the paper.\n\n## The numbers\n\nThe sample was 780 adolescents in the Adolescent Brain Cognitive Development Study, with a mean age of about 16, at 21 US sites, with data collected from 2022 to 2024. Android phones passively logged which apps were opened for up to three weeks. Researchers identified 42 generative-AI chatbot apps and sorted them into general-purpose, educational and companion categories. In all, 17.9% of teens opened at least one chatbot app: 8.1% general-purpose, 7.4% companion and 5.1% educational, about 40 teenagers.\n\nOn the NIH Toolbox Cognition Battery, educational-app users averaged 100.3 on the overall composite against 109.1 for non-users, a gap of 8.8 points, which PsyPost describes as a little over half a standard deviation. Crystallized cognition was 7.5 points lower and fluid cognition 7.3 points lower. Individual tests that stayed significant after correction were vocabulary comprehension and episodic memory. General-purpose and companion chatbot users showed no significant difference. The models adjusted for age, sex, race and ethnicity, household income, caregiver education and study site.\n\n## What it does not show\n\nThe authors say plainly that the study \"does not show that AI makes teenagers less intelligent,\" according to PsyPost. Phone tracking and cognitive testing happened in the same period, so the design cannot tell whether the apps lowered scores, whether struggling students seek out such apps, or whether both feed each other. The study only records whether an app was opened, not how often, what was asked, or whether the student sought hints or finished answers. Teens on iPhones, and use on the web, tablets and laptops, were not captured. Apps were classified by their main purpose, so a teen using ChatGPT for homework counts as general-purpose. With around 40 users, subtler patterns could be missed. Futurism's account leans toward cognitive offloading as the explanation; PsyPost reports the authors offered two untested hypotheses and said neither can be confirmed.\n\n## The counter-argument\n\nThe simplest alternative is selection: students who are already behind are the ones who reach for a homework helper. A 2025 randomised trial with high school math students, cited as context by PsyPost, is the kind of design that can speak to cause, and this study is not one.\n\n## What to do\n\n- Schools: pilot tools with a comparison group and measure learning outcomes, not usage.\n- Parents: ask whether a tool gives hints or answers and whether your child can explain the work afterwards.\n- Vendors: publish evidence from a controlled study before making learning claims.\n\n## What to watch\n\nLongitudinal follow-up in the same cohort, which could separate cause from selection, and any randomised trials comparing hint-first and answer-first tutors.",
+ "stat": "8.8"
+}

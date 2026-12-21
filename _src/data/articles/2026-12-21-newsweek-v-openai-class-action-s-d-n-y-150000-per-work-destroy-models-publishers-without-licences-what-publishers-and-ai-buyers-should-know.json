@@ -1,0 +1,40 @@
+{
+ "slug": "newsweek-v-openai-class-action-s-d-n-y-150000-per-work-destroy-models-publishers-without-licences-what-publishers-and-ai-buyers-should-know",
+ "section": "policy",
+ "published": "2026-12-21",
+ "updated": "2026-12-21",
+ "title": "Newsweek filed a proposed class action against OpenAI on December 17 seeking up to $150,000 per work and the destruction of models trained on its articles",
+ "hed": "Newsweek files first publisher class action against OpenAI",
+ "dek": "The case tries to speak for every publisher that never signed a licence, which is a different risk from one-off newsroom suits.",
+ "tags": [
+  "policy",
+  "regulation",
+  "OpenAI",
+  "data"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "Cohen Milstein: Newsweek files copyright class action (Dec 17)",
+   "url": "https://www.cohenmilstein.com/news/newsweek-files-first-in-the-nation-copyright-class-action-against-openai/"
+  },
+  {
+   "name": "TheWrap: Newsweek sues OpenAI on behalf of publishers (Dec 17)",
+   "url": "https://www.thewrap.com/industry-news/public-policy-legal/newsweek-sues-openai-copyright-class-action-publishers/"
+  },
+  {
+   "name": "Al Jazeera: Newsweek sues OpenAI (Dec 17)",
+   "url": "https://aljazeera.com/economy/2026/12/17/newsweek-sues-openai-alleging-copyright-violations-in-training-its-models"
+  }
+ ],
+ "why": {
+  "executives": "Training-data provenance is now a board-level risk for any company that builds on or resells a frontier model; ask vendors what indemnity they offer.",
+  "finance": "Statutory damages of up to $150,000 per work, multiplied across a class, is the exposure range plaintiffs are signalling; no figure is quantified yet.",
+  "ml": "Plaintiffs also ask for destruction of models and datasets that include the works, which makes dataset lineage a technical requirement.",
+  "developers": "Check your AI vendor contract for copyright indemnity before shipping features that generate news-style text.",
+  "security": "No direct security impact.",
+  "beginners": "A news magazine is suing OpenAI on behalf of many publishers, saying their articles were used to train ChatGPT without permission."
+ },
+ "body": "Newsweek LLC filed a proposed class action against OpenAI entities in the Southern District of New York on December 17, according to the press release from its law firm, Cohen Milstein, and coverage by TheWrap and Al Jazeera. The complaint, listed as case 1:26-cv-11125, is described as nearly 50 pages. Microsoft is not a defendant, though a separate suit filed a day earlier by The Post and Courier and dozens of other local publishers names both OpenAI and Microsoft in the same court.\n\n## What it claims\n\nThe complaint alleges copyright infringement. It says OpenAI collected publisher content through the WebText and Common Crawl datasets without permission or payment, ignoring copyright notices and machine-readable signals such as robots.txt. It seeks up to $150,000 per work for willful infringement, a court order requiring destruction of AI models and training datasets that incorporate the works, and other injunctive relief. Newsweek's editor-in-chief called the situation an existential threat to the news industry.\n\n## Why a class action matters\n\nEarlier publisher suits were brought by individual companies. Here Newsweek asks to represent newspapers, magazines, periodicals and certain academic publications, and says hundreds, possibly thousands, could qualify. Publishers that licensed content to OpenAI or authorised its use would be excluded, which is why the licensing deals OpenAI has signed, such as the one with News Corp, define the edges of the class. Newsweek and its lawyers describe the filing as the first class action of this kind. The class has not been certified; a judge must first agree it is manageable.\n\n## OpenAI's position\n\nAn OpenAI spokesperson told TheWrap that its models are trained on publicly available data and are grounded in fair use. Fair use remains the central contested question in US training-data cases, and no appellate court has settled it for generative models.\n\n## The counter-argument\n\nClass certification is hard when works, registration dates and licensing situations vary widely, and statutory damages require timely copyright registration of each work. Defence lawyers will likely argue that individual questions swamp common ones. The destruction remedy is rarely ordered. A well-resourced defendant can also settle with the named plaintiff and shrink the case.\n\n## What to do\n\n- Publishers: check which of your works are registered and whether any licence touches OpenAI.\n- AI buyers: ask your vendor for written indemnity covering output and training data, and keep a record of which models power which features.\n- Vendors with their own training sets: document sources now rather than during discovery.\n\n## What to watch\n\nOpenAI's first response in court, any motion to dismiss or to strike the class allegations, a class-certification schedule, and whether other publishers join or sign licences before certification.",
+ "stat": "$150,000"
+}

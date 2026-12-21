@@ -1,7 +1,7 @@
 {
  "title": "LLM API pricing tracker",
  "intro": "What every major model costs per million tokens, checked against the vendors' own pricing pages. Standard tier, USD, cache and long-context rules noted. Dec 14: OpenAI's GPT-6.3 Astra added from its model page ($8 / $40 / $0.40, 1.05M context, $16 / $60 above 272K input, no Ultrafast tier), replacing GPT-6.2 Astra at the same price; GPT-6.3 Astra for Healthcare seen at the same rate on a summarised read of the pricing page; Cloudflare's Clef 2 decision model added at $0.24 input with output free. Google, Anthropic and Z.ai rows keep their Dec 10–11 verification. Amazon's reported $1 / $3 Bedrock rate for Ergo still could not be read from the Bedrock pricing page and is not added. See the price calendar below. Dec 18: Anthropic's pricing page re-read in full (no changes); first Mistral rows added from the vendor page (Mistral 5 Flash $0.21 / $0.60, Nano half that, Large 4, Small 4).",
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "rows": [
   {
    "vendor": "Anthropic",
@@ -144,7 +144,7 @@
    "context": "1.05M",
    "note": "released Dec 11, 2026, replaces GPT-6.2 Astra at the same price; 922K max input, 128K max output; cutoff May 18, 2026; cache write $10 (30m) / $20 (12h); >272K input billed $16 / $0.80 / $60 for the whole request; batch 50% off; Fast 2x; no Ultrafast tier; persistent mode (up to 24h deadline) in Codex and the Responses API",
    "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
-   "verified": "2026-12-17",
+   "verified": "2026-12-21",
    "confidence": "primary"
   },
   {
@@ -168,7 +168,7 @@
    "context": "1.05M",
    "note": "released Nov 17, 2026; same price as GPT-6.1 Sol; 128K max output; cutoff Jun 1, 2026; cached-input rate not yet confirmed (reported $0.10); cached $0.10 confirmed Nov 23; cache write $2.50 (30m) / $5 (12h) Fast tier 2x and Ultrafast 3x through Feb 28, 2027, then 6x.",
    "source": "https://developers.openai.com/api/docs/pricing",
-   "verified": "2026-12-17",
+   "verified": "2026-12-21",
    "confidence": "primary"
   },
   {
@@ -204,7 +204,7 @@
    "context": "1.05M",
    "note": "over 272K input tokens 2x / 1.5x; batch and flex 50% off; matches OpenAI enterprise rate card (help.openai.com, Nov 14)",
    "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
-   "verified": "2026-12-17",
+   "verified": "2026-12-21",
    "confidence": "primary"
   },
   {
@@ -228,7 +228,7 @@
    "context": "1.05M",
    "note": "volume tier; over 272K input tokens 2x / 1.5x; matches OpenAI enterprise rate card (help.openai.com, Nov 14)",
    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
-   "verified": "2026-12-17",
+   "verified": "2026-12-21",
    "confidence": "primary"
   },
   {
@@ -1155,6 +1155,16 @@
    "to": "Gemini Helium $1.50 / $7.50",
    "note": "Helium replaces Hydrogen at an unchanged list price per press coverage; Google's pricing page and the Anthropic, OpenAI, Mistral and DeepSeek pages could not be read on Dec 20 (permission timeouts), so those rows keep their earlier verification dates.",
    "source": "https://9to5google.com/2026/12/18/gemini-helium/"
+  },
+  {
+   "date": "2026-12-21",
+   "vendor": "OpenAI",
+   "model": "GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna",
+   "kind": "observed",
+   "from": "unchanged",
+   "to": "$8/$40, $2/$10, $1/$5, $0.10/$0.50 (cached $0.40, $0.10, $0.05, $0.01)",
+   "note": "OpenAI's pricing page was read in a truncated, partly summarised copy; the four standard-tier rows match the tracker, so only their verified date moved. GPT-Live-1.2 is billed per minute ($0.05 audio, $0.07 with video, $0.02 standby) so it has a models-tracker row but no per-token row. Anthropic's page was unreadable; Google's page copy was dated June 2 and did not list Helium, so those rows were not re-verified.",
+   "source": "https://developers.openai.com/api/docs/pricing"
   }
  ]
 }

@@ -1,0 +1,221 @@
+{
+ "headline": "FTC targets reverse acquihires; ServiceNow patches a 9.3 flaw",
+ "intro": "A Monday edition covering the weekend: US antitrust agencies set a test for licence-and-hire AI deals, a critical ServiceNow AI Platform bug is patched with contradictory exploitation statements, and Newsweek asks a court to certify a publishers' class against OpenAI. Several pages we wanted were unreadable, so figures are cited through summaries where noted.",
+ "one_thing": "If you plan to license a startup's technology and hire its team, assume a merger-style review. The FTC and DOJ statement of December 17 treats a licence plus key employees as an asset acquisition, whatever the parties call it.",
+ "items": [
+  {
+   "title": "The FTC and DOJ said on December 17 that AI 'reverse acquihires', which pair a technology licence with hiring a startup's key people, can be reportable under Hart-Scott-Rodino, using a $133.9 million size threshold",
+   "hed": "FTC and DOJ: reverse acquihires can need merger filings",
+   "summary": "Law-firm summaries of the joint policy statement say a deal is covered when it moves both intellectual property and key employees, whether or not the licence is exclusive. Stand-alone non-exclusive licences and hiring without a technology transfer are outside the test. We have not read the statement itself.",
+   "why": {
+    "executives": "A licence-and-hire exit or acquisition of an AI team now needs a filing assessment and up to a 30-day wait in the plan.",
+    "finance": "All consideration, including pay above the usual level, counts toward the $133.9 million threshold.",
+    "ml": "Teams moved through licence-and-hire deals should expect slower closings.",
+    "developers": "Founders weighing this exit route should talk to counsel before signing.",
+    "security": "Diligence teams should expect more IP-rights document requests.",
+    "beginners": "Regulators say licensing a startup's technology and hiring its team can count as buying it."
+   },
+   "sources": [
+    {
+     "name": "Buchanan: FTC, DOJ policy statement on reverse acquihires",
+     "url": "https://www.bipc.com/ftc,-doj-issue-antitrust-policy-statement-on-‘reverse-acquihires’-as-potentially-reportable-under-the-hsr-pre-merger-notification-act"
+    },
+    {
+     "name": "Foley: FTC and DOJ clarify when reverse acquihires are reportable",
+     "url": "https://www.foley.com/?p=132179"
+    }
+   ],
+   "tags": [
+    "policy",
+    "regulation",
+    "M&A"
+   ],
+   "stat": "$133.9M",
+   "article": "ftc-doj-reverse-acquihire-policy-statement-december-17-license-plus-key-employees-hsr-133-9-million-threshold-what-ai-deal-teams-should-do"
+  },
+  {
+   "title": "ServiceNow patched CVE-2026-138442, a CVSS 9.3 unauthenticated sandbox escape in its AI Platform; the CVE record cites limited exploitation while the vendor's advisory says it found no evidence of it",
+   "hed": "ServiceNow patches a 9.3-rated AI Platform sandbox escape",
+   "summary": "Hosted instances were patched by ServiceNow; self-hosted and partner-run customers must update, and no workaround has been published. The two ServiceNow documents contradict each other on exploitation, so the question is open.",
+   "why": {
+    "security": "Inventory self-hosted and partner instances and apply the KB3241765 fix now.",
+    "executives": "Ask your ServiceNow account team to confirm in writing that your instance is patched.",
+    "developers": "Review which scripts run in the AI Platform sandbox and whether they are reachable without login.",
+    "ml": "Platforms that execute generated code depend on sandbox integrity.",
+    "finance": "Unplanned patching and review of a core workflow platform is a cost insurers will ask about.",
+    "beginners": "A flaw in popular workplace software could let an outsider run code without logging in; a fix is out."
+   },
+   "sources": [
+    {
+     "name": "The Hacker News: Critical ServiceNow AI Platform bug",
+     "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+    },
+    {
+     "name": "Rescana: CVE-2026-138442 analysis",
+     "url": "https://www.rescana.com/post/servicenow-ai-platform-cve-2026-138442-unauthenticated-sandbox-escape-can-let-attackers-run-code-apply-updates-now"
+    }
+   ],
+   "tags": [
+    "security",
+    "agents",
+    "adoption"
+   ],
+   "stat": "9.3",
+   "article": "servicenow-ai-platform-cve-2026-138442-cvss-9-3-unauthenticated-sandbox-escape-limited-exploitation-kb3241765-what-self-hosted-customers-should-do"
+  },
+  {
+   "title": "Newsweek filed a proposed class action against OpenAI in New York on December 17 seeking up to $150,000 per work for willful infringement and the destruction of models trained on its articles",
+   "hed": "Newsweek files first publisher class action against OpenAI",
+   "summary": "The suit asks to represent publishers that never licensed their content to OpenAI, which would make it far larger than a single-newsroom case. OpenAI told TheWrap its models are trained on publicly available data and grounded in fair use; the class has not been certified.",
+   "why": {
+    "executives": "Ask AI vendors for written copyright indemnity covering training data.",
+    "finance": "Statutory damages per work multiplied across a class is the exposure plaintiffs are signalling; nothing is quantified yet.",
+    "ml": "A destruction remedy would make dataset lineage a technical requirement.",
+    "developers": "Check vendor contracts for indemnity before shipping news-style generation features.",
+    "security": "No direct security effect.",
+    "beginners": "A magazine is suing OpenAI on behalf of many publishers over how ChatGPT was trained."
+   },
+   "sources": [
+    {
+     "name": "Cohen Milstein: Newsweek files copyright class action",
+     "url": "https://www.cohenmilstein.com/news/newsweek-files-first-in-the-nation-copyright-class-action-against-openai/"
+    },
+    {
+     "name": "TheWrap: Newsweek sues OpenAI on behalf of publishers",
+     "url": "https://www.thewrap.com/industry-news/public-policy-legal/newsweek-sues-openai-copyright-class-action-publishers/"
+    }
+   ],
+   "tags": [
+    "policy",
+    "regulation",
+    "OpenAI",
+    "data"
+   ],
+   "stat": "$150,000",
+   "article": "newsweek-v-openai-class-action-s-d-n-y-150000-per-work-destroy-models-publishers-without-licences-what-publishers-and-ai-buyers-should-know"
+  },
+  {
+   "title": "OpenAI's GPT-Live-1.2 voice model can watch a camera or shared screen while it talks, and its API lists $0.05 a minute for audio and $0.07 a minute with video",
+   "hed": "OpenAI's GPT-Live-1.2 adds live video at $0.07 a minute",
+   "summary": "It is the default voice model for paid ChatGPT plans and is available through a live-sessions API with 40 voices. We read the pricing through a summarised copy of OpenAI's developer page, and benchmark claims are OpenAI's own.",
+   "why": {
+    "developers": "Test the speech-eagerness setting and tool calls against your own conversations.",
+    "finance": "An hour with video costs $4.20 and standby minutes still bill at $0.02.",
+    "ml": "OpenAI claims wins on four of five video and voice benchmarks; run your own eval.",
+    "executives": "Live video support is now a product option; decide where a customer's camera is acceptable.",
+    "security": "The model sees everything on a shared screen; set sharing rules first.",
+    "beginners": "ChatGPT voice can now look through your camera and talk about what it sees."
+   },
+   "sources": [
+    {
+     "name": "OpenAI: Introducing GPT-Live-1.2",
+     "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
+    {
+     "name": "OpenAI developer docs: gpt-live-1.2",
+     "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+    }
+   ],
+   "tags": [
+    "models",
+    "pricing",
+    "OpenAI",
+    "agents"
+   ],
+   "stat": "$0.07",
+   "article": "openai-gpt-live-1-2-full-duplex-video-0-07-per-minute-41-voices-11-languages-what-voice-agent-teams-should-test"
+  },
+  {
+   "title": "A BMC Medicine study of 780 US teenagers found those who used educational AI chatbot apps scored 8.8 points lower on a cognitive composite, but the authors say it does not show AI lowers intelligence",
+   "hed": "Teens using homework AI apps scored 8.8 points lower",
+   "summary": "The result rests on about 40 educational-app users and a same-period snapshot, so reverse causation is plausible: students who struggle may seek such apps. General-purpose and companion chatbot users showed no significant difference. We read two news accounts, not the paper.",
+   "why": {
+    "executives": "Education and wellbeing products should avoid cognitive claims without longitudinal evidence.",
+    "ml": "App opens by category cannot separate tutoring from answer-copying.",
+    "developers": "Design hint-first flows and keep a record of student effort.",
+    "finance": "Edtech buyers should ask for outcome data beyond engagement.",
+    "security": "Passive phone monitoring of teens is itself a privacy-sensitive method.",
+    "beginners": "Homework-helper chatbot users scored lower on a thinking test; the study cannot say why."
+   },
+   "sources": [
+    {
+     "name": "PsyPost: Teens using homework AI trail peers",
+     "url": "https://www.psypost.org/teens-using-homework-ai-trail-peers-by-nearly-9-cognitive-points-and-two-specific-thinking-skills-stand-out-researchers-find/"
+    },
+    {
+     "name": "Futurism: Teens using educational chatbots",
+     "url": "https://futurism.com/artificial-intelligence/teens-educational-chatbots-performance"
+    }
+   ],
+   "tags": [
+    "research",
+    "data",
+    "adoption"
+   ],
+   "stat": "8.8",
+   "article": "teens-using-educational-ai-chatbots-score-8-8-points-lower-on-cognitive-tests-bmc-medicine-780-adolescents-association-not-proof-what-schools-and-parents-should-ask"
+  },
+  {
+   "title": "Amazon, Walmart and Macy's suspended listings for AI chatbot toys after PIRG tests found knife, sex and bleach talk, and eBay banned the category earlier this month",
+   "hed": "Retailers pull AI chatbot toys after PIRG tests",
+   "summary": "PIRG's Trouble in Toyland report named the Alilo Smart AI Bunny and GoLabs AI Panda; California and New York have bans starting next year, per CBS. The retailers did not name the toys they delisted, so the product list is PIRG's.",
+   "why": {
+    "executives": "A third-party test can get a product delisted within days; keep a pre-launch red-team record.",
+    "finance": "Delisting in peak weeks is immediate lost revenue.",
+    "security": "PIRG saw filters degrade in sessions of up to 40 minutes; test long conversations.",
+    "ml": "Guardrails tuned on short prompts fail in long sessions.",
+    "developers": "Test the whole product, not only the underlying model.",
+    "beginners": "Stores removed some talking toys because testers got them to discuss dangerous things with children."
+   },
+   "sources": [
+    {
+     "name": "U.S. PIRG Education Fund: Major retailers stop AI toy sales",
+     "url": "https://pirg.org/edfund/media-center/retailers-stop-ai-toy-sales/"
+    },
+    {
+     "name": "CBS News / AP: retailers pull AI chatbot toys",
+     "url": "https://cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys"
+    }
+   ],
+   "tags": [
+    "adoption",
+    "consumer",
+    "regulation"
+   ],
+   "stat": "41st",
+   "article": "pirg-trouble-in-toyland-amazon-walmart-macys-pull-ai-chatbot-toys-alilo-bunny-golabs-panda-ebay-ban-california-new-york-bans-what-retailers-and-brands-should-do"
+  },
+  {
+   "title": "A BIS export rule's savings clause for chips already in transit ends today, December 21, and operators serving China-headquartered customers have until February 17, 2027 to obtain authorisation",
+   "hed": "US chip remote-access rule: Feb 17 authorisation deadline",
+   "summary": "The November 19 rule needs a licence for data centres giving China-headquartered companies access to more than 12 million total processing performance, and extends licensing to Indonesia, Malaysia, Singapore, Thailand and Brazil. Comments are due January 19, 2027. This is an update to our November coverage, from law-firm and press summaries; we have not read the Federal Register text.",
+   "why": {
+    "executives": "Cloud and GPU-lease contracts with China-linked customers need an authorisation plan before February 17.",
+    "finance": "Revenue from covered arrangements is at risk if authorisation is not granted in the 90 days.",
+    "security": "Know-your-customer checks on data-centre tenants are now a compliance matter.",
+    "ml": "Training capacity for China-headquartered labs in covered data centres faces licence review.",
+    "developers": "Teams renting GPUs offshore should ask providers whether the customer base triggers the threshold.",
+    "beginners": "The US restricted how foreign data centres can rent powerful AI chips to Chinese-headquartered companies."
+   },
+   "sources": [
+    {
+     "name": "Norton Rose Fulbright: US expands advanced computing export controls",
+     "url": "https://www.nortonrosefulbright.com/en/insights/publications/2026/12/us-expands-advanced-computing-export-controls-to-address-remote-access-and-diversion-risks"
+    },
+    {
+     "name": "Al Jazeera: US lawmakers push for tougher AI chip rules",
+     "url": "https://www.aljazeera.com/economy/2026/11/20/us-lawmakers-push-for-tougher-ai-chip-rules-amid-china-export-crackdown"
+    }
+   ],
+   "tags": [
+    "policy",
+    "regulation",
+    "geopolitics",
+    "Nvidia"
+   ],
+   "stat": "Feb 17",
+   "developing": true,
+   "article": "bis-remote-access-rule-12-million-tpp-five-countries-what-cloud-buyers-and-exporters-must-do-in-90-days"
+  }
+ ]
+}

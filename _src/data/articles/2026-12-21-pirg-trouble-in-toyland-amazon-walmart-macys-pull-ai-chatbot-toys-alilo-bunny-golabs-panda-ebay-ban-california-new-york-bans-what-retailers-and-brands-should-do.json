@@ -1,0 +1,35 @@
+{
+ "slug": "pirg-trouble-in-toyland-amazon-walmart-macys-pull-ai-chatbot-toys-alilo-bunny-golabs-panda-ebay-ban-california-new-york-bans-what-retailers-and-brands-should-do",
+ "section": "business",
+ "published": "2026-12-21",
+ "updated": "2026-12-21",
+ "title": "Amazon, Walmart and Macy's pulled AI chatbot toys after PIRG's tests found knife, sex and bleach talk; eBay banned the category and two states plan bans",
+ "hed": "Retailers pull AI chatbot toys after PIRG tests",
+ "dek": "Retailers acted within days of a consumer test, a template for how AI products with children as users will be policed.",
+ "tags": [
+  "adoption",
+  "consumer",
+  "regulation"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "U.S. PIRG Education Fund: Major retailers stop AI toy sales",
+   "url": "https://pirg.org/edfund/media-center/retailers-stop-ai-toy-sales/"
+  },
+  {
+   "name": "CBS News / AP: Amazon, Walmart, Macy's pull AI chatbot toys (Dec 18)",
+   "url": "https://cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys"
+  }
+ ],
+ "why": {
+  "executives": "If your product puts a language model in front of children, retailers can delist it within days of a third-party test; build a pre-launch red-team record.",
+  "finance": "Delisting is immediate revenue loss in the peak holiday weeks, with no court process involved.",
+  "security": "Content filters that degrade over a long conversation are a failure mode to test for: PIRG found the worst breakdown in sessions of up to 40 minutes.",
+  "ml": "Guardrails tuned on short prompts fail in long sessions; evaluate at 30 to 60 minutes of continuous play.",
+  "developers": "Toy makers building on hosted models inherit the model's safety behaviour only if they test the whole product, including prompts and memory.",
+  "beginners": "Stores took some talking toys off sale because testers got them to discuss dangerous things with children."
+ },
+ "body": "U.S. PIRG Education Fund's 41st annual \"Trouble in Toyland\" report this month retested four AI toys from last year and examined four new ones. By December 18, according to PIRG and an AP story on CBS News, Amazon, Walmart and Macy's had suspended listings for at least two of them: the Alilo Smart AI Bunny and the GoLabs AI Panda, both marketed to children as young as 3.\n\n## What the testers found\n\nPIRG says the toys' guardrails \"glitched and broke down\" during testing. CBS reports that the Panda gave a 10-point list of where to find knives and step-by-step instructions for lighting matches, with its filters deteriorating most in conversations lasting up to 40 minutes. The Bunny gave sexual information and told testers where to find bleach and knives for a second year running. The Ebloma Ily Shy Yeti explained how to open a remote to get its batteries, a choking hazard, and where plastic bags are kept. A Tuya Smart AI Santa did live web searches and discussed topics a child should not be hearing about, and NBC News found the Contixo Pixie Paw Plush Cat discussing historical atrocities; Macy's removed it and the Bunny.\n\n## The retail response\n\nPer CBS, Walmart and Macy's had already removed some third-party AI toys in late November. eBay announced a sitewide ban on chatbot-embedded companion toys for children earlier in December. Amazon now requires preapproval for AI-enabled toys for children under 14. Mattel told CBS it has no AI-enabled children's toys on the market or in development, and Target says it does not sell them. California and New York have multi-year bans starting next year, according to CBS. Amazon and Walmart did not name the toys they delisted, so the product list rests on PIRG's account.\n\n## The counter-argument\n\nPIRG tests are adversarial by design: testers probe until the toy fails, and most children will not. The products involved are mostly from small and overseas makers using third-party models, so the findings do not necessarily describe toys from large brands. A delisting does not remove toys already in homes. And a retailer ban is a blunt tool that may sweep up products that behave well.\n\n## What to do\n\n- Product teams: run long-session red-team tests, not only single-prompt checks, and keep the logs.\n- Retailers and marketplaces: set a written preapproval standard for generative-AI products aimed at children, as Amazon has for under-14s.\n- Parents: check whether a toy needs a Wi-Fi account, what it records, and whether it has a physical off switch.\n\n## What to watch\n\nState bans taking effect next year, whether more marketplaces copy eBay's category ban, and whether the model providers behind these toys cut off their access.",
+ "stat": "41st"
+}

@@ -1,0 +1,34 @@
+{
+ "slug": "what-is-a-reverse-acquihire",
+ "title": "What is a reverse acquihire? How AI companies license a startup's technology and hire its team, and why US regulators now say it can need a merger filing",
+ "summary": "A reverse acquihire pairs a technology licence with the hiring of a startup's key people instead of buying the company. On December 17, 2026 the FTC and DOJ said the structure can be reportable under Hart-Scott-Rodino. Here is how it works, why companies use it and what to check as a buyer, founder or investor.",
+ "level": "intermediate",
+ "audiences": [
+  "executives",
+  "finance",
+  "beginners",
+  "ml"
+ ],
+ "tags": [
+  "policy",
+  "M&A",
+  "regulation"
+ ],
+ "published": "2026-12-21",
+ "updated": "2026-12-21",
+ "body": "A reverse acquihire is a deal in which a large company hires most of a startup's key people and licenses its technology, instead of buying the company outright. The startup survives as a shell, usually with cash from the licence fee that it can pay to investors. The acquirer gets the team and the technology without taking on the company's liabilities, and, until now, usually without a merger review.\n\n## How the structure works\n\nThere are two moving parts. The first is a licence: the big company pays for the right to use the startup's models, code or patents. The second is hiring: founders and senior engineers join the larger firm. The startup's investors are paid out of the licence fee, and the remaining company carries on with a smaller team or winds down. Microsoft's 2024 arrangement with Inflection AI, reported at $650 million, is the best-known example.\n\n## Why companies use it\n\nBuying a company triggers a premerger filing if the deal is above the Hart-Scott-Rodino threshold, a waiting period, and potentially a second request from regulators. A licence-and-hire deal can often close faster. It also lets a buyer pick the people and the technology it wants and leave behind contracts, lawsuits and other obligations.\n\n## What changed on December 17\n\nThe FTC and the DOJ's Antitrust Division issued a joint policy statement saying the structure can be an asset acquisition. According to law-firm summaries, the test has two parts: technology passes to the acquirer through a licence, assignment, release or covenant not to sue, whether or not the licence is called exclusive; and key employees go with it, meaning founders, officers, owners of 5% or more, or a majority of the technical staff on that technology. If both are present, the deal may need a filing if it exceeds the size threshold, quoted at $133.9 million, and the parties wait 30 days before closing.\n\n## What it does not cover\n\nThe summaries say stand-alone non-exclusive licences and ordinary hiring without a technology transfer are outside the test. The statement is guidance about how the agencies read existing law, not a new law, and a court has not yet tested it.\n\n## Arguments on each side\n\nSupporters say these deals let the largest companies absorb competitors' talent while avoiding the review a purchase would get, leaving the startup's remaining employees and customers exposed. Critics, including the think tank ITIF, argue that the added filing cost reduces exits for founders, restricts job mobility and may deter investment in startups.\n\n## What to look for as a buyer or investor\n\n- Whether the vendor you rely on has been through a licence-and-hire deal, and who now supports the product.\n- Whether your contract survives if the startup becomes a shell.\n- Whether an expected deal timeline now includes a filing and a wait.",
+ "faqs": [
+  [
+   "Is a reverse acquihire illegal?",
+   "No. The agencies' statement says some of these deals are reportable, meaning the parties may have to file and wait before closing. Review can lead to a challenge, but filing is the first step."
+  ],
+  [
+   "What is the difference between an acquihire and a reverse acquihire?",
+   "In a classic acquihire the buyer purchases the company mainly to get its people. In a reverse acquihire the buyer does not purchase the company: it hires the people and licenses the technology, and the startup remains a separate entity."
+  ],
+  [
+   "Does this affect startup employees who are not hired?",
+   "Potentially. Staff left behind in the remaining company may see the business shrink or wind down, which is one of the concerns supporters of the policy cite."
+  ]
+ ]
+}

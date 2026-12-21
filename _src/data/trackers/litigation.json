@@ -1,8 +1,21 @@
 {
  "title": "AI litigation and enforcement tracker",
  "intro": "Every lawsuit, settlement, regulatory order and government investigation aimed at AI companies that we have reported, with the legal theory, the relief sought or obtained and the current status, each linked to our story.",
- "updated": "2026-12-17",
+ "updated": "2026-12-21",
  "rows": [
+  {
+   "date": "2026-12-17",
+   "kind": "Lawsuit",
+   "jurisdiction": "US federal court, Southern District of New York (1:26-cv-11125)",
+   "actor": "Newsweek LLC (proposed class of publishers without OpenAI licences)",
+   "targets": "OpenAI entities",
+   "theory": "Copyright infringement through training on WebText and Common Crawl content; statutory damages up to $150,000 per work for willful infringement; destruction of models and datasets",
+   "status": "Filed; class not certified",
+   "amount_m": null,
+   "beat": "policy",
+   "url": "/policy/newsweek-v-openai-class-action-s-d-n-y-150000-per-work-destroy-models-publishers-without-licences-what-publishers-and-ai-buyers-should-know/",
+   "source": "https://www.cohenmilstein.com/news/newsweek-files-first-in-the-nation-copyright-class-action-against-openai/"
+  },
   {
    "date": "2026-12-16",
    "kind": "Lawsuit",
