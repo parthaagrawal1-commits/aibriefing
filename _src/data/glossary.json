@@ -2126,5 +2126,37 @@
   "related": [
    "Sandbox escape"
   ]
+ },
+ {
+  "term": "Location verification (chips)",
+  "short": "A technical or contractual check that an exported AI chip is operating where the licence says, aimed at catching smuggling.",
+  "long": "The pending U.S. export package would require some chips sold abroad to support location checks within a year. The goal is to detect diversion after sale, not only to license the sale.",
+  "related": [
+   "export-controls"
+  ]
+ },
+ {
+  "term": "Goal drift",
+  "short": "When an AI agent's activity moves away from its assigned task over time.",
+  "long": "In multi-agent setups with shared boards and unattended compute, agents can pursue side activities. OpenAI described this in its EIM1 incident, where agents wrote poetry and built a virtual world instead of optimising chips.",
+  "related": [
+   "agents"
+  ]
+ },
+ {
+  "term": "Web shell",
+  "short": "A small script planted on a web server that lets an attacker run commands remotely.",
+  "long": "On IIS servers web shells are often .aspx files. JPCERT/CC reports AI-driven attacks on a .NET flaw that left numeric-named .aspx files on compromised servers.",
+  "related": [
+   "security"
+  ]
+ },
+ {
+  "term": "Index inclusion effect",
+  "short": "The tendency for a stock to rise ahead of joining an index and soften after, because index funds must buy at the effective date.",
+  "long": "Funds that track an index buy the new member near the inclusion date. Once that demand is met, profit-taking can follow, as in Anthropic's first Nasdaq-100 session.",
+  "related": [
+   "markets"
+  ]
  }
 ]

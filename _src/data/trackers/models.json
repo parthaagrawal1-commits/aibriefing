@@ -1,8 +1,17 @@
 {
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "rows": [
+  {
+   "vendor": "Anthropic",
+   "model": "Claude Opus 5.6 and Sonnet 5.6",
+   "released": "2026-12-21",
+   "kind": "Frontier models (announcement not read)",
+   "context": "not confirmed",
+   "note": "Reported as unveiled Monday, December 21 in a StockTwits market recap. Anthropic's announcement and pricing pages could not be read tonight, so benchmarks, prices and any new restrictions are not recorded here and will be added once confirmed.",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/p-500-jumps-fourth-session-001746710.html"
+  },
   {
    "vendor": "Mistral",
    "model": "Mistral 5 Flash",

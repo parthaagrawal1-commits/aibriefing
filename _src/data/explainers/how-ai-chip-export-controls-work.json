@@ -1,0 +1,34 @@
+{
+ "slug": "how-ai-chip-export-controls-work",
+ "title": "How AI chip export controls work: who sets them, what they cover and why Congress just voted 331-0 to write them into law",
+ "summary": "Export controls limit which advanced AI chips and chipmaking tools can be sold to certain countries. Here is who sets the rules, the main tools, why smuggling and distillation matter, and what the December 21, 2026 House vote changes.",
+ "level": "beginner",
+ "audiences": [
+  "executives",
+  "finance",
+  "security",
+  "beginners"
+ ],
+ "tags": [
+  "policy",
+  "regulation",
+  "geopolitics"
+ ],
+ "published": "2026-12-22",
+ "updated": "2026-12-22",
+ "body": "AI chip export controls are rules that limit which advanced processors, and the machines that make them, can be sold to certain countries. They matter because the most capable AI models are trained and run on a small family of chips, so controlling the chips is one of the few levers governments have over who can build frontier systems.\n\n## Who sets the rules\n\nIn the United States, the Commerce Department's export-control office writes and enforces the rules, using licences, a list of restricted companies and technical thresholds for chip performance. Until now much of that was set by executive-branch rule-making, which means a new administration or a new rule could change it quickly. On December 21, 2026 the House passed, 331-0, a package that would write parts of this into statute; the Senate approved it over the weekend, and the bill awaits the president's decision, [per The Next Web](https://thenextweb.com/news/house-passes-ai-chip-export-controls-331-0-trump).\n\n## The main tools\n\n- **Performance thresholds.** Chips above a certain capability need a licence for restricted destinations.\n- **Entity lists.** Named companies cannot receive controlled goods without special approval.\n- **Equipment controls.** The machines that manufacture chips are controlled, which targets the production side rather than the product.\n- **Location and end-use checks.** These are aimed at diversion, where a chip sold to a permitted buyer ends up somewhere it should not.\n- **Notice to lawmakers.** The pending package would require 15 days' notice to Congress before certain China sales.\n\n## Why smuggling and distillation come up\n\nControls only work if chips cannot be easily rerouted, so lawmakers have focused on tracking and longer enforcement periods. Distillation is a second route: instead of buying chips, a foreign developer can train on the outputs of a US model. The pending package reportedly includes a clause directing sanctions on firms behind large unauthorised extraction campaigns. Our explainer on [distillation](/learn/what-is-distillation/) covers how the technique works.\n\n## Who is affected\n\nChip designers lose or gain sales depending on the thresholds. Equipment makers in allied countries, such as the Netherlands and Japan, are affected when rules extend to tools they sell. Cloud providers face compliance questions about customers and hardware locations. Buyers outside the restricted countries are affected indirectly through supply and price.\n\n## The debate\n\nSupporters say that limiting access slows rivals and protects security. Critics, including some officials and chip companies, argue that sweeping rules push customers to alternatives, harm allies and are hard to enforce. Both sides agree that the outcome depends on details: which chips count, which tools are covered and how verification works.\n\n## What to watch\n\nThe signature or veto, the rules that define the thresholds and verification steps, and how allies and China respond.",
+ "faqs": [
+  [
+   "Does the new law ban all chip sales to China?",
+   "Not as reported. It writes limits on top-end chips into law and adds notice, location-check and enforcement rules; it is not a blanket ban, and it still awaits the president's decision."
+  ],
+  [
+   "Why control chipmaking tools as well as chips?",
+   "Tools are the bottleneck for building chips at all. Limiting them targets a country's ability to make advanced chips, not only to buy them."
+  ],
+  [
+   "What is a location check?",
+   "A requirement that some exported chips can verify where they are operating, so diversion to a restricted destination can be detected."
+  ]
+ ]
+}
