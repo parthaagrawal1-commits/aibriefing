@@ -638,6 +638,7 @@ def layout(*, title, desc, path, body, section="", jsonld=None, og_type="website
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="author" content="{BRAND}">
 <link rel="canonical" href="{url}">
 {robots}
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">

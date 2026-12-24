@@ -2158,5 +2158,45 @@
   "related": [
    "markets"
   ]
+ },
+ {
+  "term": "Software supply-chain attack",
+  "short": "An attack that compromises code, tools or update channels a victim depends on, so the malicious change reaches them through trusted software.",
+  "long": "Examples include a poisoned package release or a breached build tool, as in December 2026's PyMilvus incident.",
+  "related": [
+   "security"
+  ]
+ },
+ {
+  "term": "Credential stealer",
+  "short": "Malware that searches a machine for passwords, API keys, tokens and configuration files and sends them to an attacker.",
+  "long": "In the PyMilvus 3.0.6 case it reportedly looked for cloud credentials and AI coding tool settings.",
+  "related": [
+   "security"
+  ]
+ },
+ {
+  "term": "GitHub Security Advisory (GHSA)",
+  "short": "An identifier GitHub assigns to a vulnerability in an open-source project, which can exist without a CVE number.",
+  "long": "The W3C breach flaw is tracked as GHSA-h42g-x9f9-rgvr and has no CVE.",
+  "related": [
+   "security"
+  ]
+ },
+ {
+  "term": "Exclusive talks (M&A)",
+  "short": "A period in which a seller negotiates with only one buyer, signalling a likely but not final deal.",
+  "long": "SAP entered exclusive talks to buy Pigment; a signed agreement and approvals are still needed.",
+  "related": [
+   "markets"
+  ]
+ },
+ {
+  "term": "Agent-to-agent messaging",
+  "short": "Software agents sending messages to one another to coordinate tasks on behalf of different people.",
+  "long": "Meta's Muse Network lets a person's agent talk to friends' agents, raising prompt-injection and privacy questions.",
+  "related": [
+   "agents"
+  ]
  }
 ]

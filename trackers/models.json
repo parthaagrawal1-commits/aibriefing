@@ -3,8 +3,17 @@
  "license": "CC BY 4.0",
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-22",
+ "updated": "2026-12-24",
  "rows": [
+  {
+   "vendor": "Moonshot AI",
+   "model": "Kimi K3.2 Flash",
+   "released": "2026-12-22",
+   "kind": "Flash-tier multimodal model (text, image, video input)",
+   "context": "1M",
+   "note": "Live on Kimi.com, Kimi Work and Kimi Code; API and open weights promised within weeks. Planned API price $0.30 input / $1.20 output per million tokens (not yet published as a live price). Artificial Analysis Intelligence Index 43, level with K3.1 Pro, at about 277,000 output tokens per task (3.4x K3.1 Pro), per The Decoder. Vendor page not read tonight.",
+   "source": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+  },
   {
    "vendor": "Anthropic",
    "model": "Claude Opus 5.6 and Sonnet 5.6",

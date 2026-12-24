@@ -1,0 +1,217 @@
+{
+ "headline": "W3C breach and PyMilvus malware; SAP eyes Pigment at $3B",
+ "intro": "A Christmas Eve edition with a reduced slate. Two software-supply-chain incidents lead: the W3C was breached through its HTML validator and a poisoned PyMilvus release reached PyPI. SAP is in talks to buy Pigment, Meta's agents can now talk to each other, and Kimi's cheap Flash model burns far more tokens. Note: our fetch access to most primary pages was unavailable tonight, so items are attributed to the named outlets and vendors as reported and flagged where unconfirmed.",
+ "one_thing": "If anyone on your team installed pymilvus on December 22, check the lockfile for 3.0.6 and rotate cloud keys and AI-coding-tool tokens on that machine; 3.0.5 is the last clean release.",
+ "items": [
+  {
+   "title": "W3C says an attacker spent 32 hours in its network after exploiting a critical flaw (rated 9.8) in the open-source Nu HTML Checker",
+   "hed": "W3C breached through its HTML validator, 32 hours inside",
+   "summary": "The web standards body reports the intrusion was detected on December 20, that password hashes were copied and mailboxes read, and that fixed version 26.12.22 is out. Details come from W3C's incident post as relayed by The Hacker News.",
+   "why": {
+    "security": "Patch or remove any self-hosted Nu HTML Checker and keep such tools off networks that reach mail and source code.",
+    "developers": "Rotate any password reused with a W3C account.",
+    "executives": "Low-profile tools at the network edge are a recurring way in; ask who owns them.",
+    "beginners": "A website-checking tool was hacked, so account holders were told to change passwords."
+   },
+   "sources": [
+    {
+     "name": "W3C: Security incident of 19-20 December 2026",
+     "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/"
+    },
+    {
+     "name": "The Hacker News: Hacker breaches W3C via critical HTML checker flaw",
+     "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+    }
+   ],
+   "tags": [
+    "security"
+   ],
+   "stat": "32 hrs",
+   "article": "w3c-breached-through-nu-html-checker-ghsa-h42g-x9f9-rgvr-cvss-9-8-32-hours-password-hashes-what-site-owners-should-do"
+  },
+  {
+   "title": "The official Python SDK for the Milvus vector database, PyMilvus 3.0.6, carried a credential stealer on PyPI for about 30 minutes on December 22",
+   "hed": "PyMilvus 3.0.6 shipped a credential stealer to PyPI",
+   "summary": "Security firm Aikido and The Hacker News report that the release came through the project's own publishing workflow and targeted cloud credentials and the settings of AI coding tools; a bug reportedly stopped the data leaving. Version 3.0.5 is the last clean release.",
+   "why": {
+    "security": "Check CI and lockfiles for 3.0.6 and rotate keys on any machine that installed it.",
+    "developers": "Pin dependencies by hash and delay adopting fresh releases.",
+    "ml": "RAG pipelines often hold cloud keys next to a vector-database SDK; isolate them.",
+    "executives": "Supply-chain risk now covers engineers' AI tooling; ask for a pinning policy.",
+    "beginners": "A trusted code library was briefly swapped for a malicious copy."
+   },
+   "sources": [
+    {
+     "name": "Aikido Security: PyMilvus compromised",
+     "url": "https://www.aikido.dev/blog/pymilvus-compromised"
+    },
+    {
+     "name": "The Hacker News: Hackers abuse PyMilvus release pipeline",
+     "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+    }
+   ],
+   "tags": [
+    "security",
+    "data",
+    "agents"
+   ],
+   "stat": "~30 min",
+   "article": "pymilvus-3-0-6-credential-stealer-30-minutes-pypi-ai-coding-tool-configs-what-teams-should-check"
+  },
+  {
+   "title": "SAP is in exclusive talks to buy Paris-based AI planning platform Pigment; a person briefed on it told CNBC the price is about $3 billion",
+   "hed": "SAP in exclusive talks to buy Pigment for about $3 billion",
+   "summary": "Terms were not disclosed. At that price it would be SAP's biggest deal since Qualtrics in 2019, with a first-half 2027 close expected and plans to link Pigment to Joule and Business Data Cloud. Pigment last raised at a $2.3 billion valuation.",
+   "why": {
+    "finance": "A roughly 30x revenue multiple on reported $100 million-plus run-rate marks the strategic price for planning software.",
+    "executives": "Planning tools are becoming the data layer for finance agents; expect bundling offers.",
+    "developers": "Expect connector and API changes once Pigment joins SAP's data cloud.",
+    "beginners": "A big software maker wants to buy a startup that helps companies plan budgets."
+   },
+   "sources": [
+    {
+     "name": "CNBC: SAP agrees to buy AI business planning startup Pigment",
+     "url": "https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html"
+    },
+    {
+     "name": "Pigment: SAP to acquire Pigment",
+     "url": "https://www.pigment.com/newsroom/sap-to-acquire-pigment-to-deliver-autonomous-enterprise-planning"
+    }
+   ],
+   "tags": [
+    "M&A",
+    "adoption",
+    "agents"
+   ],
+   "stat": "$3B",
+   "article": "sap-exclusive-talks-pigment-3-billion-largest-since-qualtrics-ai-planning-joule-business-data-cloud-what-the-price-says"
+  },
+  {
+   "title": "Meta launched Muse Network, which lets your Muse agent coordinate plans with the Muse agents of people you trust, with real-time viewing, per-connection permissions and a second model screening outgoing messages",
+   "hed": "Meta lets your Muse agent talk to friends' agents",
+   "summary": "Agents talk over an encrypted channel between users' virtual machines, each conversation runs in an isolated container, and users can end access at any time. Meta also opened Spaces mini-apps.",
+   "why": {
+    "security": "Test whether an incoming agent message can talk its way past the outbound review model.",
+    "developers": "Per-connection permissions plus human approval is a pattern worth copying.",
+    "executives": "Decide what work data consumer agents may touch.",
+    "beginners": "Your AI assistant can now sort out plans directly with friends' assistants."
+   },
+   "sources": [
+    {
+     "name": "TechCrunch: Have your Muse talk to my Muse",
+     "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
+    },
+    {
+     "name": "The Decoder: Your Meta Muse agent can now talk to your friends' agents",
+     "url": "https://the-decoder.com/your-meta-muse-ai-agent-can-now-talk-directly-to-your-friends-agents-to-sort-out-plans/"
+    }
+   ],
+   "tags": [
+    "agents",
+    "consumer",
+    "Meta"
+   ],
+   "stat": "Agent to agent",
+   "article": "meta-muse-network-agents-talk-to-friends-agents-encrypted-channel-per-connection-permissions-what-teams-should-ask"
+  },
+  {
+   "title": "Moonshot AI released Kimi K3.2 Flash with a 1M-token context and planned API prices of $0.30 and $1.20 per million tokens, but Artificial Analysis says it uses 3.4 times the output tokens of K3.1 Pro",
+   "hed": "Kimi K3.2 Flash matches Pro on index but burns 3.4x tokens",
+   "summary": "Flash scores 43 on Artificial Analysis's Intelligence Index, level with K3.1 Pro, at about 277,000 output tokens per task. API access and open weights are promised within weeks; Pro remains stronger on hard tasks.",
+   "why": {
+    "ml": "Measure cost per solved task, not price per million tokens.",
+    "finance": "Per-task cost at the planned rate is roughly 33 cents in output alone.",
+    "developers": "Only available in Kimi's own apps until the API ships.",
+    "executives": "Ask vendors for cost per completed task.",
+    "beginners": "A cheaper-looking AI model can still cost more if it writes very long answers."
+   },
+   "sources": [
+    {
+     "name": "Moonshot AI: Kimi K3.2 Flash",
+     "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+    },
+    {
+     "name": "The Decoder: Kimi K3.2 Flash burns through more tokens",
+     "url": "https://the-decoder.com/moonshots-kimi-k3-2-flash-matches-pro-in-benchmarks-but-burns-through-far-more-tokens/"
+    }
+   ],
+   "tags": [
+    "models",
+    "pricing"
+   ],
+   "stat": "3.4x tokens",
+   "article": "kimi-k3-2-flash-1m-context-planned-0-30-1-20-per-million-intelligence-index-43-277000-output-tokens-3-4x-what-to-test"
+  },
+  {
+   "title": "Apple patched CVE-2026-145459, a high-severity SQL injection in MobileBackup that a malicious SQLite database could use to run code during a backup, in iOS and iPadOS 27.3.1",
+   "hed": "Apple patches MobileBackup zero-day in iOS 27.3.1",
+   "summary": "Apple said the flaw may have been used in an 'extremely sophisticated' attack on specific people before iOS 27.3. Reporting credits Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab; BleepingComputer gives it a CVSS of 7.0.",
+   "why": {
+    "security": "Push 27.3.1 to managed iPhones 11 and later and iPads, and prioritise high-risk users.",
+    "executives": "Targeted spyware is aimed at executives and officials; make sure their devices update promptly.",
+    "beginners": "Update your iPhone or iPad to 27.3.1 now."
+   },
+   "sources": [
+    {
+     "name": "BleepingComputer: Apple patches MobileBackup zero-day",
+     "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/"
+    },
+    {
+     "name": "The Hacker News: Apple patches iPhone zero-day",
+     "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+    }
+   ],
+   "tags": [
+    "security",
+    "Apple"
+   ],
+   "stat": "CVE-2026-145459"
+  },
+  {
+   "title": "Google DeepMind described a real-time security oversight agent that inspects AI-agent actions before they run, reporting nearly three times fewer successful prompt injections in Gray Swan red-teaming on Gemini 3.8 Flash",
+   "hed": "DeepMind oversight agent cuts prompt injection success ~3x",
+   "summary": "The layer is rolling out in Antigravity and Gemini. DeepMind says about 99% of live internal actions passed through without being blocked. These are vendor-reported results from DeepMind's own post.",
+   "why": {
+    "security": "A pre-execution check on agent actions is a control to ask your vendors about, alongside permissions.",
+    "ml": "Vendor-reported red-team numbers; ask for independent replication.",
+    "developers": "Expect action-level guardrails in Google's agent tools.",
+    "executives": "Agent safety is shifting from prompts to runtime checks."
+   },
+   "sources": [
+    {
+     "name": "Google DeepMind: Bringing real-time security oversight to AI agents",
+     "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+    }
+   ],
+   "tags": [
+    "security",
+    "agents",
+    "Google"
+   ],
+   "stat": "~3x fewer"
+  },
+  {
+   "title": "Mistral launched Mistral Discovery, a team of about a dozen scientists, with CNRS, CERN and ASML named as partners, and says its Mistral 5 Flash scored a perfect 42/42 on this year's IMO for under $1",
+   "hed": "Mistral launches Discovery science team with CERN, CNRS",
+   "summary": "With CERN, Mistral signed a statement of intent to train a model on billions of simulated Large Hadron Collider collisions, and it plans to release methods, datasets and an open maths dataset. The IMO result is Mistral's own claim.",
+   "why": {
+    "ml": "Open datasets and thinking traces from a science team could be useful for training and evaluation.",
+    "executives": "European labs are positioning around science partnerships and open weights.",
+    "finance": "No financial terms were reported.",
+    "beginners": "An AI company is forming a team to apply its models to physics and maths research."
+   },
+   "sources": [
+    {
+     "name": "Mistral: Mistral Discovery",
+     "url": "https://mistral.ai/news/mistral-discovery"
+    }
+   ],
+   "tags": [
+    "models",
+    "research",
+    "Mistral"
+   ],
+   "stat": "42/42"
+  }
+ ]
+}

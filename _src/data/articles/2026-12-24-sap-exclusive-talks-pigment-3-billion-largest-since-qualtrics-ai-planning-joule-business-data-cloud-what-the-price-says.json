@@ -1,0 +1,33 @@
+{
+ "slug": "sap-exclusive-talks-pigment-3-billion-largest-since-qualtrics-ai-planning-joule-business-data-cloud-what-the-price-says",
+ "section": "business",
+ "published": "2026-12-24",
+ "updated": "2026-12-24",
+ "title": "SAP is in exclusive talks to buy Paris-based AI planning platform Pigment, a deal a person briefed on it valued at $3 billion, which would be SAP's largest since the $8 billion Qualtrics purchase in 2019",
+ "hed": "SAP in exclusive talks to buy Pigment for about $3 billion",
+ "dek": "Enterprise software vendors are paying for planning software that agents can run, and Pigment's 1.3x step-up from its last round shows the going rate.",
+ "stat": "$3B",
+ "tags": [
+  "M&A",
+  "adoption",
+  "agents"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "CNBC: SAP agrees to buy AI business planning startup Pigment",
+   "url": "https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html"
+  },
+  {
+   "name": "Pigment: SAP to acquire Pigment",
+   "url": "https://www.pigment.com/newsroom/sap-to-acquire-pigment-to-deliver-autonomous-enterprise-planning"
+  }
+ ],
+ "why": {
+  "finance": "Pigment is the planning and forecasting tool many finance teams run; if you use it, ask about roadmap, pricing and data-residency changes before the expected first-half 2027 close.",
+  "executives": "Large suppliers are buying planning tools to bolt agents onto ERP data; expect bundling offers to arrive within a year.",
+  "developers": "Planning data will be tied to SAP's Joule assistant and Business Data Cloud; watch for API and connector changes.",
+  "beginners": "A big software company wants to buy a startup whose product helps companies plan budgets and forecasts."
+ },
+ "body": "## The deal\n\nSAP has entered exclusive talks to acquire Pigment, an AI-driven business-planning platform based in Paris. Terms were not disclosed by the companies; a person briefed on the matter told CNBC the price is about $3 billion. If it closes, it would be SAP's largest acquisition since it paid $8 billion for Qualtrics in 2019. The expected close is the first half of 2027, subject to the usual approvals. Pigment's co-founders, Éléonore Crespo and Romain Niccoli, are expected to stay.\n\n## What the numbers say\n\nPigment last raised $250 million at a $2.3 billion valuation, and reports say its annualised revenue is above $100 million. A $3 billion price would put the company at roughly 30 times that revenue figure and about 1.3 times its last valuation. That is a rich multiple by software-acquisition standards, but modest next to the private-market prices paid for model developers; it is what a strategic buyer pays for a product already embedded in finance departments. Pigment's customers reportedly include Anthropic, Uber and Unilever.\n\n## Why planning\n\nPlanning, budgeting and forecasting sit at the centre of the \"autonomous enterprise\" pitch. An agent that can draft a forecast, test scenarios and write results back into the ledger needs clean financial data and permission to act, which is what planning platforms hold. SAP says it will connect Pigment to its Joule assistant and Business Data Cloud, so the pitch is agents working over live ERP data.\n\nThe risk for SAP is integration: planning tools win because they are fast to change and finance teams like them. Folding one into a large suite can slow release speed, and customers who chose Pigment partly to avoid suite lock-in may hesitate.\n\n## What to do\n\n- Customers: ask your account team what changes to contract terms, hosting and integrations are planned, and keep an export of your models.\n- Rivals in planning software: expect competitors to point to independence in sales calls.\n\n## What to watch\n\nWatch for a signed definitive agreement, regulatory filings in France and the EU, and whether SAP discloses a price. Talks are exclusive, not final, so the deal could still change or fall through."
+}

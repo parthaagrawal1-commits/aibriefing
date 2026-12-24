@@ -1,0 +1,32 @@
+{
+ "slug": "what-is-a-software-supply-chain-attack",
+ "title": "What is a software supply-chain attack? How a poisoned package or tool reaches thousands of machines, and what to do about it",
+ "summary": "Supply-chain attacks compromise code you depend on instead of attacking you. Using the December 2026 PyMilvus and W3C incidents as examples, here is how they work, why AI tooling raises the stakes and the controls that help.",
+ "level": "beginner",
+ "audiences": [
+  "security",
+  "developers",
+  "executives",
+  "beginners"
+ ],
+ "tags": [
+  "security"
+ ],
+ "published": "2026-12-24",
+ "updated": "2026-12-24",
+ "body": "A software supply-chain attack compromises code or tooling that you depend on, instead of attacking you directly. If an attacker can slip a malicious change into a library, build script or update channel that thousands of projects trust, every project that installs it runs the attacker's code with its own permissions. On December 22, 2026, reports said version 3.0.6 of PyMilvus, the Python client for the Milvus vector database, was live on PyPI for about 30 minutes with a credential stealer inside.\n\n## How the attacks work\n\nMost modern software is assembled from open-source packages pulled from registries such as PyPI and npm. Attackers have four main routes in:\n\n- **Hijack a maintainer or automation account.** The attacker publishes a new version under the real project name. Reports of the PyMilvus case say the release went out through the project's own publishing workflow, after a commit from a robot account.\n- **Typosquatting.** The attacker uploads a package with a name close to a popular one and waits for mistakes.\n- **Poison the build.** The malicious code never appears in the repository; it is added during the build or release step.\n- **Compromise a tool in the pipeline.** A validator, scanner or plugin with access to internal systems becomes the way in, as in the reported W3C breach through the Nu HTML Checker.\n\n## Why AI tooling raises the stakes\n\nDeveloper machines now hold more secrets than before. Besides SSH keys and cloud credentials, they hold API keys, session tokens and settings for AI coding assistants, which can often read code, run commands and call internal services. Reports say the PyMilvus payload went after exactly that configuration. A stolen assistant token can be worth more than a stolen password because it acts with the developer's authority.\n\n## What defenders can do\n\n1. **Pin and verify.** Lock dependency versions and require hashes so a new release does not install itself.\n2. **Delay adoption.** Waiting a day or two before taking new releases of critical libraries gives the community time to spot a bad one.\n3. **Cut the blast radius.** Build and test with short-lived, least-privilege credentials, not your personal keys, and keep AI-assistant tokens scoped.\n4. **Use trusted publishing.** Registries support publishing with short-lived identities tied to a specific repository and workflow, and projects can require human approval for releases.\n5. **Keep an inventory.** You cannot check whether you installed a bad version if you do not know what you run. A software bill of materials makes the question quick to answer.\n6. **Plan the response.** If a bad version was installed, rotate every credential reachable from that machine, not just the obvious one.\n\n## What it means for each reader\n\nExecutives should ask whether engineering has a pinning and release-approval policy. Security teams should be able to answer, within an hour, which systems installed a given package on a given date. Developers should treat install commands as running someone else's code. Beginners can think of it as the software version of a tampered food package: you trusted the brand, but someone altered what was inside before it reached you.\n\nThe key lesson is that trust in a package name is not trust in what is shipped under it. Controls that assume the project's own release process is safe fail when that process is the thing attacked.",
+ "faqs": [
+  [
+   "What is the difference between typosquatting and account takeover?",
+   "Typosquatting uses a lookalike package name and relies on mistakes. Account takeover publishes under the real name, so name checks do not help and only release controls and version pinning do."
+  ],
+  [
+   "Does pinning versions fully protect me?",
+   "No. It stops automatic upgrades to a bad release, but if you pin a version that was already malicious, or update to a new one, you are exposed. Pair pinning with hashes, delayed adoption and an inventory."
+  ],
+  [
+   "What should I do if I installed a bad version?",
+   "Assume the machine's credentials are exposed. Rotate cloud keys, source-control and AI-tool tokens, rebuild the environment and check logs for use of those credentials."
+  ]
+ ]
+}

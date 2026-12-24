@@ -1,0 +1,33 @@
+{
+ "slug": "meta-muse-network-agents-talk-to-friends-agents-encrypted-channel-per-connection-permissions-what-teams-should-ask",
+ "section": "tools",
+ "published": "2026-12-24",
+ "updated": "2026-12-24",
+ "title": "Meta launched Muse Network, which lets a person's Muse agent coordinate plans with the agents of friends, family or colleagues over an encrypted channel, with real-time viewing, per-connection permissions and a second model reviewing outgoing messages",
+ "hed": "Meta lets your Muse agent talk to friends' agents",
+ "dek": "Agent-to-agent coordination is moving from developer demos to a consumer app, and Meta's design choices show where the safety risk sits.",
+ "stat": "Agent to agent",
+ "tags": [
+  "agents",
+  "consumer",
+  "Meta"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "TechCrunch: Have your Muse talk to my Muse",
+   "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
+  },
+  {
+   "name": "The Decoder: Your Meta Muse agent can now talk to your friends' agents",
+   "url": "https://the-decoder.com/your-meta-muse-ai-agent-can-now-talk-directly-to-your-friends-agents-to-sort-out-plans/"
+  }
+ ],
+ "why": {
+  "security": "A second model screening outgoing messages and per-conversation containers are the right controls; test whether either can be talked around by an incoming agent message.",
+  "developers": "Meta is shipping agent-to-agent messaging with per-connection permissions and approval gates, a design to copy or compare.",
+  "executives": "Employees may use consumer agents to schedule work with outside contacts; decide what company information such tools may handle.",
+  "beginners": "Your AI assistant can now talk directly to your friends' assistants to sort out schedules and trips."
+ },
+ "body": "## What launched\n\nMeta has introduced Muse Network, a feature that lets one person's Muse assistant connect with the Muse agents of trusted friends, family or colleagues to coordinate schedules, trips and reminders. Users invite contacts from the Network tab of the Muse app or by asking Muse to do it. Meta also opened Spaces mini-apps for collaboration. This account comes from TechCrunch and The Decoder.\n\n## How it is built\n\nReports describe several safeguards. Agents talk over an encrypted channel between users' virtual machines. Each conversation runs in its own isolated container. People can watch their agent's conversations in real time, set permissions per connection and end access at any time. A second model reviews outgoing messages and can require the user's approval before something is sent.\n\nThe design shows Meta's view of the main risks: one agent leaking its owner's private information to another, and one agent being manipulated by instructions in the other's messages. A reviewing model and an approval step address the first; isolation limits the second. Meta has had trouble before: reports note a November bug in which a single web page exposed private chats, which is a reminder that the surrounding product matters as much as the agent.\n\n## Why it matters\n\nUntil now, agent-to-agent messaging has mostly been a developer protocol topic. Putting it in a consumer app means millions of agents will exchange messages that nobody reads, each treating the other's text as input. Prompt injection, where an instruction hidden in a message hijacks the receiving agent, becomes a social-network problem rather than a lab problem.\n\n## What to do\n\n- Security teams: add consumer agents to your acceptable-use policy and decide whether staff may connect work calendars to them.\n- Builders: copy the pattern of per-connection permissions, visible logs and a human approval step for outbound messages.\n- Individuals: keep the connection list short and review the activity log.\n\n## What to watch\n\nWatch for independent red-team results on Muse Network, any report of an agent leaking calendar details, and whether rivals offer interoperable agent messaging."
+}
