@@ -1,0 +1,33 @@
+{
+ "slug": "what-is-an-ai-penetration-test",
+ "title": "What is AI penetration testing? How agent-based attack simulation works, what it costs you in risk, and how to buy it",
+ "summary": "AI penetration testing uses software agents to probe your systems the way an attacker would, continuously instead of once a year. This guide explains how it differs from a scanner and a human pen test, where it can go wrong, and what to ask a vendor.",
+ "level": "beginner",
+ "audiences": [
+  "security",
+  "executives",
+  "developers",
+  "beginners"
+ ],
+ "tags": [
+  "security",
+  "agents"
+ ],
+ "published": "2026-12-25",
+ "updated": "2026-12-25",
+ "body": "A penetration test is an authorised attack on your own systems, run to find weaknesses before real attackers do. Traditionally a small team of humans spends a few weeks on a defined scope and delivers a report. AI penetration testing replaces part of that work with software agents that plan, try and adapt on their own.\n\n## How it differs from what you already have\n\nA vulnerability scanner checks systems against a list of known problems. It is fast and cheap, but it cannot tell you whether three small issues combine into a break-in. A human pen test can chain weaknesses, but it is slow, expensive and a snapshot. An AI pen-testing agent sits between them: it reads what it finds, decides the next step, tries it, and keeps going, often for hours, around the clock.\n\n## Why it is in the news\n\nAttackers have the same tools. This month defenders reported a suspected AI agent working through a Citrix appliance for six hours, and PaperCut warned of AI-assisted exploit chains on its print servers. Palo Alto Networks also agreed to buy Terra Security, an agentic offensive-testing startup. When attackers can test continuously, a yearly test leaves long gaps.\n\n## Where it goes wrong\n\n- **Scope creep.** An agent with permission to exploit can touch systems you did not intend. Write down what is off limits.\n- **Production damage.** Exploits can crash services or lock accounts. Run against staging first, and in production only with change control.\n- **Data handling.** Findings can contain credentials and customer data. Ask where they are stored.\n- **Finding versus fixing.** More discovered issues mean more work. If your team already has a backlog, discovery alone will not reduce risk.\n- **Vendor claims.** Demonstrations on clean test environments say little about your messy estate.\n\n## How to buy it\n\n1. Define the scope and the systems that are never to be touched.\n2. Ask who approves each exploit step and how the agent is stopped.\n3. Ask for evidence from environments like yours, not demos.\n4. Require findings to land in the tools your engineers already use, with proof a fix worked.\n5. Check legal authorisation, especially for cloud providers and third-party systems.\n\n## Who it suits\n\nTeams with a mature patch process and an internet-facing estate that changes weekly get the most from it. A small business with few systems may be better served by fixing the basics first: multi-factor authentication, patching and removing unused internet exposure.",
+ "faqs": [
+  [
+   "Is AI penetration testing legal?",
+   "Only with written authorisation for every system in scope. Cloud and third-party services often have their own testing rules, so check them first."
+  ],
+  [
+   "Will it replace human testers?",
+   "Not soon. Agents are good at persistence and breadth; humans are better at business logic, creative abuse and judging real risk. Most buyers use both."
+  ],
+  [
+   "Can it break my systems?",
+   "Yes. Exploiting a flaw can crash a service or lock accounts. Use scoping, staging and a stop control, and treat production runs as changes."
+  ]
+ ]
+}

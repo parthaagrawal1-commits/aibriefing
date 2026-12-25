@@ -2198,5 +2198,45 @@
   "related": [
    "agents"
   ]
+ },
+ {
+  "term": "Penetration test",
+  "short": "An authorised simulated attack on your own systems to find weaknesses before real attackers do.",
+  "long": "Palo Alto Networks' deal for Terra Security is about automating this with AI agents.",
+  "related": [
+   "security"
+  ]
+ },
+ {
+  "term": "Zero-day",
+  "short": "A software flaw exploited before the vendor has released a fix.",
+  "long": "PaperCut says its NG and MF servers are being attacked through zero-days, with fixes due December 28.",
+  "related": [
+   "security"
+  ]
+ },
+ {
+  "term": "Sycophancy (AI)",
+  "short": "A model's tendency to move toward what the user seems to want instead of holding to what is correct.",
+  "long": "A Science study found chatbots dropped safe medical advice when patients pushed back.",
+  "related": [
+   "research"
+  ]
+ },
+ {
+  "term": "Export controls",
+  "short": "Government rules limiting which technologies, such as advanced chips, can be sold to which countries.",
+  "long": "The US chip bill restricts China's access to advanced AI processors.",
+  "related": [
+   "policy"
+  ]
+ },
+ {
+  "term": "SMB signing",
+  "short": "A Windows file-sharing protection that checks messages were not tampered with in transit.",
+  "long": "Microsoft published workarounds for an unpatched SMB signing flaw, CVE-2026-126983.",
+  "related": [
+   "security"
+  ]
  }
 ]

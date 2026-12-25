@@ -1,0 +1,33 @@
+{
+ "slug": "papercut-warns-ai-assisted-zero-day-attacks-on-ng-mf-print-servers-fixes-due-december-28-what-it-means-for-patch-windows",
+ "section": "security",
+ "published": "2026-12-25",
+ "updated": "2026-12-25",
+ "title": "PaperCut warns that attackers are using AI-assisted, multi-step exploit chains against unpatched internet-facing NG and MF print servers, with fixes due December 28",
+ "hed": "PaperCut warns of AI-assisted attacks on NG and MF servers",
+ "dek": "If AI can rebuild an exploit chain from a patch in hours, the old weekly patch cycle for internet-facing servers is too slow.",
+ "stat": "Dec 28",
+ "tags": [
+  "security",
+  "agents",
+  "Anthropic"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "The Hacker News: PaperCut warns of AI-generated attacks",
+   "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+  },
+  {
+   "name": "BleepingComputer: PaperCut NG/MF servers targeted in AI-assisted zero-day attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+  }
+ ],
+ "why": {
+  "security": "If PaperCut NG or MF is reachable from the internet, remove it from public exposure today and plan to apply the December 28 fixes the day they ship.",
+  "executives": "Ask how fast your team can patch an internet-facing system when exploit code may appear within hours.",
+  "developers": "Print and admin servers sit on internal networks that hold credentials; segment them like production.",
+  "beginners": "Hackers are using AI tools to string several small weaknesses into one working attack."
+ },
+ "body": "## What happened\n\nPaperCut, the maker of print-management software, has warned customers that attackers are going after unpatched, internet-facing PaperCut NG and MF servers with multi-step attacks that it describes as AI-generated. According to The Hacker News and BleepingComputer, the flaws are zero-days, meaning no fix existed when exploitation began, and PaperCut says fixes are due on December 28. The reports also say researchers at Anthropic used Claude to reproduce the exploit chains, which suggests the chains are within reach of a general-purpose AI model.\n\nWe have not read PaperCut's own advisory tonight, so specifics such as the number of affected customers and the exact bugs are as reported by those outlets.\n\n## Why it matters beyond one vendor\n\nA single bug in a print server is usually a nuisance. A chain of three or four small weaknesses can become remote code execution, and finding that chain is the slow, skilled part of an attack. Defenders have watched that cost fall: earlier this month, Japan's JPCERT described AI agents exploiting a .NET flaw against thousands of targets in under five hours, and a Citrix NetScaler incident on December 15 showed a suspected AI agent working through an appliance for six hours. PaperCut adds a third example where the story is not the vulnerability but the speed and patience of the attacker.\n\nPrint servers are also a quiet risk. They run with broad network access, talk to directory services and often store credentials for scanning to email and file shares. Compromising one is a short step from the rest of the network.\n\n## The counter-argument\n\nAI-assisted may be marketing language on both sides. Vendors sometimes describe attacks as AI-driven to explain how quickly exploitation appeared, and attackers have long chained bugs by hand. The Anthropic reproduction claim also shows only that the chain can be rebuilt, not that attackers did it that way. Even so, the defensive conclusion is the same: assume exploit development is faster than your patch cycle.\n\n## What to do\n\n- Find every PaperCut NG and MF server and check whether it is reachable from the internet. If it is, restrict access to a VPN or an allow-list until patched.\n- Apply the fixes as soon as they are released on December 28, and check vendor guidance for any interim mitigations.\n- Review logs for unexpected admin logins, new scripts or outbound connections from the print server.\n- Rotate service-account credentials the server holds.\n\n## What to watch\n\nPaperCut's advisory and CVE assignments, any CISA listing of the flaws as exploited, and whether other vendors start describing their incidents in the same terms."
+}

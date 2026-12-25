@@ -3,8 +3,26 @@
  "license": "CC BY 4.0",
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "rows": [
+  {
+   "vendor": "Tencent",
+   "model": "Hunyuan Hy4.1 Flash",
+   "released": "2026-12-25",
+   "kind": "220B mixture-of-experts open-weight model",
+   "context": "1M",
+   "note": "Open weights; Pandaily reports 74.9% on OSWorld 2.1 (vendor figure, not independently tested). No API price recorded. Vendor page not read.",
+   "source": "https://pandaily.com/tencent-hunyuan-hy4-1-flash-open-weight-220b-parameters-1m-context"
+  },
+  {
+   "vendor": "Google",
+   "model": "Gemini Helium for cyber",
+   "released": "2026-12-24",
+   "kind": "Access-gated security model (Fairwind Program)",
+   "context": "n/a",
+   "note": "Approved accounts only, 30 days of logging; 70.5% Pass@1 on CWE-Bench v2 vs 70.7% for Gemini Neon at half the cost, as reported by The Decoder.",
+   "source": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/"
+  },
   {
    "vendor": "Moonshot AI",
    "model": "Kimi K3.2 Flash",
