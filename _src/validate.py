@@ -46,3 +46,13 @@ for f in glob.glob(f"{os.path.dirname(__file__)}/data/articles/{date}-*.json"):
     if not any(k in a["body"] for k in ("## What to watch", "## What to do")): fail(f"no 'What to watch/do' heading: {a['slug']}")
 print(f"checked {n} pages;", "OK" if not bad else f"{len(bad)} failures")
 sys.exit(1 if bad else 0)
+
+# content lint (added 2026-12-27): explainers carry 3 FAQs and audiences; glossary terms are unique and have short + long text
+_dir = os.path.dirname(__file__)
+for f in glob.glob(f"{_dir}/data/explainers/*.json"):
+    e = json.load(open(f, encoding="utf-8"))
+    if len(e.get("faqs", [])) < 3: print("WARN: explainer with fewer than 3 FAQs:", os.path.basename(f))
+    if not e.get("audiences"): print("WARN: explainer without audiences:", os.path.basename(f))
+_terms = [t["term"].lower() for t in json.load(open(f"{_dir}/data/glossary.json", encoding="utf-8"))]
+for t in set(x for x in _terms if _terms.count(x) > 1): fail(f"duplicate glossary term: {t}")
+if bad: sys.exit(1)

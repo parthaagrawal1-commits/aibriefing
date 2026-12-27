@@ -1,0 +1,170 @@
+{
+ "headline": "Singapore health breach; Ramp at $78B; AI-built Windows app",
+ "intro": "A quiet Sunday edition. Three stories we could read at the source lead: a Singapore health-group breach blamed on AI tools, Ramp's $78 billion valuation, and Microsoft's account of building a Windows app with AI agents. Four shorter items (Claude Saved Logins, Vercel Auto Routing, DeepSeek image search, data-center permits) come from outlets we could not open tonight, so they are worded as reported. We did not repeat the Dec 24-25 items.",
+ "one_thing": "List every survey, CRM and marketing app that stores personal data, name an owner for each, and put them under the same monitoring as your core systems.",
+ "items": [
+  {
+   "title": "Singapore's NHG Health disclosed that attackers breached its customer-relationship system three times in August and September via a feedback survey app, exposing 1.1 million people's details; the health minister called it an opportunistic attack using AI tools",
+   "hed": "Singapore's NHG Health breach exposes 1.1 million people",
+   "summary": "BleepingComputer reports that the intrusions went undetected until a December 22 threat check. Names, contact details and national ID numbers were exposed; clinical and financial records reportedly were not. The AI label is the minister's characterisation and no tools were named.",
+   "why": {
+    "security": "Survey, CRM and marketing apps hold personal data and get less monitoring; inventory and watch them like core systems.",
+    "executives": "Ask who owns third-party customer apps and how fast they are patched.",
+    "developers": "Treat internal forms and survey tools as internet-facing production code.",
+    "beginners": "Attackers went in through a feedback form, not the hospital records system."
+   },
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/"
+    },
+    {
+     "name": "IBTimes UK (Group-IB data)",
+     "url": "https://www.ibtimes.co.uk/ai-cyberattacks-financial-records-lender-breach-1838050"
+    }
+   ],
+   "tags": [
+    "security",
+    "adoption",
+    "data"
+   ],
+   "stat": "1.1M",
+   "article": "nhg-health-breach-1-1-million-singapore-minister-says-ai-tools-crm-feedback-app-three-intrusions-what-to-do",
+   "developing": true
+  },
+  {
+   "title": "Ramp is raising $3 billion at a $78 billion valuation led by Coatue, its third round of 2026, and says it expects about $2.5 billion in annualized revenue by year-end",
+   "hed": "Ramp raises $3 billion at $78 billion valuation",
+   "summary": "TechCrunch reports the spend-management company's valuation has risen from $44 billion in June and $60 billion about two months ago. Ramp cites over $350 billion in annualized payment volume and says its coding agent wrote 74% of internal pull requests last month.",
+   "why": {
+    "finance": "About 31x annualized revenue by our arithmetic; a useful yardstick for AI-fintech pricing.",
+    "executives": "Vendors now sell agents that approve and audit spend; ask what runs without human sign-off.",
+    "developers": "A company-reported 74% of pull requests written by an internal agent.",
+    "ml": "Agents acting on payments data raise the bar for evaluation and permissions."
+   },
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/"
+    }
+   ],
+   "tags": [
+    "funding",
+    "agents",
+    "adoption"
+   ],
+   "stat": "$78B",
+   "article": "ramp-raises-3-billion-at-78-billion-valuation-coatue-third-round-2026-2-5-billion-annualized-revenue-what-it-says"
+  },
+  {
+   "title": "Microsoft says AI agents wrote most of the new Windows 11 Photos front end, with 1,021 commits in about five weeks, starting on Claude Code and moving to GitHub Copilot in May",
+   "hed": "Microsoft's Windows 11 Photos was built mostly by AI agents",
+   "summary": "Neowin relays the Photos team's account. The team admits early quality problems and says it slowed new features to fix bugs and performance. Part of the page we could read was a machine summary, so details beyond the commit count are secondary.",
+   "why": {
+    "developers": "Budget review and testing time for agent-written code; Microsoft paused features to fix quality.",
+    "executives": "A core product, not a prototype; ask for defect data before copying.",
+    "security": "More code nobody wrote by hand means stronger review and dependency checks.",
+    "ml": "Microsoft switched agent tools mid-project; keep tooling swappable."
+   },
+   "sources": [
+    {
+     "name": "Neowin",
+     "url": "https://www.neowin.net/news/microsoft-reveals-how-it-vibe-coded-the-ui-for-the-new-windows-11-photos-app/"
+    }
+   ],
+   "tags": [
+    "agents",
+    "adoption",
+    "Microsoft"
+   ],
+   "stat": "1,021 commits",
+   "article": "microsoft-windows-11-photos-frontend-built-by-ai-agents-1-021-commits-five-weeks-claude-code-github-copilot-what-it-shows"
+  },
+  {
+   "title": "Anthropic reportedly opened a Saved Logins beta on December 26 to US Pro, Max and Ultra users, storing credentials encrypted so Claude can sign in to sites, with an Always Allow mode and 90-day password expiry",
+   "hed": "Anthropic opens Claude Saved Logins beta to US paid users",
+   "summary": "The Next Web reports the feature lets Claude sign in to websites on a user's behalf using stored credentials. We could not open the page ourselves, so details are as reported by the outlet.",
+   "why": {
+    "security": "Agents holding logins widen the blast radius of a hijacked session; review Always Allow and use separate accounts.",
+    "executives": "Decide whether staff may let AI agents sign in to company systems.",
+    "beginners": "Claude can remember your passwords to log in for you; the beta is for US paid plans only."
+   },
+   "sources": [
+    {
+     "name": "The Next Web",
+     "url": "https://thenextweb.com/news/claude-saved-logins-passwords-sign-in-anthropic"
+    }
+   ],
+   "tags": [
+    "agents",
+    "security",
+    "Anthropic"
+   ],
+   "stat": "90 days"
+  },
+  {
+   "title": "Vercel put Auto Routing on its AI Gateway into public beta on December 26, sending each request to one of four difficulty tiers with no routing surcharge beyond per-token rates, according to its changelog",
+   "hed": "Vercel AI Gateway adds Auto Routing in public beta",
+   "summary": "Per Vercel's changelog, requests are classed Light, Standard, Advanced or Frontier and sent to a model suited to that tier. We could not open the changelog directly; details come from a digest of it.",
+   "why": {
+    "developers": "Test whether tiered routing holds quality on your own prompts before trusting it.",
+    "finance": "Routing easy requests to cheaper models can cut bills; measure savings per task.",
+    "ml": "Router quality is now part of your eval surface; log which tier handled each request."
+   },
+   "sources": [
+    {
+     "name": "Vercel changelog",
+     "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway"
+    }
+   ],
+   "tags": [
+    "pricing",
+    "agents"
+   ],
+   "stat": "4 tiers"
+  },
+  {
+   "title": "DeepSeek added text-to-image and image-to-image search to its Search API on December 26 at 5 yuan (about $0.75) per 1,000 requests, the same as text search, returning up to 50 results, TechNode reports",
+   "hed": "DeepSeek adds image search to its API at 5 yuan per 1,000",
+   "summary": "TechNode reports developers can now query by text or by image through DeepSeek's Search API at the existing text-search price. We could not open the article, so figures are as reported.",
+   "why": {
+    "developers": "One endpoint now covers text and image retrieval at a flat per-request price.",
+    "finance": "Per-request pricing is easy to forecast; compare it with your current search provider.",
+    "ml": "Image retrieval can ground multimodal agents; check licensing of the results before using them."
+   },
+   "sources": [
+    {
+     "name": "TechNode",
+     "url": "https://technode.com/2026/12/26/deepseek-opens-image-search-api-to-developers-at-the-same-price-as-text-search/"
+    }
+   ],
+   "tags": [
+    "pricing",
+    "DeepSeek",
+    "data"
+   ],
+   "stat": "5 yuan"
+  },
+  {
+   "title": "The Intercept reports outgoing state and local officials in Texas, Georgia, Ohio and Alabama are rushing AI data-center permits and tax breaks before leaving office, including a reported $2.7 billion break for a 1,500 MW Lambda facility in Lowndes County",
+   "hed": "Outgoing officials rush AI data-center permits, Intercept says",
+   "summary": "According to The Intercept, the approvals include a $24 billion SpaceX data center with a gas plant and a 1,400-acre OpenAI site in Effingham County. We could not open the article ourselves, so treat the figures as reported.",
+   "why": {
+    "finance": "Tax breaks and permits set data-center economics; look for challenges after new officials take office.",
+    "executives": "Siting risk now includes local politics, not only power supply.",
+    "security": "Rapid approvals can skip resilience reviews; ask about backup power and physical security."
+   },
+   "sources": [
+    {
+     "name": "The Intercept",
+     "url": "https://theintercept.com/2026/12/26/ai-data-center-permits-tax-breaks"
+    }
+   ],
+   "tags": [
+    "infrastructure",
+    "policy"
+   ],
+   "stat": "$2.7B"
+  }
+ ]
+}

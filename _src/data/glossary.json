@@ -2238,5 +2238,39 @@
   "related": [
    "security"
   ]
+ },
+ {
+  "term": "Vibe coding",
+  "short": "Building software by describing what you want to an AI agent and accepting the generated code, with limited line-by-line review.",
+  "long": "The term covers a range from quick prototypes to the agent-driven rebuilds large teams now report. The risk is unreviewed code reaching production, so teams add tests, review gates and security scans.",
+  "related": [
+   "agent"
+  ]
+ },
+ {
+  "term": "Tender offer (employee)",
+  "short": "A company-arranged purchase of existing shares from employees or early investors, usually alongside a funding round.",
+  "long": "It lets staff cash out without an IPO and sets a reference price. It does not raise money for the company.",
+  "related": []
+ },
+ {
+  "term": "Annualized revenue run rate",
+  "short": "A recent month or quarter of revenue multiplied up to a full year.",
+  "long": "It is quick to compute and flattering during fast growth, but it assumes the recent pace holds. It is not audited revenue.",
+  "related": []
+ },
+ {
+  "term": "Total payment volume",
+  "short": "The total value of payments a platform processes for its customers.",
+  "long": "It is much larger than the platform's own revenue, which is only the fee on that volume. Compare revenue, not volume, when judging a valuation.",
+  "related": []
+ },
+ {
+  "term": "Opportunistic attack",
+  "short": "An attack on whatever target is easiest to reach rather than a specific chosen victim.",
+  "long": "Automation and AI tools lower the cost of scanning many targets, so forgotten side applications are increasingly hit this way.",
+  "related": [
+   "zero-day"
+  ]
  }
 ]

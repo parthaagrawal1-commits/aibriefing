@@ -1,0 +1,33 @@
+{
+ "slug": "what-is-vibe-coding",
+ "title": "What is vibe coding? How AI agents write software, where it works, and how teams keep it safe",
+ "summary": "Vibe coding means building software by directing an AI agent in plain language. This guide explains how it works, where it fits, where it breaks, and the controls teams use.",
+ "level": "beginner",
+ "audiences": [
+  "developers",
+  "executives",
+  "security",
+  "beginners"
+ ],
+ "tags": [
+  "agents",
+  "adoption"
+ ],
+ "published": "2026-12-27",
+ "updated": "2026-12-27",
+ "body": "Vibe coding means building software by telling an AI agent what you want in plain language and accepting the code it produces, steering with feedback rather than reading every line. The phrase started as a half-joke about hobby projects. In late 2026 it describes something bigger: Microsoft's Photos team has said AI agents wrote most of the new Windows 11 Photos front end, with 1,021 commits in about five weeks, and Ramp says an internal agent wrote about 74% of its recent pull requests.\n\n## How it works\n\nYou describe a feature or a bug. An agent, such as Claude Code or GitHub Copilot's agent mode, reads the existing code, plans changes, edits files, runs tests and proposes a commit. A human reviews the result, runs the app and gives more instructions. The cycle is fast, which is the appeal: a working first version can exist in days.\n\n## Where it works well\n\n- Interface code and screens with clear, visible results.\n- Prototypes, internal tools and one-off scripts.\n- Repetitive changes across many files, such as migrations and test writing.\n- Well-specified tasks with a test suite that can say right from wrong.\n\n## Where it goes wrong\n\nAgents can produce plausible code that does not do what you meant, hides subtle bugs or pulls in unvetted dependencies. Large volumes of commits are hard to review properly. Microsoft's Photos team has said it hit early quality problems and slowed new features to fix bugs and performance. Security is a second risk: code nobody wrote by hand is code nobody fully understands, and a poisoned package or leaked key can ride in unnoticed, as incidents like the PyMilvus release show.\n\n## How teams keep it safe\n\n1. Keep humans accountable for architecture, security-relevant changes and merges.\n2. Require tests and run them automatically on every change.\n3. Scan dependencies and secrets in CI, and pin versions.\n4. Measure defect rates and review time, not just speed or commit counts.\n5. Keep the agent tool swappable; vendors and models change quickly.\n\n## What to ask your engineering team\n\nWhich parts of the codebase are agent-written, who reviews them, what the defect rate is compared with hand-written code, and what happens when the agent tool changes or is unavailable.\n\n## Bottom line\n\nVibe coding is a real productivity tool for bounded work and a risk multiplier where review is thin. Treat the speed as an input to your process, not a replacement for it.",
+ "faqs": [
+  [
+   "Is vibe coding the same as using an AI assistant?",
+   "Not quite. Assistants suggest code you write around; vibe coding hands whole tasks to an agent and reviews the outcome."
+  ],
+  [
+   "Is vibe-coded software less secure?",
+   "Not automatically, but it can be if review, testing and dependency checks are skipped. The controls matter more than the label."
+  ],
+  [
+   "Can non-programmers vibe code?",
+   "Yes for simple apps and prototypes, but they will struggle to judge quality, security and maintenance without engineering help."
+  ]
+ ]
+}

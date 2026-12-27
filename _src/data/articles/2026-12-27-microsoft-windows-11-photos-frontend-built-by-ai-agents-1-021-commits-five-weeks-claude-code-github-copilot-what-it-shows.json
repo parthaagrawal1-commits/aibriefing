@@ -1,0 +1,29 @@
+{
+ "slug": "microsoft-windows-11-photos-frontend-built-by-ai-agents-1-021-commits-five-weeks-claude-code-github-copilot-what-it-shows",
+ "section": "tools",
+ "published": "2026-12-27",
+ "updated": "2026-12-27",
+ "title": "Microsoft says AI agents wrote most of the new Windows 11 Photos front end, with 1,021 commits in about five weeks, starting on Claude Code and moving to GitHub Copilot in May",
+ "hed": "Microsoft's Windows 11 Photos was built mostly by AI agents",
+ "dek": "A shipping Windows app is a rare public case study of agent-written code, including the quality problems the team admits it hit.",
+ "stat": "1,021 commits",
+ "tags": [
+  "agents",
+  "adoption",
+  "Microsoft"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "Neowin: Microsoft reveals how it vibe coded the UI for the new Windows 11 Photos app",
+   "url": "https://www.neowin.net/news/microsoft-reveals-how-it-vibe-coded-the-ui-for-the-new-windows-11-photos-app/"
+  }
+ ],
+ "why": {
+  "developers": "The team slowed new features to fix bugs and performance after early quality problems; budget review and testing time for agent-written code.",
+  "executives": "Microsoft is using AI agents on a core product, not a prototype; ask engineering for measured defect rates before copying the approach.",
+  "security": "More agent-written code means more code nobody wrote by hand; strengthen review, dependency checks and secret scanning.",
+  "ml": "The tool changed in May, from Claude Code to GitHub Copilot, a reminder that agent tooling is swappable and should not be hard-wired."
+ },
+ "body": "## What happened\n\nMicrosoft's team behind the Windows 11 Photos app has described how it rebuilt the app's front end mostly with AI agents. According to Neowin's account of the team's write-up, the work produced 1,021 commits in roughly five weeks, with human engineers directing and reviewing the agents. A functional app existed within a week of the decision to use agents, per the article. The team began with Claude Code and, in May, moved to GitHub Copilot using models from OpenAI and Anthropic. Other outlets covering the story, including Windows Latest and Wccftech, report that the app was rebuilt as a web-based app rather than with native WinUI code.\n\nCaveat on sourcing: we read Neowin's coverage rather than Microsoft's original post, and part of the Neowin page we could access was a machine summary. Treat details beyond the commit count, timeline and tool change as secondary.\n\n## What the team admits\n\nThe more useful part is the candour about problems. Microsoft acknowledges early quality issues, after which the team slowed work on new features and concentrated on bug fixes and performance. Neowin's summary also cites roughly 3,700 pieces of in-app feedback since the public launch and a practice of fixing bugs the same day a build is ready to ship, though we could not verify those details against the verbatim text.\n\n## Why it matters\n\nMost public claims about agent-written code come from vendors or from startups describing their own tooling. A built-in app on Windows, used by a very large installed base, is a different kind of evidence: the output is inspectable, the team is a large engineering organisation, and the failure modes are on record. The commit count alone says little about quality, since agents can produce many small commits, but the decision to pause features for bug fixing says something about where the costs landed.\n\n## The counter-argument\n\nA photo gallery front end is a bounded problem: mostly interface code with clear visual results. Agents are well suited to that. It does not follow that the same approach works for kernel code, security-sensitive services or systems with subtle concurrency. And \"mostly written by AI\" can still mean heavy human specification, review and rework that does not show up in a commit count.\n\n## What to do\n\n- If your team uses coding agents, measure defect escape rate and review time alongside speed.\n- Keep humans responsible for architecture, tests and security-relevant changes.\n- Avoid locking to one vendor's agent; Microsoft's own mid-project switch shows tool choice moves quickly.\n\n## What to watch\n\nLook for Microsoft to publish defect or crash data for the rebuilt app, and for similar write-ups on OneDrive, SharePoint or other built-in apps."
+}

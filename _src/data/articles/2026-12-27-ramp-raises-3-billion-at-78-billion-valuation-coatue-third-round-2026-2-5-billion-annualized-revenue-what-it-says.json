@@ -1,0 +1,29 @@
+{
+ "slug": "ramp-raises-3-billion-at-78-billion-valuation-coatue-third-round-2026-2-5-billion-annualized-revenue-what-it-says",
+ "section": "business",
+ "published": "2026-12-27",
+ "updated": "2026-12-27",
+ "title": "Ramp is raising $3 billion at a $78 billion valuation, its third round in 2026, with the spend-management company reporting about $2.5 billion in annualized revenue and an AI coding agent that wrote 74% of its internal pull requests",
+ "hed": "Ramp raises $3 billion at $78 billion valuation",
+ "dek": "A finance-software company is being priced like a frontier AI lab, and the numbers it cites show what investors think agents can do to corporate spending.",
+ "stat": "$78B",
+ "tags": [
+  "funding",
+  "agents",
+  "adoption"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "TechCrunch: Ramp's valuation nearly doubles in six months with $3B raise",
+   "url": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/"
+  }
+ ],
+ "why": {
+  "finance": "A roughly 31x multiple on annualized revenue (our arithmetic from the reported figures) shows how much growth is priced in; compare it with your own vendor's renewal terms.",
+  "executives": "Spend-management vendors now sell AI that approves, codes and audits expenses; ask what share of your finance team's manual review it could remove.",
+  "developers": "Ramp says its internal coding agent wrote about three-quarters of recent pull requests, a data point on how far agent-written code has spread inside one company.",
+  "ml": "The business case rests on agents acting on payments data, which raises the bar for evaluation and permissions design."
+ },
+ "body": "## What happened\n\nTechCrunch reports that Ramp, the corporate card and spend-management company, is raising $3 billion in primary capital at a $78 billion valuation. Coatue leads, with Thrive Capital, Founders Fund and TPG participating. It is Ramp's third raise of 2026: $750 million at $44 billion in June, $1.85 billion at $60 billion about two months before this round, and now $3 billion at $78 billion. An employee tender offer is also planned this month.\n\n## The numbers behind the price\n\nRamp told TechCrunch it expects about $2.5 billion in annualized revenue by the end of 2026 and positive cash flow. Total payment volume is above $350 billion annualized, up 170% year over year, across more than 100,000 businesses. Dividing the valuation by the revenue figure gives roughly 31 times annualized revenue; that ratio is our arithmetic, not a company or investor statement.\n\nThe company also said its in-house coding agent, Inspect, wrote about 74% of its internal pull requests last month. That is a company-reported figure and says nothing about quality or review burden, but it is one of the larger public numbers on agent-written code at a single firm.\n\n## Why it matters\n\nRamp is not an AI lab, yet it is being priced alongside them. Investors are betting that software which sits on top of payments data, and can act on it through agents, captures value that card interchange alone never did. The valuation rose about 30% in two months and roughly 77% from June, a pace that leaves little room for a slowdown.\n\n## The counter-argument\n\nGrowth of this speed, funded by rounds this close together, invites the question of how much is real demand and how much is capital chasing the AI label. Annualized revenue can be flattering because it extrapolates a recent period. Payment volume is not revenue. And a company whose product is moving other firms' money faces fraud, error and regulatory exposure when agents act autonomously. Competitors in corporate cards and expense software are making similar agent claims, so differentiation is not guaranteed.\n\n## What to watch\n\n- Whether the round closes at these terms and how large the tender offer is.\n- Any disclosure of agent error rates, such as wrong approvals or missed fraud, which would test the \"AI does the finance team's work\" thesis.\n- Whether rivals respond with their own raises or pricing cuts.\n\n## What to do\n\nIf you buy spend-management software, ask vendors to show which actions their agents take without human approval, what limits apply, and how errors are reversed. If you invest or advise, check how much of any AI-fintech valuation rests on run-rate revenue versus audited results."
+}
