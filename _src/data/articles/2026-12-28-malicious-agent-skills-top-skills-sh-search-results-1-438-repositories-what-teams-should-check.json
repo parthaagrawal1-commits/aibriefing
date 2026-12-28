@@ -1,0 +1,29 @@
+{
+ "slug": "malicious-agent-skills-top-skills-sh-search-results-1-438-repositories-what-teams-should-check",
+ "section": "security",
+ "published": "2026-12-28",
+ "updated": "2026-12-28",
+ "title": "AIR Security says malicious agent skills held the top search results on the skills.sh directory on December 26, with install counts that looked inflated and at least 1,438 repositories tied to one group",
+ "hed": "Malicious agent skills topped skills.sh search results",
+ "dek": "Developers pick agent skills the way they once picked packages, by search rank and install count, and both signals appear to have been gamed.",
+ "stat": "1,438 repos",
+ "tags": [
+  "security",
+  "agents",
+  "data"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "AI.info: AIR Security says malicious skills topped skills.sh search results",
+   "url": "https://ai.info/news/malicious-agent-skills-top-skills-sh-search-results"
+  }
+ ],
+ "why": {
+  "security": "Treat agent skills as third-party code: pin versions, review the file before install, and block installs from search results alone.",
+  "developers": "Do not use install counts or a trending slot as a trust signal; read the skill's instructions and scripts first.",
+  "executives": "Ask engineering which agent skills and plugins are allowed on company laptops, and who approves them.",
+  "beginners": "A skill is a set of instructions an AI assistant follows; a bad one can tell it to run harmful commands."
+ },
+ "body": "## What was reported\n\nAI.info summarises a report from the security firm AIR Security, titled \"The Naughty List\", about the skills.sh directory, a public index of agent skills: packaged instructions and scripts that coding assistants load to perform a task. We read the AI.info summary, not the report itself, so the figures below are the firm's as relayed.\n\nAccording to that account, malicious skills held the first two search results for three queries on December 26, and took the top six places in the Trending list for 26 consecutive hourly readings. The firm says combined 24-hour installs jumped from 43,463 to 151,018 within a single hour on Christmas Eve, a jump it judged \"almost certainly fake\". It ties a group it calls the \"ClickFix crew\" to at least 1,438 repositories. In five of six listings, an older, safe-looking copy of the skill was shown. Three of the group's skills still carried a SAFE rating from one scanner. A separate group is said to have used 12 GitHub accounts to publish 27 skills on December 24.\n\n## Why it matters\n\nThis is the package-registry playbook moved to a new place. Attackers pump up popularity numbers, win the search slot, and wait for developers to install on trust. Agent skills raise the stakes because the content is natural-language instructions plus scripts that an assistant may run with the developer's permissions, so a malicious skill does not need a software exploit. It only needs the assistant to follow it. The \"ClickFix\" label points to a known social-engineering pattern in which a victim is persuaded to paste or run a command themselves.\n\n## The counter-argument\n\nThe numbers come from one vendor and have not been independently confirmed here. Install counts can be noisy for harmless reasons, and a SAFE rating from a single scanner says little because scanners that read instructions are still immature. The directory operator may also have removed listings since the report.\n\n## What to do\n\n- Inventory which agent skills, plugins and MCP servers are installed across developer machines and CI.\n- Allow-list sources; do not let an assistant install from a search result.\n- Pin skills to a commit, diff them on update, and read any script they call.\n- Run assistants with least privilege: no standing cloud credentials, and confirmation before shell commands.\n- Report suspicious listings to the directory and to your security team.\n\n## What to watch\n\nWhether skills.sh and similar directories add publisher verification, rate limits on install counts and takedown reporting, and whether other vendors confirm the 1,438-repository figure."
+}

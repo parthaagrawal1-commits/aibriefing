@@ -1,8 +1,17 @@
 {
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "rows": [
+  {
+   "vendor": "OpenMOSS",
+   "model": "ETA-RL-27B",
+   "released": "2026-12-26",
+   "kind": "27B robot-agent model (built on Qwen3.8-27B), Apache 2.0",
+   "context": "n/a",
+   "note": "Trained by reinforcement learning in simulation without human demonstrations; developer-reported 79.3% on 438 tasks vs 11.2% for the base model. Figures not independently tested; vendor page not read, listing relayed by AI.info.",
+   "source": "https://ai.info/news/openmoss-eta-rl-27b-simulation-trained-robot-agent"
+  },
   {
    "vendor": "Tencent",
    "model": "Hunyuan Hy4.1 Flash",

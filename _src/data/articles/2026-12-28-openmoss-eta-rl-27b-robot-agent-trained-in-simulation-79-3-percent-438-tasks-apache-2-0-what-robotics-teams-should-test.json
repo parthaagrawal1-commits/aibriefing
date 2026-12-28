@@ -1,0 +1,29 @@
+{
+ "slug": "openmoss-eta-rl-27b-robot-agent-trained-in-simulation-79-3-percent-438-tasks-apache-2-0-what-robotics-teams-should-test",
+ "section": "robotics",
+ "published": "2026-12-28",
+ "updated": "2026-12-28",
+ "title": "OpenMOSS released ETA-RL-27B, a 27-billion-parameter robot agent trained by reinforcement learning in simulation without human demonstrations, which it says succeeds on 79.3% of 438 tasks versus 11.2% for its base model",
+ "hed": "OpenMOSS releases robot agent trained only in simulation",
+ "dek": "An open-licence model that learned manipulation without human demonstrations is a test of whether simulation alone can supply enough practice.",
+ "stat": "79.3%",
+ "tags": [
+  "research",
+  "models",
+  "agents"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "AI.info: OpenMOSS releases 27B robot agent trained in simulation (cites OpenMOSS, Hugging Face and GitHub)",
+   "url": "https://ai.info/news/openmoss-eta-rl-27b-simulation-trained-robot-agent"
+  }
+ ],
+ "why": {
+  "ml": "A concrete recipe: reinforcement learning on a large language-model backbone with simulated rollouts; check the paper's setup before copying it.",
+  "developers": "Weights are listed under Apache 2.0, so you can try it in your own simulator; budget for adapting it to your hardware.",
+  "executives": "Cheaper training data would lower the cost of robot software, but reported benchmarks are not deployment results.",
+  "beginners": "The robot learned by trial and error in a computer simulation instead of by copying people."
+ },
+ "body": "## What was released\n\nAI.info reports that OpenMOSS published ETA-RL-27B on December 26, a 27-billion-parameter model built on Qwen3.8-27B and listed under the Apache 2.0 licence. It was trained with reinforcement learning in simulation on 186 tasks, over 436 RL steps and about 510,000 rollouts, with no human demonstrations. The developer reports 79.3% success on 438 tasks against 11.2% for the base model, 82.2% on LIBERO-Pro and 76.0% on VLABench. On a Franka robot arm it reports an 86.7% average across three tasks, against 13.3% for the base model, with 10 trials per task. All figures are self-reported, and we read AI.info's summary rather than the model card.\n\n## Why it is interesting\n\nCollecting human demonstrations, usually through teleoperation, is a major cost in robot learning. If a language-model backbone can learn useful manipulation purely from simulated trial and error, the cost of new skills falls. The usual obstacle is the sim-to-real gap: simulated physics, friction and camera images differ from the real world, so skills often degrade on hardware. A physical test on two platforms is therefore the part to scrutinise.\n\n## What the numbers do and do not show\n\nThe jump from 11.2% to 79.3% shows the training method changes the base model a great deal, not that the robot is ready for a warehouse. Ten trials per physical task is a small sample, so the 86.7% figure carries wide uncertainty. Benchmarks such as LIBERO-Pro and VLABench are standard comparisons but are run in simulation, and independent replication has not been reported.\n\n## What to do\n\n- Robotics teams: run the released checkpoint on your own tasks, and measure failures by type, not just success rate.\n- Research leads: read the training setup and reward design before assuming it transfers to your domain.\n- Buyers of robot software: ask vendors for real-hardware trial counts and conditions.\n\n## What to watch\n\nIndependent reproductions, results on more robot platforms and larger trial counts, and whether other labs report comparable results from simulation-only training."
+}

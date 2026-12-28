@@ -1,0 +1,33 @@
+{
+ "slug": "what-is-hbm-high-bandwidth-memory",
+ "title": "What is HBM? The memory behind AI accelerators, why it is scarce, and how to read a new-generation announcement",
+ "summary": "High-bandwidth memory feeds data to AI chips and often limits how fast and how cheaply models run. This guide explains what it is, why supply is tight and what buyers should check.",
+ "level": "beginner",
+ "audiences": [
+  "executives",
+  "finance",
+  "ml",
+  "beginners"
+ ],
+ "tags": [
+  "infrastructure",
+  "data"
+ ],
+ "published": "2026-12-28",
+ "updated": "2026-12-28",
+ "body": "High-bandwidth memory, or HBM, is the specialised memory that sits next to an AI accelerator and feeds it data. It is one of the least visible and most constrained parts of an AI server, and it explains why a memory-maker announcement, such as SK hynix starting mass production of HBM4E, can matter to people who only buy GPUs.\n\n## What HBM is\n\nOrdinary computer memory is a flat chip on a separate board. HBM instead stacks several DRAM dies vertically, connecting them with thousands of tiny vertical wires called through-silicon vias, and mounts the stack on the same package as the processor. Because the stack is so close and the connection so wide, far more data can move per second than with conventional memory, and at lower energy per bit.\n\n## Why AI needs it\n\nA large language model is a set of billions of numbers, called weights. To produce each new word, the accelerator must read most of those weights, plus the running conversation held in a cache. That movement, not the arithmetic itself, often limits how fast a model responds. Memory bandwidth therefore sets a ceiling on tokens per second, and memory capacity sets how large a model or how long a context fits on one device.\n\n## Generations\n\nHBM is released in numbered generations, each raising speed per pin and capacity per stack. The naming runs HBM3, HBM3E, HBM4 and, as announced by SK hynix, HBM4E. Stacks are described by layers, such as eight or twelve, and capacity, such as 32GB or 48GB. A new generation usually appears first in samples, then goes through qualification with each accelerator maker before it reaches shipping systems.\n\n## Why it is scarce\n\nStacking and bonding many thin dies is hard, and a defect in one die can spoil a whole stack, so yields matter. Only a few companies make HBM at scale, and as far as we know the leading names are SK hynix, Samsung and Micron. Each accelerator needs several stacks, so shortages of memory can limit how many accelerators ship, even when the processor chips themselves are available.\n\n## What it means for buyers\n\n- Cost: memory is a large share of an accelerator's bill of materials, so memory pricing feeds through to cloud rates.\n- Performance: when comparing accelerators for inference, check memory bandwidth and capacity, not only compute figures.\n- Planning: delivery dates for new systems depend on when a new HBM generation is qualified and produced in volume.\n- Risk: supply is concentrated in a few firms and countries.\n\n## How to read an announcement\n\nSeparate samples, qualification and mass production. Ask who has qualified the part, at what volumes, and whether quoted gains in speed or efficiency are measured at the chip or the full system.\n",
+ "faqs": [
+  [
+   "What does HBM stand for?",
+   "High-bandwidth memory: DRAM chips stacked vertically and placed beside a processor to move data much faster than conventional memory."
+  ],
+  [
+   "Why does HBM affect the price of AI?",
+   "It is a large part of an accelerator's cost and a limit on how many accelerators can be built, so memory prices and supply flow through to cloud and chip prices."
+  ],
+  [
+   "Is mass production the same as availability?",
+   "No. Parts must still be qualified by each accelerator maker, and early volumes can be limited by manufacturing yield."
+  ]
+ ]
+}

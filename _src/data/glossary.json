@@ -2272,5 +2272,37 @@
   "related": [
    "zero-day"
   ]
+ },
+ {
+  "term": "High-bandwidth memory (HBM)",
+  "short": "Stacked DRAM placed beside an AI accelerator to move data far faster than ordinary memory.",
+  "long": "Its bandwidth and capacity often limit inference speed, and limited supply can cap how many accelerators ship.",
+  "related": []
+ },
+ {
+  "term": "Search poisoning",
+  "short": "Pushing malicious pages or packages to the top of search results so people choose them.",
+  "long": "On directories of code and agent skills, attackers can also inflate install counts to look trustworthy.",
+  "related": []
+ },
+ {
+  "term": "Install-count inflation",
+  "short": "Faking downloads or installs so a malicious package or skill looks popular.",
+  "long": "Popularity numbers are not a safety signal; verify the publisher and read the code.",
+  "related": []
+ },
+ {
+  "term": "Known exploited vulnerabilities (KEV)",
+  "short": "A US government list of software flaws confirmed to be exploited in real attacks.",
+  "long": "Agencies must patch listed flaws on a deadline, and many companies use the list to prioritise their own patching.",
+  "related": []
+ },
+ {
+  "term": "Simulation-only training",
+  "short": "Teaching a robot or agent entirely in a simulated world, with no human demonstrations.",
+  "long": "It is cheap to scale but must overcome the sim-to-real gap when moved to hardware.",
+  "related": [
+   "sim-to-real-gap"
+  ]
  }
 ]

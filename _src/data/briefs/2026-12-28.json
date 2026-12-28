@@ -1,0 +1,176 @@
+{
+ "headline": "Malicious agent skills; Nvidia's model push; HBM4E",
+ "intro": "A Monday edition built on stored copies and relays: most primary pages (company releases, Epoch, TechCrunch, OpenAI) could not be opened tonight, so items are worded as reported and say which outlet we read. Today: a report that attackers gamed an agent-skills directory, Nvidia's plan to build frontier models, SK hynix's HBM4E production start, an open robot agent trained in simulation, and an Iranian threat against Gulf data centers.",
+ "one_thing": "Write down every agent skill, plugin and MCP server installed on developer machines, and stop installs that come straight from a search result.",
+ "items": [
+  {
+   "title": "AIR Security says malicious agent skills held the first two skills.sh search results for three queries on December 26 and a group tied to at least 1,438 repositories appears to have inflated install counts",
+   "hed": "Malicious agent skills topped skills.sh search results",
+   "summary": "AI.info relays a report from AIR Security that attackers gamed the popularity signals on a public directory of agent skills. The firm says install counts jumped from 43,463 to 151,018 in an hour and looked fake. We read the summary, not the report.",
+   "why": {
+    "security": "Treat agent skills like third-party code: allow-list sources, pin versions and review scripts before install.",
+    "developers": "Search rank and install counts are not trust signals; read the skill first.",
+    "ml": "Agents that follow instructions from a skill file inherit its risks; restrict their permissions.",
+    "executives": "Ask who approves agent plugins on company machines."
+   },
+   "sources": [
+    {
+     "name": "AI.info: AIR Security says malicious skills topped skills.sh search results",
+     "url": "https://ai.info/news/malicious-agent-skills-top-skills-sh-search-results"
+    }
+   ],
+   "tags": [
+    "security",
+    "agents",
+    "data"
+   ],
+   "stat": "1,438 repos",
+   "article": "malicious-agent-skills-top-skills-sh-search-results-1-438-repositories-what-teams-should-check"
+  },
+  {
+   "title": "Nvidia plans to become a frontier AI model company, Jensen Huang said on a podcast, with Nemotron 4 Super planned for early 2027 and open base models partners can specialise",
+   "hed": "Nvidia says it will become a frontier model company",
+   "summary": "AI.info, citing TechSpot, relays Huang's remarks that Nvidia will build open base models while conceding it trails in language models today. No release date beyond early 2027, licence or benchmark is given.",
+   "why": {
+    "ml": "A new family of open base models to evaluate against your current choice once released.",
+    "executives": "Your chip vendor may become a competitor of your model vendors; weigh concentration.",
+    "finance": "Watch whether lab customers respond by diversifying chips.",
+    "developers": "Open base models could ease self-hosting, but nothing has shipped."
+   },
+   "sources": [
+    {
+     "name": "AI.info: Nvidia will become a frontier AI model company, Huang says (cites TechSpot)",
+     "url": "https://ai.info/news/nvidia-huang-frontier-ai-models-nemotron"
+    }
+   ],
+   "tags": [
+    "models",
+    "infrastructure",
+    "Nvidia"
+   ],
+   "stat": "Nemotron 4",
+   "article": "nvidia-frontier-ai-model-company-huang-nemotron-4-super-early-2027-open-base-models-what-it-means"
+  },
+  {
+   "title": "SK hynix says it started mass production of 32GB eight-layer HBM4E memory ahead of schedule, citing over 16 Gbps per pin and over 20% better power efficiency than HBM4",
+   "hed": "SK hynix starts mass production of HBM4E memory",
+   "summary": "Per AI.info's account of the company's press release, units are with multiple customers for qualification, so this shows readiness rather than delivered supply. Performance figures are the company's own.",
+   "why": {
+    "finance": "Memory is a pricing lever in AI hardware; watch memory makers' guidance.",
+    "executives": "Accelerator delivery depends on memory supply as well as GPUs.",
+    "ml": "More bandwidth mainly helps inference and long-context workloads.",
+    "security": "Concentrated hardware supply chains raise disruption risk."
+   },
+   "sources": [
+    {
+     "name": "AI.info: SK hynix starts mass production of eight-layer HBM4E memory (cites SK hynix press release and Korea Times)",
+     "url": "https://ai.info/news/sk-hynix-hbm4e-eight-layer-mass-production"
+    }
+   ],
+   "tags": [
+    "infrastructure",
+    "data"
+   ],
+   "stat": "HBM4E",
+   "article": "sk-hynix-starts-mass-production-32gb-eight-layer-hbm4e-ahead-of-schedule-16gbps-20-percent-efficiency-what-to-watch"
+  },
+  {
+   "title": "OpenMOSS released ETA-RL-27B, a 27-billion-parameter robot agent trained in simulation without human demonstrations, reporting 79.3% success on 438 tasks versus 11.2% for its base model",
+   "hed": "OpenMOSS releases robot agent trained only in simulation",
+   "summary": "The weights are listed under Apache 2.0. All results are self-reported; the physical test on a Franka arm used ten trials per task, so treat the real-world figure as an early signal.",
+   "why": {
+    "ml": "A recipe worth reading: reinforcement learning on an LLM backbone with simulated rollouts.",
+    "developers": "Open weights you can test in your own simulator.",
+    "executives": "Cheaper training data would lower robot software costs, but benchmarks are not deployments.",
+    "beginners": "The robot learned by trial and error in a simulation."
+   },
+   "sources": [
+    {
+     "name": "AI.info: OpenMOSS releases 27B robot agent trained in simulation (cites OpenMOSS, Hugging Face and GitHub)",
+     "url": "https://ai.info/news/openmoss-eta-rl-27b-simulation-trained-robot-agent"
+    }
+   ],
+   "tags": [
+    "research",
+    "models",
+    "agents"
+   ],
+   "stat": "79.3%",
+   "article": "openmoss-eta-rl-27b-robot-agent-trained-in-simulation-79-3-percent-438-tasks-apache-2-0-what-robotics-teams-should-test"
+  },
+  {
+   "title": "Iran's Revolutionary Guard warned that US-linked AI and cloud sites across the Middle East would be targets if strikes on Iran resume, after earlier drone strikes hit two AWS data centres in the UAE on March 1",
+   "hed": "Iran threatens US AI data centers in the Gulf",
+   "summary": "AI.info relays Fox News reporting of a Tehran press conference. The threat is conditional, but it names infrastructure behind Stargate UAE and other Gulf campuses.",
+   "why": {
+    "executives": "Ask your cloud provider about regional failover for Gulf-hosted workloads.",
+    "finance": "Insurance and project timelines for Gulf campuses may change.",
+    "security": "Add regional-conflict scenarios to resilience plans.",
+    "ml": "Keep checkpoints and serving capacity outside one conflict-exposed region."
+   },
+   "sources": [
+    {
+     "name": "AI.info: Revolutionary Guard warns US AI sites across the Middle East would be targets (cites Fox News, Al Jazeera, TNW)",
+     "url": "https://ai.info/news/iran-threatens-us-ai-infrastructure-renewed-strikes"
+    }
+   ],
+   "tags": [
+    "geopolitics",
+    "infrastructure",
+    "policy"
+   ],
+   "stat": "UAE, Bahrain",
+   "article": "irgc-warns-us-ai-infrastructure-middle-east-would-be-targets-if-iran-strikes-resume-uae-bahrain-data-centers-what-operators-should-do",
+   "developing": true
+  },
+  {
+   "title": "Eclypsium's December InfraTrust report covers 4,499 vulnerabilities across 141 advisories from 18 vendors, and says 15 of the 22 flaws CISA added to its exploited list on December 16 had been targeted by AI-agent campaigns",
+   "hed": "Report: AI agents hit 15 of 22 newly exploited flaws",
+   "summary": "BleepingComputer's summary of the Eclypsium report lists network-device flaws at Fortinet, F5, Cisco, Citrix and Palo Alto. The AI-agent link comes from CSIRT Italia, as cited in the report.",
+   "why": {
+    "security": "Patch edge devices from the list first; assume public proofs of concept are used within hours.",
+    "executives": "Ask how fast your edge devices get patched after disclosure.",
+    "developers": "Management interfaces should not be reachable from the internet.",
+    "finance": "Cyber insurers are watching patch speed; expect questions at renewal."
+   },
+   "sources": [
+    {
+     "name": "BleepingComputer: InfraTrust warns of exploited network device flaws, AI-powered attacks",
+     "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/"
+    }
+   ],
+   "tags": [
+    "security",
+    "adoption"
+   ],
+   "stat": "15 of 22"
+  },
+  {
+   "title": "Meta's news-licensing deals for its AI products exceed a $100 million annual run rate, according to testimony cited in a court filing relayed by AI.info",
+   "hed": "Meta's AI news licensing tops $100 million a year",
+   "summary": "We could not open the filing; AI.info and PrimeXBT relay it, so treat the figure as reported. It sizes what a large AI developer is paying publishers for current news.",
+   "why": {
+    "finance": "A reference point for content-licensing costs in AI product budgets.",
+    "executives": "Publishers and AI firms are setting a market price for news access.",
+    "ml": "Licensed real-time content is one way products avoid relying on scraped data.",
+    "developers": "Licensing, not scraping, may become the default for news in products."
+   },
+   "sources": [
+    {
+     "name": "AI.info The Daily, December 27",
+     "url": "https://ai.info/daily/2026-12-27"
+    },
+    {
+     "name": "PrimeXBT",
+     "url": "https://primexbt.com/news/meta-spends-more-than-100-million-a-year-to-license-news-for-ai-court-filing-say/"
+    }
+   ],
+   "tags": [
+    "Meta",
+    "data",
+    "funding"
+   ],
+   "stat": "$100M+"
+  }
+ ]
+}
