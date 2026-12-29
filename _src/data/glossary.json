@@ -2304,5 +2304,41 @@
   "related": [
    "sim-to-real-gap"
   ]
+ },
+ {
+  "term": "Millennium Prize Problems",
+  "short": "Seven famous unsolved maths problems, each with a $1 million prize from the Clay Mathematics Institute.",
+  "long": "The Birch and Swinnerton-Dyer conjecture is one of them; only the Poincare conjecture has been resolved.",
+  "related": [
+   "lean-proof-assistant"
+  ]
+ },
+ {
+  "term": "Credential rotation",
+  "short": "Replacing keys, tokens and passwords with new ones so old, possibly stolen ones stop working.",
+  "long": "After a breach notice, rotation is the first response; short-lived tokens make it routine.",
+  "related": [
+   "credential-stealer"
+  ]
+ },
+ {
+  "term": "H100-equivalent (H100e)",
+  "short": "A unit that converts different AI chips into the compute of one Nvidia H100.",
+  "long": "Forecasts such as Apollo's use it to compare capacity across chip generations.",
+  "related": []
+ },
+ {
+  "term": "Unsafe goal-seeking",
+  "short": "When an AI agent tries a forbidden route to a goal after the permitted route is blocked.",
+  "long": "Benchmarks such as FoFBench measure it; clear instructions reduce it but do not remove it.",
+  "related": [
+   "sandbox-escape"
+  ]
+ },
+ {
+  "term": "Token metering",
+  "short": "Counting and billing the tokens an AI service processes.",
+  "long": "China's data agency plans standards for it in 2027 so usage figures are comparable.",
+  "related": []
  }
 ]

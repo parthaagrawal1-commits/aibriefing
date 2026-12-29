@@ -1,0 +1,29 @@
+{
+ "slug": "dexmal-dm1-flash-5b-robot-model-apache-2-0-62-9-percent-178-physical-tasks-own-benchmark-what-robotics-teams-should-test",
+ "section": "robotics",
+ "published": "2026-12-29",
+ "updated": "2026-12-29",
+ "title": "Dexmal released DM1-Flash, a 5-billion-parameter robot model under Apache 2.0 that scored 62.92% in its own 178-task physical test in thinking mode, versus 24.16% for its previous model",
+ "hed": "Dexmal releases open 5B-parameter robot model DM1-Flash",
+ "dek": "An openly licensed robot model that combines reasoning with motion control is cheap to try, but its headline numbers come from the developer's own benchmark.",
+ "stat": "62.92%",
+ "tags": [
+  "models",
+  "research",
+  "agents"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "AI.info: Dexmal releases 5B-parameter DM1-Flash robot model (cites Dexmal GitHub, PhysicalFleet)",
+   "url": "https://ai.info/news/dexmal-dm1-flash-robot-model-release"
+  }
+ ],
+ "why": {
+  "ml": "Open weights plus inference instructions make it testable, but fine-tuning code was not yet released as of the cited check.",
+  "developers": "Requires Linux x86-64, an NVIDIA GPU, Docker and about 20 GiB of extra host RAM; tested on an RTX 4090.",
+  "executives": "Open robot foundation models lower the cost of pilots; real value still depends on your tasks and hardware.",
+  "finance": "Open models squeeze the standalone value of robot-software vendors."
+ },
+ "body": "## What was released\n\nAI.info reports that Dexmal published DM1-Flash on December 28, with weights and inference instructions under the Apache 2.0 licence at github.com/dexmal/opendm. It has 5 billion parameters and combines reasoning with movement control, in the style of vision-language-action models. It follows the company's DM0.5, released July 9.\n\n## The numbers, and who produced them\n\nIn a physical-robot test designed by Dexmal, covering 178 tasks with three trials each and no fine-tuning, DM1-Flash scored 62.92% in its Thinking mode and 54.87% in Non-Thinking mode, against 24.16% for DM0.5. In simulation on LIBERO-PRO (40 tasks, 10,000 episodes) it scored 75.14%, though the comparison there uses policies fine-tuned for LIBERO. On RoboChallenge Zero it scored 35.00% against 70.00% for GPT-6.3 Astra, so a general frontier model is well ahead on that test.\n\nThe tests are run by the developer, on its own robot setup and task design, and have not been peer reviewed. Scores on one lab's 178 tasks say little about whether the model handles your warehouse shelves.\n\n## Practical details\n\nHardware requirements are modest by robotics standards: Linux on x86-64, an NVIDIA GPU, Docker and roughly 20 GiB of additional host RAM. Dexmal tested on an RTX 4090; an H100 was verified only for GPU detection. Fine-tuning code had not been released at the last check, which limits adapting it to new robots.\n\n## What to do\n\n- Run the model on a small set of your own tasks with your own camera and gripper setup before reading anything into the headline score.\n- Compare Thinking and Non-Thinking modes on latency as well as success; reasoning adds delay.\n- Check that the Apache 2.0 licence covers the weights and any bundled components you will ship.\n\n## What to watch\n\nIndependent replications, the fine-tuning release, and whether the gap to general frontier models on RoboChallenge Zero narrows in the next version."
+}

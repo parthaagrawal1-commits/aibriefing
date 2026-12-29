@@ -1,8 +1,17 @@
 {
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "rows": [
+  {
+   "vendor": "Dexmal",
+   "model": "DM1-Flash",
+   "released": "2026-12-28",
+   "kind": "5B robot model (reasoning plus motion control), Apache 2.0",
+   "context": "n/a",
+   "note": "Developer-reported: 62.92% (Thinking) on its own 178-task physical test vs 24.16% for DM0.5; 35.00% on RoboChallenge Zero vs 70.00% for GPT-6.3 Astra. Vendor GitHub page not read, listing relayed by AI.info.",
+   "source": "https://ai.info/news/dexmal-dm1-flash-robot-model-release"
+  },
   {
    "vendor": "OpenMOSS",
    "model": "ETA-RL-27B",

@@ -1,0 +1,33 @@
+{
+ "slug": "what-is-formal-verification-and-lean",
+ "title": "What is formal verification, and what does a Lean-checked AI proof really show?",
+ "summary": "Formal verification uses software to check that a proof or program follows from stated rules. This guide explains Lean, why AI labs use it, and what a compiled proof still does not prove.",
+ "level": "intermediate",
+ "audiences": [
+  "ml",
+  "developers",
+  "executives",
+  "beginners"
+ ],
+ "tags": [
+  "research",
+  "models"
+ ],
+ "published": "2026-12-29",
+ "updated": "2026-12-29",
+ "body": "Formal verification means using software to check, step by step, that a claim or a program must be true under stated rules. Lean is one of the best known tools for it. It matters in the news because AI labs have begun to claim mathematical results that come with a Lean file, such as OpenAI's December 2026 claim about the Birch and Swinnerton-Dyer conjecture.\n\n## How a proof assistant works\n\nA proof assistant such as Lean has a small, trusted core called the kernel. You write definitions and theorems in a formal language. A proof is a program, and the kernel checks that each step follows from the rules and from earlier results. If the file compiles, the logic is valid relative to the axioms. Nothing is taken on trust except the kernel and the axioms.\n\nMathematicians use Lean to check hard proofs, and software teams use similar tools to prove that critical code does what its specification says.\n\n## Why AI makes this important\n\nModels can now produce long arguments that no human can read quickly. A person can write that a result is proved, but a model can also write one that is subtly wrong. A formal checker is a cheap, fast referee: it does not care how confident the text sounds. That makes formal proof a natural fit for AI, because a wrong answer is rejected automatically, and so a good target for training and for auditing.\n\n## What it does not prove\n\n- **The statement may not match the idea.** The checker confirms that your formal theorem follows from your formal definitions. If you defined something slightly wrong, you have proved the wrong thing. Humans must check that definitions mean what they should.\n- **Axioms still matter.** A result proved from unusual extra axioms is only as good as those axioms.\n- **Scale creates its own risk.** A proof with thousands of modules needs several independent checks, and the checker software can have bugs.\n- **It is not peer review.** Experts still need to read the underlying mathematics and judge whether it is new and correct.\n\n## How to read an AI proof claim\n\n1. Ask what was checked: compiled, replayed by the kernel, confirmed by independent checkers.\n2. Ask who confirmed that the formal statement matches the intended problem.\n3. Ask whether specialists outside the lab have reviewed the paper.\n4. For prize problems, remember that formal rules also require publication and waiting periods.\n\n## Beyond maths\n\nThe same idea applies to software and security: verified code has fewer hidden bugs. For business readers, the takeaway is simple. \"Machine-checked\" is a strong claim about the logic and a weak claim about whether it solves the real problem.",
+ "faqs": [
+  [
+   "What is Lean?",
+   "A proof assistant: a programming language and checker in which mathematical statements and proofs are written so a small trusted kernel can verify every step."
+  ],
+  [
+   "If a proof compiles in Lean, is it correct?",
+   "Its logic is valid from the stated axioms, but the formal statement may not match the intended problem, so humans must still check the definitions."
+  ],
+  [
+   "Why do AI labs publish Lean files with claims?",
+   "A compiled file is a fast, independent check that lets outsiders test a long AI-generated argument without trusting the lab."
+  ]
+ ]
+}
