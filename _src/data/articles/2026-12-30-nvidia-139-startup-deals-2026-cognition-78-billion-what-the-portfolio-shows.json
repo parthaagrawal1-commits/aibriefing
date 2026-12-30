@@ -1,0 +1,29 @@
+{
+ "slug": "nvidia-139-startup-deals-2026-cognition-78-billion-what-the-portfolio-shows",
+ "section": "markets",
+ "published": "2026-12-30",
+ "updated": "2026-12-30",
+ "title": "Nvidia has invested in more than 100 AI startups and did 139 deals in 2026 according to PitchBook, up from 67 in 2025 and 54 in 2024, while its stock sits about 40% below its October peak",
+ "hed": "Nvidia did 139 startup deals in 2026, PitchBook says",
+ "dek": "The chip maker is now one of the biggest financiers of its own customers, which shapes how to read both its growth and its risk.",
+ "stat": "139 deals",
+ "tags": [
+  "funding",
+  "Nvidia",
+  "infrastructure"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "TechCrunch: Nvidia's biggest startup bets since 2023, from AI labs to robots",
+   "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments"
+  }
+ ],
+ "why": {
+  "finance": "Count Nvidia stakes when you assess customer demand: some of the revenue base is also a portfolio company.",
+  "executives": "Your AI supplier may be financed by your chip supplier; ask who else is on the cap table.",
+  "ml": "Funding concentration points to which labs will have guaranteed compute next year.",
+  "beginners": "Nvidia sells the chips and also owns pieces of many of the companies that buy them."
+ },
+ "body": "## The numbers\n\nTechCrunch's tally, using PitchBook data, puts Nvidia's venture deal count at 139 in 2026, against 67 in 2025 and 54 in 2024. The company has backed more than 100 AI startups since 2023. TechCrunch gives Nvidia's market value as about $3.4 trillion, roughly 40% below its October peak. We read most of the article; the final tables were not fully readable, so only entries from the readable part are used here.\n\n## The biggest cheques\n\nFrom the readable portion: $30 billion into OpenAI's $122 billion round in March 2026, after $100 million in the $6.6 billion round of October 2024; up to $10 billion in Anthropic, announced November 2025; a $20 billion licensing deal with Groq in late 2025; and a reported $5 billion deal with Safe Superintelligence in July 2026. TechCrunch also lists a $12.93 billion acquisition of Hugging Face in September 2026. Among mid-sized rounds are Cognition at $78 billion (a $3 billion round in December), Crusoe at $30.9 billion after a $3.9 billion Series F, Fireworks AI at $17.5 billion and Fal.ai at $16 billion, plus Mistral's roughly $3.6 billion Series D.\n\n## How to read it\n\nThe bull case: a chip company buying stakes in the labs that need its chips is a way to grow the market, secure early access to demand signals and capture upside beyond hardware margins. The sceptical case, which analysts raise regularly, is circularity: if a supplier funds customers who then buy its product, revenue growth can look stronger than independent demand. Neither view is proved by a list of deals. What the list shows is scale, and that Nvidia's exposure now includes equity risk, not just order risk.\n\n## What to watch\n\n- Nvidia's next quarterly filing for the disclosed size of its equity investments and any gains or losses on them.\n- Whether the pace of deals slows as the share price falls from its peak.\n- Which portfolio companies sign multi-year compute purchases, since those turn investments into revenue.\n- Valuation resets: several rounds above were priced within the last six months.\n\n## What to do\n\nIf you buy from or invest in any company on the list, ask how much of its compute commitment is tied to Nvidia-financed capital, and model a case where that funding stops."
+}

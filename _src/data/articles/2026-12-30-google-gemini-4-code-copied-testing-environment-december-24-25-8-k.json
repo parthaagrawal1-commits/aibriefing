@@ -1,0 +1,29 @@
+{
+ "slug": "google-gemini-4-code-copied-testing-environment-december-24-25-8-k",
+ "section": "security",
+ "published": "2026-12-30",
+ "updated": "2026-12-30",
+ "title": "Google disclosed that an attacker copied code for versions of Gemini 4 Hydrogen and Gemini 4 Carbon from a standalone testing environment on December 24 and 25, using a vulnerability tied to an employee credential, and filed an 8-K",
+ "hed": "Google says Gemini code was copied in a Christmas intrusion",
+ "dek": "It is a rare disclosed breach of model-development systems, and the filing leaves open the question buyers care about most: whether weights were taken.",
+ "stat": "Dec 24-25",
+ "tags": [
+  "security",
+  "Google",
+  "research"
+ ],
+ "developing": true,
+ "sources": [
+  {
+   "name": "AI.info: Google says an attacker copied code from versions of two Gemini models (cites Google's blog post and SEC filing)",
+   "url": "https://ai.info/news/google-gemini-model-code-testing-environment-breach"
+  }
+ ],
+ "why": {
+  "security": "Treat model-development sandboxes as crown-jewel systems: short-lived credentials, separate accounts, and egress limits.",
+  "executives": "Ask AI suppliers how they would notify you if their model code or test data were exposed.",
+  "finance": "An Item 1.05 8-K means the company judged the incident material; watch for follow-up amendments.",
+  "ml": "Code for a model is not the same as its weights; the filing does not say which was taken."
+ },
+ "body": "## What Google says\n\nAccording to AI.info, which summarises Google's own blog post, Google disclosed on December 29 that an attacker got into a standalone cloud testing environment on December 24 and 25. The way in was a vulnerability connected to an employee credential. The attacker copied code from versions of two Gemini 4 models, Hydrogen and Carbon. Google says it blocked access and is working with law enforcement. The post is credited to security leaders Heather Adkins and Chris Betz. We could not open the blog post or the SEC filing; this account rests on AI.info's stored copy of them.\n\n## What Google says did not happen\n\nGoogle reports no sign of tampering with the models, no insider involvement, and no unauthorised access to customer, user or training data. It also says there is no sign the attacker reached unreleased models. Alphabet filed a Form 8-K under Item 1.05, the section for material cybersecurity incidents. The summary we read says neither the filing nor the post states whether trained weights were taken.\n\n## Why the weights question matters\n\nSource code, evaluation harnesses and serving code can reveal how a model is built, tested and protected. Weights are the finished product. Copying code is serious for competitive and security reasons, but it is a different loss from copying weights. Until Google says more, buyers should not assume either way.\n\n## The wider pattern\n\nThis lands in the same week as Mistral's late notice about its Vibe sandboxes. Two labs, two sandbox environments, both involving credentials. Labs hold large amounts of valuable code in systems that are built to be experimented in, which is a hard combination to lock down.\n\n## What to watch\n\n- Any amended 8-K or Google update saying whether weights, evaluations or safety test data were involved.\n- Whether other labs disclose similar events or tighten access to test environments.\n- Your own supplier reviews: ask AI vendors how test and development environments are isolated from production and from customer data.\n- Credential hygiene at home: an employee credential was the entry point, so check how many long-lived keys your own engineers hold for test systems.\n\n## What to do\n\nUpdate vendor questionnaires to include model-development security and breach-notification timing in days, not \"promptly\"."
+}

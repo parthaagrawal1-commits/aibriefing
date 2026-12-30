@@ -1,0 +1,247 @@
+{
+ "headline": "Gemini code copied; UI-TARS flaw exploited; Nvidia's 139 deals",
+ "intro": "A Wednesday edition built from one fully read article (BleepingComputer), a mostly read TechCrunch piece and stored copies that cite primary sources, so most items are worded as reported. Today: Google's disclosed intrusion into Gemini 4 test systems, an exploited agent flaw whose fix never reached npm, Nvidia's portfolio of startup stakes, OpenAI's reported cash burn and a Singapore chip-diversion prosecution.",
+ "one_thing": "Inventory every agent tool and MCP server in your company this week, and make sure none is reachable without authentication.",
+ "items": [
+  {
+   "title": "A maximum-severity flaw in ByteDance's open-source UI-TARS agent is being exploited, and the fix was never published to npm, so the package most people install is still vulnerable",
+   "hed": "Hackers exploit unpatched ByteDance UI-TARS agent flaw",
+   "summary": "BleepingComputer says attackers are exploiting a missing-authentication flaw in MCP servers started by ByteDance's UI-TARS agent. The fix reached GitHub on July 1 but, according to the report, never reached npm, whose latest release is still vulnerable, and the project is archived.",
+   "why": {
+    "security": "Find any UI-TARS install, block its MCP port from untrusted networks and check for unexpected processes started by the agent.",
+    "developers": "Do not run MCP servers in HTTP mode on all interfaces; bind to localhost and require authentication.",
+    "executives": "Open-source agent projects can be archived with live flaws; ask engineering which agent packages are in use.",
+    "ml": "Agent tool servers are code-execution surfaces; review them like any internet-facing service."
+   },
+   "sources": [
+    {
+     "name": "BleepingComputer: Hackers exploit critical RCE flaw in ByteDance AI agent",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+    }
+   ],
+   "tags": [
+    "security",
+    "agents"
+   ],
+   "stat": "CVE-2026-81735",
+   "article": "ui-tars-cve-2026-81735-exploited-mcp-no-auth-npm-fix-missing"
+  },
+  {
+   "title": "Google disclosed that an attacker copied code for versions of Gemini 4 Hydrogen and Gemini 4 Carbon from a standalone testing environment on December 24 and 25, using a vulnerability tied to an employee credential, and filed an 8-K",
+   "hed": "Google says Gemini code was copied in a Christmas intrusion",
+   "summary": "According to a stored summary of Google's blog post, an attacker used a credential-linked flaw to copy code for two Gemini 4 versions from a testing environment. Google reports no tampering and no access to customer or training data; it has not said whether weights were taken.",
+   "why": {
+    "security": "Treat model-development sandboxes as crown-jewel systems: short-lived credentials, separate accounts, and egress limits.",
+    "executives": "Ask AI suppliers how they would notify you if their model code or test data were exposed.",
+    "finance": "An Item 1.05 8-K means the company judged the incident material; watch for follow-up amendments.",
+    "ml": "Code for a model is not the same as its weights; the filing does not say which was taken."
+   },
+   "sources": [
+    {
+     "name": "AI.info: Google says an attacker copied code from versions of two Gemini models (cites Google's blog post and SEC filing)",
+     "url": "https://ai.info/news/google-gemini-model-code-testing-environment-breach"
+    }
+   ],
+   "tags": [
+    "security",
+    "Google",
+    "research"
+   ],
+   "stat": "Dec 24-25",
+   "article": "google-gemini-4-code-copied-testing-environment-december-24-25-8-k",
+   "developing": true
+  },
+  {
+   "title": "Nvidia has invested in more than 100 AI startups and did 139 deals in 2026 according to PitchBook, up from 67 in 2025 and 54 in 2024, while its stock sits about 40% below its October peak",
+   "hed": "Nvidia did 139 startup deals in 2026, PitchBook says",
+   "summary": "TechCrunch's review of Nvidia's investments, using PitchBook data, shows deal volume more than doubling in two years while the stock trades far below its October high. Entries include $30 billion in OpenAI's March round and a $78 billion valuation for Cognition.",
+   "why": {
+    "finance": "Count Nvidia stakes when you assess customer demand: some of the revenue base is also a portfolio company.",
+    "executives": "Your AI supplier may be financed by your chip supplier; ask who else is on the cap table.",
+    "ml": "Funding concentration points to which labs will have guaranteed compute next year.",
+    "beginners": "Nvidia sells the chips and also owns pieces of many of the companies that buy them."
+   },
+   "sources": [
+    {
+     "name": "TechCrunch: Nvidia's biggest startup bets since 2023, from AI labs to robots",
+     "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments"
+    }
+   ],
+   "tags": [
+    "funding",
+    "Nvidia",
+    "infrastructure"
+   ],
+   "stat": "139 deals",
+   "article": "nvidia-139-startup-deals-2026-cognition-78-billion-what-the-portfolio-shows"
+  },
+  {
+   "title": "OpenAI reportedly burned $13.5 billion of cash in its latest quarter and missed internal fourth-quarter targets, the Financial Times reported on December 28, with a share listing still planned for the first half of 2027",
+   "hed": "OpenAI reportedly burned $13.5 billion in latest quarter",
+   "summary": "A daily digest summarising the Financial Times says OpenAI fell short of internal targets as sales growth cooled, and that president Greg Brockman now treats top-line revenue as the main measure. Oracle fell 3% and Nebius and CoreWeave 4% each on December 29. We read the digest, not the FT.",
+   "why": {
+    "finance": "Cash burn of this size at the biggest AI buyer feeds directly into the stocks of its suppliers and lenders.",
+    "executives": "Plan for vendor pricing and product-focus changes if OpenAI pivots toward revenue.",
+    "developers": "A revenue push can mean pricing, plan and rate-limit changes; watch announcements.",
+    "beginners": "Even the best-known AI company spends far more than it earns, so listing plans depend on growth."
+   },
+   "sources": [
+    {
+     "name": "DataForge: AI News, 30 December 2026 (summarising the Financial Times and The Decoder)",
+     "url": "https://www.dataforge.co.nz/insights/daily-ai-news/2026-12-30/"
+    }
+   ],
+   "tags": [
+    "funding",
+    "IPO",
+    "OpenAI"
+   ],
+   "stat": "$13.5B"
+  },
+  {
+   "title": "Robbyant, the Ant Group-founded robotics AI company in Shanghai, raised RMB 6 billion (about $840 million) in a Series A from more than 20 investors, funding robot foundation models and deployment",
+   "hed": "Robbyant raises about $840 million for robot AI models",
+   "summary": "AI.info, citing RobotToday, reports a RMB 6 billion Series A for the Ant Group-founded robotics AI company, aimed at its LingBot robot models and deployment. The company says its models adapt to more than 20 robot configurations from 17 manufacturers.",
+   "why": {
+    "finance": "A $840M Series A signals investors will pay for robot software ahead of revenue; check what deployment evidence backs it.",
+    "executives": "Chinese robot-model vendors are scaling fast; plan for supplier and export-control questions.",
+    "ml": "Open LingBot models and datasets may be worth benchmarking against Western robot foundation models.",
+    "developers": "Open-source LingBot releases mean you can test them on your own hardware."
+   },
+   "sources": [
+    {
+     "name": "AI.info: Robbyant raises about $840M for robot AI models (cites RobotToday)",
+     "url": "https://ai.info/news/robbyant-raises-840-million-robot-ai-models"
+    }
+   ],
+   "tags": [
+    "funding",
+    "models",
+    "geopolitics"
+   ],
+   "stat": "$840M",
+   "article": "robbyant-raises-840-million-series-a-lingbot-embodied-models"
+  },
+  {
+   "title": "AWS is previewing Amazon Bedrock Managed Agents for OpenAI, a managed Codex agent harness in four regions with no added service charge during preview, signed in through AWS IAM instead of an OpenAI key",
+   "hed": "AWS previews managed Codex agents on Bedrock",
+   "summary": "AWS and OpenAI's managed Codex harness runs under AWS IAM and CloudTrail, with no extra service fee in preview. AWS's own documentation warns that agent commands can reach files, network and credentials on the execution server.",
+   "why": {
+    "developers": "Try it with a throwaway repository and a narrowly scoped IAM role; the exec server can reach whatever credentials you give it.",
+    "security": "IAM and CloudTrail give you one identity and audit trail, but AWS's own docs warn commands can reach files, network and credentials on the server.",
+    "finance": "No service fee in preview, but you still pay for model inference and AWS resources, and prices may change at general availability.",
+    "executives": "This is OpenAI and AWS working together: a signal that agent buying is moving into cloud contracts."
+   },
+   "sources": [
+    {
+     "name": "AI.info: AWS details preview of Codex-powered managed agents on Bedrock (cites AWS blog and docs)",
+     "url": "https://ai.info/news/aws-bedrock-managed-agents-openai-codex-preview"
+    }
+   ],
+   "tags": [
+    "agents",
+    "Amazon",
+    "OpenAI",
+    "pricing"
+   ],
+   "stat": "4 regions",
+   "article": "aws-bedrock-managed-agents-for-openai-preview-codex-iam-no-extra-charge"
+  },
+  {
+   "title": "Singapore charged Megaspeed International on December 28 with conspiring to transfer 576 servers containing Nvidia chips, valued by police at about $161.84 million, the seventh company charged in the investigation",
+   "hed": "Singapore charges Megaspeed over 576 Nvidia servers",
+   "summary": "Singapore police say Megaspeed conspired to move 576 Nvidia-chip servers in 2024. The company denies diversion allegations and has not been charged in a parallel US indictment.",
+   "why": {
+    "executives": "If you resell or host GPUs, expect customer-verification questions from banks, insurers and regulators.",
+    "finance": "Seven corporate defendants and a US indictment make this a counterparty-risk story for anyone financing server resellers.",
+    "security": "Track serial numbers and end users for high-value accelerators; diversion cases turn on records.",
+    "beginners": "Rules limiting AI chip sales to some countries only work if the countries chips pass through enforce them too."
+   },
+   "sources": [
+    {
+     "name": "AI.info: Singapore charges Megaspeed over alleged Nvidia server transfers (cites Singapore Police Force)",
+     "url": "https://ai.info/news/singapore-megaspeed-nvidia-server-transfer-charges"
+    },
+    {
+     "name": "DataForge: AI News, 30 December 2026 (export-control bill status)",
+     "url": "https://www.dataforge.co.nz/insights/daily-ai-news/2026-12-30/"
+    }
+   ],
+   "tags": [
+    "regulation",
+    "geopolitics",
+    "Nvidia"
+   ],
+   "stat": "$161.84M",
+   "article": "megaspeed-charged-singapore-576-nvidia-servers-161-million-seventh-company",
+   "developing": true
+  },
+  {
+   "title": "Anthropic ended a Claude Desktop anti-fraud test that ran December 15 to 27, which reportedly collected hashed hardware IDs, antivirus status and VPN use from under a tenth of individual-plan users; Anthropic says it did not read conversations or files",
+   "hed": "Anthropic ends Claude Desktop device-check trial",
+   "summary": "A daily digest summarising an Anthropic support page says the trial excluded business plans, that the collected data is being erased and that the code reached further than needed. It recommends updating Claude Desktop to version 20.3155.2 or later. We read the digest, not the support page.",
+   "why": {
+    "security": "Review what device signals desktop AI apps collect; this one was removed, but the pattern will recur.",
+    "executives": "Ask AI vendors to document client-side telemetry before deploying desktop apps fleet-wide.",
+    "beginners": "Apps sometimes check your device to catch abuse; companies should say what they collect."
+   },
+   "sources": [
+    {
+     "name": "DataForge: AI News, 30 December 2026 (summarising Anthropic's support page)",
+     "url": "https://www.dataforge.co.nz/insights/daily-ai-news/2026-12-30/"
+    }
+   ],
+   "tags": [
+    "security",
+    "data",
+    "Anthropic"
+   ],
+   "stat": "Dec 15-27"
+  },
+  {
+   "title": "Rein Security says plain-English prompts convinced Amazon's health AI assistant to treat researchers as administrators, with the false permissions persisting in saved memories; Amazon says the findings are overstated",
+   "hed": "Researchers say Amazon health AI accepted fake admin mode",
+   "summary": "Reportedly, the false permissions persisted across sessions and the assistant revealed hidden instructions and about 58 internal tools. Rein says it reported the issue on June 14 and a partial fix followed eight days later. Amazon disputes the severity; the claims are a vendor-researcher dispute and unverified here.",
+   "why": {
+    "security": "Memory features turn a one-time prompt injection into a persistent one; test for it.",
+    "executives": "Health assistants carry regulatory exposure; ask vendors how memory and permissions are isolated.",
+    "developers": "Never let model-stored memory grant authority; permissions must come from the system, not the conversation.",
+    "ml": "Persisting user claims in memory is a prompt-injection amplifier."
+   },
+   "sources": [
+    {
+     "name": "DataForge: AI News, 30 December 2026 (summarising Rein Security and The Decoder)",
+     "url": "https://www.dataforge.co.nz/insights/daily-ai-news/2026-12-30/"
+    }
+   ],
+   "tags": [
+    "security",
+    "agents",
+    "Amazon"
+   ],
+   "stat": "58 tools"
+  },
+  {
+   "title": "Wand AI acquired Quantillium, a financial-data company covering more than 50,000 public companies on 60 exchanges in 58 countries, for undisclosed terms, to build financial AI agents",
+   "hed": "Wand AI buys Quantillium for financial AI agents",
+   "summary": "AI.info, citing the press release, says the capabilities are intended rather than shipped and that Wand's aim is not to replace financial information systems. Terms were not disclosed.",
+   "why": {
+    "finance": "Structured filings data via API is what lets finance agents cite numbers; watch accuracy claims.",
+    "executives": "Agent vendors are buying data assets; ask where the numbers come from.",
+    "developers": "A JSON API for disclosures covering 50,000 companies could feed your own analysis agents."
+   },
+   "sources": [
+    {
+     "name": "AI.info: Wand AI acquires Quantillium for financial AI agents (cites press release)",
+     "url": "https://ai.info/news/wand-ai-acquires-quantillium-financial-ai-agents"
+    }
+   ],
+   "tags": [
+    "M&A",
+    "agents",
+    "data"
+   ],
+   "stat": "50,000 firms"
+  }
+ ]
+}

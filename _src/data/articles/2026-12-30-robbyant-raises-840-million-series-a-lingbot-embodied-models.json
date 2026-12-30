@@ -1,0 +1,29 @@
+{
+ "slug": "robbyant-raises-840-million-series-a-lingbot-embodied-models",
+ "section": "robotics",
+ "published": "2026-12-30",
+ "updated": "2026-12-30",
+ "title": "Robbyant, the Ant Group-founded robotics AI company in Shanghai, raised RMB 6 billion (about $840 million) in a Series A from more than 20 investors, funding robot foundation models and deployment",
+ "hed": "Robbyant raises about $840 million for robot AI models",
+ "dek": "One of the largest reported Series A rounds in robotics goes to software for robots rather than to robot bodies.",
+ "stat": "$840M",
+ "tags": [
+  "funding",
+  "models",
+  "geopolitics"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "AI.info: Robbyant raises about $840M for robot AI models (cites RobotToday)",
+   "url": "https://ai.info/news/robbyant-raises-840-million-robot-ai-models"
+  }
+ ],
+ "why": {
+  "finance": "A $840M Series A signals investors will pay for robot software ahead of revenue; check what deployment evidence backs it.",
+  "executives": "Chinese robot-model vendors are scaling fast; plan for supplier and export-control questions.",
+  "ml": "Open LingBot models and datasets may be worth benchmarking against Western robot foundation models.",
+  "developers": "Open-source LingBot releases mean you can test them on your own hardware."
+ },
+ "body": "## What was reported\n\nAccording to AI.info, citing RobotToday, the Shanghai company Robbyant announced on December 29 a Series A of RMB 6 billion, about $840 million, with more than 20 strategic and financial investors. AI.info says Ant Group founded the company in December 2024. The money goes mainly to robot AI models and commercial deployment. We could not open the RobotToday page, so the details below are as AI.info relays them.\n\n## What Robbyant builds\n\nThe company calls its approach \"embodied-native foundation models\". Its LingBot family has had four open-source models in January 2026 and six LingBot 2.0 models in July. A March release provided a dataset of two million real and one million rendered depth-camera image pairs. A reported LingBot-VLA 2.0 trained on 60,000 hours of real-world data and was adapted to more than 20 robot configurations from 17 manufacturers. Robbyant also sells an indoor robot called R2, with a reach of about two metres, 6 kg arms and around four hours on swappable batteries, per the secondary sources AI.info cites. Named partners include Ti5, Leju Robotics and Orbbec.\n\n## Why the size matters\n\nA Series A of this scale is unusual. It follows a pattern across 2026 where large sums go to the \"brain\" layer for robots, the vision-language-action models explained elsewhere on this site, rather than to hardware alone. Supporting many robot types is the commercial bet: if one model runs on 17 manufacturers' machines, the model maker can sell to many without building bodies.\n\n## The counter-argument\n\nOpen releases and manufacturer counts are not deployments. Figures such as hours of data and number of configurations describe training, not reliability on a factory floor, and the round's backers and valuation were not detailed in what we read.\n\n## What to watch\n\n- Named commercial customers and robot counts in 2027, not just model releases.\n- Independent benchmarks of LingBot models against Western and other Chinese robot models.\n- Export-control interactions: China's own legged-robot licence rules took effect December 29, per one daily digest.\n- Whether open releases continue after the funding.\n\n## What to do\n\nRobotics teams can download the open models and test them on one task of their own before drawing conclusions from vendor numbers."
+}

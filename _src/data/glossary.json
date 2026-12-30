@@ -2340,5 +2340,39 @@
   "short": "Counting and billing the tokens an AI service processes.",
   "long": "China's data agency plans standards for it in 2027 so usage figures are comparable.",
   "related": []
+ },
+ {
+  "term": "DNS rebinding",
+  "short": "A trick that makes a browser send requests from a hostile website to a server on your own machine or network.",
+  "long": "Added Dec 30, 2026; see the brief and articles for context.",
+  "related": [
+   "MCP"
+  ]
+ },
+ {
+  "term": "Item 1.05 (Form 8-K)",
+  "short": "The US filing section where public companies report material cybersecurity incidents, normally within four business days of judging them material.",
+  "long": "Added Dec 30, 2026; see the brief and articles for context.",
+  "related": []
+ },
+ {
+  "term": "Managed agent",
+  "short": "An AI agent run as a hosted service, where the provider operates the harness and the customer supplies tasks, permissions and billing.",
+  "long": "Added Dec 30, 2026; see the brief and articles for context.",
+  "related": []
+ },
+ {
+  "term": "Embodied foundation model",
+  "short": "A large model trained to control robots from camera and sensor data, rather than to produce text.",
+  "long": "Added Dec 30, 2026; see the brief and articles for context.",
+  "related": [
+   "Vision-language-action model"
+  ]
+ },
+ {
+  "term": "Circular financing",
+  "short": "A supplier funding customers who then buy its products, which can make demand look stronger than independent sales.",
+  "long": "Added Dec 30, 2026; see the brief and articles for context.",
+  "related": []
  }
 ]

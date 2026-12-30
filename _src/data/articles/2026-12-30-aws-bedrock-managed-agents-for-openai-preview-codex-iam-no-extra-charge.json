@@ -1,0 +1,30 @@
+{
+ "slug": "aws-bedrock-managed-agents-for-openai-preview-codex-iam-no-extra-charge",
+ "section": "tools",
+ "published": "2026-12-30",
+ "updated": "2026-12-30",
+ "title": "AWS is previewing Amazon Bedrock Managed Agents for OpenAI, a managed Codex agent harness in four regions with no added service charge during preview, signed in through AWS IAM instead of an OpenAI key",
+ "hed": "AWS previews managed Codex agents on Bedrock",
+ "dek": "For companies already standardised on AWS, running OpenAI's coding agent under their own identity, logging and billing removes a procurement step.",
+ "stat": "4 regions",
+ "tags": [
+  "agents",
+  "Amazon",
+  "OpenAI",
+  "pricing"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "AI.info: AWS details preview of Codex-powered managed agents on Bedrock (cites AWS blog and docs)",
+   "url": "https://ai.info/news/aws-bedrock-managed-agents-openai-codex-preview"
+  }
+ ],
+ "why": {
+  "developers": "Try it with a throwaway repository and a narrowly scoped IAM role; the exec server can reach whatever credentials you give it.",
+  "security": "IAM and CloudTrail give you one identity and audit trail, but AWS's own docs warn commands can reach files, network and credentials on the server.",
+  "finance": "No service fee in preview, but you still pay for model inference and AWS resources, and prices may change at general availability.",
+  "executives": "This is OpenAI and AWS working together: a signal that agent buying is moving into cloud contracts."
+ },
+ "body": "## What launched\n\nAI.info, summarising AWS's blog post and documentation, reports that Amazon Bedrock Managed Agents for OpenAI runs OpenAI's Codex agent harness as a managed service. AWS and OpenAI built it jointly. OpenAI said on December 1 that it was in public preview, and AWS published its technical write-up on December 28. The preview is available in four regions: US East (N. Virginia), US East (Ohio), US West (Oregon) and Asia Pacific (Mumbai). We could not open AWS's pages, so details are as relayed.\n\n## What it costs and how you sign in\n\nThere is no additional charge for the managed-agent service during preview. You pay for OpenAI model inference and for the AWS resources the agent uses, and AWS says pricing may change when the service becomes generally available. Authentication uses AWS IAM and Signature Version 4, not an OpenAI API key, and activity can be logged in AWS CloudTrail. In practice that means an agent's actions show up in the same audit trail and permission system as the rest of your cloud.\n\n## The example worth noting\n\nAWS's worked example is accounts-payable: a supplier invoice of $18,400 for 400 monitor arms against a $16,000 purchase order. The agent finds the $2,400 (15%) overage and places a hold, but cannot pay. That \"can flag, cannot pay\" split is the design lesson: give agents read and hold powers before write powers.\n\n## The caveat AWS itself states\n\nAWS's documentation notes that commands run by the agent can reach files, network access and credentials available to the execution server. IAM does not make the agent safe by itself; the role you attach decides what a mistaken or manipulated agent can do.\n\n## What to watch\n\n- General-availability pricing and any minimum commitments.\n- Expansion beyond the four preview regions, which matters for data-residency rules.\n- Whether Anthropic and Google models get equivalent managed harnesses on their partner clouds.\n\n## What to do\n\n- Create a dedicated IAM role with the narrowest permissions the pilot needs and no production secrets.\n- Turn on CloudTrail logging for the agent role before the first run.\n- Start with read-only or hold-only tasks like the invoice check, then widen scope after reviewing a month of logs."
+}

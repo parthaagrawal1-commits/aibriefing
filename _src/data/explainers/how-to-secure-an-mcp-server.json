@@ -1,0 +1,31 @@
+{
+ "title": "How to secure an MCP server: authentication, network binding and the checks that would have stopped UI-TARS",
+ "summary": "MCP servers give AI agents access to tools, which makes them remote-control surfaces. This guide lists the controls that matter and how to audit what you already run.",
+ "level": "intermediate",
+ "audiences": [
+  "security",
+  "developers",
+  "executives"
+ ],
+ "tags": [
+  "security",
+  "agents"
+ ],
+ "published": "2026-12-30",
+ "updated": "2026-12-30",
+ "body": "The Model Context Protocol, or MCP, is the standard way an AI agent calls tools: read a file, query a database, click a button, run a command. An MCP server is the program that offers those tools. This week's exploited UI-TARS flaw, CVE-2026-81735, was exactly this: MCP servers started in HTTP mode, listening on all network interfaces, with no login. Whoever could reach the port could use the tools.\n\n## Why MCP servers are high-risk\n\nA normal web service exposes data. An MCP server often exposes actions, and the actions run with the permissions of whoever started it, which may be a developer with cloud keys, source code and a production VPN. If the server trusts anyone who can connect, an attacker inherits all of that. The protocol does not force authentication, so safety depends on how each project is configured.\n\n## The five controls\n\n1. **Bind to localhost.** If the agent and the server run on one machine, listen on 127.0.0.1 only. Binding to 0.0.0.0 means every network the machine touches can connect.\n2. **Require authentication.** Use tokens or mutual TLS for any server reachable beyond localhost. Prefer short-lived tokens tied to a user or workload identity over shared static keys.\n3. **Limit what the tools can do.** Give each server a dedicated account with the least permissions it needs: read-only where possible, no production secrets, no broad file access.\n4. **Defend against DNS rebinding.** Browsers can be tricked into talking to a local server through a hostile website. Validate the Host and Origin headers and refuse unexpected values. The second UI-TARS issue, GHSA-h392-jwjc-v348, is this class of bug.\n5. **Log and alert.** Record every tool call with who requested it. A tool server that cannot show a log is one you cannot investigate.\n\n## Auditing what you already run\n\nStart with discovery. Search code repositories and developer machines for MCP configuration files and for packages that start servers. Then scan internal networks for the listening ports those servers use. For each one, record the owner, the account it runs as, what it can reach, and whether it requires authentication. Remove servers nobody owns.\n\n## Supply chain still applies\n\nCheck where the server code comes from. This week's UI-TARS story shows a fix can exist in source and never reach the package registry. Pin versions, check that the published package matches the repository, and track archived projects, which will not get patches.\n\n## A short policy to adopt\n\nNo MCP server listens beyond localhost without authentication and a named owner. No server runs with production credentials. Every server is in an inventory. Review the inventory quarterly.",
+ "faqs": [
+  [
+   "What is an MCP server?",
+   "A program that offers tools, such as reading files or running commands, to an AI agent through the Model Context Protocol."
+  ],
+  [
+   "Is localhost binding enough?",
+   "It stops network attackers, but not malicious web pages using DNS rebinding or other software on the same machine, so keep authentication and header checks as well."
+  ],
+  [
+   "How do I find MCP servers in my company?",
+   "Search repositories and laptops for MCP configuration and server packages, then scan internal networks for the ports they open, and assign every one an owner."
+  ]
+ ]
+}

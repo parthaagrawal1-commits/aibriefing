@@ -1,7 +1,7 @@
 {
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "rows": [
   {
    "vendor": "Dexmal",
@@ -623,6 +623,15 @@
    "context": "n/a (not stated)",
    "note": "Default ChatGPT voice for Plus, Pro, Business, Enterprise; Quip for Free and Go. API endpoint v1/live/sessions; audio, text and video in, audio and text out; 40 API voices. Per-minute pricing: $0.05 audio, $0.07 with video, $0.02 standby (read from a summarised copy of the developer page).",
    "source": "https://openai.com/index/introducing-gpt-live-1-2/"
+  },
+  {
+   "vendor": "Sand AI",
+   "model": "MAGI-2 (open weights)",
+   "released": "2026-12-29",
+   "kind": "Audio-video generation model, open weights and inference code",
+   "context": "n/a",
+   "note": "Non-commercial use free; commercial use needs a separate written licence. Reference setup reportedly eight GPUs of about 240 GB each. Figures as relayed by AI.info; Sand AI page not read.",
+   "source": "https://ai.info/news/sand-ai-magi-2-open-weights-release"
   }
  ],
  "notes": "Dates are the vendor's announced general or API availability date where published. Rows marked \"listed\" are models currently on the vendor's pricing page whose exact launch date was not stated there; the nightly check replaces these with announcement dates as they are confirmed.",
