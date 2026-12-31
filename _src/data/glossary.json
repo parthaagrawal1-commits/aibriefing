@@ -2374,5 +2374,35 @@
   "short": "A supplier funding customers who then buy its products, which can make demand look stronger than independent sales.",
   "long": "Added Dec 30, 2026; see the brief and articles for context.",
   "related": []
+ },
+ {
+  "term": "Proof of concept (PoC)",
+  "short": "Working code or a demonstration showing a security flaw can really be exploited.",
+  "long": "Added Dec 31, 2026; see the brief and articles for context.",
+  "related": []
+ },
+ {
+  "term": "Modeline (Vim)",
+  "short": "Editor directives embedded in a text file that Vim can read, which have been a route for abuse in some flaws.",
+  "long": "Added Dec 31, 2026; see the brief and articles for context.",
+  "related": []
+ },
+ {
+  "term": "Distillation attack",
+  "short": "Using a rival model's outputs in bulk to train another model, often against the provider's terms.",
+  "long": "Added Dec 31, 2026; see the brief and articles for context.",
+  "related": []
+ },
+ {
+  "term": "Delayed-draw loan",
+  "short": "A credit facility the borrower can draw on later, within a window, often at a fixed rate.",
+  "long": "Added Dec 31, 2026; see the brief and articles for context.",
+  "related": []
+ },
+ {
+  "term": "Open Source Definition",
+  "short": "The Open Source Initiative's criteria; a licence that excludes named parties fails it.",
+  "long": "Added Dec 31, 2026; see the brief and articles for context.",
+  "related": []
  }
 ]

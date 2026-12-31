@@ -1,0 +1,207 @@
+{
+ "headline": "Vim flaw exploitable by text file; Oracle's $15.7B Broadcom line",
+ "intro": "A New Year's Eve edition. Only a handful of pages could be opened tonight (BleepingComputer, TechCrunch, SecurityWeek and roundup pages that cite primary reporting), so items marked as reported rest on those roundups and name the original outlet; we link the original outlet where the roundup did. Today: a patch-now editor bug, an unfixed agent flaw, financing signals around Oracle and Nscale, and a dispute over model distillation.",
+ "one_thing": "Patch terminal Vim to 9.2.1608 or later in laptops, servers and container images this week, because a working exploit is public.",
+ "items": [
+  {
+   "title": "The terminal version of Vim has a flaw, CVE-2026-160591 (score 8.5), that lets a crafted text file run commands when opened; version 9.2.1608 fixes it and a proof of concept is public",
+   "hed": "Vim flaw lets a crafted text file run commands",
+   "summary": "BleepingComputer reports that opening a malicious file in terminal Vim can execute commands, even with the default protection on. The fix shipped on December 27, a proof of concept is public and no attacks have been reported.",
+   "why": {
+    "developers": "Upgrade Vim to 9.2.1608 or later, including in container and CI images.",
+    "security": "Add editors on jump hosts to your patch inventory; treat untrusted files as hostile input.",
+    "executives": "Ask whether base images get tool updates, not only OS patches.",
+    "beginners": "A text file can be a vehicle for attack when the editor has a bug."
+   },
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/"
+    }
+   ],
+   "tags": [
+    "security",
+    "developers"
+   ],
+   "stat": "8.5",
+   "article": "vim-cve-2026-160591-crafted-text-file-runs-commands-fixed-9-2-1608-poc-public"
+  },
+  {
+   "title": "The UI-TARS flaw (CVE-2026-81735, CVSS 10) was marked exploited by VulnCheck on December 26, npm still serves a vulnerable version, and a researcher chained it with DNS rebinding against a patched laptop",
+   "hed": "UI-TARS flaw: npm still unpatched, DNS rebinding chain shown",
+   "summary": "SecurityWeek adds that VulnCheck flagged exploitation on December 26, that CISA has not listed the flaw, and that Pluto Security showed a lab attack that bypasses the localhost fix through DNS rebinding. The npm packages reportedly still serve vulnerable code.",
+   "why": {
+    "security": "Remove UI-TARS MCP servers from networks you cannot control and watch for DNS-rebinding rules in your resolver.",
+    "developers": "Use the GitHub source or avoid the packages; a localhost bind alone is not enough without host-header checks.",
+    "ml": "Agent tool servers need authentication even on localhost.",
+    "executives": "Archived open-source agent projects can keep live flaws; ask who owns each dependency."
+   },
+   "sources": [
+    {
+     "name": "SecurityWeek: Critical ByteDance AI agent vulnerability exploited in attacks",
+     "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/"
+    }
+   ],
+   "tags": [
+    "security",
+    "agents"
+   ],
+   "stat": "CVSS 10",
+   "developing": true
+  },
+  {
+   "title": "Meta's chief AI officer Alexandr Wang apologised after the New York Times published a recording of a private founders' event where he spoke more bluntly about AI's effects than Meta's public message",
+   "hed": "Meta AI chief apologises over private-event remarks",
+   "summary": "TechCrunch, relaying the Times, says the 45-minute Greenoaks conversation was recorded last summer. Wang called his phrasing wrong and said excerpts lacked context; the full recording is not public.",
+   "why": {
+    "executives": "Public AI optimism and private forecasts may differ; build your own scenarios.",
+    "finance": "Executive remarks that diverge from guidance are a disclosure-risk signal.",
+    "beginners": "AI leaders disagree about how fast work will change."
+   },
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
+    }
+   ],
+   "tags": [
+    "Meta",
+    "adoption"
+   ],
+   "stat": "45 min",
+   "article": "meta-ai-chief-alexandr-wang-recording-greenoaks-event-apology-what-it-says-about-ai-messaging"
+  },
+  {
+   "title": "Oracle can reportedly borrow up to $15.7 billion from Broadcom to buy OpenAI's Jalapeno inference chips, drawable through March 29, 2029 at a fixed 5.5%, according to The Information via CNBC",
+   "hed": "Oracle can reportedly borrow $15.7 billion from Broadcom",
+   "summary": "Per a roundup of CNBC's report, matching Oracle and Broadcom filings describe the facility without naming the parties or chips; none was drawn as of November 30. The same report puts Oracle's lease commitments at $263 billion.",
+   "why": {
+    "finance": "Vendor financing ties chip makers, cloud providers and AI labs together; watch drawn balances and lease obligations.",
+    "executives": "Your cloud supplier's balance sheet is part of your AI supply risk.",
+    "beginners": "Companies are borrowing from the companies that sell them chips."
+   },
+   "sources": [
+    {
+     "name": "CNBC (page not opened; relayed by Cloud Security Alliance daily digest)",
+     "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html"
+    },
+    {
+     "name": "Cloud Security Alliance: Frontier Ready Daily, Dec 30",
+     "url": "https://labs.cloudsecurityalliance.org/research/frontier-ready-daily-20261230/"
+    }
+   ],
+   "tags": [
+    "funding",
+    "infrastructure",
+    "OpenAI"
+   ],
+   "stat": "$15.7B"
+  },
+  {
+   "title": "Nscale has reportedly paused a West Virginia data center built for Anthropic for lack of financing, which is over a third of its contracted capacity, and Anthropic can cancel if funding is not found by February",
+   "hed": "Nscale pauses Anthropic data center for lack of financing",
+   "summary": "The Verge, per a digest, says the pause exposes strain among Nvidia-backed neocloud firms; Nscale has at least $9 billion of debt. A prior edition covered Nscale's wider troubles.",
+   "why": {
+    "finance": "Neocloud debt is the weak link in AI capacity plans; track covenants and customer cancellation rights.",
+    "executives": "Ask hosting vendors how their capacity is financed and what happens if a lender pulls out.",
+    "ml": "Capacity promised for training may slip; keep a second provider."
+   },
+   "sources": [
+    {
+     "name": "The Verge (page not opened; relayed by the dev.to daily digest)",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing"
+    },
+    {
+     "name": "dev.to daily digest, Dec 31",
+     "url": "https://dev.to/trillioniar_s_14a3c313e14/daily-ai-news-today-dec-31-the-receipts-dont-match-the-pitch-4j28"
+    }
+   ],
+   "tags": [
+    "funding",
+    "infrastructure",
+    "Anthropic",
+    "Nvidia"
+   ],
+   "stat": "1/3"
+  },
+  {
+   "title": "SpaceX engineers reportedly used Claude outputs to help train Grok for over a year, the New York Times reports; Musk says the volume was tiny and that he cut Anthropic off",
+   "hed": "NYT: SpaceX used Claude outputs to train Grok",
+   "summary": "As relayed by a digest of the Times and Reuters, one project targeted 1 million Claude coding examples and stopped near 100,000. Musk disputes the framing and did not deny the use; the Times report was not opened here.",
+   "why": {
+    "executives": "Check supplier terms on using outputs to train competing models.",
+    "ml": "Distillation from a rival's API is a terms-of-service and legal exposure.",
+    "security": "Monitor API accounts for bulk, patterned extraction.",
+    "finance": "A compute partnership and a distillation dispute can coexist; read counterparty risk both ways."
+   },
+   "sources": [
+    {
+     "name": "New York Times (page not opened; relayed by dev.to digest)",
+     "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+    },
+    {
+     "name": "dev.to daily digest, Dec 31",
+     "url": "https://dev.to/trillioniar_s_14a3c313e14/daily-ai-news-today-dec-31-the-receipts-dont-match-the-pitch-4j28"
+    }
+   ],
+   "tags": [
+    "models",
+    "Anthropic",
+    "xAI",
+    "data"
+   ],
+   "stat": "~100K"
+  },
+  {
+   "title": "A survey of security teams reported by Help Net Security found 73% of LLM threat-detection users said the model missed a novel attack, with LLMs rated about 50% effective against human hunters at 64%",
+   "hed": "Survey: 73% say LLM threat detection missed a novel attack",
+   "summary": "Per the Cloud Security Alliance digest of a Ponemon survey, 41% also said security data goes to consumer LLM tiers. The figures are self-reported and the questions were not seen.",
+   "why": {
+    "security": "Test any LLM detection tool against attacks it has not seen, and block consumer tiers for security data.",
+    "executives": "Ask vendors for detection results on novel attacks, not only known ones.",
+    "ml": "Evaluate on out-of-distribution cases."
+   },
+   "sources": [
+    {
+     "name": "Help Net Security (page not opened; relayed by CSA daily digest)",
+     "url": "https://www.helpnetsecurity.com/2026/12/30/llm-threat-detection-new-attacks/"
+    },
+    {
+     "name": "Cloud Security Alliance: Frontier Ready Daily, Dec 30",
+     "url": "https://labs.cloudsecurityalliance.org/research/frontier-ready-daily-20261230/"
+    }
+   ],
+   "tags": [
+    "security",
+    "research"
+   ],
+   "stat": "73%"
+  },
+  {
+   "title": "A licence called MIT + No Claude, which grants MIT-style rights to everyone except Anthropic, passed 25,000 GitHub stars in about 10 days and at least 3,000 repositories adopted it; its author renamed version 1.1 and Eric S. Raymond says both versions fail the Open Source Definition",
+   "hed": "'No Claude' licence passes 25,000 GitHub stars",
+   "summary": "According to a digest of The New Stack's report, v1.1 on December 24 dropped Anthropic's name and became MIT + No Capture. Raymond says neither version is open source under the Open Source Definition.",
+   "why": {
+    "developers": "A licence that excludes named parties is not open source; check what you can legally depend on.",
+    "executives": "Legal should review any dependency using the new licence.",
+    "ml": "Training-use restrictions are spreading through licences; track them in dataset reviews."
+   },
+   "sources": [
+    {
+     "name": "The New Stack (page not opened; relayed by dev.to digest)",
+     "url": "https://thenewstack.io/no-claude-license-mitnc/"
+    },
+    {
+     "name": "dev.to daily digest, Dec 31",
+     "url": "https://dev.to/trillioniar_s_14a3c313e14/daily-ai-news-today-dec-31-the-receipts-dont-match-the-pitch-4j28"
+    }
+   ],
+   "tags": [
+    "Anthropic",
+    "policy",
+    "data"
+   ],
+   "stat": "25,000"
+  }
+ ]
+}
