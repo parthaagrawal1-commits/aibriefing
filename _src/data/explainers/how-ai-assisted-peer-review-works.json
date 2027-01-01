@@ -1,0 +1,30 @@
+{
+ "title": "How AI-assisted peer review works, and where it can go wrong",
+ "summary": "Journals are starting to use AI to help editors check manuscripts. Here is what the tools do well, what they should not decide, and what to ask.",
+ "level": "beginner",
+ "audiences": [
+  "executives",
+  "ml",
+  "beginners"
+ ],
+ "tags": [
+  "research"
+ ],
+ "published": "2027-01-01",
+ "updated": "2027-01-01",
+ "body": "**Peer review** is how scientific journals decide what to publish: independent experts read a manuscript, point out problems and advise the editor. It is slow and depends on volunteers, which is why journals are testing AI help.\n\n## What AI can do in review\n\n- **Checklist work.** Compare a paper against reporting guidelines, flag missing statistics, inconsistent numbers or absent data statements.\n- **Reference checks.** Spot citations that do not exist or do not say what the paper claims.\n- **Summaries.** Give a busy editor a quick map of claims and methods.\n\nThese are tasks where a mistake is easy for a human to catch and the tool saves time.\n\n## What it should not do\n\nDecide. NEJM AI's announced model, as reported by PPC Land, bars the AI from making a recommendation and keeps every decision with humans. The reasons are practical: models can sound confident while wrong, and an editor who reads a polished AI review can anchor on it.\n\n## The confidentiality problem\n\nManuscripts are unpublished and sensitive. Putting one into a consumer chatbot can expose it. That is why Elsevier's December policy, as reported, stops reviewers from using AI tools, while NEJM AI allows only licensed business tools whose contracts forbid training on manuscripts.\n\n## Questions to ask about any journal's policy\n\n1. Which tools are used, and who holds the contract?\n2. Does the AI only check, or does it judge?\n3. Is use disclosed to authors?\n4. Are override rates and errors published?\n\n## Why readers outside academia should care\n\nMany business decisions rest on published evidence, especially in health. If review gets thinner, the quality of that evidence matters more, so ask vendors whether their claims have been peer reviewed and by what process.",
+ "faqs": [
+  [
+   "Can AI replace a peer reviewer?",
+   "Not today. The announced policies keep humans deciding and use AI for checks and summaries."
+  ],
+  [
+   "Is it safe to paste a manuscript into a chatbot?",
+   "Generally not. Use only tools your journal or institution has approved under a contract that forbids training on your text."
+  ],
+  [
+   "Will faster review mean better science?",
+   "Not automatically. Speed helps authors, but quality depends on how many independent expert views remain."
+  ]
+ ]
+}

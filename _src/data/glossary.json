@@ -2404,5 +2404,33 @@
   "short": "The Open Source Initiative's criteria; a licence that excludes named parties fails it.",
   "long": "Added Dec 31, 2026; see the brief and articles for context.",
   "related": []
+ },
+ {
+  "term": "Peer review",
+  "short": "Independent experts check a manuscript before a journal publishes it.",
+  "long": "Added Jan 1, 2027; see the brief and articles for context.",
+  "related": [
+   "Handling editor"
+  ]
+ },
+ {
+  "term": "Handling editor",
+  "short": "The journal editor who manages one manuscript and decides with reviewers' input.",
+  "long": "Added Jan 1, 2027; see the brief and articles for context.",
+  "related": [
+   "Peer review"
+  ]
+ },
+ {
+  "term": "Warrant (equity)",
+  "short": "A right to buy shares at a set price later; the FAA reportedly holds one in Air Space Intelligence.",
+  "long": "Added Jan 1, 2027; see the brief and articles for context.",
+  "related": []
+ },
+ {
+  "term": "Ascend 910C",
+  "short": "Huawei's AI accelerator chip, used to train China Telecom's Xing4.1-Flash, as reported.",
+  "long": "Added Jan 1, 2027; see the brief and articles for context.",
+  "related": []
  }
 ]

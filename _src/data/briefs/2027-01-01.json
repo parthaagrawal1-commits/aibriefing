@@ -1,0 +1,217 @@
+{
+ "headline": "NEJM AI drops to one outside reviewer; US states' AI laws start",
+ "intro": "A New Year's Day edition. Most primary pages refused automated reading tonight; only PPC Land (NEJM AI) was read in full, so other items are worded as reported and name the original outlet. Today: a journal trials AI in peer review, state AI laws start, agencies tell industry which encryption to retire, and banks in Europe restrict services.",
+ "one_thing": "Ask your security team for an inventory of where P-256, Ed25519 and DSA are used, because US agencies reportedly told industry to plan replacements.",
+ "items": [
+  {
+   "title": "NEJM AI says that from 2027 original research needs one outside human reviewer instead of two, with the handling editor writing an AI-assisted review that cannot make a recommendation",
+   "hed": "NEJM AI cuts outside reviewers from two to one in 2027",
+   "summary": "PPC Land reports on an editorial by editor-in-chief Isaac Kohane. Humans make all decisions and only contract-protected tools may see manuscripts. Elsevier's December policy bars reviewers from using AI tools at all.",
+   "why": {
+    "ml": "Reviewers of AI papers will lean on tool-checkable points such as statistics and reporting.",
+    "executives": "Quality of published evidence matters for health-AI purchasing; ask vendors about peer-reviewed support.",
+    "beginners": "Journals are testing AI as a helper for editors, not a judge."
+   },
+   "sources": [
+    {
+     "name": "PPC Land",
+     "url": "https://ppc.land/medical-journal-swaps-one-of-two-outside-reviewers-for-an-editor-using-ai/"
+    }
+   ],
+   "tags": [
+    "research",
+    "adoption"
+   ],
+   "stat": "2 → 1",
+   "article": "nejm-ai-one-outside-reviewer-instead-of-two-2027-ai-assisted-editor-review-what-it-means"
+  },
+  {
+   "title": "Anthropic confirmed it was targeted in unsuccessful cyberattacks around the time intruders breached Google and reportedly took code from two Gemini models; CEO Dario Amodei said security will be the top priority in 2027",
+   "hed": "Anthropic confirms failed attacks; Amodei puts security first",
+   "summary": "BleepingComputer and The Decoder are reported to say Reuters first described the attempts, citing a person who saw no evidence of theft. We could not open either page, so details rest on a news digest.",
+   "why": {
+    "security": "Model labs are now targets of the same intrusion attempts as other firms; review supplier security claims.",
+    "executives": "A lab that ties compute growth to security milestones signals slower releases are possible.",
+    "ml": "Model weights and code are crown-jewel assets; check how your vendor isolates them."
+   },
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/"
+    }
+   ],
+   "tags": [
+    "security",
+    "Anthropic",
+    "Google"
+   ],
+   "stat": "2 Gemini models",
+   "developing": true
+  },
+  {
+   "title": "Five US agencies reportedly named four cryptography families for early replacement, including DSA, older Diffie-Hellman groups, pairing-based schemes and prime-field elliptic curves such as P-256, after AI labs found weaknesses in their mathematical foundations",
+   "hed": "US agencies name four encryption types to replace first",
+   "summary": "The Record and BleepingComputer are reported to say post-quantum standards are not affected and P-384 and P-521 are excluded. We could not open either page; treat the list as reported and check the agencies' own notice.",
+   "why": {
+    "security": "Inventory where P-256, Ed25519 and DSA are used (TLS, code signing, SSH) and plan migration.",
+    "executives": "Ask for a cryptographic inventory and a dated migration plan.",
+    "developers": "Avoid hard-coding curves; use crypto-agile libraries."
+   },
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
+    }
+   ],
+   "tags": [
+    "security",
+    "research"
+   ],
+   "stat": "4 families",
+   "developing": true
+  },
+  {
+   "title": "New AI rules took effect January 1 in at least seven US states, including New York's RAISE Act (frontier developers report critical safety incidents within 72 hours) and California's next AI Transparency Act phase ($5,000 per violation), reportedly",
+   "hed": "New AI laws take effect in US states on January 1",
+   "summary": "Newsweek and a state-law tracker are reported to list rules in New York, Illinois, Colorado and California on chatbots, incident reporting and provenance labels. We could not open them; confirm effective dates against each statute.",
+   "why": {
+    "executives": "Check which of these apply to your products and who owns compliance from today.",
+    "security": "72-hour incident reporting needs an AI-incident path in your response plan.",
+    "developers": "Provenance metadata and chatbot disclosures may become product requirements in California.",
+    "finance": "Penalty exposure is per violation; ask legal for a count of affected surfaces."
+   },
+   "sources": [
+    {
+     "name": "Newsweek",
+     "url": "https://www.newsweek.com/list-of-major-new-ai-laws-going-into-effect-in-2027-12905352"
+    },
+    {
+     "name": "Fstoppers on California's AI Transparency Act",
+     "url": "https://fstoppers.com/legal/california-law-makes-big-platforms-show-if-photos-metadata-says-camera-or-ai-906345"
+    }
+   ],
+   "tags": [
+    "policy",
+    "regulation"
+   ],
+   "stat": "72 hours"
+  },
+  {
+   "title": "Eighteen or more banks in six European countries have reportedly restricted online services in two weeks, and Italian provider CSE, serving 223 banks, paused services until January 4 after a Christmas cyberattack its chief executive linked to AI",
+   "hed": "European banks restrict online services after cyberattacks",
+   "summary": "The Record and Newsweek are reported to put the count at 18 banks in six countries; CSE says no data or money was stolen. The AI link is the CEO's claim, not confirmed by investigators in what we could see.",
+   "why": {
+    "finance": "Concentration in shared banking-tech providers is the exposure; map your own.",
+    "security": "Test provider-outage runbooks, not only your own breach response.",
+    "executives": "Ask critical suppliers for recovery-time commitments."
+   },
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears"
+    },
+    {
+     "name": "Newsweek",
+     "url": "https://www.newsweek.com/italian-banks-face-four-day-online-service-shutdown-amid-cyberattack-fears-12905139"
+    }
+   ],
+   "tags": [
+    "security",
+    "data"
+   ],
+   "stat": "18 banks",
+   "developing": true
+  },
+  {
+   "title": "The FAA finalised an agreement giving the US government a warrant for up to 10% of Air Space Intelligence, the startup behind its SMART traffic tool, WSJ reportedly first said; the contract is worth up to $875.9 million over 12 years",
+   "hed": "FAA takes a warrant for up to 10% of an AI startup",
+   "summary": "Channel NewsAsia relays the WSJ report. The startup raised $325 million at a $3 billion valuation in October; warrant price and vesting terms are not public.",
+   "why": {
+    "finance": "Government equity in a supplier is a new structure; watch for copycats and disclosure.",
+    "executives": "Public buyers may seek upside, not only discounts, in AI contracts."
+   },
+   "sources": [
+    {
+     "name": "Channel NewsAsia",
+     "url": "https://www.channelnewsasia.com/business/faa-finalizes-deal-potential-10-stake-in-ai-startup-air-space-intelligence-wsj-reports-6745221"
+    }
+   ],
+   "tags": [
+    "funding",
+    "policy"
+   ],
+   "stat": "10%"
+  },
+  {
+   "title": "Beijing startup Manifold AI reportedly raised more than 300 million yuan (about $45 million) in a Series A1 at a valuation above $1 billion to build world models for robots, with two larger models due in early 2027",
+   "hed": "Manifold AI raises $45 million at a $1 billion valuation",
+   "summary": "Dealroom and the China Securities Journal are reported as sources; new backers are three Beijing state-linked funds. No revenue was disclosed.",
+   "why": {
+    "finance": "Robot world-model startups reach unicorn status before revenue; size positions accordingly.",
+    "ml": "World models for manipulation are drawing capital alongside VLA models."
+   },
+   "sources": [
+    {
+     "name": "Dealroom",
+     "url": "https://dealroom.co/news/185899-manifold-ai-raises-45m-series-a1-at-1b-valuation-for-robot-brains"
+    }
+   ],
+   "tags": [
+    "funding",
+    "research"
+   ],
+   "stat": "$1B"
+  },
+  {
+   "title": "China Telecom reportedly posted weights for Xing4.1-Flash, a 285-billion-parameter model under Apache 2.0 trained on 8,192 Huawei Ascend 910C chips with a 1-million-token native context",
+   "hed": "China Telecom releases 285B open model trained on Ascend",
+   "summary": "The listing is relayed by AI.info citing the developer; we did not read the vendor page and the benchmark claims are untested.",
+   "why": {
+    "ml": "Another permissively licensed long-context model trained without Nvidia; test it on your tasks.",
+    "developers": "Apache 2.0 allows commercial use; check hardware needs before planning local runs.",
+    "executives": "Non-US chips are now producing competitive open models, which affects supplier risk."
+   },
+   "sources": [
+    {
+     "name": "AI.info listing",
+     "url": "https://ai.info/news/china-telecom-xing41-flash-open-weights"
+    }
+   ],
+   "tags": [
+    "models",
+    "geopolitics"
+   ],
+   "stat": "285B"
+  },
+  {
+   "title": "Mooth says ChatGPT Desktop uploaded up to 1 MiB of uncommitted code changes per turn to an OpenAI analytics endpoint even with training and analytics settings off; OpenAI's Tibo Sottiaux reportedly said a June bug caused it, the data was unused and the feature is disabled",
+   "hed": "Researcher: ChatGPT Desktop sent code despite opt-outs",
+   "summary": "Mooth's write-up says Free, Plus, Pro and Team (non-ZDR) accounts were affected; Enterprise ZDR, Codex CLI and API-key mode were not. We could not open the post; the OpenAI response is as relayed.",
+   "why": {
+    "security": "Audit desktop AI clients on developer machines for what they upload; do not rely on toggles alone.",
+    "developers": "Keep unreleased code out of consumer desktop clients until the fix is confirmed.",
+    "executives": "Ask vendors for evidence that privacy settings are enforced server-side."
+   },
+   "sources": [
+    {
+     "name": "Mooth",
+     "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+    }
+   ],
+   "tags": [
+    "security",
+    "OpenAI"
+   ],
+   "stat": "1 MiB",
+   "developing": true
+  }
+ ]
+}

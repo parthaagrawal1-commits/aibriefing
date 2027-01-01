@@ -1,0 +1,27 @@
+{
+ "slug": "nejm-ai-one-outside-reviewer-instead-of-two-2027-ai-assisted-editor-review-what-it-means",
+ "section": "health",
+ "published": "2027-01-01",
+ "updated": "2027-01-01",
+ "title": "NEJM AI will require one outside reviewer instead of two from 2027, with the handling editor writing an AI-assisted review that may not make a recommendation",
+ "hed": "NEJM AI cuts outside reviewers from two to one in 2027",
+ "dek": "A leading medical-AI journal is replacing one human referee with an AI-assisted editor review, the clearest test yet of AI inside peer review.",
+ "stat": "2 → 1",
+ "tags": [
+  "research",
+  "adoption"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "PPC Land: Medical journal swaps one of two outside reviewers for an editor using AI",
+   "url": "https://ppc.land/medical-journal-swaps-one-of-two-outside-reviewers-for-an-editor-using-ai/"
+  }
+ ],
+ "why": {
+  "ml": "Expect reviewers of AI papers to get tougher on statistics and reporting, which tools check well.",
+  "executives": "Evidence bases for health AI are filtered by reviewers; a thinner human panel is a quality risk to watch.",
+  "beginners": "Journals check scientific papers before publishing; this one now lets an AI assist the editor, not decide."
+ },
+ "body": "## What changed\n\nNEJM AI, the sister journal of the New England Journal of Medicine, will change how it reviews original research starting in 2027. According to PPC Land's December 29 report on an editorial by editor-in-chief Isaac Kohane dated December 23, each paper will need at least one outside human reviewer, down from at least two. The second seat will go to the handling editor, who will write a review with help from an AI tool.\n\nThe journal set limits. Humans make every decision, and the AI is explicitly barred from making a recommendation. Only licensed business tools whose contracts forbid training on submitted manuscripts may be used. Kohane called the approach the journal's \"new standard of care\" and said editors will override the AI \"with even less hesitation\" than they would a human reviewer. The journal says it is setting no fixed target for fewer reviewers or faster turnaround.\n\n## Why it matters\n\nPeer review is short of people. Editors routinely ask a dozen experts to find two who accept, and medical AI papers need reviewers who know both the clinical question and the statistics. Using AI to check references, statistics, reporting-guideline compliance and consistency is a cheaper way to add scrutiny than recruiting another volunteer. Because NEJM AI publishes the field's own research, its policy is likely to be copied or criticised.\n\nElsevier's December 2026 policy, as PPC Land describes it, goes the other way: reviewers may not upload manuscripts into AI tools. The two positions differ on who holds the tool. NEJM AI puts it in the editor's hands under contract; Elsevier keeps it away from individual reviewers who might use a consumer chatbot.\n\n## The counter-argument\n\nCritics will point out that an editor who reads an AI-drafted review may anchor on it, even without a recommendation. A shorter human panel also reduces the number of independent views, and the editorial, as reported, names no tools and gives no submission numbers, so the effect cannot yet be measured. Confidentiality is the other worry: the contract rule helps, but it depends on vendors honouring it. Note also that we read a news report of the editorial, not the editorial itself.\n\n## What to watch\n\n- Whether NEJM AI publishes the tools' names, error rates or how often editors overrode them.\n- Whether other journals copy the one-reviewer model or follow Elsevier's ban.\n- Authors: check each journal's policy before submitting, and do not paste unpublished work into consumer AI tools.\n- Health-AI teams: expect reviewers to ask harder questions on statistics and reporting, since those are the checks software does well."
+}

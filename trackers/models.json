@@ -3,8 +3,17 @@
  "license": "CC BY 4.0",
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "rows": [
+  {
+   "vendor": "China Telecom",
+   "model": "Xing4.1-Flash",
+   "released": "2027-01-01",
+   "kind": "285B open-weights model, Apache 2.0, trained on Ascend 910C",
+   "context": "1M tokens (native)",
+   "note": "Developer-reported; vendor page not read, listing relayed by AI.info. Benchmarks untested.",
+   "source": "https://ai.info/news/china-telecom-xing41-flash-open-weights"
+  },
   {
    "vendor": "Dexmal",
    "model": "DM1-Flash",

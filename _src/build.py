@@ -638,7 +638,7 @@ def layout(*, title, desc, path, body, section="", jsonld=None, og_type="website
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="author" content="{BRAND}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="format-detection" content="telephone=no"><meta name="application-name" content="{BRAND}"><meta name="apple-mobile-web-app-title" content="{BRAND}">
+<meta name="author" content="{BRAND}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="format-detection" content="telephone=no"><meta name="application-name" content="{BRAND}"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{BRAND}">
 <link rel="canonical" href="{url}">
 {robots}
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
