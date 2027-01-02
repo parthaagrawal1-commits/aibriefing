@@ -1,0 +1,33 @@
+{
+ "slug": "what-is-a-base-model",
+ "title": "What is a base model? How AI models start life before they can chat, why labs release them, and what to do with one",
+ "summary": "A base model is a language model that has only learned to predict text. Labs release them as raw material; chat assistants are made from them through further training. Here is how to tell the two apart and when a base model is the right download.",
+ "level": "beginner",
+ "audiences": [
+  "beginners",
+  "developers",
+  "ml",
+  "executives"
+ ],
+ "tags": [
+  "models",
+  "research"
+ ],
+ "published": "2027-01-02",
+ "updated": "2027-01-02",
+ "body": "When Arcee released Neo-Flash-Base on January 1, and River AI reportedly released River-1-Base a day earlier, both names ended in \"Base\". That word matters. A **base model** is the product of the first, largest stage of training: the model reads trillions of tokens of text and learns to predict what comes next. It has absorbed grammar, facts and patterns, but nobody has taught it to answer questions politely or to refuse anything.\n\n## Base versus chat model\n\nAsk a base model \"What is the capital of France?\" and it may answer, or it may continue with another quiz question, because continuing text is all it knows. A chat or instruct model is made from a base model through **post-training**: supervised examples of good answers, then reinforcement learning from human or automated feedback. That second stage produces the assistant behaviour people expect, plus most of the safety behaviour.\n\n## Why labs release base models\n\n- **Research.** Scientists can study what pre-training alone produces.\n- **Fine-tuning.** Companies with their own data can train a base model into a specialist without inheriting another lab's assistant habits.\n- **Credibility.** Publishing weights lets outsiders check claims about training size.\n\n## What to do with one\n\n1. Check the licence: some allow commercial use, some restrict large providers or require naming.\n2. Check the size. A 426-billion-parameter model has weights near 852 GB in bf16 and needs a multi-GPU server.\n3. Plan the post-training. Without it, expect erratic outputs.\n4. Evaluate on your own tasks. Lab-reported scores on a base model use few-shot prompts and are not the same as assistant quality.\n\n## Risks\n\nA base model has little built-in refusal behaviour, so anything you build on it must add safety controls. And a model that is open can be fine-tuned by anyone, including for misuse, which is part of why policy debates about open weights continue.\n\n## The short version\n\nBase models are ingredients, not products. If you want an assistant, use a chat model or a hosted API. If you want control, start from a base model and budget for the work of turning it into something useful.",
+ "faqs": [
+  [
+   "Is a base model smarter than a chat model?",
+   "Not in a useful sense. It holds the raw knowledge, but the chat model is the same knowledge shaped to follow instructions, so the chat version is usually better for everyday use."
+  ],
+  [
+   "Can I run a base model on my laptop?",
+   "Only small ones. Frontier-sized base models need server GPUs; check the weight size and quantised versions first."
+  ],
+  [
+   "Why do labs call some releases 'base' and others 'instruct'?",
+   "The labels tell you whether the weights are the raw pre-trained model or the version tuned to follow instructions."
+  ]
+ ]
+}

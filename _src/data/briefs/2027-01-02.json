@@ -1,0 +1,262 @@
+{
+ "headline": "Plaud breach, Claude tracker removals and new state AI laws",
+ "intro": "The first Saturday of 2027 is led by a privacy breach at an AI voice-recorder maker, Anthropic's removal of a second device-checking module from Claude Desktop, and state frontier-AI laws now in force in New York and Illinois. Several items rest on secondary accounts and are worded as reported.",
+ "one_thing": "If anyone in your company records meetings with an AI device or app, list the tools in use this week and what each stores.",
+ "items": [
+  {
+   "title": "Plaud says an unauthorised actor reached recordings, transcripts and AI summaries of some customers, found December 15 and confirmed December 31",
+   "hed": "Plaud breach exposes recordings and AI summaries",
+   "summary": "The AI voice-recorder maker says files in a subset of customer workspaces in its AWS storage were accessed. It reports no evidence of misuse so far, offers 90 days free, and has not said how many people were affected.",
+   "why": {
+    "security": "Treat meeting audio, transcripts and summaries as separate sensitive copies in every AI note-taker review.",
+    "executives": "Find out which AI recorders staff bring into client meetings.",
+    "beginners": "An app that summarises your meetings keeps copies online that a breach can reach."
+   },
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/"
+    },
+    {
+     "name": "The Mac Observer",
+     "url": "https://www.macobserver.com/news/plaud-data-breach-exposes-some-recordings-transcripts-and-ai-summaries/"
+    }
+   ],
+   "tags": [
+    "security",
+    "data",
+    "consumer"
+   ],
+   "stat": "16 days",
+   "article": "plaud-breach-recordings-transcripts-ai-summaries-aws-storage-detected-december-15-disclosed-december-31-what-users-should-do",
+   "developing": true
+  },
+  {
+   "title": "Anthropic removed two device-checking modules from Claude Desktop, says its fraud test reached under 10% of accounts, and faces class-action suits",
+   "hed": "Anthropic pulls second Claude Desktop tracker",
+   "summary": "Axios and AppleInsider report that the modules, named Umber Finch and Glistening Summit, were removed in updates on December 28 and 29. Anthropic describes a fraud-prevention test that collected hashed device identifiers, and confirmed it unintentionally sent chat titles to a fraud vendor; the lawsuits are untested.",
+   "why": {
+    "security": "Inventory AI desktop apps and review what device data they send and to whom.",
+    "executives": "Ask vendors in writing what device data they collect from your staff.",
+    "developers": "Put anti-abuse telemetry through privacy review before shipping.",
+    "beginners": "Update the app and check the version under About."
+   },
+   "sources": [
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude"
+    },
+    {
+     "name": "AppleInsider",
+     "url": "https://appleinsider.com/articles/26/12/31/first-claude-desktop-data-stealer-deletion-opened-the-door-for-a-second"
+    }
+   ],
+   "tags": [
+    "security",
+    "Anthropic",
+    "consumer"
+   ],
+   "stat": "<10%",
+   "article": "anthropic-claude-desktop-umber-finch-glistening-summit-fraud-test-class-action-what-it-shows-about-desktop-ai-apps",
+   "developing": true
+  },
+  {
+   "title": "New York's RAISE Act is in effect and Illinois's frontier AI disclosure duty starts, with six large developers registered in New York and 72-hour incident reporting",
+   "hed": "New York and Illinois frontier AI laws now bind developers",
+   "summary": "New York's financial regulator says developers must register and report critical safety incidents within 72 hours, naming Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX Super Intelligence as registered. Illinois requires disclosure filings from January 1 and audits from 2028, per a law-firm summary.",
+   "why": {
+    "executives": "Most customers have no filing duty; add incident-notice clauses to vendor contracts.",
+    "security": "Vendors may tell a regulator before they tell you.",
+    "developers": "Check compute and revenue thresholds if you train very large models.",
+    "finance": "Penalty caps of $1M and $3M are small; the cost is compliance process."
+   },
+   "sources": [
+    {
+     "name": "New York DFS",
+     "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20270101"
+    },
+    {
+     "name": "Latham & Watkins",
+     "url": "https://www.lw.com/en/insights/illinois-joins-growing-state-level-effort-to-regulate-frontier-ai-with-new-safety-measures-act"
+    }
+   ],
+   "tags": [
+    "policy",
+    "regulation"
+   ],
+   "stat": "72 hours",
+   "article": "new-york-raise-act-illinois-sb-315-in-force-january-1-frontier-developers-72-hour-incident-reports-what-companies-owe"
+  },
+  {
+   "title": "Arcee released Neo-Flash-Base, a 426-billion-parameter open base model that loops its middle layers three times, trained on 18 trillion tokens in about 19 days",
+   "hed": "Arcee releases 426B open base model trained in 19 days",
+   "summary": "MLQ.ai and Startup Fortune report the mixture-of-experts model has 7.04 billion active parameters and a 512K context, under the OpenMDW 1.1 licence. The benchmark gains are Arcee's own and not yet independently confirmed. River AI also reportedly released a 2.66-trillion-parameter open base model on December 31.",
+   "why": {
+    "ml": "Test layer looping on your own tasks and at long context before adopting.",
+    "developers": "Base models need fine-tuning; weights are about 852 GB.",
+    "executives": "Open weights lower the price of a private model but shift support onto you."
+   },
+   "sources": [
+    {
+     "name": "MLQ.ai",
+     "url": "https://mlq.ai/news/arcee-releases-426b-parameter-neo-flash-open-base-model-trained-in-19-days/"
+    },
+    {
+     "name": "Startup Fortune",
+     "url": "https://startupfortune.com/arcees-open-weight-neo-flash-loops-its-own-layers-to-train-deeper-for-less/"
+    },
+    {
+     "name": "ai.info (River-1-Base)",
+     "url": "https://ai.info/news/river-1-base-open-weight-model-release"
+    }
+   ],
+   "tags": [
+    "models",
+    "research"
+   ],
+   "stat": "426B",
+   "article": "arcee-neo-flash-base-426b-open-weights-loops-middle-layers-three-times-18-trillion-tokens-19-days-what-to-test"
+  },
+  {
+   "title": "SpaceX Super Intelligence opens Grok 5 in beta by application, with list prices of $2 and $6 per million tokens halved during the beta, reportedly",
+   "hed": "Grok 5 beta launches at half price",
+   "summary": "DataForge's digest, citing the company, says Grok 5 opened December 31 at $2 per million input tokens and $6 per million output tokens, halved in beta. The company's own results put it at 60 on the Artificial Analysis index, behind Claude Opus 5.6 at 65 and above GPT-6.3 Astra at 61; a full safety evaluation is pending. We did not read the company page.",
+   "why": {
+    "finance": "Beta pricing is a promotion; model costs on the full rate, not the halved one.",
+    "developers": "Company-reported scores are untested; run your own evals before switching.",
+    "ml": "An independent index score will matter more than the vendor's own table."
+   },
+   "sources": [
+    {
+     "name": "DataForge daily AI news, 2 January",
+     "url": "https://www.dataforge.co.nz/insights/daily-ai-news/2027-01-02/"
+    }
+   ],
+   "tags": [
+    "models",
+    "pricing",
+    "xAI"
+   ],
+   "stat": "$2 / $6"
+  },
+  {
+   "title": "World Labs reportedly shuts Marble and its API on January 8, with files kept to February 28 and no migration path to its newer Atlas model",
+   "hed": "World Labs to shut Marble and its API on January 8",
+   "summary": "A daily digest citing World Labs' documentation and an opentools.ai guide says credit purchases ended December 8 and that nothing transfers to Atlas. We did not read the vendor page directly.",
+   "why": {
+    "developers": "Export generated worlds before January 8; direct-link files persist only until February 28.",
+    "executives": "Single-vendor generative tools can vanish on a month's notice; ask about exit terms.",
+    "beginners": "If you made worlds in Marble, download them this week."
+   },
+   "sources": [
+    {
+     "name": "opentools.ai",
+     "url": "https://opentools.ai/news/world-labs-atlas-marble-shutdown-january-8-api-credits-migration-guide"
+    },
+    {
+     "name": "AI Daily Digest #262",
+     "url": "https://github.com/diclogic/ai-daily-digest/issues/262"
+    }
+   ],
+   "tags": [
+    "agents",
+    "adoption"
+   ],
+   "stat": "Jan 8"
+  },
+  {
+   "title": "Incoming House Speaker Hakeem Jeffries tells the FT that advanced AI development should pause until safety can be assured, Reuters reports",
+   "hed": "Jeffries calls for pause in advanced AI development",
+   "summary": "Reuters, via Yahoo, reports the interview published January 1. No bill was described, and the call is a statement of position rather than law.",
+   "why": {
+    "executives": "Watch whether the pause call becomes legislation; it signals congressional mood.",
+    "finance": "Policy risk premium for frontier labs rises if leadership backs a pause.",
+    "security": "A pause call is unlikely to bind; plan on state laws instead."
+   },
+   "sources": [
+    {
+     "name": "Reuters via Yahoo News",
+     "url": "https://www.yahoo.com/news/politics/articles/incoming-us-house-speaker-jeffries-183424753.html"
+    }
+   ],
+   "tags": [
+    "policy",
+    "regulation"
+   ],
+   "stat": "Pause"
+  },
+  {
+   "title": "Audit tool Verifier² finds 17% to 96% of tasks carry an upheld serious flaw across 15 agent benchmarks, a preprint reports",
+   "hed": "Preprint: up to 96% of tasks in agent benchmarks are flawed",
+   "summary": "The arXiv preprint calibrated its checker on 457 tasks, recovering 392 of 558 documented flaws, then applied it to 1,417 tasks. Flaw rates varied widely by benchmark; the paper has not been peer reviewed.",
+   "why": {
+    "ml": "Audit a benchmark's tasks before trusting a leaderboard score built on it.",
+    "developers": "Agent-eval scores may reflect broken tasks, not model ability.",
+    "executives": "Vendor benchmark claims deserve a question about task quality."
+   },
+   "sources": [
+    {
+     "name": "arXiv 2612.50941",
+     "url": "https://arxiv.org/abs/2612.50941"
+    }
+   ],
+   "tags": [
+    "research",
+    "agents"
+   ],
+   "stat": "17-96%"
+  },
+  {
+   "title": "OpenAI added 55 manuscripts to its openai/math repository on December 31, including a roughly 732-page cosmic-censorship counterexample its Lean checker reportedly verifies while the listing says unchecked",
+   "hed": "OpenAI posts 55 math papers; review status still unchecked",
+   "summary": "A daily digest citing Interesting Engineering says the batch is authored by an unnamed internal model. Press counts conflict (55 papers, or one long paper), and independent review has not happened.",
+   "why": {
+    "ml": "Formal checkers narrow the claim to what was formalised; read what the Lean statement actually says.",
+    "executives": "Treat AI-discovery claims as unreviewed until outside experts check them.",
+    "beginners": "A computer-checked proof still needs humans to confirm it proves the right thing."
+   },
+   "sources": [
+    {
+     "name": "Interesting Engineering",
+     "url": "https://interestingengineering.com/ai-robotics/openai-55-papers-cosmic-censorship-navier-stokes-mathematics"
+    },
+    {
+     "name": "openai/math on GitHub",
+     "url": "https://github.com/openai/math"
+    }
+   ],
+   "tags": [
+    "research",
+    "OpenAI"
+   ],
+   "stat": "55",
+   "developing": true
+  },
+  {
+   "title": "Reuters reportedly finds AI chip buyers openly discussing AMD and Google alternatives, with Meta said to have agreed to lease most 2027 TPU capacity held by the Crux AI venture",
+   "hed": "Reuters: chip buyers weigh AMD and Google over Nvidia",
+   "summary": "Secondary accounts of the Reuters report say buyers are willing to discuss alternatives, not that orders are cancelled. We did not read the Reuters page.",
+   "why": {
+    "finance": "Watch whether alternatives show up in Nvidia's order commentary, not in buyer talk.",
+    "executives": "A second compute source improves negotiating leverage; start qualification early.",
+    "ml": "Porting training code beyond CUDA is the real switching cost."
+   },
+   "sources": [
+    {
+     "name": "Invezz (citing Reuters)",
+     "url": "https://invezz.com/ie/news/2026/12/30/nvidias-china-troubles-arent-the-only-worry-report-reveals-another-major-threat/"
+    },
+    {
+     "name": "InsideAI News",
+     "url": "https://insideai.news/news/ai-hardware-infrastructure/nvidia-ai-chip-competition/17857/"
+    }
+   ],
+   "tags": [
+    "infrastructure",
+    "Nvidia",
+    "Google"
+   ],
+   "stat": "2027 TPU"
+  }
+ ]
+}

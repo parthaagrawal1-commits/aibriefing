@@ -1,0 +1,32 @@
+{
+ "slug": "new-york-raise-act-illinois-sb-315-in-force-january-1-frontier-developers-72-hour-incident-reports-what-companies-owe",
+ "section": "policy",
+ "published": "2027-01-02",
+ "updated": "2027-01-02",
+ "title": "New York's RAISE Act is now in effect and Illinois's frontier AI law requires disclosure filings from January 1, putting six registered developers on a 72-hour incident clock",
+ "hed": "New York and Illinois frontier AI laws now bind developers",
+ "dek": "The first state regimes with incident-reporting clocks are live, and they apply to model developers rather than to the companies that merely use AI.",
+ "stat": "72 hours",
+ "tags": [
+  "policy",
+  "regulation"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "New York DFS: Governor Hochul announces RAISE Act now in effect",
+   "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20270101"
+  },
+  {
+   "name": "Latham & Watkins: Illinois joins state-level effort to regulate frontier AI",
+   "url": "https://www.lw.com/en/insights/illinois-joins-growing-state-level-effort-to-regulate-frontier-ai-with-new-safety-measures-act"
+  }
+ ],
+ "why": {
+  "executives": "These laws bind developers of frontier models, not ordinary customers, but your vendor contracts should now ask how incidents reach you.",
+  "security": "A 72-hour regulator clock means vendors may learn of model incidents before you do; ask for notice commitments.",
+  "developers": "If you fine-tune or host very large models, check the compute and revenue thresholds before assuming you are exempt.",
+  "finance": "Penalty caps of $1 million and $3 million are small next to model budgets; the cost is in compliance process."
+ },
+ "body": "## What is now in force\n\nNew York's Responsible AI Safety and Education Act, known as the RAISE Act, is \"now in effect,\" according to a January 1 press release from the state's Department of Financial Services, which houses the office that administers it. Frontier developers must register with the state and report critical safety incidents within 72 hours through an online portal that opened in November 2026. If an incident poses an imminent risk of death or serious physical injury, the release says, authorities must be told within 24 hours. Developers must publish transparency reports for new or substantially different frontier models, and the largest must also publish safety frameworks and file quarterly catastrophic-risk assessments.\n\nThe state listed the large developers registered so far: Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX Super Intelligence. The press release does not state penalty amounts; secondary reports give up to $1 million for a first violation and $3 million for later ones.\n\nIllinois's Artificial Intelligence Safety Measures Act, SB 315, has a staggered start. Per Latham & Watkins' client alert, the disclosure duty begins January 1, 2027, while the safety framework and the first annual independent audits start January 1, 2028. The alert says the law covers models trained with more than 10^26 floating-point operations and defines a large developer as one with more than $500 million in annual gross revenue. It describes the same 72-hour incident window and penalties of up to $1 million and $3 million, enforced only by the Illinois attorney general with no private right of action. Illinois is the first state to require third-party audits of large developers, the firm says.\n\n## Who is not covered\n\nMost companies are not. The duties fall on developers of the largest models. A business that only uses a chatbot or API from one of them has no new filing duty under the New York law, according to summaries we have read. Other state rules that took effect January 1, including Colorado and California measures on automated decisions and customer service, do reach deployers, and are a separate exercise.\n\n## What to do\n\n- Developers near the thresholds: confirm your compute and revenue position against the statutory definitions, with counsel.\n- Everyone else: add an incident-notification clause to AI vendor contracts, asking how quickly you are told after the vendor reports to a regulator.\n- Security and risk teams: map which of your providers are registered, and which incidents they would need to report.\n\n## What to watch\n\nThe first reported incident or enforcement action, the disclosure statements Illinois developers file, and any federal move against state AI laws. A December 2025 executive order reportedly authorises such challenges; whether one is brought is unknown."
+}

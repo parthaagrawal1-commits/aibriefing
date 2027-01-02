@@ -1,0 +1,31 @@
+{
+ "slug": "arcee-neo-flash-base-426b-open-weights-loops-middle-layers-three-times-18-trillion-tokens-19-days-what-to-test",
+ "section": "models",
+ "published": "2027-01-02",
+ "updated": "2027-01-02",
+ "title": "Arcee released Neo-Flash-Base, a 426-billion-parameter open-weight base model that runs its middle 24 layers three times and was trained on 18 trillion tokens in about 19 days",
+ "hed": "Arcee releases 426B open base model trained in 19 days",
+ "dek": "A US lab is betting that reusing layers buys depth without the cost, but the release is a base model with results measured by Arcee itself.",
+ "stat": "426B",
+ "tags": [
+  "models",
+  "research"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "MLQ.ai: Arcee releases 426B-parameter Neo-Flash open base model",
+   "url": "https://mlq.ai/news/arcee-releases-426b-parameter-neo-flash-open-base-model-trained-in-19-days/"
+  },
+  {
+   "name": "Startup Fortune: Arcee's open-weight Neo-Flash loops its own layers",
+   "url": "https://startupfortune.com/arcees-open-weight-neo-flash-loops-its-own-layers-to-train-deeper-for-less/"
+  }
+ ],
+ "why": {
+  "ml": "Layer looping trades extra compute per token for depth; test whether the gain holds on your tasks and at long context.",
+  "developers": "These are base models with no chat tuning; expect to fine-tune, and plan for about 852 GB of weights.",
+  "executives": "Open-weight releases of this size lower the price of a private model, but the licence and support terms differ from a vendor API."
+ },
+ "body": "## What Arcee released\n\nArcee AI published Neo-Flash-Base on January 1, 2027, with weights on Hugging Face under the OpenMDW 1.1 licence. According to MLQ.ai's report of the company's blog post, the model has 426 billion parameters in a mixture-of-experts design with 576 routed experts plus one shared expert, four routed experts active per token, and 7.04 billion parameters active per pass. Its context window is 524,288 tokens. A smaller sibling, Neo-Lite-Base, has 206 billion parameters with about 4.07 billion active and was trained on 65 trillion tokens, which Arcee calls the largest publicly reported training budget for an open-weight model.\n\n## The looping idea\n\nThe notable design choice is that the model reuses layers. Per the same report, 12 layers run once, the middle 24 run three times with shared weights, and the final 12 run once, for an effective depth of 96 layers from 48 physical ones. Because the looped layers share weights, the model stores fewer parameters than a conventional 96-layer network, but each token still costs more compute than the 7.04 billion active-parameter count suggests: Arcee counts 13.19 billion weight activations per token. Startup Fortune adds that looping was switched on only for the last 7.5 trillion of the 18 trillion training tokens.\n\n## How to read the numbers\n\nThe headline claims are Arcee's own. It says Neo-Flash-Base beats its earlier Trinity Large by 5.16 points on the code portion of its test suite while using about 24% less training compute; Startup Fortune notes that outsiders have not confirmed this. The run used 2,016 Nvidia GB300 GPUs for about 19 days and, Arcee says, averaged seven hardware outages a day, which an automated repair agent handled, resolving 252 of 274 recovery events without help.\n\nTwo practical limits stand out. These are base models, not instruction-tuned, so they will not behave like a chat assistant out of the box. And Startup Fortune reports that the vLLM tests capped context at 32,768 tokens, far below the advertised 512K, so long-context behaviour is unproven. The bf16 weights are about 852 GB, with a 340 GB packed version available.\n\n## What to do\n\n- ML teams: run your own evaluation on held-out tasks, with and without looping, before believing a lab's comparison.\n- Platform teams: check the OpenMDW 1.1 terms against your use, and price GPU memory for a model this size.\n- Everyone else: treat this as a sign that open base models keep climbing in scale, alongside River's reported 2.66-trillion-parameter River-1-Base released December 31.\n\n## What to watch\n\nAn instruction-tuned release, independent leaderboard results, and whether other labs adopt layer looping."
+}

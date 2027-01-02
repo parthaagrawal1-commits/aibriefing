@@ -2432,5 +2432,37 @@
   "short": "Huawei's AI accelerator chip, used to train China Telecom's Xing4.1-Flash, as reported.",
   "long": "Added Jan 1, 2027; see the brief and articles for context.",
   "related": []
+ },
+ {
+  "term": "Base model",
+  "short": "A model trained only to predict the next token, before instruction tuning; it completes text rather than following requests.",
+  "long": "A model trained only to predict the next token, before instruction tuning; it completes text rather than following requests. Added Jan 2, 2027; see the brief and articles for context.",
+  "related": [
+   "Post-training"
+  ]
+ },
+ {
+  "term": "Layer looping",
+  "short": "Running some of a model's layers several times with shared weights to gain depth without storing more parameters.",
+  "long": "Running some of a model's layers several times with shared weights to gain depth without storing more parameters. Added Jan 2, 2027; see the brief and articles for context.",
+  "related": []
+ },
+ {
+  "term": "Device fingerprint",
+  "short": "A profile of a computer built from hardware and software traits such as graphics hardware, used to recognise it without cookies.",
+  "long": "A profile of a computer built from hardware and software traits such as graphics hardware, used to recognise it without cookies. Added Jan 2, 2027; see the brief and articles for context.",
+  "related": []
+ },
+ {
+  "term": "Frontier developer (law)",
+  "short": "In the New York and Illinois AI safety laws, a company training models above a compute threshold; the heaviest duties fall on those with over $500 million in revenue.",
+  "long": "In the New York and Illinois AI safety laws, a company training models above a compute threshold; the heaviest duties fall on those with over $500 million in revenue. Added Jan 2, 2027; see the brief and articles for context.",
+  "related": []
+ },
+ {
+  "term": "Incident reporting clock",
+  "short": "A legal deadline, here 72 hours, for reporting a serious safety event to a regulator after it is known.",
+  "long": "A legal deadline, here 72 hours, for reporting a serious safety event to a regulator after it is known. Added Jan 2, 2027; see the brief and articles for context.",
+  "related": []
  }
 ]

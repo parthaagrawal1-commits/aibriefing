@@ -1,0 +1,33 @@
+{
+ "slug": "anthropic-claude-desktop-umber-finch-glistening-summit-fraud-test-class-action-what-it-shows-about-desktop-ai-apps",
+ "section": "security",
+ "published": "2027-01-02",
+ "updated": "2027-01-02",
+ "title": "Anthropic removed two device-checking modules from Claude Desktop within days, says its fraud test reached fewer than 10% of accounts, and now faces federal class-action suits",
+ "hed": "Anthropic pulls second Claude Desktop tracker as suits follow",
+ "dek": "The episode is a case study in how much an AI desktop app can learn about your machine, and in why a fraud test needs a privacy review before it ships.",
+ "stat": "2 modules",
+ "tags": [
+  "security",
+  "Anthropic",
+  "consumer"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "Axios: Anthropic's data scandal grows as more tracking tools surface",
+   "url": "https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude"
+  },
+  {
+   "name": "AppleInsider: First Claude Desktop data stealer deletion opened the door for a second",
+   "url": "https://appleinsider.com/articles/26/12/31/first-claude-desktop-data-stealer-deletion-opened-the-door-for-a-second"
+  }
+ ],
+ "why": {
+  "security": "Desktop AI apps run with your user privileges; review what they collect the way you would any endpoint agent.",
+  "executives": "Vendor fraud controls can collide with your privacy commitments; ask vendors what device data they collect from your staff.",
+  "developers": "If you ship a desktop app, route every new telemetry or anti-abuse check through privacy review before release.",
+  "beginners": "Apps that protect themselves against fraud can still collect data about your computer."
+ },
+ "body": "## What happened\n\nTwo native components inside the Claude Desktop app for Mac and Windows have drawn scrutiny over the past week. The first, called \"Umber Finch\" in the code, was removed in an update on December 28, according to AppleInsider. The second, \"Glistening Summit,\" was removed in a release dated December 29 (version 20.10192.1), the same outlet reports; Axios describes it as pulled two days after the first. The two accounts differ slightly on timing, so treat the exact sequence as approximate.\n\nAnthropic's support notice, as quoted by AppleInsider, says the first module was part of a fraud-prevention test that ran from December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts using the desktop app. It says the test collected hashed device identifiers, disk encryption status and VPN or proxy status, and that the data is being deleted except where it must be kept. Axios, which ran parts of the second module's code, says it checked graphics hardware, looked for automation and built a device fingerprint. AppleInsider notes that in the installed copy it examined, the second module was disabled by default, and that as of December 31 no public capture showed it sending user data.\n\n## A separate thread: chat titles\n\nAxios also reports that the app sent a device ID to Sift, a fraud-detection vendor, before sign-in, and added the account ID afterward. It says chat titles, some dating back to June 2024, and in limited cases location data were also sent. According to Axios, Anthropic confirmed it had unintentionally sent chat titles, and its engineering chief wrote that \"we've found some mistakes.\" Users have filed federal class-action complaints; Hall Attorneys' summary of one, which we have not read directly, describes a California suit filed December 30 by two subscribers. Those claims are untested in court.\n\n## Why it matters\n\nFraud prevention is a legitimate aim, and device signals are a standard tool against account farming. The lesson is in the execution: collection that was broader than the test needed, data going to a third party, and code that users found by inspecting the app rather than from a notice. Every AI vendor shipping a desktop client, including OpenAI, whose Mac app drew a similar report this week, faces the same scrutiny now.\n\n## What to do\n\n- Update Claude Desktop through \"Check for Updates\" and confirm the version under \"About Claude.\"\n- Security teams: inventory AI desktop apps and review network destinations and permissions, as you would for any endpoint software.\n- Procurement: ask AI vendors for a written list of device and usage data collected from your users, and who receives it.\n- Product teams: require privacy review for anti-abuse changes, and publish what they collect.\n\n## What to watch\n\nWhether Anthropic publishes the \"privacy principles\" it has referenced, whether the class actions are consolidated, and whether other AI apps are found to run similar checks."
+}

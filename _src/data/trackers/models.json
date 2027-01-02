@@ -1,8 +1,35 @@
 {
  "title": "AI model release tracker",
  "intro": "Every notable model release from the major labs, newest first, with what it is for and where it is available.",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "rows": [
+  {
+   "vendor": "Arcee",
+   "model": "Neo-Flash-Base",
+   "released": "2027-01-01",
+   "kind": "426B mixture-of-experts open-weight base model (7.04B active), OpenMDW 1.1; Neo-Lite-Base 206B also released",
+   "context": "524,288 tokens",
+   "note": "Base model, not instruction-tuned. Figures are Arcee's own as relayed by MLQ.ai and Startup Fortune; vendor page not read.",
+   "source": "https://mlq.ai/news/arcee-releases-426b-parameter-neo-flash-open-base-model-trained-in-19-days/"
+  },
+  {
+   "vendor": "River AI",
+   "model": "River-1-Base",
+   "released": "2026-12-31",
+   "kind": "Reported 2.66T-parameter open-weight base model, commercial use allowed",
+   "context": "1M tokens (native)",
+   "note": "Company-reported; listing relayed by ai.info, vendor page not read. Benchmarks untested.",
+   "source": "https://ai.info/news/river-1-base-open-weight-model-release"
+  },
+  {
+   "vendor": "SpaceX Super Intelligence (xAI)",
+   "model": "Grok 5 (beta)",
+   "released": "2026-12-31",
+   "kind": "Closed model, beta access by application; reported $2 / $6 per million tokens, halved during beta",
+   "context": "n/a",
+   "note": "Company-reported scores (60 on Artificial Analysis index) and prices as relayed by DataForge; company page not read. Safety evaluation pending.",
+   "source": "https://www.dataforge.co.nz/insights/daily-ai-news/2027-01-02/"
+  },
   {
    "vendor": "China Telecom",
    "model": "Xing4.1-Flash",

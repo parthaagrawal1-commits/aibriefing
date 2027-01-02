@@ -1,0 +1,32 @@
+{
+ "slug": "plaud-breach-recordings-transcripts-ai-summaries-aws-storage-detected-december-15-disclosed-december-31-what-users-should-do",
+ "section": "security",
+ "published": "2027-01-02",
+ "updated": "2027-01-02",
+ "title": "Plaud says an unauthorised actor reached recordings, transcripts and AI summaries in a subset of customer workspaces in its AWS storage, found December 15 and confirmed December 31",
+ "hed": "Plaud breach exposes recordings and AI summaries, 16 days on",
+ "dek": "The maker of AI voice recorders says customer meeting audio and summaries were reached; it cannot yet say whose, and the wait between detection and notice is the part to learn from.",
+ "stat": "16 days",
+ "tags": [
+  "security",
+  "data",
+  "consumer"
+ ],
+ "developing": false,
+ "sources": [
+  {
+   "name": "9to5Mac: Plaud discloses data breach",
+   "url": "https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/"
+  },
+  {
+   "name": "The Mac Observer: Plaud data breach exposes some recordings, transcripts and AI summaries",
+   "url": "https://www.macobserver.com/news/plaud-data-breach-exposes-some-recordings-transcripts-and-ai-summaries/"
+  }
+ ],
+ "why": {
+  "security": "AI note-takers concentrate audio, transcripts and summaries in one cloud store; treat them as a high-value data class in vendor reviews.",
+  "executives": "If staff use personal AI recorders in client meetings, your confidentiality promises may already depend on a vendor you never vetted.",
+  "beginners": "A voice recorder that summarises meetings keeps copies of your conversations online; a breach can reach all of it."
+ },
+ "body": "## What Plaud has said\n\nPlaud, which sells AI voice recorders and a companion app that turns recordings into transcripts and summaries, told customers that it found \"potential unauthorized activity in a limited portion\" of its AWS cloud storage on December 15, 2026. According to 9to5Mac's report of the notice, the company determined on December 31 that files from a subset of customer workspaces were affected. The data reached includes certain recordings, transcriptions and AI summaries, and Plaud says the information affected varies by person.\n\nThe company says it has no evidence so far that the data has been misused. It is offering affected customers 90 days free: Starter users get Pro access, and Pro, Unlimited and Team users get an extension of their plan. Plaud is emailing both affected and unaffected customers and says file-level details will come through its app \"in the near future.\" It has not published how many people were affected, and we have not read the incident page it points to.\n\n## The gap that matters\n\nDetection on December 15 and confirmation on December 31 is a 16-day span, and the notice arrived over a holiday period. That is not unusual for an investigation that has to establish which workspaces were touched, but it leaves customers unable to act during the window and, even now, unable to learn which of their own files were viewed. For a product whose value is capturing sensitive conversations, that is the central weakness of the disclosure.\n\nThere is also a structural point. An AI recorder creates three artefacts from one meeting: the audio, the transcript and the summary. Each is a separate copy with a separate risk. A summary can leak the decisions of a meeting even when the audio stays safe, and a transcript is searchable in a way audio is not.\n\n## What to do\n\n- If you or your staff use Plaud, check your email for the notice and update the app when file-level detail appears. Assume anything recorded could have been seen until you learn otherwise.\n- Ask your company which AI recorders and note-takers are in use, including personal ones brought into client meetings. Many organisations have no list.\n- Decide what may be recorded at all. Legal, HR, health and board conversations are the usual exclusions.\n- In vendor reviews for any AI meeting tool, ask where audio, transcripts and summaries are stored, for how long, and how quickly the vendor commits to notify customers after detection.\n\n## What to watch\n\nThe number of affected customers, whether Plaud names which files were accessed, whether regulators in the places where customers are based ask questions, and whether any of the data surfaces for sale. Until then, the honest position is that the scope is unknown."
+}
